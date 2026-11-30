@@ -209,7 +209,9 @@ function difsData(key){ const dr=DR(); let d=dr[key]; if(!d||typeof d!=='object'
 const difsFilled = d => DIFS_COLS.every(([k])=>String(d[k]||'').trim().length>0);
 /* colonnes d'un exercice : les quatre colonnes, ou une seule case « Ta réponse » pour une question à justifier (texte:true) */
 const DIFS_TXT = [['s','Ta réponse','explique avec tes mots, en phrases complètes']];
-const difsCols = cfg => cfg && cfg.texte ? DIFS_TXT : DIFS_COLS;
+const difsCols = cfg => cfg && cfg.texte ? DIFS_TXT : (cfg && cfg.cols) || DIFS_COLS;   // cfg.cols : d'autres titres de colonnes (mêmes clés d, i, f, s)
+/* erreur fréquente reconnue : r.err = [[valeur fausse typique, message qui explique l'erreur], …] */
+const difsErr = (r, v) => { if(!r.err || String(v).trim()==='') return ''; const x=parseVal(v); if(!isFinite(x)) return ''; const e=r.err.find(([w])=>Math.abs(x-w)<=Math.max(Math.abs(w)*(r.tol??0.02), r.abs||1e-9)); return e?e[1]:''; };
 /* le registre se remplit quand une capsule s'affiche : la vue prof le remplit d'un coup pour tout le cours */
 function fillDIFS(course, mail){ VARY_MAIL=mail||null; try { Object.values(CHAPTERS).filter(ch=>ch.course===course).forEach(ch=>ch.caps.forEach(c=>{ try{ if(c.body) c.body(); }catch(e){} })); } finally { VARY_MAIL=null; } }
 function mountAllDIFS(root){ root.querySelectorAll('[data-difs]').forEach(b=>mountDIFS(b, b.dataset.difs)); }
@@ -226,7 +228,7 @@ function mountDIFS(box, key){
     const res=(cfg.res||[]).map((r,i)=>{ const v=d.r[i]||'', good=ok||okVal(r,v), show=ok||st.checked&&v!=='';
       return `<div class="drow ${show?(good?'good':'wrong'):''}"><span class="dn">${r.lbl?'':i+1}</span><span class="dq">${r.lbl||'Résultat'}</span>
         <span class="din"><input type="text" inputmode="decimal" data-rv="${i}" value="${esc(ok&&!okVal(r,v)?frN(r.ans):v)}" ${ok?'disabled':''} aria-label="${esc(r.lbl||'Résultat '+(i+1))}"><span class="u">${r.unit||''}</span></span>
-        ${show&&!good&&r.hint?`<span class="dh">${r.hint}</span>`:''}</div>`; }).join('');
+        ${show&&!good&&(difsErr(r,v)||r.hint)?`<span class="dh">${difsErr(r,v)||r.hint}</span>`:''}</div>`; }).join('');
     box.innerHTML=`<div class="row between wrap" style="gap:8px"><div class="row" style="gap:8px"><span class="exn">${cfg.n}</span><b>${cfg.nom||'Exercice'} ${cfg.n}</b></div>
         <div class="row" style="gap:6px">${ok?'<span class="chip ok">✓ réussi</span>':'<span class="chip amber">exercice</span>'}<button class="btn sm" data-formulaire="${cfg.course}" type="button">📐 Formulaire</button>${typeof calcBtn==='function'?calcBtn():''}</div></div>
       <div class="difs-en">${cfg.enonce}</div>
@@ -252,7 +254,7 @@ function mountDIFS(box, key){
     box.querySelector('[data-dck]').onclick=()=>{
       const fb=box.querySelector('[data-dfb]'), miss=cols.filter(([k])=>!String(d[k]||'').trim()).map(c=>c[1]);
       if(miss.length){ fb.innerHTML=`<span style="color:var(--bad)">Complète d'abord : ${miss.join(', ')}.</span> Le tableau entier compte, pas seulement le résultat.`; return; }
-      if(!cfg.texte && !/=/.test(d.f)){ fb.innerHTML=`<span style="color:var(--bad)">Dans « Formule(s) », écris la formule avec son signe = (par exemple <b>I = P / U</b>).</span>`; return; }
+      if(!cfg.texte && !/=/.test(d.f)){ const lf=(difsCols(cfg).find(([k])=>k==='f')||[])[1]||'Formule(s)'; fb.innerHTML=`<span style="color:var(--bad)">Dans « ${lf} », écris la relation avec son signe = (par exemple <b>${cfg.cols?'v = π × D × n':'I = P / U'}</b>).</span>`; return; }
       if(!auto){ exSet(key); save(); draw(); return; }
       const n=cfg.res.filter((r,i)=>okVal(r,d.r[i])).length; save();
       if(n===cfg.res.length){ exSet(key); draw(); return; }

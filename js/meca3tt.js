@@ -1,0 +1,264 @@
+/* =========================================================
+   COURS DE MÉCANIQUE — 3e TT (3TTEM, technique de transition, électromécanique)
+   Contenu original : « Cours de mécanique — 3e TT » de Logan De Gossely (Institut Saint-Roch, 2026),
+   programme FESeC D/2005/7362/3/42. Chapitres 2.1 à 2.10 ; ici : le plan, le formulaire, la méthode
+   des quatre cases et les animations communes. Un fichier par chapitre : js/meca3tt-N.js.
+   Clé interne d'un chapitre : « 30.N » ; il s'affiche « 2.N ».
+   Identifiants : capsules « T4a », questions « T4aq1 », exercices « T4x1 » (T = 3e TT).
+   Une capsule = une étape du chapitre, toujours dans le même ordre : situation de départ, je découvre,
+   je retiens, je m'exerce, je vérifie. Les manipulations, mesures et relevés sont au cours de Laboratoire.
+   Les réponses sont calculées dans le code (π = 3,14 comme au cours), jamais recopiées.
+   ========================================================= */
+const TT_COURSE='3tt-meca';
+const PI3 = 3.14;                       // la valeur du cours
+const TT_PLAN = [
+  ['Le vocabulaire, les grandeurs et les unités','grandeurs, unités, multiples, conversions'],
+  ['Les mouvements','repère, trajectoire, translation, rotation, hélicoïdal'],
+  ['Le mouvement rectiligne uniforme','v = d ÷ t, diagrammes'],
+  ['Le mouvement circulaire uniforme','π × D, vitesse du bord, vitesse de coupe, transmissions'],
+  ['L’accélération','a = Δv ÷ Δt'],
+  ['Les forces','caractéristiques, poids et masse'],
+  ['Les systèmes de forces','résultante, décomposition'],
+  ['Le moment et le couple','M = F × d'],
+  ['L’équilibre statique','somme des forces, somme des moments'],
+  ['Synthèse et préparation des évaluations',''],
+];
+COURSE_PLANS[TT_COURSE] = { court:'Mécanique 3TT', titre:'Cours de Mécanique — 3e TT', kicker:'3TTEM · technique de transition · électromécanique · 2 p./sem.',
+  sous:'Décrire et calculer les mouvements et les forces · contenu original : le cours de mécanique 3e TT de l’Institut Saint-Roch',
+  noteT:'Pour chaque calcul : la méthode des quatre cases.',
+  note:'Je convertis, j’écris la relation, je calcule, je réponds. Le résultat est vérifié tout de suite, et chaque élève a ses propres valeurs.',
+  parts:[{ t:'L’année de 3e', sub:'décrire et mesurer : cinématique et statique', chaps: TT_PLAN.map(([t,i],k)=>['30.'+(k+1), '2.'+(k+1), t, i]) }] };
+
+/* déclare un chapitre : chaque capsule monte aussi ses tableaux de calcul */
+function defTT(n, ch){
+  (ch.prereq||[]).forEach((x,i)=>{ if(!x.cap && !x.atel) x.atel='T'+n+'at'+i; });
+  ch.caps.forEach(c=>{ const m=c.mount; c.mount=root=>{ if(m) m(root); mountAllDIFS(root); }; });
+  defChapter(Object.assign({ num:'30.'+n, lbl:'2.'+n, course:TT_COURSE, titre:TT_PLAN[n-1][0], tp:'', noEval:true,
+    synT:'Je fais le point', synSub:'ce que tu sais faire maintenant',
+    prereqTitle:'Je fais le point',
+    prereqNote:'Chaque point se coche tout seul quand la capsule correspondante est validée.' }, ch));
+}
+/* la méthode des quatre cases du cours (mêmes clés que le tableau en quatre colonnes) */
+const TT_COLS = [['d','1. Je convertis','ex. D = 200 mm = 0,2 m'],['f','2. J’écris la relation','ex. v = π × D × n'],['i','3. Je calcule','ex. 3,14 × 0,2 × 600 = 376,8'],['s','4. Je réponds','le résultat, avec son unité']];
+const TX = (n, key, num, enonce, res, more) => DX(key, Object.assign({ course:TT_COURSE, chap:'30.'+n, n:num, enonce, res, cols:TT_COLS }, more||{}));
+/* les cinq temps d'une capsule */
+const ttStep = (k, t) => `<div class="tt-step"><span class="tt-k">${k}</span><b>${t}</b></div>`;
+const TT_STEPS = { sit:['1','Situation de départ'], dec:['2','Je découvre'], ret:['3','Je retiens'], ex:['4','Je m’exerce'], ver:['5','Je vérifie'] };
+const ttS = k => ttStep(...TT_STEPS[k]);
+const ttSit = (titre, txt) => `${ttS('sit')}<div class="note"><b>${titre}</b>${txt}</div>`;
+const ttRet = (t, f, u) => `<div class="note ok"><b>Je retiens</b>${t}${f?`<div class="tt-f">${f}</div>`:''}${u?`<div class="small muted">${u}</div>`:''}</div>`;
+const ttAtt = t => `<div class="note warn"><b>Attention</b>${t}</div>`;
+const ttGoal = t => `<p class="small muted" style="margin:0 0 10px"><b>À la fin de cette étape :</b> <i>${t}</i></p>`;
+/* un exemple guidé, présenté dans les quatre cases */
+const ttGuide = (titre, c1, c2, c3, c4) => `<div class="figure"><div class="tiny muted" style="margin-bottom:6px"><b>Exemple guidé</b> — ${titre}</div>
+  ${tbl(['La case','Ce que j’écris'],[['<b>1. Je convertis</b>',c1],['<b>2. J’écris la relation</b>',c2],['<b>3. Je calcule</b>',c3],['<b>4. Je réponds</b>',`<b>${c4}</b>`]])}</div>`;
+/* nombres : virgule décimale, espace des milliers */
+const n3 = (x, d=2) => fr(x, d);
+
+/* ---------- le formulaire du cours (bouton 📐) ---------- */
+FORMULAIRES[TT_COURSE] = {
+  titre:'Formulaire — Mécanique 3e TT',
+  intro:'Les relations du cours, dans l’ordre des chapitres. Cherche celle qu’il te faut, puis <b>recopie-la toi-même</b> dans la case « J’écris la relation ». Dans tout le cours : π = 3,14.',
+  lois:[
+    ['Vitesse de rotation','n = tours ÷ minutes',['tours = n × minutes'],'n : tr/min — 1 tr/min = 1 ÷ 60 tour par seconde','2.4'],
+    ['Circonférence','C = π × D',['D = C ÷ π','D = 2 × r'],'C et D dans la même unité','2.4'],
+    ['Vitesse du bord','v = π × D × n',['v (m/s) = v (m/min) ÷ 60'],'D : m — n : tr/min — v : m/min','2.4'],
+    ['Vitesse de coupe','Vc = π × D × n',['n = Vc ÷ (π × D)'],'D : m — n : tr/min — Vc : m/min · on règle le cran juste en dessous','2.4'],
+    ['Angles','1 tour = 360° = 6,28 rad',['90° = 1,57 rad'],'','2.4'],
+    ['Vitesse angulaire','ω = n ÷ 60 × 6,28',['v = ω × r'],'n : tr/min — ω : rad/s — r : m — v : m/s','2.4'],
+    ['Transmission par poulies','n1 × D1 = n2 × D2',['n2 = n1 × D1 ÷ D2'],'1 : menante (le moteur) — 2 : menée','2.4'],
+    ['Engrenages et chaînes','n1 × Z1 = n2 × Z2',['n2 = n1 × Z1 ÷ Z2'],'Z : nombre de dents','2.4'],
+    ['Rapport de transmission','i = n2 ÷ n1',[],'i < 1 : réducteur · i > 1 : multiplicateur · i = 1 : rien ne change','2.4'],
+  ]};
+
+/* =========================================================
+   ANIMATIONS — SVG, couleurs du thème (clair et sombre), aucun fond coloré
+   ========================================================= */
+let ttCss=false;
+function ttStyle(){ if(ttCss) return; ttCss=true; const s=document.createElement('style'); s.textContent=`
+.tt-step{display:flex;align-items:center;gap:8px;margin:18px 0 8px}.tt-step .tt-k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--meca);color:var(--meca);font-weight:800;font-size:13px}
+.tt-f{font-size:1.15em;font-weight:800;margin:6px 0 2px}
+.ttw{min-width:0;max-width:100%}.ttw .ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13px;margin-top:8px}.ttw .ctrl select{min-width:0;width:100%}.ttw .seg{flex-wrap:wrap}
+.ttw input[type=range]{width:100%}.ttw .out{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ttw .out span{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13px}.ttw .out b{font-variant-numeric:tabular-nums}
+.ttw svg{width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation}
+.ttw .verdict{margin-top:8px;font-size:13.5px;font-weight:700}`; document.head.appendChild(s); }
+/* boucle d'animation qui s'arrête quand le bloc quitte la page */
+function ttLoop(el, f){ let t0=performance.now(); const tick=t=>{ if(!document.body.contains(el)) return; f(Math.min(0.05,(t-t0)/1000)); t0=t; requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+const ttSlider = (id, lbl, min, max, step, val) => `<label for="${id}">${lbl}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output data-o="${id}"></output>`;
+const C_INK='var(--ink)', C_MU='var(--muted)', C_LN='var(--line)', C_AC='var(--meca)', C_RED='var(--bad)', C_BLUE='#2f6fd6';
+const arrowSVG = (x1,y1,x2,y2,c,w=2.5) => { const a=Math.atan2(y2-y1,x2-x1), h=9; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)} L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)} z" fill="${c}"/>`; };
+const discSVG = (cx,cy,R,ang,spokes=4) => `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C_INK}" stroke-width="2"/>${[...Array(spokes)].map((_,k)=>{ const a=ang+k*2*Math.PI/spokes; return `<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a)}" y2="${cy+R*Math.sin(a)}" stroke="${C_MU}" stroke-width="1.5"/>`; }).join('')}<circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`;
+
+/* 1 · Compter les tours : un disque tourne, un chrono accéléré compte les tours pendant une minute */
+function ttTours(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<svg viewBox="0 0 520 220" role="img" aria-label="Disque qui tourne et chronomètre"></svg>
+    <div class="ctrl">${ttSlider('tn','Vitesse du moteur',60,3000,60,1440)}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Compter pendant 1 minute</button><span class="small muted">le chrono va dix fois plus vite que le vrai</span></div>
+    <div class="out"></div>`;
+  const s=el.querySelector('#tn'), o=el.querySelector('[data-o="tn"]'), out=el.querySelector('.out'), svg=el.querySelector('svg');
+  let ang=0, run=false, t=0, tours=0;
+  const upd=()=>{ o.textContent=s.value+' tr/min'; };
+  s.oninput=()=>{ upd(); run=false; t=0; tours=0; };
+  el.querySelector('[data-go]').onclick=()=>{ run=true; t=0; tours=0; };
+  upd();
+  ttLoop(el, dt=>{
+    const n=+s.value, vis=n/60*0.12;                         // rotation affichée ralentie, proportionnelle à n
+    ang+=dt*2*Math.PI*vis*(run?10:1);
+    if(run){ t+=dt*10; tours=Math.min(n, n*t/60); if(t>=60){ t=60; run=false; } }
+    const sec=Math.floor(t), mk=ang;
+    svg.innerHTML=`${discSVG(140,110,85,ang,6)}<circle cx="${140+85*Math.cos(mk)}" cy="${110+85*Math.sin(mk)}" r="7" fill="${C_RED}"/>
+      <circle cx="380" cy="110" r="70" fill="none" stroke="${C_INK}" stroke-width="2"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6; return `<line x1="${380+62*Math.sin(a)}" y1="${110-62*Math.cos(a)}" x2="${380+70*Math.sin(a)}" y2="${110-70*Math.cos(a)}" stroke="${C_MU}"/>`;}).join('')}
+      ${arrowSVG(380,110,380+58*Math.sin(t/60*2*Math.PI),110-58*Math.cos(t/60*2*Math.PI),C_AC,2.5)}
+      <text x="380" y="205" text-anchor="middle" font-size="13" fill="${C_INK}">${sec} s</text>`;
+    out.innerHTML=`<span>Tours comptés : <b>${n3(Math.floor(tours),0)}</b></span><span>Durée : <b>${sec} s</b></span>${t>=60?`<span>Vitesse de rotation : <b>${n3(n,0)} tr/min</b></span><span>Par seconde : <b>${n3(n/60,1)} tours</b></span>`:''}`;
+  });
+}
+
+/* 2 · La circonférence : une roue fait un tour en roulant et laisse sa trace au sol */
+function ttRoue(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<svg viewBox="0 0 520 200" role="img" aria-label="Roue qui roule d’un tour"></svg>
+    <div class="ctrl">${ttSlider('rd','Diamètre D',40,150,5,100)}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Faire un tour</button></div><div class="out"></div>`;
+  const s=el.querySelector('#rd'), o=el.querySelector('[data-o="rd"]'), out=el.querySelector('.out'), svg=el.querySelector('svg');
+  let p=0, run=false;                                       // p : fraction du tour
+  const draw=()=>{ const D=+s.value, R=D*0.5*0.9, x0=40+R, y=170, x=x0+p*Math.PI*D*0.9, ang=p*2*Math.PI;
+    svg.innerHTML=`<line x1="10" y1="${y}" x2="510" y2="${y}" stroke="${C_INK}" stroke-width="2"/>
+      <line x1="${x0}" y1="${y+2}" x2="${x}" y2="${y+2}" stroke="${C_RED}" stroke-width="5"/>
+      ${discSVG(x,y-R,R,ang-Math.PI/2,4)}<circle cx="${x+R*Math.cos(ang+Math.PI/2)}" cy="${y-R+R*Math.sin(ang+Math.PI/2)}" r="6" fill="${C_RED}"/>
+      <line x1="${x-R}" y1="${y-R}" x2="${x+R}" y2="${y-R}" stroke="${C_AC}" stroke-dasharray="4 3"/><text x="${x}" y="${y-R-6}" text-anchor="middle" font-size="12" fill="${C_AC}">D</text>`;
+    const C=Math.PI*D;
+    out.innerHTML=`<span>D = <b>${D} mm</b></span>${p>=1?`<span>Trace au sol (un tour) : <b>${n3(C,0)} mm</b></span><span>Trace ÷ D = <b>${n3(C/D,2)}</b></span>`:'<span class="muted">Fais faire un tour à la roue, puis compare la trace au diamètre.</span>'}`; };
+  s.oninput=()=>{ o.textContent=s.value+' mm'; p=0; run=false; draw(); };
+  el.querySelector('[data-go]').onclick=()=>{ p=0; run=true; };
+  o.textContent=s.value+' mm'; draw();
+  ttLoop(el, dt=>{ if(!run) return; p=Math.min(1,p+dt/2.2); if(p>=1) run=false; draw(); });
+}
+
+/* 3 et 7 · Le disque : D, n et position du point ; vitesse du bord et d'un point intérieur, quatre unités */
+function ttDisque(el, opts={}){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<svg viewBox="0 0 520 260" role="img" aria-label="Disque, vitesse du bord et d’un point intérieur"></svg>
+    <div class="ctrl">${ttSlider('dd','Diamètre D',50,400,10,200)}${ttSlider('dn','Vitesse n',100,3000,50,1000)}${opts.pos!==false?ttSlider('dp','Point bleu',0,100,10,50):''}</div><div class="out"></div>`;
+  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), svg=el.querySelector('svg');
+  let ang=0;
+  const vals=()=>{ const D=+q('dd').value/1000, n=+q('dn').value, f=q('dp')?+q('dp').value/100:0.5; return {D,n,f,v:PI3*D*n}; };
+  const upd=()=>{ const {D,n,f,v}=vals(); el.querySelector('[data-o="dd"]').textContent=q('dd').value+' mm'; el.querySelector('[data-o="dn"]').textContent=n+' tr/min'; if(q('dp')) el.querySelector('[data-o="dp"]').textContent=q('dp').value+' % du rayon';
+    out.innerHTML = opts.units
+      ? `<span>n = <b>${n3(n,0)} tr/min</b></span><span>ω = <b>${n3(n/60*6.28,1)} rad/s</b></span><span>Vc = <b>${n3(v,1)} m/min</b></span><span>v = <b>${n3(v/60,2)} m/s</b></span>`
+      : `<span>Un tour du bord : <b>${n3(PI3*D,3)} m</b></span><span>Bord : <b>${n3(v,1)} m/min</b> = <b>${n3(v/60,2)} m/s</b></span>${q('dp')?`<span style="color:${C_BLUE}">Point bleu : <b>${n3(v*f/60,2)} m/s</b></span>`:''}`; };
+  ['dd','dn','dp'].forEach(id=>{ if(q(id)) q(id).oninput=upd; }); upd();
+  ttLoop(el, dt=>{ const {D,n,f,v}=vals(); ang+=dt*2*Math.PI*n/60*0.08;
+    const R=30+(D*1000-50)/350*85, cx=180, cy=130, bx=cx+R*Math.cos(ang), by=cy+R*Math.sin(ang), px=cx+R*f*Math.cos(ang), py=cy+R*f*Math.sin(ang), tx=-Math.sin(ang), ty=Math.cos(ang), L=Math.min(150, v/60*7);
+    svg.innerHTML=`${discSVG(cx,cy,R,ang,4)}${q('dp')?`<circle cx="${cx}" cy="${cy}" r="${R*f}" fill="none" stroke="${C_LN}" stroke-dasharray="4 3"/>`:''}
+      ${L>4?arrowSVG(bx,by,bx+tx*L,by+ty*L,C_RED):''}<circle cx="${bx}" cy="${by}" r="6" fill="${C_RED}"/>
+      ${q('dp')?`${L*f>4?arrowSVG(px,py,px+tx*L*f,py+ty*L*f,C_BLUE):''}<circle cx="${px}" cy="${py}" r="6" fill="${C_BLUE}"/>`:''}
+      <text x="360" y="60" font-size="13" fill="${C_RED}">● le bord</text>${q('dp')?`<text x="360" y="82" font-size="13" fill="${C_BLUE}">● le point bleu</text>`:''}
+      <text x="360" y="108" font-size="12" fill="${C_MU}">la flèche : sa vitesse</text>`; });
+}
+
+/* 4 · La perceuse : matière, foret, calcul de n, choix du cran ; l'outil bleuit si c'est trop vite */
+const TT_VC = [['Acier doux',25,30],['Acier mi-dur',20,25],['Acier inoxydable',10,15],['Fonte',18,25],['Laiton, bronze',40,60],['Aluminium',60,100],['Matières plastiques',50,100]];
+const TT_CRANS = [250,500,750,1000,1500,2000];
+function ttPerceuse(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<div class="ctrl"><label for="pm">Matière</label><select id="pm">${TT_VC.map(([m,a,b],i)=>`<option value="${i}">${m} · ${a}–${b}</option>`).join('')}</select><span></span>${ttSlider('pd','Foret D',2,25,1,10)}</div>
+    <svg viewBox="0 0 520 170" role="img" aria-label="Perceuse et foret"></svg>
+    <div class="small" style="margin-top:6px">Choisis le cran de la perceuse :</div><div class="seg" data-cr>${TT_CRANS.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="out"></div><div class="verdict"></div>`;
+  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), ver=el.querySelector('.verdict'), svg=el.querySelector('svg');
+  let cran=null, ang=0;
+  const state=()=>{ const [m,a,b]=TT_VC[+q('pm').value], D=+q('pd').value/1000, vm=(a+b)/2, n=vm/(PI3*D); return {m,a,b,D,n}; };
+  const upd=()=>{ const {m,a,b,D,n}=state(); el.querySelector('[data-o="pd"]').textContent=q('pd').value+' mm';
+    const sug=[...TT_CRANS].reverse().find(c=>c<=n)||TT_CRANS[0];
+    out.innerHTML=`<span>Vc conseillée : <b>${a} à ${b} m/min</b></span><span>Avec ${n3((a+b)/2,1)} m/min : n = <b>${n3(n,0)} tr/min</b></span>`;
+    el.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on', +x.dataset.c===cran));
+    if(cran==null){ ver.innerHTML='<span class="muted">Choisis un cran.</span>'; return; }
+    const vc=PI3*D*cran;
+    ver.innerHTML = vc>b ? `<span style="color:var(--bad)">Vc = ${n3(vc,1)} m/min : trop vite pour ${m.toLowerCase()}. Le foret chauffe et bleuit.</span>`
+      : vc<a ? (cran===sug?`<span style="color:var(--ok)">Vc = ${n3(vc,1)} m/min : un peu lent, mais c’est le cran juste en dessous du calcul. C’est le bon choix.</span>`:`<span style="color:var(--amber)">Vc = ${n3(vc,1)} m/min : trop lent. L’outil frotte et on perd du temps. Le cran juste en dessous de ${n3(n,0)}, c’est ${sug}.</span>`)
+      : `<span style="color:var(--ok)">Vc = ${n3(vc,1)} m/min : dans la plage. C’est juste.</span>`; };
+  el.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ cran=+x.dataset.c; upd(); });
+  q('pm').onchange=()=>{ cran=null; upd(); }; q('pd').oninput=()=>{ cran=null; upd(); }; upd();
+  ttLoop(el, dt=>{ const {b,D}=state(); const n=cran||0, hot=cran && PI3*D*cran>b; ang+=dt*n/60*2*Math.PI*0.05;
+    const w=6+D*1000*1.6, x=260, col=hot?'#2f5fd6':C_INK;
+    svg.innerHTML=`<rect x="${x-50}" y="8" width="100" height="40" rx="6" fill="none" stroke="${C_INK}" stroke-width="2"/><text x="${x}" y="33" text-anchor="middle" font-size="12" fill="${C_MU}">broche · ${cran||'—'} tr/min</text>
+      <rect x="${x-w/2}" y="48" width="${w}" height="80" fill="none" stroke="${col}" stroke-width="${hot?3:2}"/>${[0,1,2,3].map(k=>{ const y=52+((k*20+ang*30)%80); return `<line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${Math.min(128,y+12)}" stroke="${col}" stroke-width="1.5"/>`; }).join('')}
+      <path d="M${x-w/2} 128 L${x} ${128+w*0.5} L${x+w/2} 128" fill="none" stroke="${col}" stroke-width="2"/>
+      <line x1="120" y1="${150}" x2="400" y2="150" stroke="${C_INK}" stroke-width="3"/><text x="410" y="154" font-size="12" fill="${C_MU}">pièce</text>
+      <text x="${x+w/2+8}" y="90" font-size="12" fill="${C_AC}">D = ${q('pd').value} mm</text>`; });
+}
+
+/* 4 · L'abaque : n en fonction de D, une courbe par vitesse de coupe ; lecture en trois gestes */
+function ttAbaque(el, opts={}){
+  ttStyle(); el.classList.add('ttw');
+  const VCS=[10,15,20,25,30,40,50,60,80,100], X0=50, X1=500, Y0=250, Y1=20, DM=30, NM=3000;
+  const X=d=>X0+(d/DM)*(X1-X0), Y=n=>Y0-(Math.min(n,NM)/NM)*(Y0-Y1);
+  el.innerHTML=`<svg viewBox="0 0 520 285" role="img" aria-label="Abaque des vitesses de rotation"></svg>
+    <div class="ctrl">${ttSlider('ad','Diamètre D',2,30,1,opts.d||16)}<label for="av">Vitesse de coupe</label><select id="av">${VCS.map(v=>`<option ${v===(opts.vc||25)?'selected':''}>${v}</option>`).join('')}</select><span>m/min</span></div><div class="out"></div>`;
+  const q=id=>el.querySelector('#'+id), svg=el.querySelector('svg'), out=el.querySelector('.out');
+  const draw=()=>{ const d=+q('ad').value, vc=+q('av').value, n=vc/(PI3*d/1000);
+    el.querySelector('[data-o="ad"]').textContent=d+' mm';
+    const grid=[...Array(7)].map((_,k)=>`<line x1="${X0}" y1="${Y(k*500)}" x2="${X1}" y2="${Y(k*500)}" stroke="${C_LN}"/><text x="${X0-6}" y="${Y(k*500)+4}" text-anchor="end" font-size="10" fill="${C_MU}">${k*500}</text>`).join('')
+      + [0,5,10,15,20,25,30].map(v=>`<line x1="${X(v)}" y1="${Y0}" x2="${X(v)}" y2="${Y1}" stroke="${C_LN}"/><text x="${X(v)}" y="${Y0+14}" text-anchor="middle" font-size="10" fill="${C_MU}">${v}</text>`).join('');
+    const curves=VCS.map(v=>{ const pts=[]; for(let x=1;x<=DM;x+=0.25){ const nn=v/(PI3*x/1000); if(nn<=NM) pts.push(`${X(x).toFixed(1)},${Y(nn).toFixed(1)}`); } const last=pts[pts.length-1].split(',');
+      return `<polyline points="${pts.join(' ')}" fill="none" stroke="${v===vc?C_AC:C_MU}" stroke-width="${v===vc?3:1.2}"/><text x="${+last[0]+3}" y="${+last[1]-3}" font-size="9.5" fill="${v===vc?C_AC:C_MU}">${v}</text>`; }).join('');
+    const read = n<=NM ? `${arrowSVG(X(d),Y0,X(d),Y(n)+3,C_RED,2)}${arrowSVG(X(d),Y(n),X0+3,Y(n),C_RED,2)}<circle cx="${X(d)}" cy="${Y(n)}" r="4" fill="${C_RED}"/>` : '';
+    svg.innerHTML=`${grid}${curves}${read}<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="${C_INK}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}" stroke="${C_INK}"/>
+      <text x="${X1}" y="${Y0+28}" text-anchor="end" font-size="11" fill="${C_INK}">diamètre D (mm)</text><text x="${X0+4}" y="${Y1-6}" font-size="11" fill="${C_INK}">n (tr/min)</text>`;
+    out.innerHTML = n<=NM ? `<span>1. J’entre par D = <b>${d} mm</b></span><span>2. Je monte jusqu’à la courbe <b>${vc} m/min</b></span><span>3. Je lis à gauche : <b>≈ ${n3(Math.round(n/50)*50,0)} tr/min</b></span><span class="muted">(le calcul donne ${n3(n,0)})</span>`
+      : `<span>Hors de l’abaque : il faudrait ${n3(n,0)} tr/min, plus que 3 000.</span>`; };
+  q('ad').oninput=draw; q('av').onchange=draw; draw();
+}
+
+/* 5 · Le radian : un angle, en tours, en degrés et en radians ; l'arc égal au rayon */
+function ttRadian(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<svg viewBox="0 0 520 230" role="img" aria-label="Angle en tours, degrés et radians"></svg>
+    <div class="ctrl">${ttSlider('ra','Angle',0,720,15,57)}</div><div class="out"></div>`;
+  const s=el.querySelector('#ra'), svg=el.querySelector('svg'), out=el.querySelector('.out');
+  const draw=()=>{ const deg=+s.value, rad=deg/360*6.28, R=85, cx=150, cy=115;
+    el.querySelector('[data-o="ra"]').textContent=deg+'°';
+    const a=Math.min(deg,359.9)*Math.PI/180, large=Math.min(deg,359.9)>180?1:0;
+    const ticks=[...Array(7)].map((_,k)=>{ const t=k*1; if(t>2*Math.PI) return ''; return `<line x1="${cx+R*Math.cos(-t)}" y1="${cy+R*Math.sin(-t)}" x2="${cx+(R+10)*Math.cos(-t)}" y2="${cy+(R+10)*Math.sin(-t)}" stroke="${C_AC}" stroke-width="2"/><text x="${cx+(R+22)*Math.cos(-t)}" y="${cy+(R+22)*Math.sin(-t)+4}" text-anchor="middle" font-size="10" fill="${C_AC}">${k} rad</text>`; }).join('');
+    svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C_INK}" stroke-width="2"/>${ticks}
+      <path d="M${cx+R} ${cy} A${R} ${R} 0 ${large} 0 ${cx+R*Math.cos(-a)} ${cy+R*Math.sin(-a)}" fill="none" stroke="${C_RED}" stroke-width="5"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${C_INK}" stroke-width="2"/><line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(-a)}" y2="${cy+R*Math.sin(-a)}" stroke="${C_INK}" stroke-width="2"/>
+      <text x="${cx+R/2}" y="${cy+16}" text-anchor="middle" font-size="11" fill="${C_MU}">rayon r</text>
+      <text x="300" y="70" font-size="14" fill="${C_INK}">${n3(deg/360,3)} tour</text><text x="300" y="100" font-size="14" fill="${C_INK}">${deg}°</text><text x="300" y="130" font-size="14" font-weight="700" fill="${C_RED}">${n3(rad,2)} rad</text>
+      <text x="300" y="165" font-size="11" fill="${C_MU}">longueur de l’arc rouge = ${n3(rad,2)} × r</text>`;
+    out.innerHTML=`<span>1 rad : l’arc est aussi long que le rayon</span><span>1 tour = 360° = <b>6,28 rad</b></span>`; };
+  s.oninput=draw; draw();
+}
+
+/* 6 · Les transmissions : poulies et courroie, ou engrenages ; n2, i, réducteur ou multiplicateur */
+function ttTransmission(el){
+  ttStyle(); el.classList.add('ttw');
+  const st={mode:'p'};
+  el.innerHTML=`<div class="seg" data-md><button type="button" data-m="p" class="on">Poulies et courroie</button><button type="button" data-m="g">Engrenages</button></div>
+    <svg viewBox="0 0 520 220" role="img" aria-label="Transmission"></svg><div class="ctrl"></div><div class="out"></div>`;
+  const svg=el.querySelector('svg'), ctrl=el.querySelector('.ctrl'), out=el.querySelector('.out');
+  let a1=0, a2=0;
+  const build=()=>{ ctrl.innerHTML = st.mode==='p' ? ttSlider('t1','D1 menante',40,300,10,100)+ttSlider('t2','D2 menée',40,300,10,300)+ttSlider('tn1','n1 moteur',300,3000,10,1440)
+      : ttSlider('t1','Z1 menant',8,60,1,12)+ttSlider('t2','Z2 mené',8,60,1,24)+ttSlider('tn1','n1 moteur',100,3000,10,900);
+    ctrl.querySelectorAll('input').forEach(i=>i.oninput=upd); el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===st.mode)); upd(); };
+  const vals=()=>{ const g=id=>+el.querySelector('#'+id).value; const A=g('t1'), B=g('t2'), n1=g('tn1'); return {A,B,n1,n2:n1*A/B}; };
+  const upd=()=>{ const {A,B,n1,n2}=vals(), u=st.mode==='p'?' mm':' dents', i=n2/n1;
+    el.querySelector('[data-o="t1"]').textContent=A+u; el.querySelector('[data-o="t2"]').textContent=B+u; el.querySelector('[data-o="tn1"]').textContent=n1+' tr/min';
+    out.innerHTML=`<span>n2 = <b>${n3(n2,0)} tr/min</b></span><span>i = n2 ÷ n1 = <b>${n3(i,2)}</b></span><span><b>${i<0.995?'réducteur':i>1.005?'multiplicateur':'rien ne change'}</b></span>${st.mode==='p'?`<span>courroie : <b>${n3(PI3*A/1000*n1/60,2)} m/s</b> sur les deux poulies</span>`:''}`; };
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ st.mode=b.dataset.m; build(); });
+  build();
+  const gear=(cx,cy,Z,ang)=>{ const R=Z*2.1, pts=[]; for(let k=0;k<Z*2;k++){ const a=ang+k*Math.PI/Z, r=k%2?R-5:R+3; pts.push(`${cx+r*Math.cos(a-0.12)},${cy+r*Math.sin(a-0.12)}`,`${cx+r*Math.cos(a+0.12)},${cy+r*Math.sin(a+0.12)}`); } return {R, s:`<polygon points="${pts.join(' ')}" fill="none" stroke="${C_INK}" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(ang)}" y2="${cy+(R-8)*Math.sin(ang)}" stroke="${C_RED}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`}; };
+  ttLoop(el, dt=>{ const {A,B,n1,n2}=vals(); a1+=dt*2*Math.PI*n1/60*0.04; a2+=dt*2*Math.PI*n2/60*0.04*(st.mode==='g'?-1:1);
+    if(st.mode==='p'){ const k=0.55, r1=A/2*k, r2=B/2*k, x1=120, x2=370, y=110, d=x2-x1, g=Math.asin((r2-r1)/d), sg=Math.sin(g), cg=Math.cos(g);
+      svg.innerHTML=`<path d="M${x1-r1*sg} ${y-r1*cg} L${x2-r2*sg} ${y-r2*cg} M${x1-r1*sg} ${y+r1*cg} L${x2-r2*sg} ${y+r2*cg}" stroke="${C_MU}" stroke-width="4"/>
+        <path d="M${x1-r1*sg} ${y-r1*cg} A${r1} ${r1} 0 1 0 ${x1-r1*sg} ${y+r1*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/><path d="M${x2-r2*sg} ${y-r2*cg} A${r2} ${r2} 0 1 1 ${x2-r2*sg} ${y+r2*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/>
+        ${discSVG(x1,y,r1,a1,3)}${discSVG(x2,y,r2,a2,3)}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · menante</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · menée</text>`; }
+    else { const g1=gear(0,0,A,0), g2=gear(0,0,B,0), y=110, x1=200-g1.R, x2=x1+g1.R+g2.R+1; const G1=gear(x1,y,A,a1), G2=gear(x2,y,B,a2+Math.PI/B);
+      svg.innerHTML=`${G1.s}${G2.s}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · pignon menant</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · roue menée</text>`; }
+  });
+}
+
+Object.assign(window, { ttTours, ttRoue, ttDisque, ttPerceuse, ttAbaque, ttRadian, ttTransmission });
