@@ -3,6 +3,30 @@
    ========================================================= */
 
 /* ---------------- Accueil ---------------- */
+/* La carte des cours, en trois onglets : transition, qualification, professionnel (S.carteOnglet, réglé par data-carte dans core.js) */
+const CARTE_ONGLETS = [['transition','Transition'],['qualif','Qualification'],['pro','Professionnel']];
+function carteCours(){
+  const on = CARTE_ONGLETS.some(o=>o[0]===S.carteOnglet) ? S.carteOnglet : 'qualif';
+  const rang = (an, sub, html) => `<div class="yr">${an}<small>${sub}</small></div>${html}`;
+  const une = (f, an, titre) => `<div class="span2">${lane(f,an,titre)}</div>`;
+  let carte;
+  if(on==='transition') carte = `<div class="map">
+      ${rang('3e','transition',une('3ttem',3,'Technique de transition · Électromécanique — une classe'))}
+      ${rang('4e','transition',une('4ttem',4,'Technique de transition · Électromécanique — une classe'))}
+    </div>`;
+  else if(on==='pro') carte = `<div class="map">
+      ${rang('3e','professionnel',une('3pelec',3,'Professionnel · Électricité — une classe'))}
+    </div>`;
+  else carte = `<div class="map">
+      <div></div><div class="kicker" style="color:var(--elec)">EQEM — ${fil('eqem').nom}</div><div class="kicker" style="color:var(--meca)">EQMM — ${fil('eqmm').nom}</div>
+      ${rang('3e',"jusqu'en 2028",`<div class="span2">${lane('3qem',3,'Électromécanique — 3 groupes de TP, 2 groupes de CT','dernière année : 2027-2028')}</div>`)}
+      <div class="yr">4e<small>socle commun</small></div>${lane('eqem',4,'Électricien MI')}${lane('eqmm',4,'Mécanicien MI')}
+      <div class="yr">5e</div>${lane('eqem',5,'Électricien MI')}${lane('eqmm',5,'Mécanicien MI')}
+      <div class="yr">6e</div>${lane('eqem',6,'Électricien MI')}${lane('eqmm',6,'Mécanicien MI')}
+    </div>`;
+  return `<div class="seg" role="tablist" style="margin-bottom:14px">${CARTE_ONGLETS.map(([k,l])=>`<button role="tab" aria-selected="${k===on}" data-carte="${k}" class="${k===on?'on':''}">${l}</button>`).join('')}</div>${carte}`;
+}
+
 function pagePresentation(){
   const eleve = S.role==='eleve';
   const head = `<div class="page-head"><div><div class="kicker">${esc(CONFIG.ECOLE)} · 2026-2027</div><h1>${eleve?`Bonjour ${esc(S.me.nom.split(' ')[0])}`:'Plateforme des cours techniques'}</h1>
@@ -23,16 +47,8 @@ function pagePresentation(){
   <div class="card pad">
     <div class="row between wrap" style="margin-bottom:14px"><h2>La carte des cours</h2>
       <div class="legend"><span><i class="dot" style="color:var(--elec)"></i>Électricité</span><span><i class="dot" style="color:var(--meca)"></i>Mécanique</span><span><i class="dot" style="color:var(--tp)"></i>Pratique</span><span><span class="chip ok" style="padding:0 6px">en ligne</span> contenu disponible</span></div></div>
-    <div class="map">
-      <div></div><div class="kicker" style="color:var(--elec)">EQEM — ${fil('eqem').nom}</div><div class="kicker" style="color:var(--meca)">EQMM — ${fil('eqmm').nom}</div>
-      <div class="yr">3e<small>jusqu'en 2028</small></div><div class="span2">${lane('3qem',3,'Électromécanique — 3 groupes de TP, 2 groupes de CT','dernière année : 2027-2028')}</div>
-      <div class="yr">3e<small>professionnel</small></div><div class="span2">${lane('3pelec',3,'Professionnel · Électricité — une classe')}</div>
-      <div class="yr">3e<small>transition</small></div><div class="span2">${lane('3ttem',3,'Technique de transition · Électromécanique — une classe')}</div>
-      <div class="yr">4e<small>socle commun</small></div>${lane('eqem',4,'Électricien MI')}${lane('eqmm',4,'Mécanicien MI')}
-      <div class="yr">4e<small>transition</small></div><div class="span2">${lane('4ttem',4,'Technique de transition · Électromécanique — une classe')}</div>
-      <div class="yr">5e</div>${lane('eqem',5,'Électricien MI')}${lane('eqmm',5,'Mécanicien MI')}
-      <div class="yr">6e</div>${lane('eqem',6,'Électricien MI')}${lane('eqmm',6,'Mécanicien MI')}
-    </div></div>
+    ${carteCours()}
+  </div>
   <div class="grid g4" style="margin-top:18px">
     <button class="ccard" data-try="dash"><span class="kicker">Suivi</span><span class="t1">Où en sont mes élèves</span><span class="small muted">Capsules, évaluations, feu vert TP.</span></button>
     <button class="ccard meca" data-try="carnet"><span class="kicker">Cotes</span><span class="t1">Carnet de cotes</span><span class="small muted">La cote du bulletin à partir des formatives.</span></button>

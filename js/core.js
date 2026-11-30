@@ -363,6 +363,8 @@ function renderChooseClass(){
 function init(){
   document.body.innerHTML = `<header class="topbar" id="top"></header><main id="main"></main>`;
   loadPrefs(); API.readHash();
+  /* onglets de la carte des cours (accueil prof) */
+  document.body.addEventListener('click',e=>{ const t=e.target.closest('[data-carte]'); if(!t) return; const y=window.scrollY; S.carteOnglet=t.dataset.carte; render(); window.scrollTo(0,y); });
   document.body.addEventListener('click',e=>{ const t=e.target.closest('[data-try]'); if(!t) return;
     const k=t.dataset.try;
     if(k==='relais'){ if(isProf()){ S.role='eleve'; S.prog=previewProg||S.prog; } S.tab='cours'; openCap('c1'); }
