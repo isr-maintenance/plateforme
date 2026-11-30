@@ -79,7 +79,7 @@ function bindTP(m){ m.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>op
 /* ---------------- Bibliothèque ---------------- */
 function libGroups(){
   return [
-    ['3e', [['3qem',3,'3QEM Électromécanique']]],
+    ['3e', [['3qem',3,'3QEM Électromécanique'],['3ttem',3,'3TTEM Électromécanique (transition)']]],
     ['4e', [['eqem',4,'4EQEM'],['eqmm',4,'4EQMM']]],
     ['5e', [['eqem',5,'5EQEM'],['eqmm',5,'5EQMM']]],
     ['6e', [['eqem',6,'6EQEM'],['eqmm',6,'6EQMM']]],
@@ -750,7 +750,7 @@ function bindJournal(m){
 /* ---------------- Contenus (prof) ---------------- */
 function pageContenus(){
   const seen=new Set();
-  const order=[['3qem',3],['eqem',4],['eqmm',4],['eqem',5],['eqmm',5],['eqem',6],['eqmm',6]];
+  const order=[['3qem',3],['3ttem',3],['eqem',4],['eqmm',4],['eqem',5],['eqmm',5],['eqem',6],['eqmm',6]];
   return `<div class="page-head"><div><div class="kicker">Suivi de la transformation des cours</div><h1>Contenus</h1><p class="muted small">Où en est chaque cours : ressources reçues, chapitres transformés, relecture.</p></div></div>
   <div class="card"><div class="scroll-x"><table class="t"><tr><th>Année</th><th>Cours</th><th>Classe(s)</th><th>Périodes</th><th>Chapitres animés</th><th>Statut</th><th></th></tr>
   ${order.flatMap(([f,a])=>coursFor(f,a)).filter(c=>{ if(seen.has(c.id)) return false; seen.add(c.id); return true; }).map(c=>{

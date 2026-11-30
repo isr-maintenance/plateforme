@@ -5,6 +5,7 @@
 
 const FILIERES = [
   { id:'3qem', code:'3QEM', nom:'Électromécanique', annees:[3], type:'elec', fin:'dernière année : 2027-2028' },
+  { id:'3ttem', code:'3TTEM', nom:'Technique de transition · Électromécanique', court:'3TT EM', annees:[3], type:'elec' },
   { id:'eqem', code:'EQEM', nom:'Électricien(ne) de maintenance industrielle', court:'Électricien MI', annees:[4,5,6], type:'elec' },
   { id:'eqmm', code:'EQMM', nom:'Mécanicien(ne) de maintenance industrielle', court:'Mécanicien MI', annees:[4,5,6], type:'meca' },
 ];
@@ -16,6 +17,10 @@ const COURS = [
   { id:'3em-meca', titre:'Mécanique', sous:'mécanique, dessin', type:'meca', per:3, pour:[['3qem',3]], statut:'attente' },
   { id:'3em-tpe',  titre:'TP électricité', sous:'énoncés, exercices et rapports de TP', type:'tp', per:4, pour:[['3qem',3]], statut:'app', module:'dossier' },   // statut 'app' : le cours se fait dans une app séparée (MODULES), ouverte en un clic
   { id:'3em-tpm',  titre:'TP mécanique', type:'tp', per:4, pour:[['3qem',3]], statut:'attente' },
+  // --- 3TTEM : 3e technique de transition, une seule classe
+  { id:'3tt-elec', titre:'Électricité', type:'elec', per:2, pour:[['3ttem',3]], statut:'attente' },
+  { id:'3tt-meca', titre:'Mécanique', type:'meca', per:2, pour:[['3ttem',3]], statut:'attente' },
+  { id:'3tt-labo', titre:'Laboratoire', sous:'phénomène ou énoncé, démarche scientifique, expériences sur les outils de la plateforme, rapport', type:'tp', per:4, pour:[['3ttem',3]], statut:'attente' },
   // --- 4e : Électricité et Mécanique communes aux deux filières
   { id:'4-elec', titre:'Électricité', sous:'UAA1 · début UAA2 · début UAA3', type:'elec', per:3, pour:[['eqem',4],['eqmm',4]], statut:'demo', pdf:'elec4', commun:true },
   { id:'4-meca', titre:'Mécanique', sous:'Partie 1 mécanique générale · technologie · mise en situation', type:'meca', per:3, pour:[['eqem',4],['eqmm',4]], statut:'demo', chip:'Partie 1 en ligne', commun:true },
@@ -45,6 +50,7 @@ const CLASSES = [
   { id:'3qem3', nom:'3QEM TP groupe 3', fil:'3qem', annee:3, mode:'souple' },
   { id:'3qemct1', nom:'3QEM CT groupe 1', fil:'3qem', annee:3, mode:'souple', ct:true },
   { id:'3qemct2', nom:'3QEM CT groupe 2', fil:'3qem', annee:3, mode:'souple', ct:true },
+  { id:'3ttem', nom:'3TTEM', fil:'3ttem', annee:3, mode:'souple' },
   { id:'4eqem', nom:'4EQEM', fil:'eqem', annee:4, mode:'strict' },
   { id:'4eqmm', nom:'4EQMM', fil:'eqmm', annee:4, mode:'strict' },
   { id:'5eqem', nom:'5EQEM', fil:'eqem', annee:5, mode:'souple' },
