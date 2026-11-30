@@ -5,6 +5,7 @@
 
 const FILIERES = [
   { id:'3qem', code:'3QEM', nom:'Électromécanique', annees:[3], type:'elec', fin:'dernière année : 2027-2028' },
+  { id:'3pelec', code:'3PÉLEC', nom:'Professionnel · Électricité', court:'3P Élec', annees:[3], type:'elec' },
   { id:'3ttem', code:'3TTEM', nom:'Technique de transition · Électromécanique', court:'3TT EM', annees:[3], type:'elec' },
   { id:'eqem', code:'EQEM', nom:'Électricien(ne) de maintenance industrielle', court:'Électricien MI', annees:[4,5,6], type:'elec' },
   { id:'eqmm', code:'EQMM', nom:'Mécanicien(ne) de maintenance industrielle', court:'Mécanicien MI', annees:[4,5,6], type:'meca' },
@@ -13,10 +14,12 @@ const FILIERES = [
 /* statut : demo = chapitre animé disponible · attente = ressources attendues */
 const COURS = [
   // --- 3QEM (grille de la brochure) — disparaît à la rentrée 2028
-  { id:'3em-elec', titre:'Électricité', sous:'Ampère & Fils — électricité fondamentale', type:'elec', per:3, pour:[['3qem',3]], statut:'demo', chip:'20 chapitres en ligne' },
+  { id:'3em-elec', titre:'Électricité', sous:'Ampère & Fils — électricité fondamentale', type:'elec', per:3, perPar:{'3pelec':2}, pour:[['3qem',3],['3pelec',3]], statut:'demo', chip:'20 chapitres en ligne' },   // perPar : périodes par filière quand elles diffèrent (3QEM 3 p., 3Pélec 2 p.)
   { id:'3em-meca', titre:'Mécanique', sous:'mécanique, dessin', type:'meca', per:3, pour:[['3qem',3]], statut:'attente' },
   { id:'3em-tpe',  titre:'TP électricité', sous:'énoncés, exercices et rapports de TP', type:'tp', per:4, pour:[['3qem',3]], statut:'app', module:'dossier' },   // statut 'app' : le cours se fait dans une app séparée (MODULES), ouverte en un clic
   { id:'3em-tpm',  titre:'TP mécanique', type:'tp', per:4, pour:[['3qem',3]], statut:'attente' },
+  // --- 3Pélec : 3e professionnelle, une seule classe ; même cours d'Électricité que la 3QEM (3em-elec), TP dans Dossier TP
+  { id:'3pe-tpe', titre:'TP électricité', sous:'énoncés, exercices et rapports de TP', type:'tp', per:10, pour:[['3pelec',3]], statut:'app', module:'dossier' },
   // --- 3TTEM : 3e technique de transition, une seule classe
   { id:'3tt-elec', titre:'Électricité', type:'elec', per:2, pour:[['3ttem',3]], statut:'attente' },
   { id:'3tt-meca', titre:'Mécanique', type:'meca', per:2, pour:[['3ttem',3]], statut:'attente' },
@@ -50,6 +53,7 @@ const CLASSES = [
   { id:'3qem3', nom:'3QEM TP groupe 3', fil:'3qem', annee:3, mode:'souple' },
   { id:'3qemct1', nom:'3QEM CT groupe 1', fil:'3qem', annee:3, mode:'souple', ct:true },
   { id:'3qemct2', nom:'3QEM CT groupe 2', fil:'3qem', annee:3, mode:'souple', ct:true },
+  { id:'3pelec', nom:'3P Élec', fil:'3pelec', annee:3, mode:'souple' },
   { id:'3ttem', nom:'3TTEM', fil:'3ttem', annee:3, mode:'souple' },
   { id:'4eqem', nom:'4EQEM', fil:'eqem', annee:4, mode:'strict' },
   { id:'4eqmm', nom:'4EQMM', fil:'eqmm', annee:4, mode:'strict' },
@@ -58,6 +62,8 @@ const CLASSES = [
   { id:'6eqem', nom:'6EQEM', fil:'eqem', annee:6, mode:'souple' },
   { id:'6eqmm', nom:'6EQMM', fil:'eqmm', annee:6, mode:'souple' },
 ];
+/* périodes d'un cours pour une filière (perPar prime sur per) */
+const perDe = (c, filId) => (c.perPar && c.perPar[filId]) || c.per;
 const CLASSES_ELEVE = CLASSES.filter(c=>!c.ct);   // ce qu'on choisit comme classe (en 3QEM : le groupe de TP)
 const CT_GROUPES = CLASSES.filter(c=>c.ct);
 /* cours donnés à un groupe : en 3QEM, les TP vont aux groupes de TP et les cours techniques aux groupes de CT */

@@ -26,6 +26,7 @@ function pagePresentation(){
     <div class="map">
       <div></div><div class="kicker" style="color:var(--elec)">EQEM — ${fil('eqem').nom}</div><div class="kicker" style="color:var(--meca)">EQMM — ${fil('eqmm').nom}</div>
       <div class="yr">3e<small>jusqu'en 2028</small></div><div class="span2">${lane('3qem',3,'Électromécanique — 3 groupes de TP, 2 groupes de CT','dernière année : 2027-2028')}</div>
+      <div class="yr">3e<small>professionnel</small></div><div class="span2">${lane('3pelec',3,'Professionnel · Électricité — une classe')}</div>
       <div class="yr">3e<small>transition</small></div><div class="span2">${lane('3ttem',3,'Technique de transition · Électromécanique — une classe')}</div>
       <div class="yr">4e<small>socle commun</small></div>${lane('eqem',4,'Électricien MI')}${lane('eqmm',4,'Mécanicien MI')}
       <div class="yr">5e</div>${lane('eqem',5,'Électricien MI')}${lane('eqmm',5,'Mécanicien MI')}

@@ -2,13 +2,13 @@
    PAGES — reprises de la démo, branchées sur les vraies données
    ========================================================= */
 /* ---------------- Présentation ---------------- */
-function pill(c){
+function pill(c, filId){
   const t=TYPE[c.type]; const live = c.statut==='demo'||c.statut==='demo-tp'||c.statut==='app';
-  return `<button class="cpill ${live?'live':''}" data-open-course="${c.id}"><span class="bullet" style="background:${t.c}"></span><span>${esc(c.titre)}${c.per?` <span class="st">${c.per}p</span>`:''}${c.commun?` <span class="st">· commun</span>`:''}</span>${live?'<span class="chip ok" style="padding:0 6px">en ligne</span>':''}</button>`;
+  return `<button class="cpill ${live?'live':''}" data-open-course="${c.id}"><span class="bullet" style="background:${t.c}"></span><span>${esc(c.titre)}${perDe(c,filId)?` <span class="st">${perDe(c,filId)}p</span>`:''}${c.commun?` <span class="st">· commun</span>`:''}</span>${live?'<span class="chip ok" style="padding:0 6px">en ligne</span>':''}</button>`;
 }
 function lane(filId, annee, title, note){
   const f=fil(filId);
-  return `<div class="lane"><h4><span class="chip ${TYPE[f.type].chip}">${clsCode(filId,annee)}</span>${title||f.nom}${note?` <span class="chip warn">${note}</span>`:''}</h4><div class="courses">${coursFor(filId,annee).map(pill).join('')}</div></div>`;
+  return `<div class="lane"><h4><span class="chip ${TYPE[f.type].chip}">${clsCode(filId,annee)}</span>${title||f.nom}${note?` <span class="chip warn">${note}</span>`:''}</h4><div class="courses">${coursFor(filId,annee).map(c=>pill(c,filId)).join('')}</div></div>`;
 }
 /* ---------- évaluation formative du chapitre ---------- */
 function calcPts(a){
@@ -79,7 +79,7 @@ function bindTP(m){ m.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>op
 /* ---------------- Bibliothèque ---------------- */
 function libGroups(){
   return [
-    ['3e', [['3qem',3,'3QEM Électromécanique'],['3ttem',3,'3TTEM Électromécanique (transition)']]],
+    ['3e', [['3qem',3,'3QEM Électromécanique'],['3pelec',3,'3P Élec Électricité (professionnel)'],['3ttem',3,'3TTEM Électromécanique (transition)']]],
     ['4e', [['eqem',4,'4EQEM'],['eqmm',4,'4EQMM']]],
     ['5e', [['eqem',5,'5EQEM'],['eqmm',5,'5EQMM']]],
     ['6e', [['eqem',6,'6EQEM'],['eqmm',6,'6EQMM']]],
@@ -123,15 +123,15 @@ function pageCours(){
   const c=cls(S.eleveClass), f=fil(c.fil), list=coursFor(c.fil,c.annee);
   return `<div class="page-head"><div><div class="kicker">${c.nom} · ${f.nom}</div><h1>${isInvite()?'Les cours':'Mes cours'}</h1></div>
     ${isProf()||isInvite()?`<label class="small row" style="gap:8px"><span class="muted">${isInvite()?'Les cours de la classe':'Aperçu comme un élève de'}</span><select data-eclass>${CLASSES.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.nom}</option>`).join('')}</select></label>`:''}</div>
-  <div class="grid g3">${list.map(courseCard).join('')}</div>
+  <div class="grid g3">${list.map(co=>courseCard(co,c.fil)).join('')}</div>
   ${list.every(x=>!x.statut.startsWith('demo')&&x.statut!=='app')?`<div class="note" style="margin-top:18px"><b>Le contenu arrive bientôt.</b>Tes cours sont en place : les chapitres seront ajoutés au fil de l'année. En attendant, les PDF sont dans la Bibliothèque.</div>`:''}`;
 }
-function courseCard(c){
+function courseCard(c, filId){
   const t=TYPE[c.type]; let prog='';
   if(c.statut==='demo'){ const ON=chapNums(c.id).filter(chapOpen), ALL=ON.flatMap(k=>CHAPTERS[k].caps), n=ALL.filter(capDone).length; prog=`<div class="small muted">${ON.length>1?`Chapitres ${chapLbl(ON[0])} à ${chapLbl(ON[ON.length-1])}`:`Chapitre ${ON[0]?chapLbl(ON[0]):'—'}`} · ${n}/${ALL.length} capsules</div><div class="bar ${ALL.length&&n===ALL.length?'ok':''}"><i style="width:${ALL.length?n/ALL.length*100:0}%"></i></div>`; }
   if(c.statut==='demo-tp'){ const n=FEUVERT.filter(x=>feuVert(x.k)).length; prog=`<div class="small muted">Feu vert É03 · ${n}/${FEUVERT.length} prérequis</div><div class="bar ${n===6?'ok':''}"><i style="width:${n/6*100}%"></i></div>`; }
   if(c.statut==='app') prog=`<span class="small muted">S’ouvre dans l’app ${esc((MODULES[c.module]||{}).t||'')}, avec ton compte de la plateforme.</span>`;
-  return `<button class="ccard ${c.type}" data-open-course="${c.id}"><div class="row between"><span class="chip ${t.chip}">${t.l}</span>${c.per?`<span class="tiny muted">${c.per} p./sem.</span>`:''}</div>
+  return `<button class="ccard ${c.type}" data-open-course="${c.id}"><div class="row between"><span class="chip ${t.chip}">${t.l}</span>${perDe(c,filId)?`<span class="tiny muted">${perDe(c,filId)} p./sem.</span>`:''}</div>
     <span class="t1">${esc(c.titre)}</span>${c.sous?`<span class="small muted">${esc(c.sous)}</span>`:''}
     ${prog || `<span class="small muted">${c.confirmer?'Intitulé à confirmer · ':''}Contenu en préparation</span>`}
     <div>${statutChip(c)}${c.commun?' <span class="chip">commun Élec + Méca</span>':''}</div></button>`;
@@ -302,7 +302,7 @@ const MODULES = {
   dessin:{t:'Atelier de dessin technique',k:'Labo en ligne · ouvert à tous',d:'Une vraie planche en mm (A4 ou A3, cadre et cartouche, échelle au choix) : vues d’une pièce en projection européenne, coupes, demi-coupes, sections, perspectives isométrique et cavalière, cotation. 85 exercices du plus simple au plus difficile, pièces au hasard et mode examen, avec correction automatique, solution et impression à l’échelle.',c:'var(--meca)',url:'outils/atelier-dessin/index.html'},
   capteurs:{t:'Les capteurs',k:'Cours en ligne · ouvert à tous',d:'Cours interactif sur les capteurs, du contact au codeur : détecteurs inductifs, capacitifs, magnétiques, photoélectriques, à ultrasons, effet Hall, codeurs, pressostats, température, niveau, débit, position, sécurité. Chaque chapitre a son banc d’essai animé et son quiz, puis le raccordement des capteurs (couleurs des fils, PNP/NPN) et un guide de choix.',c:'var(--meca)',url:'outils/capteurs/index.html'},
   banc:{t:'Banc de câblage',k:'App · connexion automatique',d:'Simulateur de câblage : l’élève câble un schéma et le teste. Tu entres avec ton compte de la plateforme ; l’accès d’un élève reste à autoriser par son prof dans le Banc.',c:'var(--amber)',app:'banc'},
-  dossier:{t:'Dossier TP',k:'App · 3QEM · connexion automatique',d:'Schéma de principe, unifilaire et de câblage, bon de commande avec catalogue, liste d’outillage, photo du schéma fait à la main.',c:'var(--tp)',app:'dossier',pour:cl=>/^3qem/.test(cl)},
+  dossier:{t:'Dossier TP',k:'App · 3QEM et 3Pélec · connexion automatique',d:'Schéma de principe, unifilaire et de câblage, bon de commande avec catalogue, liste d’outillage, photo du schéma fait à la main.',c:'var(--tp)',app:'dossier',pour:cl=>/^(3qem|3pelec)/.test(cl)},
   arduino:{t:'Labo Arduino',k:'App · ouverte à tous · connexion automatique',d:'Simulateur d’électronique et d’Arduino : montages sur platine, programmation en blocs ou en code, défis par niveaux. Tu entres avec ton compte de la plateforme : ton prof suit tes défis.',c:'var(--meca)',app:'arduino'},
 };
 /* les apps séparées : chacune garde son adresse et son propre serveur. Pour Dossier TP, le Banc et le Labo Arduino,
@@ -750,13 +750,13 @@ function bindJournal(m){
 /* ---------------- Contenus (prof) ---------------- */
 function pageContenus(){
   const seen=new Set();
-  const order=[['3qem',3],['3ttem',3],['eqem',4],['eqmm',4],['eqem',5],['eqmm',5],['eqem',6],['eqmm',6]];
+  const order=[['3qem',3],['3pelec',3],['3ttem',3],['eqem',4],['eqmm',4],['eqem',5],['eqmm',5],['eqem',6],['eqmm',6]];
   return `<div class="page-head"><div><div class="kicker">Suivi de la transformation des cours</div><h1>Contenus</h1><p class="muted small">Où en est chaque cours : ressources reçues, chapitres transformés, relecture.</p></div></div>
   <div class="card"><div class="scroll-x"><table class="t"><tr><th>Année</th><th>Cours</th><th>Classe(s)</th><th>Périodes</th><th>Chapitres animés</th><th>Statut</th><th></th></tr>
   ${order.flatMap(([f,a])=>coursFor(f,a)).filter(c=>{ if(seen.has(c.id)) return false; seen.add(c.id); return true; }).map(c=>{
     const cl=c.pour.map(([f,a])=>clsCode(f,a)).join(' + ');
     const nCh=chapNums(c.id).length, anim = c.statut==='demo'? (c.id==='4-elec'?`${nCh} / 20`:`${nCh} / ${((COURSE_PLANS[c.id]||{}).parts||[]).reduce((n,u)=>n+u.chaps.length,0)}`) : c.statut==='demo-tp'? `feu vert É03` : c.statut==='app'? `dans l’app ${esc((MODULES[c.module]||{}).t||'')}` : '—';
-    return `<tr><td><b>${c.pour[0][1]}e</b></td><td><b>${esc(c.titre)}</b>${c.pour[0][0]==='3qem'?' <span class="chip warn">jusqu’en 2028</span>':''}</td><td class="small">${esc(cl)}</td><td>${c.per||'—'}</td><td class="small">${anim}</td><td>${statutChip(c)}</td><td>${c.statut.startsWith('demo')||c.statut==='app'?`<button class="btn sm" data-open-course="${c.id}">Ouvrir</button>`:''}</td></tr>`; }).join('')}
+    return `<tr><td><b>${c.pour[0][1]}e</b></td><td><b>${esc(c.titre)}</b>${c.pour[0][0]==='3qem'?' <span class="chip warn">jusqu’en 2028</span>':''}</td><td class="small">${esc(cl)}</td><td>${c.perPar?c.pour.map(([f,a])=>perDe(c,f)+' ('+clsCode(f,a)+')').join(' · '):(c.per||'—')}</td><td class="small">${anim}</td><td>${statutChip(c)}</td><td>${c.statut.startsWith('demo')||c.statut==='app'?`<button class="btn sm" data-open-course="${c.id}">Ouvrir</button>`:''}</td></tr>`; }).join('')}
   </table></div></div>
   <div class="grid g3" style="margin-top:16px">
     <div class="card pad"><div class="kicker">Étape 1</div><h3 style="margin:4px 0">Les ressources</h3><p class="small">Chaque prof transmet ses notes, évaluations, corrigés et photos de l'atelier au coordinateur.</p></div>
