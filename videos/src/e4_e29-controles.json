@@ -1,0 +1,62 @@
+{
+ "id": "e29-controles",
+ "titre": "Les contrôles avant remise en service",
+ "chapitre": "CHAPITRE 2.9 · LE MOTEUR ET LA REMISE EN SERVICE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_controle_1",
+   "texte": "Dans cette capsule, tu vas voir les contrôles à faire avant de remettre une machine en service.",
+   "voix": "Dans cette capsule, tu vas voir les contrôles à faire avant de remettre une machine en service."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_controle_2",
+   "texte": "Hors tension : un contrôle visuel, et chaque borne serrée au couple prescrit.",
+   "voix": "Hors tension : un contrôle visuel, et chaque borne serrée au couple prescrit."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_controle_2",
+   "texte": "L’isolement au mégohmmètre, moteur déconnecté. La continuité du PE à l’ohmmètre : bien moins de 1 ohm.",
+   "voix": "L’isolement au mégohmmètre, moteur déconnecté. La continuité du pé e à l’ohmmètre : bien moins de un ohm."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_controle_2",
+   "texte": "L’ordre des phases au contrôleur de phases, et la rotation à la main : l’arbre tourne sans point dur.",
+   "voix": "L’ordre des phases au contrôleur de phases, et la rotation à la main : l’arbre tourne sans point dur."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_controle_2",
+   "texte": "Sous tension, à vide : courant cohérent, phases équilibrées, bon sens de rotation. Puis en charge : sous le nominal, sans échauffement anormal.",
+   "voix": "Sous tension, à vide : courant cohérent, phases équilibrées, bon sens de rotation. Puis en charge : sous le nominal, sans échauffement anormal."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_controle_3",
+   "texte": "On ne met sous tension qu’une fois tous les contrôles hors tension réussis.",
+   "voix": "On ne met sous tension qu’une fois tous les contrôles hors tension réussis."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_controle_4",
+   "texte": "Si le sens est inversé, tu permutes deux phases sur le bornier du moteur. Jamais trois, jamais en amont du thermique.",
+   "voix": "Si le sens est inversé, tu permutes deux phases sur le bornier du moteur. Jamais trois, jamais en amont du thermique."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_controle_5",
+   "texte": "Avant de tester, assure-toi qu’une rotation à l’envers ne casse rien : une pompe, une vis sans fin ou un compresseur peuvent être détruits en quelques secondes.",
+   "voix": "Avant de tester, assure-toi qu’une rotation à l’envers ne casse rien : une pompe, une vis sans fin ou un compresseur peuvent être détruits en quelques secondes."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_controle_6",
+   "texte": "À retenir : les contrôles hors tension d’abord, puis sous tension, et on permute deux phases pour inverser le sens.",
+   "voix": "À retenir : les contrôles hors tension d’abord, puis sous tension, et on permute deux phases pour inverser le sens."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "e210-autorisations",
+ "titre": "Les autorisations de travail",
+ "chapitre": "CHAPITRE 2.10 · CADRE LÉGAL ET RISQUES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_autorisa_1",
+   "texte": "Dans cette capsule, tu vas voir les autorisations de travail, et quand chacune est requise.",
+   "voix": "Dans cette capsule, tu vas voir les autorisations de travail, et quand chacune est requise."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_autorisa_2",
+   "texte": "Le bon de travail : le document de base, signé avant le début. Le permis de feu : soudage, meulage, tronçonnage, avec surveillance pendant et après.",
+   "voix": "Le bon de travail : le document de base, signé avant le début. Le permis de feu : soudage, meulage, tronçonnage, avec surveillance pendant et après."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_autorisa_2",
+   "texte": "Le permis d’espace confiné : cuve, silo, fosse, gaine, avec une surveillance extérieure. L’autorisation de travail en hauteur : sans protection collective.",
+   "voix": "Le permis d’espace confiné : cuve, silo, fosse, gaine, avec une surveillance extérieure. L’autorisation de travail en hauteur : sans protection collective."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_autorisa_2",
+   "texte": "Le permis de fouille : avant toute excavation, à cause des canalisations enterrées. Et le VCA : la certification demandée par les entreprises donneuses d’ordre.",
+   "voix": "Le permis de fouille : avant toute excavation, à cause des canalisations enterrées. Et le vé cé a : la certification demandée par les entreprises donneuses d’ordre."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_autorisa_3",
+   "texte": "À retenir : un bon de travail signé avant, un permis de feu pour les points chauds, et une surveillance extérieure en espace confiné.",
+   "voix": "À retenir : un bon de travail signé avant, un permis de feu pour les points chauds, et une surveillance extérieure en espace confiné."
+  }
+ ]
+}

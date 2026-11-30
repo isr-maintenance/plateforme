@@ -1,0 +1,56 @@
+{
+ "id": "e26-documents",
+ "titre": "Les documents d’un dossier technique",
+ "chapitre": "CHAPITRE 2.6 · LE DOSSIER TECHNIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_document_1",
+   "texte": "Dans cette capsule, tu vas voir les documents d’un dossier technique, et le bon réflexe pour trouver un composant.",
+   "voix": "Dans cette capsule, tu vas voir les documents d’un dossier technique, et le bon réflexe pour trouver un composant."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_document_2",
+   "texte": "Le schéma de puissance montre le chemin de l’énergie. Le schéma de commande, ce qui déclenche quoi.",
+   "voix": "Le schéma de puissance montre le chemin de l’énergie. Le schéma de commande, ce qui déclenche quoi."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_document_2",
+   "texte": "Le plan d’implantation montre où sont vraiment les appareils. Le plan de bornier, le contenu de chaque borne.",
+   "voix": "Le plan d’implantation montre où sont vraiment les appareils. Le plan de bornier, le contenu de chaque borne."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_document_2",
+   "texte": "La nomenclature liste les appareils avec leur référence. Les notices donnent les caractéristiques, les réglages et le brochage.",
+   "voix": "La nomenclature liste les appareils avec leur référence. Les notices donnent les caractéristiques, les réglages et le brochage."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_document_3",
+   "texte": "Le réflexe : tu ne cherches jamais un composant en ouvrant l’armoire au hasard. Schéma, repère, plan, et alors seulement tu ouvres.",
+   "voix": "Le réflexe : tu ne cherches jamais un composant en ouvrant l’armoire au hasard. Schéma, repère, plan, et alors seulement tu ouvres."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_document_4",
+   "texte": "La nomenclature fait le lien entre le schéma et le magasin : du repère à la référence à commander.",
+   "voix": "La nomenclature fait le lien entre le schéma et le magasin : du repère à la référence à commander."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_document_5",
+   "texte": "Entre le schéma et la réalité, tu ne modifies rien : tu notes l’écart et tu préviens le responsable.",
+   "voix": "Entre le schéma et la réalité, tu ne modifies rien : tu notes l’écart et tu préviens le responsable."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_document_6",
+   "texte": "À retenir : le schéma, le repère, le plan, puis l’armoire. Un écart, tu le notes et tu préviens. À toi de trouver le bon document.",
+   "voix": "À retenir : le schéma, le repère, le plan, puis l’armoire. Un écart, tu le notes et tu préviens. À toi de trouver le bon document."
+  }
+ ]
+}

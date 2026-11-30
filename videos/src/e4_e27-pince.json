@@ -1,0 +1,50 @@
+{
+ "id": "e27-pince",
+ "titre": "La pince ampèremétrique en charge",
+ "chapitre": "CHAPITRE 2.7 · MESURES ET PROTECTION DES PERSONNES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_pince_1",
+   "texte": "Dans cette capsule, tu vas utiliser la pince ampèremétrique sur un moteur en charge.",
+   "voix": "Dans cette capsule, tu vas utiliser la pince ampèremétrique sur un moteur en charge."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_pince_2",
+   "texte": "En fonctionnement, tu compares au nominal de la plaque. Un dépassement durable annonce une surcharge mécanique.",
+   "voix": "En fonctionnement, tu compares au nominal de la plaque. Un dépassement durable annonce une surcharge mécanique."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_pince_2",
+   "texte": "À vide, un moteur sain tire environ un tiers à la moitié du nominal. Anormalement élevé : le problème est dans le moteur.",
+   "voix": "À vide, un moteur sain tire environ un tiers à la moitié du nominal. Anormalement élevé : le problème est dans le moteur."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_pince_2",
+   "texte": "Entre les trois phases, les courants doivent être très proches. Un écart marqué : phase perdue, enroulement en défaut ou mauvais serrage.",
+   "voix": "Entre les trois phases, les courants doivent être très proches. Un écart marqué : phase perdue, enroulement en défaut ou mauvais serrage."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_pince_3",
+   "texte": "La pointe de démarrage se mesure avec la capture de la valeur maximale, activée avant le démarrage.",
+   "voix": "La pointe de démarrage se mesure avec la capture de la valeur maximale, activée avant le démarrage."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_pince_4",
+   "texte": "Avec un variateur ou une alimentation à découpage, il faut une pince TRMS, à valeur efficace vraie.",
+   "voix": "Avec un variateur ou une alimentation à découpage, il faut une pince té èr èm èss, à valeur efficace vraie."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_pince_5",
+   "texte": "À retenir : compare au nominal, regarde le courant à vide, et vérifie l’équilibre des trois phases.",
+   "voix": "À retenir : compare au nominal, regarde le courant à vide, et vérifie l’équilibre des trois phases."
+  }
+ ]
+}

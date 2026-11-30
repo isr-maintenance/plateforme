@@ -1,0 +1,50 @@
+{
+ "id": "e29-plaque",
+ "titre": "La plaque signalétique",
+ "chapitre": "CHAPITRE 2.9 · LE MOTEUR ET LA REMISE EN SERVICE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_plaque_1",
+   "texte": "Dans cette capsule, tu vas lire la plaque signalétique d’un moteur, mention par mention.",
+   "voix": "Dans cette capsule, tu vas lire la plaque signalétique d’un moteur, mention par mention."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_plaque_2",
+   "texte": "Les kilowatts : la puissance mécanique sur l’arbre. Les volts : le couplage à réaliser, à lire en premier. Les ampères : le réglage du thermique.",
+   "voix": "Les kilowatts : la puissance mécanique sur l’arbre. Les volts : le couplage à réaliser, à lire en premier. Les ampères : le réglage du thermique."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_plaque_3",
+   "texte": "Les hertz : la fréquence prévue. Les tours par minute : la vitesse en charge, donc le nombre de pôles. Le cos φ : pour calculer la puissance absorbée.",
+   "voix": "Les hertz : la fréquence prévue. Les tours par minute : la vitesse en charge, donc le nombre de pôles. Le cosinus phi : pour calculer la puissance absorbée."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_plaque_4",
+   "texte": "La classe d’isolation : la température maximale du bobinage. IP et IK à respecter. La classe IE : jamais en dessous de l’origine. La masse : le moyen de levage.",
+   "voix": "La classe d’isolation : la température maximale du bobinage. i pé et i ka à respecter. La classe i e : jamais en dessous de l’origine. La masse : le moyen de levage."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_plaque_5",
+   "texte": "Les kilowatts de la plaque, c’est la puissance sur l’arbre, pas la puissance absorbée au réseau.",
+   "voix": "Les kilowatts de la plaque, c’est la puissance sur l’arbre, pas la puissance absorbée au réseau."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_plaque_6",
+   "texte": "Un moteur prévu pour 60 hertz, sur notre réseau de 50 hertz, tourne plus lentement et chauffe.",
+   "voix": "Un moteur prévu pour soixante hertz, sur notre réseau de cinquante hertz, tourne plus lentement et chauffe."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_plaque_7",
+   "texte": "À retenir : les volts et les ampères pour le couplage et le réglage, les tours par minute pour les pôles, et IP, IK, IE à respecter.",
+   "voix": "À retenir : les volts et les ampères pour le couplage et le réglage, les tours par minute pour les pôles, et i pé, i ka, i e à respecter."
+  }
+ ]
+}

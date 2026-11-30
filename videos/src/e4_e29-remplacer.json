@@ -1,0 +1,50 @@
+{
+ "id": "e29-remplacer",
+ "titre": "Remplacer un moteur",
+ "chapitre": "CHAPITRE 2.9 · LE MOTEUR ET LA REMISE EN SERVICE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_remplace_1",
+   "texte": "Dans cette capsule, tu vas voir comment remplacer un moteur, de la préparation à la repose.",
+   "voix": "Dans cette capsule, tu vas voir comment remplacer un moteur, de la préparation à la repose."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_remplace_2",
+   "texte": "Préparer : analyse de risques sur place, puis consignation, partie mécanique immobilisée.",
+   "voix": "Préparer : analyse de risques sur place, puis consignation, partie mécanique immobilisée."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_remplace_2",
+   "texte": "Tu relèves la plaque, tu choisis l’équivalent au catalogue, et tu vérifies que le moyen de levage est disponible.",
+   "voix": "Tu relèves la plaque, tu choisis l’équivalent au catalogue, et tu vérifies que le moyen de levage est disponible."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_remplace_3",
+   "texte": "Déposer : tu photographies la boîte à bornes, les barrettes et l’orientation, et tu repères les conducteurs.",
+   "voix": "Déposer : tu photographies la boîte à bornes, les barrettes et l’orientation, et tu repères les conducteurs."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_remplace_3",
+   "texte": "Tu déconnectes en terminant par le conducteur de protection. La liaison mécanique est libérée, et tu soutiens le moteur avant la dernière fixation.",
+   "voix": "Tu déconnectes en terminant par le conducteur de protection. La liaison mécanique est libérée, et tu soutiens le moteur avant la dernière fixation."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_remplace_4",
+   "texte": "Le conducteur de protection est le dernier déconnecté, et le premier reconnecté.",
+   "voix": "Le conducteur de protection est le dernier déconnecté, et le premier reconnecté."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_remplace_5",
+   "texte": "À retenir : prépare, photographie avant de déposer, et le conducteur de protection est le premier reconnecté.",
+   "voix": "À retenir : prépare, photographie avant de déposer, et le conducteur de protection est le premier reconnecté."
+  }
+ ]
+}

@@ -19,7 +19,9 @@ defChapter({
   Q:Q26,
   caps:[
     {id:'f1', sec:'2.6.1', t:'Les documents d’un dossier technique', pdf:91, quiz:['f1q1','f1q2'], ex:{keys:['f1sort'], lbl:'Quel document ?'},
-     body:()=>`${tbl(['Document','Ce qu’il montre'],[['Schéma de puissance','Le chemin de l’énergie, de l’arrivée jusqu’aux récepteurs'],['Schéma de commande','La logique de fonctionnement : ce qui déclenche quoi'],['Plan d’implantation','La position réelle des appareils dans l’armoire, sur les rails et dans les goulottes'],['Plan de bornier','Le contenu de chaque bornier, borne par borne, avec les fils entrants et sortants'],['Nomenclature','La liste des appareils : repère, désignation, référence constructeur, quantité'],['Notices constructeur','Le détail de chaque appareil : caractéristiques, réglages, brochage']])}
+     body:()=>`
+      ${window.capVideo('videos/e26-documents/capsule.mp4','Les documents d’un dossier technique (1 min 02)',1)}
+${tbl(['Document','Ce qu’il montre'],[['Schéma de puissance','Le chemin de l’énergie, de l’arrivée jusqu’aux récepteurs'],['Schéma de commande','La logique de fonctionnement : ce qui déclenche quoi'],['Plan d’implantation','La position réelle des appareils dans l’armoire, sur les rails et dans les goulottes'],['Plan de bornier','Le contenu de chaque bornier, borne par borne, avec les fils entrants et sortants'],['Nomenclature','La liste des appareils : repère, désignation, référence constructeur, quantité'],['Notices constructeur','Le détail de chaque appareil : caractéristiques, réglages, brochage']])}
       <div class="note" style="margin-top:14px"><b>Le réflexe</b>On ne cherche jamais un composant en ouvrant l'armoire au hasard. On le trouve d'abord sur le schéma, on lit son repère, on le localise sur le plan d'implantation, et alors seulement on ouvre.</div>
       <h3>La nomenclature</h3>
       <p class="small">Elle fait le lien entre le schéma et le magasin.</p>

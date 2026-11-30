@@ -1,0 +1,56 @@
+{
+ "id": "e28-ip",
+ "titre": "Thermostats, pressostats, indices IP et IK",
+ "chapitre": "CHAPITRE 2.8 · COMPOSANTS HORS TABLEAU",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_ip_1",
+   "texte": "Dans cette capsule, tu vas voir les thermostats, les pressostats, et les indices de protection IP et IK.",
+   "voix": "Dans cette capsule, tu vas voir les thermostats, les pressostats, et les indices de protection i pé et i ka."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_ip_2",
+   "texte": "Le thermostat a une plage et un différentiel. Le pressostat, une vis de tarage. Un contrôleur de débit se monte dans le sens de la flèche.",
+   "voix": "Le thermostat a une plage et un différentiel. Le pressostat, une vis de tarage. Un contrôleur de débit se monte dans le sens de la flèche."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_ip_3",
+   "texte": "Le différentiel d’un thermostat, c’est l’écart entre le seuil d’enclenchement et celui de déclenchement.",
+   "voix": "Le différentiel d’un thermostat, c’est l’écart entre le seuil d’enclenchement et celui de déclenchement."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_ip_4",
+   "texte": "L’indice IP : le premier chiffre pour les solides, le second pour les liquides. Zéro, aucune protection.",
+   "voix": "L’indice i pé : le premier chiffre pour les solides, le second pour les liquides. Zéro, aucune protection."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_ip_4",
+   "texte": "5 : protégé contre la poussière, jets à la lance. 6 : étanche à la poussière, jets puissants. 7 et 8 : immersion.",
+   "voix": "cinq : protégé contre la poussière, jets à la lance. six : étanche à la poussière, jets puissants. sept et huit : immersion."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_ip_5",
+   "texte": "IP 55 : l’indice courant en atelier. IP 65, étanche à la poussière : en agroalimentaire, où l’on nettoie au jet.",
+   "voix": "i pé cinquante-cinq : l’indice courant en atelier. i pé soixante-cinq, étanche à la poussière : en agroalimentaire, où l’on nettoie au jet."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_ip_6",
+   "texte": "L’indice IK mesure la résistance aux chocs : IK 06 pour 1 joule, IK 07 pour 2 joules.",
+   "voix": "L’indice i ka mesure la résistance aux chocs : i ka six pour un joule, i ka sept pour deux joules."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_ip_7",
+   "texte": "À retenir : un thermostat a un différentiel, l’IP donne solides puis liquides, et IP 55 en atelier.",
+   "voix": "À retenir : un thermostat a un différentiel, l’i pé donne solides puis liquides, et i pé cinquante-cinq en atelier."
+  }
+ ]
+}

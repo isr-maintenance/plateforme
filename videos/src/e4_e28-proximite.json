@@ -1,0 +1,56 @@
+{
+ "id": "e28-proximite",
+ "titre": "Les détecteurs de proximité",
+ "chapitre": "CHAPITRE 2.8 · COMPOSANTS HORS TABLEAU",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_proximit_1",
+   "texte": "Dans cette capsule, tu vas voir comment marche un détecteur de proximité, et comment le raccorder.",
+   "voix": "Dans cette capsule, tu vas voir comment marche un détecteur de proximité, et comment le raccorder."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_proximit_2",
+   "texte": "Une bobine crée un champ alternatif. Quand un métal y entre, il absorbe de l’énergie : le détecteur le mesure et bascule sa sortie.",
+   "voix": "Une bobine crée un champ alternatif. Quand un métal y entre, il absorbe de l’énergie : le détecteur le mesure et bascule sa sortie."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_proximit_3",
+   "texte": "La portée est donnée pour l’acier doux ; elle est plus faible pour l’aluminium, le cuivre ou l’inox. Plus le détecteur est gros, plus il détecte loin.",
+   "voix": "La portée est donnée pour l’acier doux ; elle est plus faible pour l’aluminium, le cuivre ou l’inox. Plus le détecteur est gros, plus il détecte loin."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_proximit_4",
+   "texte": "À diamètre égal, le noyable, monté affleurant, porte moins loin que le non noyable, qui doit dépasser.",
+   "voix": "À diamètre égal, le noyable, monté affleurant, porte moins loin que le non noyable, qui doit dépasser."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_proximit_5",
+   "texte": "Deux fils : en série avec la charge, comme un interrupteur, avec un petit courant résiduel. Trois fils : le plus répandu en industrie.",
+   "voix": "Deux fils : en série avec la charge, comme un interrupteur, avec un petit courant résiduel. Trois fils : le plus répandu en industrie."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_proximit_5",
+   "texte": "Sortie PNP : elle fournit le plus quand elle est active. Sortie NPN : elle fournit le moins.",
+   "voix": "Sortie PNP : elle fournit le plus quand elle est active. Sortie NPN : elle fournit le moins."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_proximit_6",
+   "texte": "Au remplacement, tu ne confonds jamais le type de sortie, PNP ou NPN, et sa fonction, NO ou NF.",
+   "voix": "Au remplacement, tu ne confonds jamais le type de sortie, PNP ou NPN, et sa fonction, enn o ou enn èf."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_proximit_7",
+   "texte": "À retenir : sans contact, portée donnée pour l’acier doux, et le type de sortie à ne jamais confondre.",
+   "voix": "À retenir : sans contact, portée donnée pour l’acier doux, et le type de sortie à ne jamais confondre."
+  }
+ ]
+}

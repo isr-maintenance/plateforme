@@ -1,0 +1,56 @@
+{
+ "id": "e27-megohm",
+ "titre": "Le mégohmmètre",
+ "chapitre": "CHAPITRE 2.7 · MESURES ET PROTECTION DES PERSONNES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_megohm_1",
+   "texte": "Dans cette capsule, tu vas utiliser le mégohmmètre et lire l’état d’une isolation.",
+   "voix": "Dans cette capsule, tu vas utiliser le mégohmmètre et lire l’état d’une isolation."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_megohm_2",
+   "texte": "Le mégohmmètre fabrique lui-même une haute tension d’essai et mesure le courant de fuite qui en résulte.",
+   "voix": "Le mégohmmètre fabrique lui-même une haute tension d’essai et mesure le courant de fuite qui en résulte."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_megohm_3",
+   "texte": "Tu choisis la tension d’essai selon le circuit : 250 volts pour la commande, 500 pour un moteur ou des prises, 1 000 au-delà de 500.",
+   "voix": "Tu choisis la tension d’essai selon le circuit : deux cent cinquante volts pour la commande, cinq cents pour un moteur ou des prises, mille au-delà de cinq cents."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_megohm_4",
+   "texte": "La tension d’essai est assez haute pour révéler un isolant affaibli, pas au point de l’abîmer.",
+   "voix": "La tension d’essai est assez haute pour révéler un isolant affaibli, pas au point de l’abîmer."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_megohm_5",
+   "texte": "Plusieurs centaines de mégohms : isolation excellente. Quelques mégohms : correcte, à surveiller et à noter au dossier.",
+   "voix": "Plusieurs centaines de mégohms : isolation excellente. Quelques mégohms : correcte, à surveiller et à noter au dossier."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_megohm_5",
+   "texte": "Autour de 1 mégohm ou moins : insuffisante, tu ne remets pas sous tension. Proche de zéro : défaut franc, un conducteur touche la masse.",
+   "voix": "Autour de un mégohm ou moins : insuffisante, tu ne remets pas sous tension. Proche de zéro : défaut franc, un conducteur touche la masse."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_megohm_6",
+   "texte": "Ce sont des valeurs indicatives : le RGIE et la notice du constructeur font foi.",
+   "voix": "Ce sont des valeurs indicatives : le èr jé i é et la notice du constructeur font foi."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_megohm_7",
+   "texte": "À retenir : la tension d’essai dépend du circuit. Un mégohm ou moins, tu ne remets pas sous tension.",
+   "voix": "À retenir : la tension d’essai dépend du circuit. Un mégohm ou moins, tu ne remets pas sous tension."
+  }
+ ]
+}

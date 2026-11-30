@@ -1,0 +1,68 @@
+{
+ "id": "e29-asynchrone",
+ "titre": "Le principe du moteur asynchrone",
+ "chapitre": "CHAPITRE 2.9 · LE MOTEUR ET LA REMISE EN SERVICE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_asynchro_1",
+   "texte": "Dans cette capsule, tu vas comprendre le moteur asynchrone : le champ tournant, le glissement, la vitesse de synchronisme.",
+   "voix": "Dans cette capsule, tu vas comprendre le moteur asynchrone : le champ tournant, le glissement, la vitesse de synchronisme."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_asynchro_2",
+   "texte": "Trois enroulements à 120 degrés, alimentés par trois courants décalés, produisent un champ qui tourne à vitesse constante.",
+   "voix": "Trois enroulements à cent vingt degrés, alimentés par trois courants décalés, produisent un champ qui tourne à vitesse constante."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_asynchro_3",
+   "texte": "Le rotor est une cage de barres. Le champ y induit des courants, qui créent leur propre champ : les deux s’attirent, le rotor tourne.",
+   "voix": "Le rotor est une cage de barres. Le champ y induit des courants, qui créent leur propre champ : les deux s’attirent, le rotor tourne."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_asynchro_4",
+   "texte": "Mais le rotor ne rattrape jamais le champ : sinon, plus de courant induit, plus de couple. Ce retard, c’est le glissement.",
+   "voix": "Mais le rotor ne rattrape jamais le champ : sinon, plus de courant induit, plus de couple. Ce retard, c’est le glissement."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_asynchro_5",
+   "texte": "La vitesse de synchronisme : 60 fois la fréquence, divisée par le nombre de paires de pôles.",
+   "voix": "La vitesse de synchronisme : soixante fois la fréquence, divisée par le nombre de paires de pôles."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_asynchro_6",
+   "texte": "À 50 hertz : deux pôles, 3 000 tours par minute. Quatre pôles, 1 500.",
+   "voix": "À cinquante hertz : deux pôles, trois mille tours par minute. Quatre pôles, mille cinq cents."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_asynchro_6",
+   "texte": "Six pôles, 1 000. Huit pôles, 750. En charge, le rotor tourne un peu moins vite.",
+   "voix": "Six pôles, mille. Huit pôles, sept cent cinquante. En charge, le rotor tourne un peu moins vite."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_asynchro_7",
+   "texte": "Le glissement : la vitesse de synchronisme moins la vitesse réelle, divisée par la vitesse de synchronisme, en pour cent.",
+   "voix": "Le glissement : la vitesse de synchronisme moins la vitesse réelle, divisée par la vitesse de synchronisme, en pour cent."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_asynchro_8",
+   "texte": "Plaque illisible ? La vitesse mesurée donne le nombre de pôles. Un deux pôles à la place d’un quatre pôles double la vitesse.",
+   "voix": "Plaque illisible ? La vitesse mesurée donne le nombre de pôles. Un deux pôles à la place d’un quatre pôles double la vitesse."
+  },
+  {
+   "cle": "s10",
+   "scene": "z4_asynchro_9",
+   "texte": "À retenir : un champ tournant, un rotor toujours en retard, et la vitesse de synchronisme se calcule avec les paires de pôles.",
+   "voix": "À retenir : un champ tournant, un rotor toujours en retard, et la vitesse de synchronisme se calcule avec les paires de pôles."
+  }
+ ]
+}

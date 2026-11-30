@@ -1,0 +1,62 @@
+{
+ "id": "e27-terre",
+ "titre": "La prise de terre",
+ "chapitre": "CHAPITRE 2.7 · MESURES ET PROTECTION DES PERSONNES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_terre_1",
+   "texte": "Dans cette capsule, tu vas voir à quoi sert la prise de terre, et comment la mesurer.",
+   "voix": "Dans cette capsule, tu vas voir à quoi sert la prise de terre, et comment la mesurer."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_terre_2",
+   "texte": "La prise de terre donne au courant de défaut un chemin de retour franc. Sans elle, une carcasse touchée par un conducteur actif reste sous tension.",
+   "voix": "La prise de terre donne au courant de défaut un chemin de retour franc. Sans elle, une carcasse touchée par un conducteur actif reste sous tension."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_terre_3",
+   "texte": "Avec elle, le courant s’écoule, le différentiel voit le déséquilibre et coupe.",
+   "voix": "Avec elle, le courant s’écoule, le différentiel voit le déséquilibre et coupe."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_terre_4",
+   "texte": "La règle : la résistance de terre, multipliée par la sensibilité du différentiel, reste sous 50 volts.",
+   "voix": "La règle : la résistance de terre, multipliée par la sensibilité du différentiel, reste sous cinquante volts."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_terre_5",
+   "texte": "Exemple avec un différentiel de 300 milliampères : R inférieure ou égale à 50 divisé par 0,3, soit environ 166 ohms.",
+   "voix": "Exemple avec un différentiel de trois cents milliampères : r inférieure ou égale à cinquante divisé par zéro virgule trois, soit environ cent soixante-six ohms."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_terre_6",
+   "texte": "Le RGIE fixe aussi des valeurs maximales : 30 ohms pour une habitation. Tu vérifies les deux et tu retiens la plus contraignante.",
+   "voix": "Le èr jé i é fixe aussi des valeurs maximales : trente ohms pour une habitation. Tu vérifies les deux et tu retiens la plus contraignante."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_terre_7",
+   "texte": "Pour la mesure : trois piquets, installation consignée, avec un mesureur de terre.",
+   "voix": "Pour la mesure : trois piquets, installation consignée, avec un mesureur de terre."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_terre_8",
+   "texte": "Tant que la barrette est ouverte, l’installation n’a plus de terre : personne ne travaille dessus, et tu la refermes avant la remise sous tension.",
+   "voix": "Tant que la barrette est ouverte, l’installation n’a plus de terre : personne ne travaille dessus, et tu la refermes avant la remise sous tension."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_terre_9",
+   "texte": "À retenir : la terre donne un chemin de retour franc, la résistance fois la sensibilité reste sous 50 volts, et tu refermes la barrette.",
+   "voix": "À retenir : la terre donne un chemin de retour franc, la résistance fois la sensibilité reste sous cinquante volts, et tu refermes la barrette."
+  }
+ ]
+}

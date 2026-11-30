@@ -1,0 +1,44 @@
+{
+ "id": "e27-moteur",
+ "titre": "Mesurer l’isolement d’un moteur",
+ "chapitre": "CHAPITRE 2.7 · MESURES ET PROTECTION DES PERSONNES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_moteur_1",
+   "texte": "Dans cette capsule, tu vas mesurer l’isolement d’un moteur, en six mesures.",
+   "voix": "Dans cette capsule, tu vas mesurer l’isolement d’un moteur, en six mesures."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_moteur_2",
+   "texte": "Six mesures : trois entre chaque enroulement et la masse, trois entre les enroulements.",
+   "voix": "Six mesures : trois entre chaque enroulement et la masse, trois entre les enroulements."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_moteur_3",
+   "texte": "Pour mesurer entre les enroulements, tu retires les barrettes de la plaque à bornes.",
+   "voix": "Pour mesurer entre les enroulements, tu retires les barrettes de la plaque à bornes."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_moteur_4",
+   "texte": "Le moteur est consigné et déconnecté. L’essai se fait à 500 volts.",
+   "voix": "Le moteur est consigné et déconnecté. L’essai se fait à cinq cents volts."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_moteur_5",
+   "texte": "Chaque mesure se juge séparément : une seule valeur trop basse, et le moteur ne se remet pas sous tension.",
+   "voix": "Chaque mesure se juge séparément : une seule valeur trop basse, et le moteur ne se remet pas sous tension."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_moteur_6",
+   "texte": "À retenir : six mesures, barrettes retirées. Une seule valeur trop basse, et le moteur est refusé.",
+   "voix": "À retenir : six mesures, barrettes retirées. Une seule valeur trop basse, et le moteur est refusé."
+  }
+ ]
+}

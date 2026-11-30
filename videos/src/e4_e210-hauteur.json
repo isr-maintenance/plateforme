@@ -1,0 +1,50 @@
+{
+ "id": "e210-hauteur",
+ "titre": "Les travaux en hauteur",
+ "chapitre": "CHAPITRE 2.10 · CADRE LÉGAL ET RISQUES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_hauteur_1",
+   "texte": "Dans cette capsule, tu vas voir les règles des travaux en hauteur : échelle, échafaudage et harnais.",
+   "voix": "Dans cette capsule, tu vas voir les règles des travaux en hauteur : échelle, échafaudage et harnais."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_hauteur_2",
+   "texte": "L’échelle est un moyen d’accès, pas un poste de travail. L’escabeau : courte durée, jamais sur la dernière marche.",
+   "voix": "L’échelle est un moyen d’accès, pas un poste de travail. L’escabeau : courte durée, jamais sur la dernière marche."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_hauteur_2",
+   "texte": "L’échafaudage roulant : roues bloquées, garde-corps, jamais déplacé avec quelqu’un dessus. La nacelle exige une formation et un harnais attaché.",
+   "voix": "L’échafaudage roulant : roues bloquées, garde-corps, jamais déplacé avec quelqu’un dessus. La nacelle exige une formation et un harnais attaché."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_hauteur_2",
+   "texte": "Le harnais se contrôle avant chaque usage, et il est inutile sans un ancrage capable de tenir.",
+   "voix": "Le harnais se contrôle avant chaque usage, et il est inutile sans un ancrage capable de tenir."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_hauteur_3",
+   "texte": "L’échelle : un angle d’environ 75 degrés, le pied à un quart de la hauteur du mur, et elle dépasse d’au moins 1 mètre au-dessus de l’accès.",
+   "voix": "L’échelle : un angle d’environ septante-cinq degrés, le pied à un quart de la hauteur du mur, et elle dépasse d’au moins un mètre au-dessus de l’accès."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_hauteur_4",
+   "texte": "La réglementation impose un ordre : on ne choisit pas librement son moyen d’accès.",
+   "voix": "La réglementation impose un ordre : on ne choisit pas librement son moyen d’accès."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_hauteur_5",
+   "texte": "À retenir : l’échelle donne un accès, pas un poste de travail, et le harnais ne vaut que par son ancrage.",
+   "voix": "À retenir : l’échelle donne un accès, pas un poste de travail, et le harnais ne vaut que par son ancrage."
+  }
+ ]
+}

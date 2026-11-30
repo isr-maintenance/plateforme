@@ -23,7 +23,9 @@ defChapter({
   Q:Q27,
   caps:[
     {id:'g1', sec:'2.7.1 a-d', t:'Le mégohmmètre', pdf:96, quiz:['g1q1','g1q2','g1q3'], ex:{keys:['g1ord','g1sort'], lbl:'La procédure et la lecture'},
-     body:()=>`<p class="lead">Le mégohmmètre produit lui-même une <b>haute tension d'essai</b> — 250, 500 ou 1000 V — et mesure le courant de fuite qui en résulte.</p>
+     body:()=>`
+      ${window.capVideo('videos/e27-megohm/capsule.mp4','Le mégohmmètre (1 min 00)',1)}
+<p class="lead">Le mégohmmètre produit lui-même une <b>haute tension d'essai</b> — 250, 500 ou 1000 V — et mesure le courant de fuite qui en résulte.</p>
       ${exbox('g1o','La procédure, dans l’ordre')}
       ${tbl(['Circuit mesuré','Exemples','Tension d’essai'],[['Très basse tension de sécurité ou de protection','Circuit de commande 24 V','250 V'],['Jusqu’à 500 V','Prises et éclairage 230 V, moteur 230/400 V','500 V'],['Au-delà de 500 V','Réseau 690 V','1 000 V']])}
       <p class="small">Assez haute pour révéler un isolant affaibli, pas au point de l'abîmer.</p>
@@ -35,7 +37,9 @@ defChapter({
        mountSortW(root.querySelector('#g1s'),'g1sort',{cats:[['ok','Bon'],['su','À surveiller'],['ko','On ne remet pas sous tension']],items:[['Moteur neuf : 450 MΩ','ok'],['Câble ancien : 4 MΩ','su'],['Moteur d’une machine à laver industrielle : 0,8 MΩ','ko'],['Enroulement vers masse : 0,02 MΩ','ko','Défaut franc : conducteur en contact avec la masse.'],['Circuit de commande : 300 MΩ','ok']],ok:'Juste.'});
      }},
     {id:'g2', sec:'2.7.1 e', t:'Mesurer l’isolement d’un moteur', pdf:96, quiz:['g2q1'], ex:{keys:['g2ord','g2sort'], lbl:'Les six mesures'},
-     body:()=>`<p class="lead"><b>Six mesures</b> : trois entre chaque enroulement et la masse, trois entre enroulements — qui demandent de retirer les barrettes.</p>
+     body:()=>`
+      ${window.capVideo('videos/e27-moteur/capsule.mp4','Mesurer l’isolement d’un moteur (0 min 37)',1)}
+<p class="lead"><b>Six mesures</b> : trois entre chaque enroulement et la masse, trois entre enroulements — qui demandent de retirer les barrettes.</p>
       ${exbox('g2o','La procédure sur un moteur, dans l’ordre')}
       ${exbox('g2s','Un moteur, sous 500 V : ton verdict pour chaque mesure ?','U1–masse 250 MΩ · V1–masse 240 MΩ · W1–masse 0,6 MΩ · U1–V1 300 MΩ · V1–W1 280 MΩ · W1–U1 290 MΩ')}`,
      mount:root=>{
@@ -43,12 +47,16 @@ defChapter({
        mountSortW(root.querySelector('#g2s'),'g2sort',{cats:[['ok','Bon'],['ko','Défaut']],items:[['U1–masse : 250 MΩ','ok'],['V1–masse : 240 MΩ','ok'],['W1–masse : 0,6 MΩ','ko','L’enroulement W est en défaut vers la masse : le moteur ne repart pas, on prévient le responsable.'],['Entre enroulements : 280 à 300 MΩ','ok']],ok:'Juste : un seul enroulement en défaut, vers la masse. Le moteur ne repart pas.'});
      }},
     {id:'g3', sec:'2.7.2', t:'La pince ampèremétrique en charge', pdf:97, quiz:['g3q1','g3q2'], ex:{keys:['g3sort'], lbl:'Interpréter les courants'},
-     body:()=>`${tbl(['Mesure','Ce qu’elle révèle'],[['Courant en fonctionnement','À comparer au nominal de la plaque. Un dépassement durable annonce une surcharge mécanique.'],['Courant à vide','Environ un tiers à la moitié du nominal sur un moteur sain. Anormalement élevé : problème dans le moteur lui-même.'],['Équilibre entre les trois phases','Les trois courants doivent être très proches. Un écart marqué : phase perdue, enroulement en défaut ou mauvais serrage.']])}
+     body:()=>`
+      ${window.capVideo('videos/e27-pince/capsule.mp4','La pince ampèremétrique en charge (0 min 53)',1)}
+${tbl(['Mesure','Ce qu’elle révèle'],[['Courant en fonctionnement','À comparer au nominal de la plaque. Un dépassement durable annonce une surcharge mécanique.'],['Courant à vide','Environ un tiers à la moitié du nominal sur un moteur sain. Anormalement élevé : problème dans le moteur lui-même.'],['Équilibre entre les trois phases','Les trois courants doivent être très proches. Un écart marqué : phase perdue, enroulement en défaut ou mauvais serrage.']])}
       <p class="small" style="margin-top:12px">La <b>pointe de démarrage</b> se mesure avec le mode de capture de la valeur maximale, activé avant le démarrage. Dès qu'un variateur ou une alimentation à découpage est présent, il faut une pince <b>TRMS</b>, à valeur efficace vraie.</p>
       ${exbox('g3box','Moteur de plaque 6,4 A : que conclus-tu ?')}`,
      mount:root=>mountSortW(root.querySelector('#g3box'),'g3sort',{cats:[['ok','Normal'],['sc','Surcharge mécanique'],['de','Défaut électrique']],items:[['6,1 · 6,2 · 6,0 A en charge','ok'],['8,1 A en continu sur les trois phases','sc','Le thermique ne déclenche pas encore : on cherche la cause mécanique avant qu’il ne le fasse.'],['6,2 · 6,3 · 4,1 A','de','Un écart marqué : borne mal serrée, phase anormale, enroulement en défaut. On vérifie d’abord les serrages.'],['À vide : 2,6 A','ok','Un tiers à la moitié du nominal à vide.'],['À vide : 6,0 A','de','Courant à vide anormalement élevé : le problème est dans le moteur.']],ok:'Juste.'})},
     {id:'g4', sec:'2.7.3', t:'La prise de terre', pdf:98, quiz:['g4q1','g4q2'], ex:{keys:['g4dr','g4ord'], lbl:'La règle des 50 V et la mesure'},
-     body:()=>`<p class="lead">La prise de terre donne au courant de défaut un <b>chemin de retour franc</b>. Sans elle, une carcasse touchée par un conducteur actif reste sous tension et attend la première personne qui la touchera. Avec elle, le courant s'écoule, le différentiel voit le déséquilibre et coupe.</p>
+     body:()=>`
+      ${window.capVideo('videos/e27-terre/capsule.mp4','La prise de terre (1 min 13)',1)}
+<p class="lead">La prise de terre donne au courant de défaut un <b>chemin de retour franc</b>. Sans elle, une carcasse touchée par un conducteur actif reste sous tension et attend la première personne qui la touchera. Avec elle, le courant s'écoule, le différentiel voit le déséquilibre et coupe.</p>
       ${formula('R × IΔn ≤ 50 V','La résistance de terre multipliée par la sensibilité du différentiel reste sous la tension de contact admissible')}
       <p class="small">Avec un différentiel de 300 mA : R ≤ 50 ÷ 0,3 ≈ 166 Ω. Indépendamment, le RGIE fixe des valeurs maximales — 30 Ω pour une habitation. On vérifie les deux conditions et on retient la plus contraignante.</p>
       ${terrain('« Cette terre est-elle bonne ? » On relève la sensibilité du différentiel, on divise 50 par cette valeur, on compare à la mesure. Plus le différentiel est sensible, plus la terre tolérée est élevée — remplacer un différentiel par un plus sensible est parfois la solution la plus rapide sur une installation ancienne.')}
@@ -73,7 +81,9 @@ defChapter({
        return mountDrillW(root.querySelector('#g5d'),'g5dr',{rows:rows.flatMap(([L,p,d,u,lbl,un])=>{ const inc=L*p/100+d*u; return [{q:`${lbl} : valeur basse`,unit:un,ans:L-inc,tol:0,abs:0.006},{q:'… valeur haute',unit:un,ans:L+inc,tol:0,abs:0.006}]; }),hint:'Un digit = une unité du dernier chiffre affiché : 0,1 sur 230,0 ; 0,01 sur 12,00.'}); })(vx('g5dr',{a:[230,228.4,231.6],b:[12,11.84,24],c:[6.4,5.85,7.12],d:[400,398,405]}));
      }},
     {id:'g6', sec:'2.7.6', t:'Contacts directs et indirects', pdf:99, quiz:['g6q1'], ex:{keys:['g6sort'], lbl:'Direct ou indirect'},
-     body:()=>`${tbl(['','Définition et protections'],[['Contact direct','Toucher une pièce normalement sous tension : un conducteur dénudé, une borne. Protections : isolation, enveloppes et capots, écrans, barrières, éloignement, et en dernier recours la très basse tension.'],['Contact indirect','Toucher une masse mise accidentellement sous tension par un défaut d’isolement. Protections : mise à la terre des masses + coupure automatique (différentiel ou surintensité selon le régime de neutre). Aussi : double isolation, transformateur de séparation.']])}
+     body:()=>`
+      ${window.capVideo('videos/e27-contacts/capsule.mp4','Contacts directs et indirects (1 min 04)',1)}
+${tbl(['','Définition et protections'],[['Contact direct','Toucher une pièce normalement sous tension : un conducteur dénudé, une borne. Protections : isolation, enveloppes et capots, écrans, barrières, éloignement, et en dernier recours la très basse tension.'],['Contact indirect','Toucher une masse mise accidentellement sous tension par un défaut d’isolement. Protections : mise à la terre des masses + coupure automatique (différentiel ou surintensité selon le régime de neutre). Aussi : double isolation, transformateur de séparation.']])}
       <div class="note warn" style="margin-top:14px"><b>La distinction détermine la protection</b>Un différentiel ne protège pas d'un contact direct entre phase et neutre : le courant reste équilibré. L'isolation et les capots restent la première barrière. Le 30 mA agit en complément si la personne touche une phase en étant en contact avec la terre — c'est pourquoi il est imposé sur les prises et les salles d'eau.</div>
       ${exbox('g6box','Contact direct ou indirect ?')}`,
      mount:root=>mountSortW(root.querySelector('#g6box'),'g6sort',{cats:[['d','Direct'],['i','Indirect']],items:[['Toucher la borne L1 d’un contacteur, capot retiré','d'],['Toucher la carcasse d’un moteur dont un enroulement touche la masse','i'],['Saisir un câble dont la gaine est entaillée jusqu’au cuivre','d'],['Toucher le bâti d’une machine mis sous tension par un fil desserré','i']],ok:'Juste. Direct : isolation et capots d’abord. Indirect : terre des masses et coupure automatique.'})},

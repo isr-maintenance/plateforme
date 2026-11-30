@@ -1,0 +1,50 @@
+{
+ "id": "e27-contacts",
+ "titre": "Contacts directs et indirects",
+ "chapitre": "CHAPITRE 2.7 · MESURES ET PROTECTION DES PERSONNES",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_contacts_1",
+   "texte": "Dans cette capsule, tu vas distinguer le contact direct du contact indirect, et leurs protections.",
+   "voix": "Dans cette capsule, tu vas distinguer le contact direct du contact indirect, et leurs protections."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_contacts_2",
+   "texte": "Le contact direct : tu touches une pièce normalement sous tension. Le contact indirect : tu touches une masse mise sous tension par un défaut d’isolement.",
+   "voix": "Le contact direct : tu touches une pièce normalement sous tension. Le contact indirect : tu touches une masse mise sous tension par un défaut d’isolement."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_contacts_3",
+   "texte": "Contre le contact direct : isolation, capots, écrans, barrières, éloignement, et en dernier recours la très basse tension.",
+   "voix": "Contre le contact direct : isolation, capots, écrans, barrières, éloignement, et en dernier recours la très basse tension."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_contacts_4",
+   "texte": "Contre le contact indirect : mise à la terre des masses plus coupure automatique. Aussi la double isolation, et le transformateur de séparation.",
+   "voix": "Contre le contact indirect : mise à la terre des masses plus coupure automatique. Aussi la double isolation, et le transformateur de séparation."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_contacts_5",
+   "texte": "Un différentiel ne protège pas d’un contact direct entre phase et neutre : le courant reste équilibré. L’isolation et les capots restent la première barrière.",
+   "voix": "Un différentiel ne protège pas d’un contact direct entre phase et neutre : le courant reste équilibré. L’isolation et les capots restent la première barrière."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_contacts_6",
+   "texte": "Le 30 milliampères agit en complément si tu touches une phase en étant en contact avec la terre : il est imposé sur les prises et les salles d’eau.",
+   "voix": "Le trente milliampères agit en complément si tu touches une phase en étant en contact avec la terre : il est imposé sur les prises et les salles d’eau."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_contacts_7",
+   "texte": "À retenir : direct, une pièce sous tension ; indirect, une masse en défaut. Le différentiel ne protège pas du contact direct.",
+   "voix": "À retenir : direct, une pièce sous tension ; indirect, une masse en défaut. Le différentiel ne protège pas du contact direct."
+  }
+ ]
+}
