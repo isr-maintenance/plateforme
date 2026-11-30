@@ -238,7 +238,7 @@ function ttTransmission(el){
   ttStyle(); el.classList.add('ttw');
   const st={mode:'p'};
   el.innerHTML=`<div class="seg" data-md><button type="button" data-m="p" class="on">Poulies et courroie</button><button type="button" data-m="g">Engrenages</button></div>
-    <svg viewBox="0 0 520 220" role="img" aria-label="Transmission"></svg><div class="ctrl"></div><div class="out"></div>`;
+    <svg viewBox="0 0 520 236" role="img" aria-label="Transmission" style="overflow:hidden"></svg><div class="ctrl"></div><div class="out"></div>`;
   const svg=el.querySelector('svg'), ctrl=el.querySelector('.ctrl'), out=el.querySelector('.out');
   let a1=0, a2=0;
   const build=()=>{ ctrl.innerHTML = st.mode==='p' ? ttSlider('t1','D1 menante',40,300,10,100)+ttSlider('t2','D2 menée',40,300,10,300)+ttSlider('tn1','n1 moteur',300,3000,10,1440)
@@ -250,14 +250,16 @@ function ttTransmission(el){
     out.innerHTML=`<span>n2 = <b>${n3(n2,0)} tr/min</b></span><span>i = n2 ÷ n1 = <b>${n3(i,2)}</b></span><span><b>${i<0.995?'réducteur':i>1.005?'multiplicateur':'rien ne change'}</b></span>${st.mode==='p'?`<span>courroie : <b>${n3(PI3*A/1000*n1/60,2)} m/s</b> sur les deux poulies</span>`:''}`; };
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ st.mode=b.dataset.m; build(); });
   build();
-  const gear=(cx,cy,Z,ang)=>{ const R=Z*2.1, pts=[]; for(let k=0;k<Z*2;k++){ const a=ang+k*Math.PI/Z, r=k%2?R-5:R+3; pts.push(`${cx+r*Math.cos(a-0.12)},${cy+r*Math.sin(a-0.12)}`,`${cx+r*Math.cos(a+0.12)},${cy+r*Math.sin(a+0.12)}`); } return {R, s:`<polygon points="${pts.join(' ')}" fill="none" stroke="${C_INK}" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(ang)}" y2="${cy+(R-8)*Math.sin(ang)}" stroke="${C_RED}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`}; };
+  const gear=(cx,cy,Z,ang,m)=>{ const R=Z*m, pts=[]; const h=Math.PI/Z*0.32, dt=Math.min(4, R*0.08); for(let k=0;k<Z*2;k++){ const a=ang+k*Math.PI/Z, r=k%2?R-dt:R+dt*0.6; pts.push(`${cx+r*Math.cos(a-h)},${cy+r*Math.sin(a-h)}`,`${cx+r*Math.cos(a+h)},${cy+r*Math.sin(a+h)}`); } return {R, s:`<polygon points="${pts.join(' ')}" fill="none" stroke="${C_INK}" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx+R*0.75*Math.cos(ang)}" y2="${cy+R*0.75*Math.sin(ang)}" stroke="${C_RED}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`}; };
   ttLoop(el, dt=>{ const {A,B,n1,n2}=vals(); a1+=dt*2*Math.PI*n1/60*0.04; a2+=dt*2*Math.PI*n2/60*0.04*(st.mode==='g'?-1:1);
     if(st.mode==='p'){ const k=0.55, r1=A/2*k, r2=B/2*k, x1=120, x2=370, y=110, d=x2-x1, g=Math.asin((r2-r1)/d), sg=Math.sin(g), cg=Math.cos(g);
       svg.innerHTML=`<path d="M${x1-r1*sg} ${y-r1*cg} L${x2-r2*sg} ${y-r2*cg} M${x1-r1*sg} ${y+r1*cg} L${x2-r2*sg} ${y+r2*cg}" stroke="${C_MU}" stroke-width="4"/>
         <path d="M${x1-r1*sg} ${y-r1*cg} A${r1} ${r1} 0 1 0 ${x1-r1*sg} ${y+r1*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/><path d="M${x2-r2*sg} ${y-r2*cg} A${r2} ${r2} 0 1 1 ${x2-r2*sg} ${y+r2*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/>
-        ${discSVG(x1,y,r1,a1,3)}${discSVG(x2,y,r2,a2,3)}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · menante</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · menée</text>`; }
-    else { const g1=gear(0,0,A,0), g2=gear(0,0,B,0), y=110, x1=200-g1.R, x2=x1+g1.R+g2.R+1; const G1=gear(x1,y,A,a1), G2=gear(x2,y,B,a2+Math.PI/B);
-      svg.innerHTML=`${G1.s}${G2.s}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · pignon menant</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · roue menée</text>`; }
+        ${discSVG(x1,y,r1,a1,3)}${discSVG(x2,y,r2,a2,3)}<text x="${x1+8}" y="228" text-anchor="end" font-size="12" fill="${C_INK}">1 · menante</text><text x="${x2-8}" y="228" text-anchor="start" font-size="12" fill="${C_INK}">2 · menée</text>`; }
+    else { /* échelle : les deux roues tiennent dans le dessin (largeur 500, hauteur 190), quel que soit le nombre de dents */
+      const m=Math.min(3.2, 235/(A+B), 92/Math.max(A,B)), R1=A*m, R2=B*m, y=105, x1=260-(R1+R2)/2, x2=x1+R1+R2+1;
+      const G1=gear(x1,y,A,a1,m), G2=gear(x2,y,B,a2+Math.PI/B,m);
+      svg.innerHTML=`${G1.s}${G2.s}<text x="${x1+8}" y="228" text-anchor="end" font-size="12" fill="${C_INK}">1 · pignon menant</text><text x="${x2-8}" y="228" text-anchor="start" font-size="12" fill="${C_INK}">2 · roue menée</text>`; }
   });
 }
 
