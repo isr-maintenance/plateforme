@@ -6,7 +6,7 @@
 var PLAT = {
   DOMAIN: 'elmarche.be',
   TOKEN_DAYS: 30,
-  CLASSES: ['3qem1','3qem2','3qem3','4eqem','4eqmm','5eqem','5eqmm','6eqem','6eqmm'],   // en 3QEM : groupes de TP
+  CLASSES: ['3qem1','3qem2','3qem3','4eqem','4eqmm','5eqem','5eqmm','6eqem','6eqmm','3ttem','4ttem'],   // en 3QEM : groupes de TP
   CT: ['3qemct1','3qemct2'],                                                             // groupes de CT des 3QEM (placés par un prof)
   MAX_DOC: 45000
 };
