@@ -119,12 +119,12 @@ function ttTours(el){
 /* 2 · La circonférence : une roue fait un tour en roulant et laisse sa trace au sol */
 function ttRoue(el){
   ttStyle(); el.classList.add('ttw');
-  el.innerHTML=`<svg viewBox="0 0 520 200" role="img" aria-label="Roue qui roule d’un tour"></svg>
+  el.innerHTML=`<svg viewBox="0 0 520 195" role="img" aria-label="Roue qui roule d’un tour" style="overflow:hidden"></svg>
     <div class="ctrl">${ttSlider('rd','Diamètre D',40,150,5,100)}</div>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Faire un tour</button></div><div class="out"></div>`;
   const s=el.querySelector('#rd'), o=el.querySelector('[data-o="rd"]'), out=el.querySelector('.out'), svg=el.querySelector('svg');
   let p=0, run=false;                                       // p : fraction du tour
-  const draw=()=>{ const D=+s.value, R=D*0.5*0.9, x0=40+R, y=170, x=x0+p*Math.PI*D*0.9, ang=p*2*Math.PI;
+  const draw=()=>{ const D=+s.value, K=0.74, R=D*0.5*K, x0=22+R, y=175, x=x0+p*Math.PI*D*K, ang=p*2*Math.PI;
     svg.innerHTML=`<line x1="10" y1="${y}" x2="510" y2="${y}" stroke="${C_INK}" stroke-width="2"/>
       <line x1="${x0}" y1="${y+2}" x2="${x}" y2="${y+2}" stroke="${C_RED}" stroke-width="5"/>
       ${discSVG(x,y-R,R,ang-Math.PI/2,4)}<circle cx="${x+R*Math.cos(ang+Math.PI/2)}" cy="${y-R+R*Math.sin(ang+Math.PI/2)}" r="6" fill="${C_RED}"/>
