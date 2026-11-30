@@ -29,6 +29,7 @@ function pagePresentation(){
       <div class="yr">3e<small>professionnel</small></div><div class="span2">${lane('3pelec',3,'Professionnel · Électricité — une classe')}</div>
       <div class="yr">3e<small>transition</small></div><div class="span2">${lane('3ttem',3,'Technique de transition · Électromécanique — une classe')}</div>
       <div class="yr">4e<small>socle commun</small></div>${lane('eqem',4,'Électricien MI')}${lane('eqmm',4,'Mécanicien MI')}
+      <div class="yr">4e<small>transition</small></div><div class="span2">${lane('4ttem',4,'Technique de transition · Électromécanique — une classe')}</div>
       <div class="yr">5e</div>${lane('eqem',5,'Électricien MI')}${lane('eqmm',5,'Mécanicien MI')}
       <div class="yr">6e</div>${lane('eqem',6,'Électricien MI')}${lane('eqmm',6,'Mécanicien MI')}
     </div></div>
