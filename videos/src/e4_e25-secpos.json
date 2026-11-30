@@ -1,0 +1,62 @@
+{
+ "id": "e25-secpos",
+ "titre": "La sécurité positive",
+ "chapitre": "CHAPITRE 2.5 · LES PROTECTIONS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_secpos_1",
+   "texte": "Dans cette capsule, tu vas voir pourquoi une machine bien conçue s’arrête quand un fil casse.",
+   "voix": "Dans cette capsule, tu vas voir pourquoi une machine bien conçue s’arrête quand un fil casse."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_secpos_2",
+   "texte": "Un dispositif est à sécurité positive quand sa défaillance conduit d’elle-même à l’état sûr : quand quelque chose casse, la machine s’arrête.",
+   "voix": "Un dispositif est à sécurité positive quand sa défaillance conduit d’elle-même à l’état sûr : quand quelque chose casse, la machine s’arrête."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_chaine",
+   "texte": "Tous les organes d’arrêt sont des contacts à ouverture, placés en série. Au repos, ils laissent passer le courant.",
+   "voix": "Tous les organes d’arrêt sont des contacts à ouverture, placés en série. Au repos, ils laissent passer le courant."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_chaine",
+   "texte": "L’opérateur, ou la rupture d’un fil, interrompt le courant : la machine s’arrête.",
+   "voix": "L’opérateur, ou la rupture d’un fil, interrompt le courant : la machine s’arrête."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_secpos_3",
+   "texte": "L’arrêt d’urgence : champignon rouge sur fond jaune, accrochage mécanique, déverrouillage volontaire, ouverture forcée, accessible.",
+   "voix": "L’arrêt d’urgence : champignon rouge sur fond jaune, accrochage mécanique, déverrouillage volontaire, ouverture forcée, accessible."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_secpos_4",
+   "texte": "Déverrouiller ne redémarre jamais la machine : cela rétablit seulement la possibilité de la démarrer.",
+   "voix": "Déverrouiller ne redémarre jamais la machine : cela rétablit seulement la possibilité de la démarrer."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_secpos_5",
+   "texte": "L’essai de la chaîne : hors tension, quasi zéro au repos et OL quand on actionne. Puis sous tension, organe par organe.",
+   "voix": "L’essai de la chaîne : hors tension, quasi zéro au repos et o èl quand on actionne. Puis sous tension, organe par organe."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_secpos_6",
+   "texte": "On ne ponte jamais un contact de sécurité. Un organe défaillant : machine à l’arrêt, consignée, et le responsable est prévenu.",
+   "voix": "On ne ponte jamais un contact de sécurité. Un organe défaillant : machine à l’arrêt, consignée, et le responsable est prévenu."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_secpos_7",
+   "texte": "À retenir : des contacts NF en série, un arrêt d’urgence accroché, et un essai organe par organe.",
+   "voix": "À retenir : des contacts enn èf en série, un arrêt d’urgence accroché, et un essai organe par organe."
+  }
+ ]
+}

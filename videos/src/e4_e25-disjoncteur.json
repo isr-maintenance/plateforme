@@ -1,0 +1,56 @@
+{
+ "id": "e25-disjoncteur",
+ "titre": "Le disjoncteur et ses courbes",
+ "chapitre": "CHAPITRE 2.5 · LES PROTECTIONS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_disjonct_1",
+   "texte": "Dans cette capsule, tu vas voir les deux déclencheurs d’un disjoncteur, et comment choisir sa courbe.",
+   "voix": "Dans cette capsule, tu vas voir les deux déclencheurs d’un disjoncteur, et comment choisir sa courbe."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_disjonct_2",
+   "texte": "Le thermique, un bilame qui chauffe, est retardé : c’est pour les surcharges. Le magnétique, une bobine, est instantané : c’est pour le court-circuit.",
+   "voix": "Le thermique, un bilame qui chauffe, est retardé : c’est pour les surcharges. Le magnétique, une bobine, est instantané : c’est pour le court-circuit."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_disjonct_3",
+   "texte": "Plus le dépassement est faible, plus le thermique est long. Le magnétique agit en quelques millisecondes.",
+   "voix": "Plus le dépassement est faible, plus le thermique est long. Le magnétique agit en quelques millisecondes."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_disjonct_4",
+   "texte": "Les courbes : B déclenche entre trois et cinq fois le courant nominal, C entre cinq et dix, D entre dix et vingt.",
+   "voix": "Les courbes : B déclenche entre trois et cinq fois le courant nominal, C entre cinq et dix, D entre dix et vingt."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_disjonct_5",
+   "texte": "B déclenche vite : inadapté à un moteur. D laisse passer le démarrage direct.",
+   "voix": "B déclenche vite : inadapté à un moteur. D laisse passer le démarrage direct."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_disjonct_6",
+   "texte": "Le pouvoir de coupure, en kilo-ampères, doit dépasser le court-circuit possible à l’endroit installé. En atelier : 6 ou 10 kilo-ampères.",
+   "voix": "Le pouvoir de coupure, en kilo-ampères, doit dépasser le court-circuit possible à l’endroit installé. En atelier : six ou dix kilo-ampères."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_disjonct_7",
+   "texte": "Exemple : un calibre de 16 ampères en courbe C déclenche instantanément entre 80 et 160 ampères.",
+   "voix": "Exemple : un calibre de seize ampères en courbe C déclenche instantanément entre quatre-vingts et cent soixante ampères."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_disjonct_8",
+   "texte": "À retenir : thermique pour la surcharge, magnétique pour le court-circuit, et trois courbes B, C, D. À toi de calculer les seuils.",
+   "voix": "À retenir : thermique pour la surcharge, magnétique pour le court-circuit, et trois courbes B, C, D. À toi de calculer les seuils."
+  }
+ ]
+}

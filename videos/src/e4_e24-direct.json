@@ -1,0 +1,56 @@
+{
+ "id": "e24-direct",
+ "titre": "Le démarrage direct",
+ "chapitre": "CHAPITRE 2.4 · LE CONTACTEUR",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_direct_1",
+   "texte": "Dans cette capsule, tu vas voir ce que provoque un démarrage direct, et pourquoi il décide de tes protections.",
+   "voix": "Dans cette capsule, tu vas voir ce que provoque un démarrage direct, et pourquoi il décide de tes protections."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_direct_2",
+   "texte": "Démarrer en direct, c’est appliquer d’un coup la pleine tension à un moteur à l’arrêt : un contacteur, rien d’autre.",
+   "voix": "Démarrer en direct, c’est appliquer d’un coup la pleine tension à un moteur à l’arrêt : un contacteur, rien d’autre."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_direct_3",
+   "texte": "À l’arrêt, le moteur absorbe cinq à huit fois son courant nominal : un moteur de 10 A peut tirer 60 à 80 A.",
+   "voix": "À l’arrêt, le moteur absorbe cinq à huit fois son courant nominal : un moteur de dix ampères peut tirer soixante à quatre-vingts ampères."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_direct_4",
+   "texte": "Conséquences : le réseau chute et l’éclairage cligne, la transmission reçoit un à-coup, et les protections doivent laisser passer la pointe.",
+   "voix": "Conséquences : le réseau chute et l’éclairage cligne, la transmission reçoit un à-coup, et les protections doivent laisser passer la pointe."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_direct_5",
+   "texte": "Ce facteur décide de la courbe C ou D, jamais B, du fusible aM, et de la classe du relais thermique.",
+   "voix": "Ce facteur décide de la courbe C ou D, jamais B, du fusible a èm, et de la classe du relais thermique."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_direct_6",
+   "texte": "Une protection qui déclenche à la mise en marche, mais jamais en marche normale : regarde la pointe, pas la machine.",
+   "voix": "Une protection qui déclenche à la mise en marche, mais jamais en marche normale : regarde la pointe, pas la machine."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_direct_7",
+   "texte": "Le direct convient aux petits et moyens moteurs qui démarrent à vide. Au-delà : étoile-triangle, démarreur progressif, variateur.",
+   "voix": "Le direct convient aux petits et moyens moteurs qui démarrent à vide. Au-delà : étoile-triangle, démarreur progressif, variateur."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_direct_8",
+   "texte": "À retenir : cinq à huit fois le courant nominal. Ce facteur décide des protections. À toi de faire les calculs.",
+   "voix": "À retenir : cinq à huit fois le courant nominal. Ce facteur décide des protections. À toi de faire les calculs."
+  }
+ ]
+}

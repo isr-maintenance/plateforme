@@ -272,7 +272,9 @@ defChapter({
       <div class="note warn"><b>Le second risque : l'arc électrique</b>Un court-circuit dans un tableau produit un arc dont la température dépasse plusieurs milliers de degrés. Il projette du métal en fusion et s'accompagne d'une onde de pression. Un tournevis mal placé suffit à le déclencher : c'est la raison d'être de l'écran facial et des vêtements non fondants.</div>`,
      mount:mountBody},
     {id:'a2', sec:'2.1.1 b', t:'Les cinq règles d’or', pdf:9, quiz:['a2q1','a2q2','a2q3'], ex:{keys:['a2ord'], lbl:'Remettre les cinq règles dans l’ordre'},
-     body:()=>`<p class="lead">Elles s'appliquent <b>dans cet ordre, sans exception et sans raccourci</b>.</p>
+     body:()=>`
+      ${window.capVideo('videos/e21-regles/capsule.mp4','Les cinq règles d’or (1 min 02)',1)}
+<p class="lead">Elles s'appliquent <b>dans cet ordre, sans exception et sans raccourci</b>.</p>
       ${tbl(['Règle','Ce que cela veut dire concrètement'],[
         ['1. Séparer','Couper l’installation de toutes ses sources d’alimentation, y compris les sources secondaires : batteries, condensateurs, onduleurs, redresseurs, alimentation de secours, retour par un autre départ.'],
         ['2. Condamner','Verrouiller l’organe de séparation en position ouverte : cadenas personnel et pancarte nominative. Si plusieurs personnes interviennent, chacune pose son propre cadenas sur un moraillon.'],
@@ -306,7 +308,9 @@ defChapter({
         ['Balisage de la zone de travail','epc'],['Chaussures de sécurité S3','epi'],['Carter remonté sur une transmission','epc'],['Vêtements en coton à manches longues','epi'],['Barrière devant l’armoire ouverte','epc']],
         ok:'Juste. Et retiens la règle : la protection collective d’abord, parce qu’elle ne dépend pas de la discipline de chacun.'})},
     {id:'a4', sec:'2.1.2', t:'L’analyse de risques de dernière minute', pdf:12, quiz:['a4q1','a4q2'], ex:{keys:['a4ardm'], lbl:'Compléter une fiche ARDM'},
-     body:()=>`<p class="lead">L'<b>ARDM</b> — ou LMRA, <i>Last Minute Risk Analysis</i> — est une vérification courte que tu fais toi-même, sur place, juste avant de commencer.</p>
+     body:()=>`
+      ${window.capVideo('videos/e21-ardm/capsule.mp4','L’analyse de risques de dernière minute (0 min 54)',1)}
+<p class="lead">L'<b>ARDM</b> — ou LMRA, <i>Last Minute Risk Analysis</i> — est une vérification courte que tu fais toi-même, sur place, juste avant de commencer.</p>
       <p>Sa raison d'être tient en une phrase : entre le moment où le travail a été préparé, parfois la veille, et le moment où on le commence, <b>la situation a pu changer</b>. Une autre équipe est passée, une fuite est apparue, un échafaudage a été déplacé, la machine voisine a été remise en service.</p>
       <h3>Les questions à se poser</h3>
       <ul class="ctrlq"><li>Quelle est exactement la tâche ? Ai-je le bon « bon de travail » ?</li><li>Suis-je au bon endroit, sur la bonne machine ? Le repère correspond-il au bon de travail ?</li><li>Quelles énergies sont présentes : électrique, pneumatique, hydraulique, mécanique, thermique, chimique ?</li><li>Quels sont les risques pour moi ? Pour les personnes autour ?</li><li>Ai-je les EPI, l'outillage et les autorisations nécessaires ?</li><li>Que se passe-t-il si ça tourne mal ? Où sont l'arrêt d'urgence, l'issue, l'extincteur ?</li></ul>
@@ -324,7 +328,9 @@ defChapter({
         ['Rien n’a changé depuis la préparation du travail','non','Une fuite est apparue depuis ce matin.']],
         ok:'Deux cases NON : tu ne commences pas, et tu avertis le responsable. C’est exactement à ça que sert l’ARDM.'})},
     {id:'a5', sec:'2.1.3', t:'Consignation et déconsignation', pdf:13, quiz:['a5q1','a5q2','a5q3'], ex:{keys:['a5ord','a5en'], lbl:'La procédure et les quatre énergies'},
-     body:()=>`<p class="lead"><b>Consigner</b>, c'est l'ensemble des opérations qui mettent et maintiennent une installation hors d'état de fonctionner et hors de danger, pour la durée de l'intervention. <b>Déconsigner</b>, c'est la remettre en état, dans l'ordre inverse et avec les mêmes précautions.</p>
+     body:()=>`
+      ${window.capVideo('videos/e21-consig/capsule.mp4','Consignation et déconsignation (1 min 11)',1)}
+<p class="lead"><b>Consigner</b>, c'est l'ensemble des opérations qui mettent et maintiennent une installation hors d'état de fonctionner et hors de danger, pour la durée de l'intervention. <b>Déconsigner</b>, c'est la remettre en état, dans l'ordre inverse et avec les mêmes précautions.</p>
       <p>Avant toute chose, la zone est délimitée : barrières, rubans, cônes, écrans, panneaux « travaux en cours — ne pas manœuvrer ». Selon l'entreprise, une autorisation écrite est exigée : bon de travail, permis de feu (soudage, meulage, tronçonnage), permis d'espace confiné, permis de travail en hauteur.</p>
       ${exbox('consbox','Remets la procédure de consignation électrique dans l’ordre','Dix étapes, de la préparation au balisage.')}
       <h3>Les quatre énergies</h3>
@@ -345,7 +351,9 @@ defChapter({
          ['Respecter le temps de décharge des condensateurs du variateur','el'],['Purger les réservoirs tampon jusqu’à 0 bar','pn'],['Purger l’accumulateur, qui reste sous pression pompe à l’arrêt','hy'],['Bloquer une charge qui peut tomber','me'],['Couper l’onduleur qui secourt l’armoire','el'],['Dépressuriser par la vanne de retour au réservoir','hy'],['Attendre l’arrêt d’un volant encore lancé','me']],ok:'Juste : quatre énergies, quatre procédures.'});
      }},
     {id:'a6', sec:'2.1.4', t:'Le vérificateur d’absence de tension', pdf:15, quiz:['a6q1','a6q2','a6q3'], ex:{keys:['a6vat'], lbl:'Les trois temps, deux scénarios'},
-     body:()=>`<p class="lead">Le <b>VAT</b> sert à <b>prouver</b> qu'un conducteur n'est pas sous tension. C'est la troisième des cinq règles d'or : sans cette preuve, tout le reste de la consignation ne vaut rien — on croit l'installation coupée, on ne le sait pas.</p>
+     body:()=>`
+      ${window.capVideo('videos/e21-vat/capsule.mp4','Le vérificateur d’absence de tension (1 min 01)',1)}
+<p class="lead">Le <b>VAT</b> sert à <b>prouver</b> qu'un conducteur n'est pas sous tension. C'est la troisième des cinq règles d'or : sans cette preuve, tout le reste de la consignation ne vaut rien — on croit l'installation coupée, on ne le sait pas.</p>
       <p>C'est un boîtier de la taille d'une grosse télécommande, prolongé par deux cordons à pointes de touche munies d'une garde. Il <b>n'a pas de sélecteur de fonction</b> : il ne fait qu'une chose, dire s'il y a de la tension entre ses deux pointes. On ne peut donc pas se tromper de position.</p>
       <div class="note warn"><b>Ce qui n'est pas un VAT</b>Un multimètre n'est pas un VAT : resté sur un mauvais calibre, sur la fonction résistance ou avec une pile déchargée, il affichera zéro sur un conducteur sous tension. Le tournevis testeur à néon est proscrit : pas de catégorie de mesure, dépend du contact du doigt avec la terre, faux négatifs.</div>
       ${tbl(['Temps','Opération','Pourquoi'],[['1','Tester le VAT sur une source de tension connue','Prouver qu’il fonctionne avant de s’en servir'],['2','Vérifier l’absence de tension sur l’installation consignée','C’est la mesure utile'],['3','Retester le VAT sur la source connue','Prouver qu’il fonctionnait encore pendant la mesure']])}
@@ -355,7 +363,9 @@ defChapter({
       <p class="small muted">Contrôles avant usage : état des cordons et des pointes, présence des garde-doigts, date de vérification, catégorie de mesure adaptée.</p>`,
      mount:mountVat},
     {id:'a7', sec:'2.1.5', t:'Le multimètre', pdf:16, quiz:['a7q1','a7q2','a7q3'], ex:{keys:['a7mm'], lbl:'Les quatre mesures, justifiées'},
-     body:()=>`<p class="lead">Trois bornes, trois gestes — et une erreur à ne jamais commettre.</p>
+     body:()=>`
+      ${window.capVideo('videos/e21-multi/capsule.mp4','Le multimètre (1 min 00)',1)}
+<p class="lead">Trois bornes, trois gestes — et une erreur à ne jamais commettre.</p>
       ${tbl(['Borne','Usage'],[['COM','Commun. Le cordon noir y reste en permanence.'],['VΩ','Tension, résistance, continuité, test de diode. Cordon rouge.'],['mA et 10 A','Entrées de mesure du courant, protégées par un fusible.']])}
       <div class="note bad" style="margin-top:14px"><b>L'erreur classique</b>Laisser le cordon rouge dans l'entrée 10 A et mesurer une tension : la résistance interne est quasi nulle, c'est un court-circuit franc. Au mieux le fusible fond, au pire l'appareil explose. <b>Après chaque mesure de courant, remettre immédiatement le cordon rouge en VΩ.</b></div>
       ${tbl(['Grandeur','Le geste','La règle de sécurité'],[['Tension','Les deux pointes à cheval sur le composant, sans rien démonter. Le circuit reste entier.','Circuit sous tension : gants, garde-doigts, une main dans la poche.'],['Courant','On ouvre le circuit et on insère l’appareil dans la coupure : tout le courant le traverse.','Jamais à cheval en mode courant : c’est un court-circuit.'],['Résistance et continuité','Les deux pointes aux bornes du composant.','Circuit obligatoirement hors tension, composant si possible déconnecté.']])}

@@ -1,0 +1,62 @@
+{
+ "id": "e21-vat",
+ "titre": "Le vérificateur d’absence de tension",
+ "chapitre": "CHAPITRE 2.1 · SÉCURITÉ ÉLECTRIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_vat_1",
+   "texte": "Dans cette capsule, tu vas utiliser le vérificateur d’absence de tension, et la règle des trois temps.",
+   "voix": "Dans cette capsule, tu vas utiliser le vérificateur d’absence de tension, et la règle des trois temps."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_vat_2",
+   "texte": "Le VAT prouve qu’un conducteur n’est pas sous tension. Sans cette preuve, la consignation ne vaut rien.",
+   "voix": "Le vé a té prouve qu’un conducteur n’est pas sous tension. Sans cette preuve, la consignation ne vaut rien."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_vat_3",
+   "texte": "Ce n’est pas un multimètre : mal réglé ou pile faible, il affiche zéro sous tension. Le testeur à néon est proscrit.",
+   "voix": "Ce n’est pas un multimètre : mal réglé ou pile faible, il affiche zéro sous tension. Le testeur à néon est proscrit."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_vat_4",
+   "texte": "Un : tu testes le VAT sur une source de tension connue, pour prouver qu’il fonctionne.",
+   "voix": "Un : tu testes le vé a té sur une source de tension connue, pour prouver qu’il fonctionne."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_vat_4",
+   "texte": "Deux : tu mesures sur l’installation consignée. C’est la mesure utile.",
+   "voix": "Deux : tu mesures sur l’installation consignée. C’est la mesure utile."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_vat_4",
+   "texte": "Trois : tu retestes le VAT sur la source connue, pour prouver qu’il fonctionnait encore pendant la mesure.",
+   "voix": "Trois : tu retestes le vé a té sur la source connue, pour prouver qu’il fonctionnait encore pendant la mesure."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_vat_5",
+   "texte": "Tu mesures au plus près du travail, pas à l’armoire, et en triphasé toutes les combinaisons.",
+   "voix": "Tu mesures au plus près du travail, pas à l’armoire, et en triphasé toutes les combinaisons."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_vat_6",
+   "texte": "Avant usage : cordons, pointes, garde-doigts, date de vérification et catégorie de mesure.",
+   "voix": "Avant usage : cordons, pointes, garde-doigts, date de vérification et catégorie de mesure."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_vat_7",
+   "texte": "À retenir : le VAT fait une seule chose. Trois temps, au plus près du travail. À toi de jouer, deux scénarios.",
+   "voix": "À retenir : le vé a té fait une seule chose. Trois temps, au plus près du travail. À toi de jouer, deux scénarios."
+  }
+ ]
+}

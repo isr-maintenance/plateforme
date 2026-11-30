@@ -1,0 +1,56 @@
+{
+ "id": "e23-maintien",
+ "titre": "L’auto-maintien",
+ "chapitre": "CHAPITRE 2.3 · LE RELAIS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_maintien_1",
+   "texte": "Dans cette capsule, tu vas voir comment un relais se tient lui-même, grâce à l’auto-maintien.",
+   "voix": "Dans cette capsule, tu vas voir comment un relais se tient lui-même, grâce à l’auto-maintien."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_maintien_2",
+   "texte": "Un bouton-poussoir ne reste pas enfoncé. Pour que la machine continue quand tu le lâches, le relais doit se tenir lui-même.",
+   "voix": "Un bouton-poussoir ne reste pas enfoncé. Pour que la machine continue quand tu le lâches, le relais doit se tenir lui-même."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_maintien",
+   "texte": "Le schéma : l’arrêt d’urgence, l’arrêt S1, le bouton marche S2, et un contact NO du relais en parallèle avec lui.",
+   "voix": "Le schéma : l’arrêt d’urgence, l’arrêt èss un, le bouton marche èss deux, et un contact enn o du relais en parallèle avec lui."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_maintien",
+   "texte": "Tu appuies sur marche : le courant passe, le relais colle.",
+   "voix": "Tu appuies sur marche : le courant passe, le relais colle."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_maintien",
+   "texte": "Tu relâches : le contact NO du relais, maintenant fermé, prend le relais du bouton. Le relais se tient lui-même.",
+   "voix": "Tu relâches : le contact enn o du relais, maintenant fermé, prend le relais du bouton. Le relais se tient lui-même."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_maintien_3",
+   "texte": "Le bouton d’arrêt est un contact NF : au repos il laisse passer. Si son fil casse, le circuit s’ouvre et la machine s’arrête.",
+   "voix": "Le bouton d’arrêt est un contact enn èf : au repos il laisse passer. Si son fil casse, le circuit s’ouvre et la machine s’arrête."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_maintien_4",
+   "texte": "C’est la sécurité positive : le défaut se signale de lui-même.",
+   "voix": "C’est la sécurité positive : le défaut se signale de lui-même."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_maintien_5",
+   "texte": "À retenir : un contact NO du relais en parallèle sur marche, et un arrêt en NF. À toi de parcourir les six étapes.",
+   "voix": "À retenir : un contact enn o du relais en parallèle sur marche, et un arrêt en enn èf. À toi de parcourir les six étapes."
+  }
+ ]
+}

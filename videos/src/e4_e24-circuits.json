@@ -1,0 +1,56 @@
+{
+ "id": "e24-circuits",
+ "titre": "Circuit de puissance et circuit de commande",
+ "chapitre": "CHAPITRE 2.4 · LE CONTACTEUR",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_circuits_1",
+   "texte": "Dans cette capsule, tu vas voir les organes d’un départ moteur, et l’ordre dans lequel on les place.",
+   "voix": "Dans cette capsule, tu vas voir les organes d’un départ moteur, et l’ordre dans lequel on les place."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_circuits_2",
+   "texte": "Entre le réseau et le moteur, toujours les mêmes organes, dans le même ordre. D’abord Q1, qui sépare et protège du court-circuit.",
+   "voix": "Entre le réseau et le moteur, toujours les mêmes organes, dans le même ordre. D’abord ku un, qui sépare et protège du court-circuit."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_circuits_2",
+   "texte": "Puis KM1, le contacteur : il établit et coupe l’alimentation sur commande, après la protection.",
+   "voix": "Puis ka èm un, le contacteur : il établit et coupe l’alimentation sur commande, après la protection."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_circuits_2",
+   "texte": "Puis F1, le relais thermique, au plus près du moteur : il surveille le courant réellement absorbé.",
+   "voix": "Puis èf un, le relais thermique, au plus près du moteur : il surveille le courant réellement absorbé."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_circuits_2",
+   "texte": "Enfin M1, le moteur, en fin de chaîne.",
+   "voix": "Enfin èm un, le moteur, en fin de chaîne."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_circuits_3",
+   "texte": "Le conducteur de protection va direct de la barrette de terre à la borne de masse du moteur. Il ne traverse rien.",
+   "voix": "Le conducteur de protection va direct de la barrette de terre à la borne de masse du moteur. Il ne traverse rien."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_circuits_4",
+   "texte": "Au câblage : section calculée pour le courant du moteur, bornes serrées au couple prescrit, au tournevis dynamométrique.",
+   "voix": "Au câblage : section calculée pour le courant du moteur, bornes serrées au couple prescrit, au tournevis dynamométrique."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_circuits_5",
+   "texte": "À retenir : la protection en tête, puis le contacteur, puis le thermique. La terre n’est jamais coupée.",
+   "voix": "À retenir : la protection en tête, puis le contacteur, puis le thermique. La terre n’est jamais coupée."
+  }
+ ]
+}

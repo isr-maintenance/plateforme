@@ -167,7 +167,7 @@ window.draw=function(seg,t,data){
   svg.innerHTML='';
   el('rect',{x:0,y:0,width:1280,height:720,fill:C.bg});
   T(svg,60,66,data.chapitre,20,C.muted,{w:600,extra:{'letter-spacing':'2'}});
-  T(svg,1220,66,'Ampère & Fils',20,C.muted,{a:'end',w:600});
+  T(svg,1220,66,data.cours||'Ampère & Fils',20,C.muted,{a:'end',w:600});
   const s=data.segments[seg];const A=mk(seg,t);const ph=(t/0.5)%1;
   const FIT=window.FIT;
   const bottom=FIT[s.scene]||565,k=Math.min(1,(575-100)/(bottom-110));
@@ -182,4 +182,5 @@ window.draw=function(seg,t,data){
 };
 </script>
 <script src="scenes-common.js"></script><script src="scenes-ch01.js"></script><script src="scenes-ch02.js"></script><script src="scenes-ch03.js"></script><script src="scenes-ch04.js"></script><script src="scenes-ch05.js"></script><script src="scenes-ch07.js"></script><script src="scenes-ch08.js"></script><script src="scenes-ch09.js"></script><script src="scenes-ch10.js"></script><script src="scenes-ch11.js"></script><script src="scenes-ch12.js"></script><script src="scenes-ch13.js"></script><script src="scenes-ch14.js"></script><script src="scenes-ch15.js"></script><script src="scenes-ch16.js"></script><script src="scenes-ch17.js"></script><script src="scenes-ch18.js"></script><script src="scenes-ch19.js"></script><script src="scenes-ch20.js"></script>
+<script src="scenes-e4.js"></script><script src="scenes-e4s.js"></script>
 </body></html>

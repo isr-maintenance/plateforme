@@ -1,0 +1,62 @@
+{
+ "id": "e21-regles",
+ "titre": "Les cinq règles d’or",
+ "chapitre": "CHAPITRE 2.1 · SÉCURITÉ ÉLECTRIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_regles_1",
+   "texte": "Dans cette capsule, tu vas voir les cinq règles d’or, dans l’ordre, avant de toucher à une installation.",
+   "voix": "Dans cette capsule, tu vas voir les cinq règles d’or, dans l’ordre, avant de toucher à une installation."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_regles_2",
+   "texte": "Elles s’appliquent dans cet ordre, sans exception et sans raccourci.",
+   "voix": "Elles s’appliquent dans cet ordre, sans exception et sans raccourci."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_regles_3",
+   "texte": "Un : séparer. Tu coupes toutes les sources, même les batteries, les condensateurs et les onduleurs.",
+   "voix": "Un : séparer. Tu coupes toutes les sources, même les batteries, les condensateurs et les onduleurs."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_regles_3",
+   "texte": "Deux : condamner. Un cadenas à ton nom et une pancarte verrouillent l’organe de séparation ouvert.",
+   "voix": "Deux : condamner. Un cadenas à ton nom et une pancarte verrouillent l’organe de séparation ouvert."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_regles_3",
+   "texte": "Trois : vérifier l’absence de tension, au plus près du travail, avec un vérificateur testé avant et après.",
+   "voix": "Trois : vérifier l’absence de tension, au plus près du travail, avec un vérificateur testé avant et après."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_regles_3",
+   "texte": "Quatre : mettre à la terre et en court-circuit. Toujours en haute tension ; en basse tension, selon le risque de retour.",
+   "voix": "Quatre : mettre à la terre et en court-circuit. Toujours en haute tension ; en basse tension, selon le risque de retour."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_regles_3",
+   "texte": "Cinq : délimiter et signaler. Tu balises la zone et tu protèges les pièces nues restées sous tension.",
+   "voix": "Cinq : délimiter et signaler. Tu balises la zone et tu protèges les pièces nues restées sous tension."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_regles_4",
+   "texte": "La vérification ne remplace jamais la condamnation : un circuit peut être réalimenté trente secondes plus tard.",
+   "voix": "La vérification ne remplace jamais la condamnation : un circuit peut être réalimenté trente secondes plus tard."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_regles_5",
+   "texte": "À retenir : séparer, condamner, vérifier, terre, signaler. À toi de remettre les cinq règles dans l’ordre.",
+   "voix": "À retenir : séparer, condamner, vérifier, terre, signaler. À toi de remettre les cinq règles dans l’ordre."
+  }
+ ]
+}

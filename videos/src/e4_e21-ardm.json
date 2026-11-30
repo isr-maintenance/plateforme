@@ -1,0 +1,56 @@
+{
+ "id": "e21-ardm",
+ "titre": "L’analyse de risques de dernière minute",
+ "chapitre": "CHAPITRE 2.1 · SÉCURITÉ ÉLECTRIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_ardm_1",
+   "texte": "Dans cette capsule, tu vas faire ton analyse de risques de dernière minute, juste avant de commencer.",
+   "voix": "Dans cette capsule, tu vas faire ton analyse de risques de dernière minute, juste avant de commencer."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_ardm_2",
+   "texte": "L’ARDM est une vérification courte, faite par toi, sur place, juste avant de commencer.",
+   "voix": "L’a èr dé èm est une vérification courte, faite par toi, sur place, juste avant de commencer."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_ardm_3",
+   "texte": "Entre la préparation et le début du travail, la situation a pu changer.",
+   "voix": "Entre la préparation et le début du travail, la situation a pu changer."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_ardm_4",
+   "texte": "Une autre équipe est passée, une fuite est apparue, la machine voisine a été remise en service.",
+   "voix": "Une autre équipe est passée, une fuite est apparue, la machine voisine a été remise en service."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_ardm_5",
+   "texte": "Tu te demandes : quelle tâche, quelles énergies, quels risques, quel matériel, et que faire si ça tourne mal.",
+   "voix": "Tu te demandes : quelle tâche, quelles énergies, quels risques, quel matériel, et que faire si ça tourne mal."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_ardm_6",
+   "texte": "Une seule case non : tu ne commences pas, et tu avertis le responsable.",
+   "voix": "Une seule case non : tu ne commences pas, et tu avertis le responsable."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_ardm_7",
+   "texte": "Quatre règles : sur le lieu même, en deux à trois minutes, refaite si ça change, remplie par celui qui exécute.",
+   "voix": "Quatre règles : sur le lieu même, en deux à trois minutes, refaite si ça change, remplie par celui qui exécute."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_ardm_8",
+   "texte": "À retenir : sur place, avant de commencer. Une seule case non, et tu ne commences pas. À toi de compléter une fiche.",
+   "voix": "À retenir : sur place, avant de commencer. Une seule case non, et tu ne commences pas. À toi de compléter une fiche."
+  }
+ ]
+}

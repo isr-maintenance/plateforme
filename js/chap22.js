@@ -195,7 +195,9 @@ defChapter({
       <div class="note bad"><b>Le court-circuit</b>L'accident le plus courant. Le courant trouve un chemin de retour vers la source sans passer par le récepteur : deux conducteurs nus qui se touchent, un brin qui dépasse d'une borne et touche la voisine, un tournevis oublié dans une armoire. Comme plus rien ne limite le courant, il devient énorme en une fraction de seconde.</div>`,
      mount:mountCircuit},
     {id:'b3', sec:'2.2.3 a-e', t:'Les trois grandeurs', pdf:25, quiz:['b3q1','b3q2','b3q3'], ex:{keys:['b3gr'], lbl:'Reconnaître les grandeurs'},
-     body:()=>`${tbl(['Grandeur','Symbole et unité','Ce que c’est'],[['La tension','U, en volts (V)','La poussée qui met les électrons en mouvement : sans elle, rien ne bouge. Elle existe toujours ENTRE deux points.'],['Le courant','I, en ampères (A)','La quantité d’électrons qui passe par seconde en un point du circuit. Il TRAVERSE un composant : il entre par une borne et sort par l’autre.'],['La résistance','R, en ohms (Ω)','L’opposition qu’un matériau offre au passage du courant. Un conducteur court et épais résiste peu ; long et fin, davantage. Un isolant a une résistance énorme.']])}
+     body:()=>`
+      ${window.capVideo('videos/ch04-notions/capsule.mp4','Les notions générales (2 min 02)',2)}
+${tbl(['Grandeur','Symbole et unité','Ce que c’est'],[['La tension','U, en volts (V)','La poussée qui met les électrons en mouvement : sans elle, rien ne bouge. Elle existe toujours ENTRE deux points.'],['Le courant','I, en ampères (A)','La quantité d’électrons qui passe par seconde en un point du circuit. Il TRAVERSE un composant : il entre par une borne et sort par l’autre.'],['La résistance','R, en ohms (Ω)','L’opposition qu’un matériau offre au passage du courant. Un conducteur court et épais résiste peu ; long et fin, davantage. Un isolant a une résistance énorme.']])}
       <div class="note" style="margin-top:14px"><b>Point de vocabulaire</b>On ne dit pas « la tension de ce fil », on dit « la tension entre ce fil et le neutre ». C'est pourquoi un appareil de mesure de tension a toujours deux pointes de touche.</div>
       <h3>Une image pour comprendre — et ses limites</h3>
       ${tbl(['Électricité','Image de l’eau','Ce que l’image explique'],[['Tension (V)','La pression dans le tuyau','Plus la pression est forte, plus l’eau est poussée fort'],['Courant (A)','Le débit qui passe','C’est ce qui circule réellement'],['Résistance (Ω)','Un étranglement dans le tuyau','Plus l’étranglement est serré, moins il passe d’eau']])}
@@ -245,7 +247,11 @@ defChapter({
          {q:`Bobine de contacteur de ${v.i[0].toLocaleString('fr-BE')} Ω parcourue par ${v.i[1]} mA → U`,unit:'V',ans:v.i[0]*v.i[1]/1000},{q:`Corps mains mouillées, ${v.j} Ω sous 230 V → I`,unit:'mA',ans:230/v.j*1000,hint:'Calcule en A, puis convertis en mA.'}]}))(vx('b5ohm',{a:[[47,12],[33,9],[68,24]],b:[[1,24],[2.2,10],[4.7,5]],c:[0.5,2,4],d:[[24,40],[12,20],[24,60]],e:[2.2,1,4.7],f:[[8,1.5],[6,2.5],[12,3]],g:[80,50,100],h:[[5,2],[3.3,5],[12,4]],i:[[2400,96],[1800,80],[3000,100]],j:[500,400,1000]}));
      }},
     {id:'b6', sec:'2.2.5', t:'Série et parallèle', pdf:31, quiz:['b6q1','b6q2','b6q3'], ex:{keys:['b6sp'], lbl:'Drill série et parallèle'},
-     body:()=>`${tbl(['','En série','En parallèle'],[['Le chemin','Un seul chemin, les composants se suivent','Plusieurs chemins, côte à côte'],['Le courant','Le même dans tous les composants','Il se partage entre les branches, puis se rassemble'],['La tension','Elle se répartit entre les composants','La même sur chaque branche'],['Un composant coupé','Tout s’arrête','Les autres continuent']])}
+     body:()=>`
+      ${window.capVideo('videos/ch12-serie/capsule.mp4','Le circuit série (2 min 11)',2)}
+
+      ${window.capVideo('videos/ch14-parallele/capsule.mp4','Le circuit parallèle (2 min 15)',2)}
+${tbl(['','En série','En parallèle'],[['Le chemin','Un seul chemin, les composants se suivent','Plusieurs chemins, côte à côte'],['Le courant','Le même dans tous les composants','Il se partage entre les branches, puis se rassemble'],['La tension','Elle se répartit entre les composants','La même sur chaque branche'],['Un composant coupé','Tout s’arrête','Les autres continuent']])}
       ${exbox('spsim','R1 = 40 Ω et R2 = 80 Ω sous 24 V','Passe d’un montage à l’autre, puis fais griller R1.')}
       <ul class="ctrlq"><li>Les prises et luminaires d'un bâtiment sont en <b>parallèle</b> : chacun reçoit 230 V, et si l'un grille, les autres continuent.</li><li>Les organes de sécurité d'une machine — arrêt d'urgence, contacts de garde-corps, thermique — sont en <b>série</b> : si un seul s'ouvre, la machine s'arrête.</li><li>Les enroulements d'un moteur triphasé se couplent en étoile ou en triangle (chapitres 2.4 et 2.9).</li></ul>
       <h3 style="margin-top:16px">Pourquoi le voltmètre en parallèle et l'ampèremètre en série</h3>
@@ -264,7 +270,11 @@ defChapter({
          {q:`${v.f[0]} Ω et ${v.f[1]} Ω en parallèle sous 230 V → I1`,unit:'A',ans:230/v.f[0]},{q:`… courant dans ${v.f[1]} Ω → I2`,unit:'A',ans:230/v.f[1]},{q:'… courant total → I',unit:'A',ans:230/v.f[0]+230/v.f[1]}]}); })(vx('b6sp',{a:[[100,150],[120,180],[220,330]],b:[[470,330],[560,270],[680,390]],c:[1000,2200,470],d:[[10,20,30],[15,22,33],[12,18,27]],e:[[40,80,24],[30,90,12],[60,120,48]],f:[[230,115],[115,46],[230,46]]}));
      }},
     {id:'b7', sec:'2.2.6', t:'Puissance, énergie et effet Joule', pdf:34, quiz:['b7q1','b7q2'], ex:{keys:['b7p','b7w','b7j'], lbl:'Les trois drills'},
-     body:()=>`<p class="lead">La puissance, notée P, se mesure en watts (W). Elle dit à quelle vitesse un appareil consomme de l'énergie.</p>
+     body:()=>`
+      ${window.capVideo('videos/ch10-puissance/capsule.mp4','La puissance électrique (1 min 58)',2)}
+
+      ${window.capVideo('videos/ch11-joule/capsule.mp4','L’effet Joule (2 min 21)',2)}
+<p class="lead">La puissance, notée P, se mesure en watts (W). Elle dit à quelle vitesse un appareil consomme de l'énergie.</p>
       ${formula('P = U × I','en monophasé — une lampe de 0,26 A sous 230 V : 230 × 0,26 ≈ 60 W')}
       ${labo('puissance','Calculateur de puissance à partir de deux grandeurs, et énergie consommée avec son coût en euros.')}
       ${exbox('passe','Est-ce que ça passe ?','On convertit chaque puissance en courant, on additionne, on compare au calibre de la protection.')}
@@ -328,6 +338,7 @@ defChapter({
       ${terrain('Les trois enroulements d’un moteur : si l’un mesure nettement moins que les deux autres, c’est Pouillet qui parle — une spire en court-circuit raccourcit la longueur. Et une rallonge de 50 m en 1,5 mm² fait mal démarrer une meuleuse qui tourne parfaitement branchée au mur.')}
       ${exbox('b9pd','Drill — Pouillet et résistance à chaud','Cuivre ρ = 0,0225 · aluminium ρ = 0,036 · α = 0,004 par degré, R0 la résistance à 0 °C.')}
       <h3>La chute de tension</h3>
+      ${window.capVideo('videos/ch13-chute/capsule.mp4','La chute de tension en ligne (2 min 36)',2)}
       ${formula('ΔU = 2 × ρ × L × I ÷ S','en monophasé — en triphasé : ΔU = √3 × ρ × L × I ÷ S')}
       <p class="small">Admissible, à titre indicatif : <b>3 %</b> pour l'éclairage (environ 7 V sur 230 V), <b>5 %</b> pour les autres usages dont les moteurs (11,5 V sur 230 V, 20 V sur 400 V). Si la chute dépasse, on augmente la section.</p>
       ${exbox('chute','Calcule une chute de tension','Choisis le réseau, la longueur, le courant et la section.')}

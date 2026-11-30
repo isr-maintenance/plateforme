@@ -1,0 +1,74 @@
+{
+ "id": "e21-consig",
+ "titre": "Consignation et déconsignation",
+ "chapitre": "CHAPITRE 2.1 · SÉCURITÉ ÉLECTRIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_consig_1",
+   "texte": "Dans cette capsule, tu vas voir la procédure de consignation, les quatre énergies, et la déconsignation.",
+   "voix": "Dans cette capsule, tu vas voir la procédure de consignation, les quatre énergies, et la déconsignation."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_consig_2",
+   "texte": "Consigner, c’est mettre l’installation hors d’état de fonctionner, et la maintenir ainsi pendant l’intervention.",
+   "voix": "Consigner, c’est mettre l’installation hors d’état de fonctionner, et la maintenir ainsi pendant l’intervention."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_consig_3",
+   "texte": "Avant tout, tu délimites la zone avec barrières, rubans et panneaux.",
+   "voix": "Avant tout, tu délimites la zone avec barrières, rubans et panneaux."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_consig_3",
+   "texte": "Selon l’entreprise, tu demandes une autorisation écrite : bon de travail, permis de feu, espace confiné.",
+   "voix": "Selon l’entreprise, tu demandes une autorisation écrite : bon de travail, permis de feu, espace confiné."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_consig_3",
+   "texte": "Puis tu appliques les cinq règles d’or, jusqu’au balisage.",
+   "voix": "Puis tu appliques les cinq règles d’or, jusqu’au balisage."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_consig_3",
+   "texte": "Enfin, tu tentes une mise en marche normale : rien ne doit bouger, et tous les manomètres doivent être à zéro.",
+   "voix": "Enfin, tu tentes une mise en marche normale : rien ne doit bouger, et tous les manomètres doivent être à zéro."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_consig_4",
+   "texte": "Couper le courant ne suffit pas : il y a quatre énergies, électrique, mécanique, pneumatique et hydraulique.",
+   "voix": "Couper le courant ne suffit pas : il y a quatre énergies, électrique, mécanique, pneumatique et hydraulique."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_consig_5",
+   "texte": "Piège hydraulique : un accumulateur reste sous pression, même pompe à l’arrêt.",
+   "voix": "Piège hydraulique : un accumulateur reste sous pression, même pompe à l’arrêt."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_consig_6",
+   "texte": "Déconsigner, c’est l’ordre inverse : outils retirés, mises à la terre enlevées, ton cadenas, puis l’essai avec l’utilisateur.",
+   "voix": "Déconsigner, c’est l’ordre inverse : outils retirés, mises à la terre enlevées, ton cadenas, puis l’essai avec l’utilisateur."
+  },
+  {
+   "cle": "s10",
+   "scene": "z4_consig_7",
+   "texte": "Règle absolue : seul celui qui a posé un cadenas peut le retirer.",
+   "voix": "Règle absolue : seul celui qui a posé un cadenas peut le retirer."
+  },
+  {
+   "cle": "s11",
+   "scene": "z4_consig_8",
+   "texte": "À retenir : consigne dans l’ordre, pense aux quatre énergies, et ne retire que ton cadenas.",
+   "voix": "À retenir : consigne dans l’ordre, pense aux quatre énergies, et ne retire que ton cadenas."
+  }
+ ]
+}

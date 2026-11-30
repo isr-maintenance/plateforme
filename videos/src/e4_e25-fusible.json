@@ -1,0 +1,56 @@
+{
+ "id": "e25-fusible",
+ "titre": "Le fusible",
+ "chapitre": "CHAPITRE 2.5 · LES PROTECTIONS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_fusible_1",
+   "texte": "Dans cette capsule, tu vas voir comment marche un fusible, la différence entre gG et aM, et comment le remplacer.",
+   "voix": "Dans cette capsule, tu vas voir comment marche un fusible, la différence entre jé jé et a èm, et comment le remplacer."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_fusible_2",
+   "texte": "Un fil calibré dans une cartouche remplie de sable. Au-delà du courant prévu, le fil fond, et le sable étouffe l’arc.",
+   "voix": "Un fil calibré dans une cartouche remplie de sable. Au-delà du courant prévu, le fil fond, et le sable étouffe l’arc."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_fusible_3",
+   "texte": "Le gG est à usage général : surcharge et court-circuit. Le aM accompagne un moteur : court-circuit seulement, il supporte la pointe de démarrage.",
+   "voix": "Le jé jé est à usage général : surcharge et court-circuit. Le a èm accompagne un moteur : court-circuit seulement, il supporte la pointe de démarrage."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_fusible_4",
+   "texte": "Le aM ne protège pas de la surcharge : il est toujours associé à un relais thermique.",
+   "voix": "Le a èm ne protège pas de la surcharge : il est toujours associé à un relais thermique."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_fusible_5",
+   "texte": "Sur la cartouche : le calibre, la tension d’emploi, le type et la taille, et le pouvoir de coupure en kilo-ampères.",
+   "voix": "Sur la cartouche : le calibre, la tension d’emploi, le type et la taille, et le pouvoir de coupure en kilo-ampères."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_fusible_6",
+   "texte": "Deux fautes graves : mettre un calibre supérieur parce qu’il saute tout le temps, ou remplacer un aM par un gG sur un moteur.",
+   "voix": "Deux fautes graves : mettre un calibre supérieur parce qu’il saute tout le temps, ou remplacer un a èm par un jé jé sur un moteur."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_fusible_7",
+   "texte": "Une cartouche fondue ne se devine pas à l’œil : à l’ohmmètre, quasi zéro si elle est saine, OL si elle est fondue.",
+   "voix": "Une cartouche fondue ne se devine pas à l’œil : à l’ohmmètre, quasi zéro si elle est saine, o èl si elle est fondue."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_fusible_8",
+   "texte": "À retenir : gG pour l’usage général, aM pour le moteur avec un thermique, et tu mesures pour savoir.",
+   "voix": "À retenir : jé jé pour l’usage général, a èm pour le moteur avec un thermique, et tu mesures pour savoir."
+  }
+ ]
+}

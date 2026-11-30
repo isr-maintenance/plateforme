@@ -70,7 +70,9 @@ defChapter({
   Q:Q24,
   caps:[
     {id:'d1', sec:'2.4.1', t:'Du relais au contacteur', pdf:63, quiz:['d1q1','d1q2'], ex:{keys:['d1sort'], lbl:'Contact principal ou auxiliaire'},
-     body:()=>`<p class="lead">Le contacteur fonctionne <b>exactement comme le relais</b> du chapitre 2.3 : bobine A1-A2, noyau, armature, ressort de rappel, contacts qui basculent tous ensemble. Tout ce que tu sais du relais s'applique.</p>
+     body:()=>`
+      ${window.capVideo('videos/e24-contacteur/capsule.mp4','Du relais au contacteur (1 min 00)',1)}
+<p class="lead">Le contacteur fonctionne <b>exactement comme le relais</b> du chapitre 2.3 : bobine A1-A2, noyau, armature, ressort de rappel, contacts qui basculent tous ensemble. Tout ce que tu sais du relais s'applique.</p>
       <h3>Ce qui change : l'arc de coupure</h3>
       <p>Quand on ouvre un circuit parcouru par du courant, celui-ci ne s'arrête pas net : il continue un court instant à travers l'air, sous forme d'<b>arc électrique</b>. Sur un relais qui commute un demi-ampère, l'arc est invisible. Sur un contacteur qui coupe quinze ampères en triphasé, il peut atteindre plusieurs millimètres et faire fondre le métal des contacts. Le contacteur est construit pour l'éteindre.</p>
       ${tbl(['Dispositif','Ce qu’il fait'],[['Contacts massifs en alliage d’argent','Résistent à l’échauffement et à l’érosion de l’arc'],['Chambre de coupure','Étire l’arc, le fractionne et le refroidit pour l’éteindre au plus vite'],['Ressorts de pression de contact','Force importante sur chaque contact fermé : moins d’échauffement'],['Coupure simultanée des trois phases','Les trois contacts principaux sont solidaires de la même armature']])}
@@ -80,7 +82,9 @@ defChapter({
       ${exbox('d1box','Contact principal ou auxiliaire ?','Quel contact du contacteur utilises-tu pour chaque usage ?')}`,
      mount:root=>mountSortW(root.querySelector('#d1box'),'d1sort',{cats:[['p','Principal'],['a','Auxiliaire']],items:[['Alimenter les trois phases du moteur','p'],['Assurer l’auto-maintien','a'],['Allumer le voyant « en marche »','a'],['Empêcher un second contacteur de coller','a'],['Alimenter une résistance chauffante de 4 kW','p'],['Informer l’automate que la machine tourne','a']],ok:'Juste. Le courant du récepteur passe toujours par les contacts principaux.'})},
     {id:'d2', sec:'2.4.2', t:'Le repérage des bornes', pdf:64, quiz:['d2q1','d2q2','d2q3'], ex:{keys:['d2rep'], lbl:'Lire les repères'},
-     body:()=>`<p class="lead">Contrairement au relais enfichable, le contacteur suit un <b>repérage normalisé</b>, identique chez tous les constructeurs.</p>
+     body:()=>`
+      ${window.capVideo('videos/e24-reperage/capsule.mp4','Le repérage des bornes (1 min 07)',1)}
+<p class="lead">Contrairement au relais enfichable, le contacteur suit un <b>repérage normalisé</b>, identique chez tous les constructeurs.</p>
       ${tbl(['Pôle','Entrée','Sortie'],[['Premier pôle','1 — ou 1/L1','2 — ou 2/T1'],['Deuxième pôle','3 — ou 3/L2','4 — ou 4/T2'],['Troisième pôle','5 — ou 5/L3','6 — ou 6/T3']])}
       <p class="small">Chiffres <b>impairs en entrée</b>, chiffres <b>pairs en sortie</b>. L'alimentation arrive par le haut, le départ vers le récepteur sort par le bas. La bobine : <b>A1 et A2</b>, sa tension est inscrite sur l'appareil (24 V continu, 230 V ou 400 V alternatif).</p>
       <h3>Les contacts auxiliaires</h3>
@@ -92,7 +96,9 @@ defChapter({
      mount:root=>mountSortW(root.querySelector('#d2box'),'d2rep',{cats:[['pe','Puissance entrée'],['ps','Puissance sortie'],['bo','Bobine'],['no','Aux. NO'],['nf','Aux. NF'],['th','Relais thermique']],items:[
        ['3/L2','pe'],['6/T3','ps'],['A2','bo'],['13 – 14','no'],['21 – 22','nf'],['53 – 54','no','Unités 3-4 : fermeture. Le 5 n’est que le numéro d’ordre.'],['61 – 62','nf','Unités 1-2 : ouverture.'],['95 – 96','th','Rang 9 : protection contre les surcharges.']],ok:'Juste. Les unités donnent la fonction, les dizaines le numéro d’ordre.'})},
     {id:'d3', sec:'2.4.3-2.4.4', t:'Circuit de puissance et circuit de commande', pdf:66, quiz:['d3q1','d3q2','d3q3'], ex:{keys:['d3ord'], lbl:'L’ordre des organes'},
-     body:()=>`<p class="lead">Entre l'arrivée du réseau et le moteur, on trouve toujours les mêmes fonctions, <b>toujours dans le même ordre</b>.</p>
+     body:()=>`
+      ${window.capVideo('videos/e24-circuits/capsule.mp4','Puissance et commande (0 min 57)',1)}
+<p class="lead">Entre l'arrivée du réseau et le moteur, on trouve toujours les mêmes fonctions, <b>toujours dans le même ordre</b>.</p>
       ${tbl(['Organe','Fonction','Pourquoi à cette place'],[['Q1 — sectionneur ou disjoncteur','Séparer l’installation et la protéger du court-circuit','En tête, pour consigner tout le départ et protéger tout ce qui suit'],['KM1 — contacteur','Établir et couper l’alimentation du moteur sur commande','Après la protection : il ne doit jamais être le dernier rempart en cas de défaut'],['F1 — relais thermique','Protéger le moteur de la surcharge prolongée','Au plus près du moteur, pour surveiller le courant qu’il absorbe réellement'],['M1 — moteur','Transformer l’énergie électrique en mouvement','En fin de chaîne']])}
       ${exbox('d3box','Remets les organes dans l’ordre','Du réseau vers le moteur.')}
       <div class="note bad"><b>Règle absolue</b>Le conducteur de protection va directement de la barrette de terre à la borne de masse du moteur. Il ne traverse ni sectionneur, ni contacteur, ni thermique, ni fusible : une machine dont la terre est ouverte devient dangereuse au premier défaut d'isolement.</div>
@@ -105,7 +111,9 @@ defChapter({
       <p class="small">Le relais thermique a deux contacts : le <b>95-96</b> (NF) en série dans la commande, qui fait retomber le contacteur au déclenchement, et le <b>97-98</b> (NO) pour un voyant de défaut ou un automate.</p>`,
      mount:root=>mountOrderW(root.querySelector('#d3box'),'d3ord',{items:['Q1 — sectionneur ou disjoncteur','KM1 — contacteur','F1 — relais thermique','M1 — moteur'],shuffle:[2,3,0,1],ok:'Q1 → KM1 → F1 → M1.',hint:'La protection en tête, le thermique au plus près du moteur.'})},
     {id:'d4', sec:'2.4.5', t:'La plaque à bornes : étoile ou triangle', pdf:67, quiz:['d4q1','d4q2','d4q3'], ex:{keys:['d4cpl'], lbl:'Coupler deux moteurs'},
-     body:()=>`<p class="lead">Trois enroulements, deux extrémités chacun : <b>six bornes</b>, U1, V1, W1 pour les débuts et U2, V2, W2 pour les fins.</p>
+     body:()=>`
+      ${window.capVideo('videos/e24-plaque/capsule.mp4','Étoile ou triangle (1 min 10)',1)}
+<p class="lead">Trois enroulements, deux extrémités chacun : <b>six bornes</b>, U1, V1, W1 pour les débuts et U2, V2, W2 pour les fins.</p>
       <p>La rangée du bas porte U1, V1, W1 ; celle du haut porte <b>W2, U2, V2</b> — dans cet ordre décalé, qui permet de faire le triangle avec trois barrettes bien droites.</p>
       ${tbl(['','Étoile (Y)','Triangle (Δ)'],[['Les barrettes','Une seule barrette relie les trois bornes du haut : W2, U2 et V2','Trois barrettes verticales : U1-W2, V1-U2 et W1-V2'],['L’alimentation','Sur U1, V1, W1','Sur U1, V1, W1'],['Tension par enroulement','400 ÷ √3 = 230 V sur un réseau 400 V','400 V sur un réseau 400 V']])}
       <h3 style="margin-top:16px">La plaque signalétique commande</h3>
@@ -117,7 +125,9 @@ defChapter({
       <ol class="ctrlq"><li>Consigner avant d'ouvrir la boîte à bornes.</li><li>Photographier la position des barrettes avant de toucher à quoi que ce soit.</li><li>Lire la plaque signalétique et déterminer le couplage requis.</li><li>Placer et serrer les barrettes, puis raccorder les trois phases sur U1, V1 et W1.</li><li>Raccorder le conducteur de protection sur la borne de masse.</li><li>Vérifier le serrage, refermer, contrôler l'étanchéité du presse-étoupe.</li></ol>`,
      mount:mountPlaque},
     {id:'d5', sec:'2.4.6', t:'Le démarrage direct', pdf:69, quiz:['d5q1','d5q2'], ex:{keys:['d5dr'], lbl:'Calculs du démarrage'},
-     body:()=>`<p class="lead">Démarrer en direct, c'est appliquer <b>d'un seul coup la pleine tension</b> au moteur à l'arrêt : un contacteur, et rien d'autre.</p>
+     body:()=>`
+      ${window.capVideo('videos/e24-direct/capsule.mp4','Le démarrage direct (1 min 05)',1)}
+<p class="lead">Démarrer en direct, c'est appliquer <b>d'un seul coup la pleine tension</b> au moteur à l'arrêt : un contacteur, et rien d'autre.</p>
       <p>À l'instant du démarrage, le rotor est immobile et le moteur absorbe <b>de cinq à huit fois son courant nominal</b>, pendant quelques centaines de millisecondes à quelques secondes. Un moteur de 10 A nominal peut absorber 60 à 80 A au démarrage.</p>
       ${tbl(['Conséquence','Effet concret'],[['Chute de tension sur le réseau','Les autres machines voient leur tension baisser un instant ; l’éclairage cligne'],['Contrainte mécanique','Couple appliqué brutalement : à-coup sur la transmission'],['Contrainte sur les protections','Elles doivent laisser passer la pointe sans déclencher, tout en protégeant réellement en cas de défaut']])}
       ${terrain('Ce facteur de cinq à huit est derrière la moitié des choix d’un départ moteur : courbe C ou D et jamais B, fusible aM et non gG, classe du relais thermique, éclairage qui cligne, câble qui ne tient pas au démarrage. Quand une protection déclenche à la mise en marche mais jamais en fonctionnement, c’est cette pointe qu’il faut regarder — pas la machine.')}

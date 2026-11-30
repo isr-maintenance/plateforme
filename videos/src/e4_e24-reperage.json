@@ -1,0 +1,56 @@
+{
+ "id": "e24-reperage",
+ "titre": "Le repérage des bornes",
+ "chapitre": "CHAPITRE 2.4 · LE CONTACTEUR",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_reperage_1",
+   "texte": "Dans cette capsule, tu vas lire le repérage normalisé des bornes d’un contacteur.",
+   "voix": "Dans cette capsule, tu vas lire le repérage normalisé des bornes d’un contacteur."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_reperage_2",
+   "texte": "Le contacteur suit un repérage normalisé, identique chez tous les constructeurs.",
+   "voix": "Le contacteur suit un repérage normalisé, identique chez tous les constructeurs."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_reperage_3",
+   "texte": "Les pôles de puissance : entrées en chiffres impairs, 1, 3, 5, par le haut. Sorties en chiffres pairs, 2, 4, 6, vers le récepteur.",
+   "voix": "Les pôles de puissance : entrées en chiffres impairs, un, trois, cinq, par le haut. Sorties en chiffres pairs, deux, quatre, six, vers le récepteur."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_reperage_4",
+   "texte": "La bobine : A1 et A2. Sa tension est écrite sur l’appareil : 24 volts continu, 230 ou 400 volts alternatif.",
+   "voix": "La bobine : a un et a deux. Sa tension est écrite sur l’appareil : vingt-quatre volts continu, deux cent trente ou quatre cents volts alternatif."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_reperage_5",
+   "texte": "Contacts auxiliaires : deux chiffres. Les dizaines donnent le numéro d’ordre, les unités la fonction : 3-4 fermeture, 1-2 ouverture.",
+   "voix": "Contacts auxiliaires : deux chiffres. Les dizaines donnent le numéro d’ordre, les unités la fonction : trois, quatre fermeture, un, deux ouverture."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_reperage_6",
+   "texte": "13-14 : fermeture, celui de l’auto-maintien. 21-22 : ouverture, pour le verrouillage. 43-44 : fermeture, le voyant.",
+   "voix": "treize, quatorze : fermeture, celui de l’auto-maintien. vingt et un, vingt-deux : ouverture, pour le verrouillage. quarante-trois, quarante-quatre : fermeture, le voyant."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_reperage_7",
+   "texte": "Le rang 9 n’est jamais au contacteur : 95-96 et 97-98 appartiennent au relais thermique.",
+   "voix": "Le rang neuf n’est jamais au contacteur : nonante-cinq, nonante-six et nonante-sept, nonante-huit appartiennent au relais thermique."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_reperage_8",
+   "texte": "À retenir : impair en entrée, pair en sortie, rang 9 pour le thermique. À toi de lire les repères.",
+   "voix": "À retenir : impair en entrée, pair en sortie, rang neuf pour le thermique. À toi de lire les repères."
+  }
+ ]
+}

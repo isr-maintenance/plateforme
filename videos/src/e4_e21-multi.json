@@ -1,0 +1,56 @@
+{
+ "id": "e21-multi",
+ "titre": "Le multimètre",
+ "chapitre": "CHAPITRE 2.1 · SÉCURITÉ ÉLECTRIQUE",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_multi_1",
+   "texte": "Dans cette capsule, tu vas voir les trois bornes du multimètre, trois gestes, et une erreur à ne jamais commettre.",
+   "voix": "Dans cette capsule, tu vas voir les trois bornes du multimètre, trois gestes, et une erreur à ne jamais commettre."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_multi_2",
+   "texte": "COM, le cordon noir, reste toujours en place. V ohm, le rouge, sert pour la tension, la résistance et la continuité. Le courant a ses propres entrées.",
+   "voix": "COM, le cordon noir, reste toujours en place. Vé aum, le rouge, sert pour la tension, la résistance et la continuité. Le courant a ses propres entrées."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_multi_3",
+   "texte": "La tension : les deux pointes à cheval sur le composant, sans rien démonter. Gants, et une main dans la poche.",
+   "voix": "La tension : les deux pointes à cheval sur le composant, sans rien démonter. Gants, et une main dans la poche."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_multi_3",
+   "texte": "Le courant : tu ouvres le circuit et tu insères l’appareil dans la coupure. Jamais à cheval.",
+   "voix": "Le courant : tu ouvres le circuit et tu insères l’appareil dans la coupure. Jamais à cheval."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_multi_3",
+   "texte": "La résistance : les pointes aux bornes, circuit obligatoirement hors tension.",
+   "voix": "La résistance : les pointes aux bornes, circuit obligatoirement hors tension."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_multi_4",
+   "texte": "L’erreur classique : cordon rouge resté dans l’entrée 10 ampères pendant une mesure de tension. C’est un court-circuit franc.",
+   "voix": "L’erreur classique : cordon rouge resté dans l’entrée dix ampères pendant une mesure de tension. C’est un court-circuit franc."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_multi_5",
+   "texte": "Après chaque mesure de courant, tu remets tout de suite le cordon rouge sur V ohm.",
+   "voix": "Après chaque mesure de courant, tu remets tout de suite le cordon rouge sur vé aum."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_multi_6",
+   "texte": "À retenir : tension à cheval, courant dans la coupure, résistance hors tension. À toi de justifier quatre mesures.",
+   "voix": "À retenir : tension à cheval, courant dans la coupure, résistance hors tension. À toi de justifier quatre mesures."
+  }
+ ]
+}

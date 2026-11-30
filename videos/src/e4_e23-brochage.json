@@ -1,0 +1,56 @@
+{
+ "id": "e23-brochage",
+ "titre": "Le plan de brochage",
+ "chapitre": "CHAPITRE 2.3 · LE RELAIS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_brochage_1",
+   "texte": "Dans cette capsule, tu vas apprendre à lire le plan de brochage d’un relais et de son socle.",
+   "voix": "Dans cette capsule, tu vas apprendre à lire le plan de brochage d’un relais et de son socle."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_brochage_2",
+   "texte": "Le relais s’enfiche dans un socle câblé une fois pour toutes. On ne raccorde jamais de mémoire : on lit le schéma imprimé sur le relais.",
+   "voix": "Le relais s’enfiche dans un socle câblé une fois pour toutes. On ne raccorde jamais de mémoire : on lit le schéma imprimé sur le relais."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_brochage_3",
+   "texte": "Le plan est donné parfois vu de dessous, parfois vu de dessus. Lu dans le mauvais sens, gauche et droite sont inversées.",
+   "voix": "Le plan est donné parfois vu de dessous, parfois vu de dessus. Lu dans le mauvais sens, gauche et droite sont inversées."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_brochage_4",
+   "texte": "Méthode : tu repères le détrompeur, et tu vérifies si le plan est vu de dessus ou de dessous.",
+   "voix": "Méthode : tu repères le détrompeur, et tu vérifies si le plan est vu de dessus ou de dessous."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_brochage_4",
+   "texte": "Tu localises la bobine, puis les broches communes des contacts.",
+   "voix": "Tu localises la bobine, puis les broches communes des contacts."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_brochage_5",
+   "texte": "Pour chaque commun, tu trouves son NF et son NO, et tu reportes les numéros au crayon avant de câbler.",
+   "voix": "Pour chaque commun, tu trouves son enn èf et son enn o, et tu reportes les numéros au crayon avant de câbler."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_brochage_6",
+   "texte": "Dernier contrôle : tu vérifies le relais que tu as en main, avant de l’enficher.",
+   "voix": "Dernier contrôle : tu vérifies le relais que tu as en main, avant de l’enficher."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_brochage_7",
+   "texte": "À retenir : le détrompeur donne l’orientation, dessus ou dessous change tout, et tu notes au crayon avant de câbler.",
+   "voix": "À retenir : le détrompeur donne l’orientation, dessus ou dessous change tout, et tu notes au crayon avant de câbler."
+  }
+ ]
+}

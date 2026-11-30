@@ -114,7 +114,9 @@ defChapter({
       ${exbox('e1box','Quel défaut ?')}`,
      mount:root=>mountSortW(root.querySelector('#e1box'),'e1sort',{cats:[['cc','Court-circuit'],['sc','Surcharge'],['di','Défaut d’isolement']],items:[['Un brin dépasse et touche la borne voisine','cc'],['La bande transporteuse est surchargée depuis le matin','sc'],['Une phase frotte contre la carcasse du moteur','di'],['Un tournevis tombe sur le jeu de barres','cc'],['Un roulement grippé fait forcer le moteur','sc'],['Un câble à l’isolant abîmé touche le bâti de la machine','di']],ok:'Juste : trois défauts, trois protections.'})},
     {id:'e2', sec:'2.5.2', t:'Le fusible', pdf:75, quiz:['e2q1','e2q2'], ex:{keys:['e2ord'], lbl:'Remplacer un fusible'},
-     body:()=>`<p class="lead">Un fil calibré dans une cartouche remplie de sable. Au-delà du courant prévu, le fil fond — d'autant plus vite que le courant est élevé — et le sable étouffe l'arc.</p>
+     body:()=>`
+      ${window.capVideo('videos/e25-fusible/capsule.mp4','Le fusible (1 min 04)',1)}
+<p class="lead">Un fil calibré dans une cartouche remplie de sable. Au-delà du courant prévu, le fil fond — d'autant plus vite que le courant est élevé — et le sable étouffe l'arc.</p>
       ${tbl(['Type','Ce qu’il protège','Conséquence pratique'],[['gG','Usage général : surcharge et court-circuit','Éclairage, prises, commande'],['aM','Accompagnement moteur : court-circuit uniquement','Ne protège PAS de la surcharge : toujours associé à un relais thermique. Supporte la pointe de démarrage sans fondre.']])}
       <p class="small" style="margin-top:12px">Sur une cartouche on lit : le <b>calibre</b> (courant supporté en permanence), la <b>tension d'emploi</b> (au moins celle du circuit), le <b>type</b> et la taille, et le <b>pouvoir de coupure</b> en kA — le court-circuit maximal qu'elle peut interrompre sans exploser.</p>
       <div class="note bad"><b>Deux fautes graves</b>Mettre un calibre supérieur « parce qu'il saute tout le temps » : on supprime la protection au lieu de chercher la cause. Remplacer un aM par un gG sur un départ moteur : le gG fond au premier démarrage.</div>
@@ -122,7 +124,9 @@ defChapter({
       <p class="small">Une cartouche saine affiche une résistance quasi nulle ; une cartouche fondue affiche OL. Certaines portent un voyant de fusion : il aide à la repérer, mais ne remplace pas la mesure.</p>`,
      mount:root=>mountOrderW(root.querySelector('#e2box'),'e2ord',{items:['Consigner le départ — sur un sectionneur porte-fusibles, ouvrir d’abord la poignée','Contrôler la cartouche sortie de son support, à l’ohmmètre','Remplacer à l’identique : type, calibre, taille, tension et pouvoir de coupure au moins égaux','Chercher la cause du défaut avant de remettre sous tension'],shuffle:[2,3,0,1],ok:'Consigner, contrôler, remplacer à l’identique, chercher la cause.',hint:'Jamais de cartouche retirée sous charge.'})},
     {id:'e3', sec:'2.5.3 a-d', t:'Le disjoncteur et ses courbes', pdf:76, quiz:['e3q1','e3q2'], ex:{keys:['e3dr'], lbl:'Drill des seuils magnétiques'},
-     body:()=>`${tbl(['Déclencheur','Fonctionnement'],[['Thermique','Un bilame — deux métaux collés qui se dilatent différemment — chauffe et se courbe, puis libère le mécanisme. Déclenchement retardé, d’autant plus long que le dépassement est faible.'],['Magnétique','Une bobine attire une palette dès que le courant dépasse un seuil élevé. Instantané, en quelques millisecondes : c’est ce qui traite le court-circuit.']])}
+     body:()=>`
+      ${window.capVideo('videos/e25-disjoncteur/capsule.mp4','Le disjoncteur et ses courbes (1 min 04)',1)}
+${tbl(['Déclencheur','Fonctionnement'],[['Thermique','Un bilame — deux métaux collés qui se dilatent différemment — chauffe et se courbe, puis libère le mécanisme. Déclenchement retardé, d’autant plus long que le dépassement est faible.'],['Magnétique','Une bobine attire une palette dès que le courant dépasse un seuil élevé. Instantané, en quelques millisecondes : c’est ce qui traite le court-circuit.']])}
       ${exbox('trip','Lis la courbe de déclenchement','Choisis la courbe et le calibre, puis fais monter le courant.')}
       ${tbl(['Courbe','Seuil magnétique','Usage'],[['B','3 à 5 In','Circuits résistifs, éclairage, longues lignes. Déclenche vite : inadapté à un moteur.'],['C','5 à 10 In','Usage général et petits moteurs. La plus répandue.'],['D','10 à 20 In','Charges à forte pointe : moteurs, transformateurs. Laisse passer le démarrage direct.']])}
       <p class="small" style="margin-top:12px">Le <b>pouvoir de coupure</b>, en kA, doit dépasser le court-circuit possible à l'endroit où l'appareil est installé. En atelier, 6 kA ou 10 kA sont courants.</p>
@@ -130,7 +134,9 @@ defChapter({
      mount:root=>{ mountTrip(root);
        (v=>mountDrillW(root.querySelector('#e3box'),'e3dr',{rows:v.L.flatMap(([In,c])=>[{q:`${In} A courbe ${c} : borne basse`,unit:'A',ans:CRB[c][0]*In},{q:'… borne haute',unit:'A',ans:CRB[c][1]*In}])}))(vx('e3dr',{L:[[[10,'B'],[16,'C'],[6,'D'],[25,'C'],[32,'B'],[20,'D']],[[16,'B'],[10,'C'],[20,'D'],[32,'C'],[25,'B'],[6,'D']],[[20,'B'],[25,'C'],[10,'D'],[16,'C'],[40,'B'],[32,'D']]]})); }},
     {id:'e4', sec:'2.5.3 e-2.5.4', t:'Disjoncteur-moteur et relais thermique', pdf:79, quiz:['e4q1','e4q2','e4q3','e4q4'], ex:{keys:['e4reg','e4ctl'], lbl:'Régler et vérifier'},
-     body:()=>`<h3 style="margin-top:0">Le disjoncteur-moteur</h3>
+     body:()=>`
+      ${window.capVideo('videos/e25-thermique/capsule.mp4','Disjoncteur-moteur et relais thermique (1 min 32)',1)}
+<h3 style="margin-top:0">Le disjoncteur-moteur</h3>
       ${tbl(['Ce qu’il contient','Ce que cela fait','Ce que cela remplace'],[['Un déclencheur magnétique','Coupe instantanément en cas de court-circuit','Le disjoncteur ou les fusibles aM'],['Un déclencheur thermique réglable','Surveille la surcharge ; molette réglée sur le courant nominal du moteur','Le relais thermique'],['Une poignée ou deux boutons','Ouvre et ferme le départ à la main','—']])}
       <div class="note warn" style="margin-top:12px"><b>Ce qu'il ne remplace pas</b>Il protège, mais il ne commande pas à distance. Dès qu'il faut un auto-maintien, des boutons-poussoirs ou un automate, le contacteur reste indispensable.</div>
       <h3>Le relais thermique</h3>
@@ -149,7 +155,9 @@ defChapter({
          ['En marche : 6,1 A · 6,2 A · 6,0 A, réglage 6,4 A','ok'],['En marche : 6,1 A · 6,2 A · 9,5 A, réglage 6,4 A','ko','Une phase absorbe nettement plus : borne mal serrée, tension anormale, enroulement abîmé.'],['En marche : 7,0 A · 0 A · 7,2 A','ko','Une phase à zéro : le moteur tourne sur deux phases et chauffe. On l’arrête.']],ok:'Juste. Le défaut n’est pas dans le relais : il le signale.'});
      }},
     {id:'e5', sec:'2.5.5', t:'Le différentiel', pdf:80, quiz:['e5q1','e5q2'], ex:{keys:['e5sort'], lbl:'Lire un test de différentiel'},
-     body:()=>`<p class="lead">Le différentiel <b>compare ce qui entre et ce qui sort</b> du circuit. Normalement, tout ce qui part par la phase revient par le neutre : la somme est nulle. Si une partie part ailleurs — par la terre, ou par une personne —, la somme n'est plus nulle et l'appareil coupe.</p>
+     body:()=>`
+      ${window.capVideo('videos/e25-differentiel/capsule.mp4','Le différentiel (0 min 56)',1)}
+<p class="lead">Le différentiel <b>compare ce qui entre et ce qui sort</b> du circuit. Normalement, tout ce qui part par la phase revient par le neutre : la somme est nulle. Si une partie part ailleurs — par la terre, ou par une personne —, la somme n'est plus nulle et l'appareil coupe.</p>
       <p class="small">C'est exactement la pince ampèremétrique qui enserre tous les conducteurs d'un circuit (chapitre 2.1).</p>
       ${tbl(['Sensibilité','Ce qu’elle protège','Où'],[['30 mA','Les personnes','Prises, salles d’eau, matériel portatif, chantier'],['300 mA','Le matériel et le risque d’incendie','Protection générale d’une installation ou d’un départ']])}
       <p class="small" style="margin-top:12px">Le bouton de test crée une petite fuite interne : à actionner une fois par mois, car un différentiel qui ne manœuvre jamais peut se gripper. Mais il ne prouve ni le courant, ni le délai de déclenchement. Pour cela : le <b>testeur de différentiel</b>, raccordé en aval, qui fait passer une fuite croissante vers le PE.</p>
@@ -157,7 +165,9 @@ defChapter({
       ${exbox('e5box','Différentiels 30 mA au testeur : ton verdict ?')}`,
      mount:root=>mountSortW(root.querySelector('#e5box'),'e5sort',{cats:[['ok','Bon'],['sens','Trop sensible'],['ko','Ne protège plus']],items:[['Déclenche à 22 mA, en 28 ms','ok'],['Ne déclenche pas à 30 mA','ko','Il est remplacé, et le circuit n’est pas remis en service avant.'],['Déclenche à 9 mA','sens','Sous la moitié de sa sensibilité : coupures sans raison apparente.'],['Déclenche à 27 mA, en 45 ms','ok'],['Déclenche à 30 mA, en 600 ms','ko','Trop lent : plus de 300 ms.']],ok:'Juste.'})},
     {id:'e6', sec:'2.5.6', t:'La sécurité positive', pdf:81, quiz:['e6q1','e6q2','e6q3'], ex:{keys:['e6sim','e6sort'], lbl:'Le fil cassé et la chaîne d’arrêt'},
-     body:()=>`<p class="lead">Un dispositif est à <b>sécurité positive</b> quand sa défaillance conduit d'elle-même à l'état sûr : <b>quand quelque chose casse, la machine s'arrête</b>.</p>
+     body:()=>`
+      ${window.capVideo('videos/e25-secpos/capsule.mp4','La sécurité positive (1 min 09)',1)}
+<p class="lead">Un dispositif est à <b>sécurité positive</b> quand sa défaillance conduit d'elle-même à l'état sûr : <b>quand quelque chose casse, la machine s'arrête</b>.</p>
       <p>Dans un circuit de commande : tous les organes d'arrêt en <b>contacts à ouverture, placés en série</b>. Au repos ils laissent passer le courant ; c'est l'action de l'opérateur — ou la rupture d'un fil — qui l'interrompt.</p>
       ${exbox('possim','Le même fil cassé, deux câblages')}
       ${exbox('e6box','Dans la chaîne d’arrêt, en série ?','Chacun de ces contacts peut, à lui seul, couper la branche.')}

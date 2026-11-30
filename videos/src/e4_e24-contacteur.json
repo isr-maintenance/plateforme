@@ -1,0 +1,50 @@
+{
+ "id": "e24-contacteur",
+ "titre": "Du relais au contacteur",
+ "chapitre": "CHAPITRE 2.4 · LE CONTACTEUR",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_contacte_1",
+   "texte": "Dans cette capsule, tu vas passer du relais au contacteur : même principe, mais un arc à éteindre.",
+   "voix": "Dans cette capsule, tu vas passer du relais au contacteur : même principe, mais un arc à éteindre."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_contacte_2",
+   "texte": "Le contacteur fonctionne comme le relais : bobine A1-A2, noyau, armature, ressort, contacts. Tout ce que tu sais du relais s’applique.",
+   "voix": "Le contacteur fonctionne comme le relais : bobine a un, a deux, noyau, armature, ressort, contacts. Tout ce que tu sais du relais s’applique."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_contacte_3",
+   "texte": "Ce qui change : l’arc. Quand on coupe 15 ampères en triphasé, l’arc peut atteindre plusieurs millimètres et fondre les contacts.",
+   "voix": "Ce qui change : l’arc. Quand on coupe quinze ampères en triphasé, l’arc peut atteindre plusieurs millimètres et fondre les contacts."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_contacte_4",
+   "texte": "Le contacteur est construit pour l’éteindre : contacts en argent, chambre de coupure, ressorts de pression, trois pôles solidaires.",
+   "voix": "Le contacteur est construit pour l’éteindre : contacts en argent, chambre de coupure, ressorts de pression, trois pôles solidaires."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_contacte_5",
+   "texte": "Deux familles de contacts. Les principaux alimentent le récepteur : puissance. Les auxiliaires servent la commande : auto-maintien, signalisation, verrouillage.",
+   "voix": "Deux familles de contacts. Les principaux alimentent le récepteur : puissance. Les auxiliaires servent la commande : auto-maintien, signalisation, verrouillage."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_contacte_6",
+   "texte": "Ne jamais confondre : le courant d’un moteur dans un contact auxiliaire le détruit en quelques secondes.",
+   "voix": "Ne jamais confondre : le courant d’un moteur dans un contact auxiliaire le détruit en quelques secondes."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_contacte_7",
+   "texte": "À retenir : même principe que le relais, une chambre de coupure pour l’arc. Principal pour la puissance, auxiliaire pour la commande.",
+   "voix": "À retenir : même principe que le relais, une chambre de coupure pour l’arc. Principal pour la puissance, auxiliaire pour la commande."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "e23-relais",
+ "titre": "Le relais : comment ça marche",
+ "chapitre": "CHAPITRE 2.3 · LE RELAIS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_relais_1",
+   "texte": "Dans cette capsule, tu vas voir comment marche un relais : au repos, au travail, et les trois sortes de contacts.",
+   "voix": "Dans cette capsule, tu vas voir comment marche un relais : au repos, au travail, et les trois sortes de contacts."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_relais",
+   "texte": "Au repos, la bobine n’est pas alimentée : le contact normalement fermé laisse passer, le normalement ouvert est ouvert.",
+   "voix": "Au repos, la bobine n’est pas alimentée : le contact normalement fermé laisse passer, le normalement ouvert est ouvert."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_relais",
+   "texte": "Tu alimentes la bobine : le noyau devient un aimant, attire l’armature, et tous les contacts basculent ensemble.",
+   "voix": "Tu alimentes la bobine : le noyau devient un aimant, attire l’armature, et tous les contacts basculent ensemble."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_relais_2",
+   "texte": "Au repos, la bobine n’est pas alimentée. Au travail, ou excité, elle l’est, et l’armature est attirée.",
+   "voix": "Au repos, la bobine n’est pas alimentée. Au travail, ou excité, elle l’est, et l’armature est attirée."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_relais_3",
+   "texte": "Le contact NO, normalement ouvert, se ferme quand le relais colle. Le contact NF, normalement fermé, s’ouvre.",
+   "voix": "Le contact enn o, normalement ouvert, se ferme quand le relais colle. Le contact enn èf, normalement fermé, s’ouvre."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_relais_4",
+   "texte": "Le contact inverseur a trois bornes : un commun, un NO et un NF. Le commun bascule de l’un à l’autre.",
+   "voix": "Le contact inverseur a trois bornes : un commun, un enn o et un enn èf. Le commun bascule de l’un à l’autre."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_relais_5",
+   "texte": "Normalement veut dire : bobine non alimentée. C’est l’état dans lequel tous les schémas sont dessinés.",
+   "voix": "Normalement veut dire : bobine non alimentée. C’est l’état dans lequel tous les schémas sont dessinés."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_relais_6",
+   "texte": "À retenir : au repos, NF fermé et NO ouvert. Bobine alimentée, tous les contacts basculent.",
+   "voix": "À retenir : au repos, enn èf fermé et enn o ouvert. Bobine alimentée, tous les contacts basculent."
+  }
+ ]
+}

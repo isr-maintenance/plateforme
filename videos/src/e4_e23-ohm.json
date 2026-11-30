@@ -1,0 +1,50 @@
+{
+ "id": "e23-ohm",
+ "titre": "Vérifier un relais à l’ohmmètre",
+ "chapitre": "CHAPITRE 2.3 · LE RELAIS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_ohm_1",
+   "texte": "Dans cette capsule, tu vas vérifier un relais à l’ohmmètre : la bobine d’abord, les contacts ensuite.",
+   "voix": "Dans cette capsule, tu vas vérifier un relais à l’ohmmètre : la bobine d’abord, les contacts ensuite."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_ohm_2",
+   "texte": "Avant toute mesure : relais retiré de son socle, et installation hors tension.",
+   "voix": "Avant toute mesure : relais retiré de son socle, et installation hors tension."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_ohm_3",
+   "texte": "Sur la bobine, entre A1 et A2, quelques centaines d’ohms : elle est saine. Pour du 24 volts continu, entre 200 et 700 ohms.",
+   "voix": "Sur la bobine, entre a un et a deux, quelques centaines d’aums : elle est saine. Pour du vingt-quatre volts continu, entre deux cents et sept cents aums."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_ohm_3",
+   "texte": "OL : la bobine est coupée. Une valeur très faible ou nulle : des spires sont en court-circuit.",
+   "voix": "o èl : la bobine est coupée. Une valeur très faible ou nulle : des spires sont en court-circuit."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_ohm_3",
+   "texte": "Sur les contacts, au repos : commun et NF donnent quelques ohms. Commun et NO donnent OL.",
+   "voix": "Sur les contacts, au repos : commun et enn èf donnent quelques ohms. Commun et enn o donnent o èl."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_ohm_4",
+   "texte": "Avant de remplacer, comprends. Des contacts soudés par une surintensité seront détruits de nouveau si tu ne traites pas la cause.",
+   "voix": "Avant de remplacer, comprends. Des contacts soudés par une surintensité seront détruits de nouveau si tu ne traites pas la cause."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_ohm_5",
+   "texte": "À retenir : la bobine donne quelques centaines d’ohms, OL veut dire coupée. À toi de diagnostiquer quatre relais.",
+   "voix": "À retenir : la bobine donne quelques centaines d’ohms, o èl veut dire coupée. À toi de diagnostiquer quatre relais."
+  }
+ ]
+}

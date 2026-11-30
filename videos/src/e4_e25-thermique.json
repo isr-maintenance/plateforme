@@ -1,0 +1,62 @@
+{
+ "id": "e25-thermique",
+ "titre": "Disjoncteur-moteur et relais thermique",
+ "chapitre": "CHAPITRE 2.5 · LES PROTECTIONS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_thermiqu_1",
+   "texte": "Dans cette capsule, tu vas voir le disjoncteur-moteur, le relais thermique, et comment le régler sur la plaque.",
+   "voix": "Dans cette capsule, tu vas voir le disjoncteur-moteur, le relais thermique, et comment le régler sur la plaque."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_thermiqu_2",
+   "texte": "Le disjoncteur-moteur réunit un déclencheur magnétique, un thermique réglable et une poignée : il remplace la protection et le relais thermique.",
+   "voix": "Le disjoncteur-moteur réunit un déclencheur magnétique, un thermique réglable et une poignée : il remplace la protection et le relais thermique."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_thermiqu_3",
+   "texte": "Mais il ne commande pas à distance : dès qu’il faut un auto-maintien ou des boutons-poussoirs, le contacteur reste indispensable.",
+   "voix": "Mais il ne commande pas à distance : dès qu’il faut un auto-maintien ou des boutons-poussoirs, le contacteur reste indispensable."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_thermiqu_4",
+   "texte": "Le relais thermique ne coupe pas le courant : sur surcharge prolongée, il ouvre son contact 95-96, qui fait retomber le contacteur.",
+   "voix": "Le relais thermique ne coupe pas le courant : sur surcharge prolongée, il ouvre son contact nonante-cinq, nonante-six, qui fait retomber le contacteur."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_thermiqu_5",
+   "texte": "Le réglage : le courant nominal de la plaque, pour le couplage réalisé. Un moteur 11 A triangle, 6,4 A étoile, couplé en étoile : 6,4 A.",
+   "voix": "Le réglage : le courant nominal de la plaque, pour le couplage réalisé. Un moteur onze ampères triangle, six virgule quatre ampères étoile, couplé en étoile : tu règles sur six virgule quatre ampères."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_thermiqu_6",
+   "texte": "La classe 10, la plus courante, tolère 4 à 10 secondes à 7,2 fois le réglage. La classe 20 : en charge. La classe 30 : démarrages longs.",
+   "voix": "La classe dix, la plus courante, tolère quatre à dix secondes à sept virgule deux fois le réglage. La classe vingt : en charge. La classe trente : démarrages longs."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_thermiqu_7",
+   "texte": "95-96, à ouverture, est en série dans la commande. 97-98, à fermeture, sert au voyant de défaut. Le bouton TEST simule un déclenchement.",
+   "voix": "nonante-cinq, nonante-six, à ouverture, est en série dans la commande. nonante-sept, nonante-huit, à fermeture, sert au voyant de défaut. Le bouton TEST simule un déclenchement."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_thermiqu_8",
+   "texte": "À vérifier à l’ohmmètre : au repos, 95-96 fermé et 97-98 ouvert. Après TEST, l’inverse. Le réarmement reste manuel en atelier.",
+   "voix": "À vérifier à l’ohmmètre : au repos, nonante-cinq, nonante-six fermé et nonante-sept, nonante-huit ouvert. Après TEST, l’inverse. Le réarmement reste manuel en atelier."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_thermiqu_9",
+   "texte": "À retenir : le disjoncteur-moteur protège sans commander, tu règles sur la plaque, et 95-96 va dans la commande.",
+   "voix": "À retenir : le disjoncteur-moteur protège sans commander, tu règles sur la plaque, et nonante-cinq, nonante-six va dans la commande."
+  }
+ ]
+}

@@ -447,6 +447,8 @@ function capBody(id){
       <div id="partinfo" class="narr">Clique sur un numéro.</div></div>
     <div class="card pad" style="background:var(--surface-2)" id="partgame"></div>`;
   case 'c3': return `
+      ${window.capVideo('videos/e23-relais/capsule.mp4','Le relais : comment ça marche (1 min 00)',1)}
+
     <p class="lead">Alimente la bobine et observe : le noyau devient un aimant, attire l'armature, et tous les contacts basculent en même temps.</p>
     <div class="figure" id="c3fig">${relaySVG({})}
       <div class="ctrls"><button class="toggle" data-coil><span class="sw"></span>Alimenter A1-A2 (24 V DC)</button><span class="small muted" id="c3state">Relais au repos : NF fermé, NO ouvert.</span></div>
@@ -478,6 +480,8 @@ function capBody(id){
       <tr><td><b>Où ?</b></td><td>Circuit de commande</td><td>Circuit de puissance</td></tr></table></div>
     <p class="small muted" style="margin-top:8px">Même principe : bobine, noyau, armature, ressort, contacts. Tout ce que tu apprends ici servira au contacteur (chapitre 2.4).</p>`;
   case 'c5': return `
+      ${window.capVideo('videos/e23-brochage/capsule.mp4','Le plan de brochage (0 min 55)',1)}
+
     <p class="lead">Le relais s'enfiche dans un socle câblé une fois pour toutes. Il faut savoir quelle broche est la bobine et lesquelles sont les contacts.</p>
     <div class="note bad"><b>Règle absolue</b>On ne raccorde jamais un relais de mémoire. On lit toujours le schéma imprimé sur le relais que l'on a en main.</div>
     <div class="figure"><div class="grid g2" style="align-items:center">
@@ -494,6 +498,8 @@ function capBody(id){
     <h3 style="margin-top:18px">Méthode pour lire un brochage</h3>
     <ol class="small"><li>Repérer le détrompeur ; plan vu de dessus ou de dessous ?</li><li>Localiser les deux broches de la bobine.</li><li>Repérer les broches communes des contacts.</li><li>Pour chaque commun, identifier son NF et son NO.</li><li>Reporter ces numéros sur le schéma, au crayon, avant de câbler.</li><li>Vérifier une dernière fois le relais en main avant de l'enficher.</li></ol>`;
   case 'c6': return `
+      ${window.capVideo('videos/e23-maintien/capsule.mp4','L’auto-maintien (0 min 57)',1)}
+
     <p class="lead">Un bouton-poussoir ne reste pas enfoncé. Pour que la machine continue à tourner quand on le lâche, on place un contact NO du relais lui-même <b>en parallèle avec le bouton de marche</b>.</p>
     <div class="figure" id="simhost">
       <div class="sim-svg"></div>
@@ -516,6 +522,8 @@ function capBody(id){
     </div>
     <div class="note"><b>Pourquoi le bouton d'arrêt est-il un NF ?</b>Au repos il laisse passer le courant ; c'est l'action de l'opérateur qui l'ouvre. Si son fil se casse, le circuit s'ouvre et la machine s'arrête : le défaut se signale de lui-même. C'est la <b>sécurité positive</b>. Essaie la situation « Fil de S1 cassé ».</div>`;
   case 'c7': return `
+      ${window.capVideo('videos/e23-ohm/capsule.mp4','Vérifier un relais à l’ohmmètre (0 min 52)',1)}
+
     <p class="lead">On reçoit quatre relais de l'atelier. Mesure-les à l'ohmmètre et pose ton diagnostic pour chacun.</p>
     <label class="chk card pad" style="margin-bottom:12px"><input type="checkbox" data-safe ${OHM.safe?'checked':''}><span><b>Avant toute mesure :</b> le relais est retiré de son socle et l'installation est hors tension.<br><span class="small muted">Une mesure de continuité ne se fait jamais sur des contacts encore raccordés à un circuit sous tension.</span></span></label>
     <div class="samples" style="margin-bottom:12px">${Object.entries(RELAYS).map(([k,r])=>`<button data-rel="${k}" class="${OHM.sel===k?'on':''}">${r.nom}<span class="st">${P().ohm[k]==='ok'?'✓ diagnostiqué':P().ohm[k]==='ko'?'✗ à revoir':'à mesurer'}</span></button>`).join('')}</div>

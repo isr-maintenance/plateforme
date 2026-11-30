@@ -1,0 +1,62 @@
+{
+ "id": "e24-plaque",
+ "titre": "La plaque à bornes : étoile ou triangle",
+ "chapitre": "CHAPITRE 2.4 · LE CONTACTEUR",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_plaque_1",
+   "texte": "Dans cette capsule, tu vas coupler un moteur : étoile ou triangle, selon sa plaque signalétique.",
+   "voix": "Dans cette capsule, tu vas coupler un moteur : étoile ou triangle, selon sa plaque signalétique."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_plaque_2",
+   "texte": "Trois enroulements, deux extrémités chacun : six bornes. U1, V1, W1 pour les débuts, U2, V2, W2 pour les fins.",
+   "voix": "Trois enroulements, deux extrémités chacun : six bornes. u un, vé un, double vé un pour les débuts, u deux, vé deux, double vé deux pour les fins."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_plaque",
+   "texte": "En étoile : une seule barrette relie les trois bornes du haut. Chaque enroulement reçoit 230 volts sur un réseau 400 volts.",
+   "voix": "En étoile : une seule barrette relie les trois bornes du haut. Chaque enroulement reçoit deux cent trente volts sur un réseau quatre cents volts."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_plaque",
+   "texte": "En triangle : trois barrettes verticales. Chaque enroulement reçoit 400 volts.",
+   "voix": "En triangle : trois barrettes verticales. Chaque enroulement reçoit quatre cents volts."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_plaque_3",
+   "texte": "La plaque donne deux tensions : la plus faible pour le triangle, la plus élevée pour l’étoile. Sur 400 volts : 230-400, étoile ; 400-690, triangle.",
+   "voix": "La plaque donne deux tensions : la plus faible pour le triangle, la plus élevée pour l’étoile. Sur quatre cents volts : deux cent trente, quatre cents, étoile ; quatre cents, six cent nonante, triangle."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_plaque_4",
+   "texte": "L’erreur inverse est sournoise : prévu pour le triangle, couplé en étoile, il tourne avec un tiers de son couple. Il cale en charge.",
+   "voix": "L’erreur inverse est sournoise : prévu pour le triangle, couplé en étoile, il tourne avec un tiers de son couple. Il cale en charge."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_plaque_5",
+   "texte": "Les gestes : tu consignes avant d’ouvrir, tu photographies les barrettes, tu lis la plaque.",
+   "voix": "Les gestes : tu consignes avant d’ouvrir, tu photographies les barrettes, tu lis la plaque."
+  },
+  {
+   "cle": "s08",
+   "scene": "z4_plaque_5",
+   "texte": "Puis tu poses et serres les barrettes, tu raccordes les trois phases et la terre, tu vérifies et tu refermes.",
+   "voix": "Puis tu poses et serres les barrettes, tu raccordes les trois phases et la terre, tu vérifies et tu refermes."
+  },
+  {
+   "cle": "s09",
+   "scene": "z4_plaque_6",
+   "texte": "À retenir : étoile, une barrette ; triangle, trois barrettes. C’est la plaque qui décide.",
+   "voix": "À retenir : étoile, une barrette ; triangle, trois barrettes. C’est la plaque qui décide."
+  }
+ ]
+}

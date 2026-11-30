@@ -1,0 +1,50 @@
+{
+ "id": "e25-differentiel",
+ "titre": "Le différentiel",
+ "chapitre": "CHAPITRE 2.5 · LES PROTECTIONS",
+ "cours": "Électricité 4e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "z4_differen_1",
+   "texte": "Dans cette capsule, tu vas voir comment le différentiel compare ce qui entre et ce qui sort.",
+   "voix": "Dans cette capsule, tu vas voir comment le différentiel compare ce qui entre et ce qui sort."
+  },
+  {
+   "cle": "s02",
+   "scene": "z4_differen_2",
+   "texte": "Le différentiel compare ce qui entre et ce qui sort. Normalement, tout ce qui part par la phase revient par le neutre.",
+   "voix": "Le différentiel compare ce qui entre et ce qui sort. Normalement, tout ce qui part par la phase revient par le neutre."
+  },
+  {
+   "cle": "s03",
+   "scene": "z4_differen_3",
+   "texte": "Si une partie part ailleurs, par la terre ou par une personne, la somme n’est plus nulle, et l’appareil coupe.",
+   "voix": "Si une partie part ailleurs, par la terre ou par une personne, la somme n’est plus nulle, et l’appareil coupe."
+  },
+  {
+   "cle": "s04",
+   "scene": "z4_differen_4",
+   "texte": "30 milliampères protègent les personnes. 300 milliampères protègent le matériel et le risque d’incendie.",
+   "voix": "trente milliampères protègent les personnes. trois cents milliampères protègent le matériel et le risque d’incendie."
+  },
+  {
+   "cle": "s05",
+   "scene": "z4_differen_5",
+   "texte": "Le bouton de test crée une petite fuite : à actionner une fois par mois. Il ne prouve ni le courant, ni le délai de déclenchement.",
+   "voix": "Le bouton de test crée une petite fuite : à actionner une fois par mois. Il ne prouve ni le courant, ni le délai de déclenchement."
+  },
+  {
+   "cle": "s06",
+   "scene": "z4_differen_6",
+   "texte": "Le testeur de différentiel, en aval, fait passer une fuite croissante vers le PE. Pour un 30 mA : 15 à 30 mA, en 300 ms au plus.",
+   "voix": "Le testeur de différentiel, en aval, fait passer une fuite croissante vers le pé e. Pour un trente milliampères : quinze à trente milliampères, en trois cents millisecondes au plus."
+  },
+  {
+   "cle": "s07",
+   "scene": "z4_differen_7",
+   "texte": "À retenir : il compare l’entrée et la sortie, 30 milliampères pour les personnes, et le testeur donne le verdict.",
+   "voix": "À retenir : il compare l’entrée et la sortie, trente milliampères pour les personnes, et le testeur donne le verdict."
+  }
+ ]
+}
