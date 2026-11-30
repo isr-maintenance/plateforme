@@ -23,7 +23,7 @@ const COURS = [
   { id:'3pe-tpe', titre:'TP électricité', sous:'énoncés, exercices et rapports de TP', type:'tp', per:10, pour:[['3pelec',3]], statut:'app', module:'dossier' },
   // --- 3TTEM : 3e technique de transition, une seule classe
   { id:'3tt-elec', titre:'Électricité', type:'elec', per:2, pour:[['3ttem',3]], statut:'attente' },
-  { id:'3tt-meca', titre:'Mécanique', type:'meca', per:2, pour:[['3ttem',3]], statut:'attente' },
+  { id:'3tt-meca', titre:'Mécanique', sous:'décrire et calculer les mouvements et les forces', type:'meca', per:2, pour:[['3ttem',3]], statut:'demo', chip:'2.4 en ligne' },
   { id:'3tt-labo', titre:'Laboratoire', sous:'phénomène ou énoncé, démarche scientifique, expériences sur les outils de la plateforme, rapport', type:'tp', per:4, pour:[['3ttem',3]], statut:'attente' },
   // --- 4TTEM : 4e technique de transition, une seule classe ; mêmes cours que la 3TTEM, contenu différent
   { id:'4tt-elec', titre:'Électricité', type:'elec', per:2, pour:[['4ttem',4]], statut:'attente' },
