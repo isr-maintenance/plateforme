@@ -100,7 +100,7 @@ async function ouvrirCopie(mail, id) {
   const pl = r.pl; pl.cartouche = { ...(pl.cartouche || {}), numero: 'consultation' };
   t[k] = { ...pl, maj: Date.now() }; ecrireSilence(CLE, t); stockage.ecrire(COURANTE, k);
   location.replace('#/dessin/libre');
-  setTimeout(() => toast(`Planche de ${mail.split('@')[0].replace(/\.student$/, '').split('.').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} : copie de consultation (tes changements ne lui sont pas envoyés).`, 7000), 600);
+  setTimeout(() => toast(`Planche de ${mail.split('@')[0].replace(/\.student\d*$/, '').split('.').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} : copie de consultation (tes changements ne lui sont pas envoyés).`, 7000), 600);
 }
 
 /* ---------- rapport de TP : une planche vierge liée au rapport, puis « Joindre au rapport » ---------- */

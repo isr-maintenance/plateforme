@@ -87,6 +87,7 @@ ok(call('philippe.dachelet@elmarche.be', 'boot').data.me.role === 'prof', 'nouve
 ok(call('philippe.dachelet@elmarche.be', 'setAccess', { open: false }).ok === false, 'prof simple : pas d’accès admin');
 ok(call('olivier.lesenfants@elmarche.be', 'setAccess', { blocked: [el] }).ok, 'élève bloqué');
 ok(call(el, 'boot').code === 'denied', 'élève bloqué refusé');
+{ const b = call('lea.dupont.student2@elmarche.be', 'boot'); ok(b.ok && b.data.me.role === 'eleve' && b.data.me.nom === 'Lea Dupont', 'adresse .student2 reconnue comme élève'); }
 call('olivier.lesenfants@elmarche.be', 'setAccess', { blocked: [], open: false });
 ok(call('nouveau.venu.student@elmarche.be', 'boot').code === 'denied', 'accès fermé aux nouveaux élèves');
 ok(call(el, 'boot').ok, 'élève déjà inscrit toujours accepté');

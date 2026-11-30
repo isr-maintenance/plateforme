@@ -355,7 +355,7 @@ function bindAcces(m){
   const pushProfs=async()=>{ const r=await act('setProfs',{profs:S.access.profs},'Liste des profs enregistrée'); if(!r) await boot(); else rer(); };
   m.querySelector('[data-aopen]').onclick=async()=>{ S.access.open=!S.access.open; rer(); await act('setAccess',{open:S.access.open}); };
   m.querySelector('[data-padd]').onclick=()=>{ const v=m.querySelector('[data-pmail]').value.trim().toLowerCase(); let nom=m.querySelector('[data-pnom]').value.trim();
-    if(!v.endsWith('@'+PLAT.DOMAIN) || /\.student@/.test(v)){ toast(`Adresse de prof @${PLAT.DOMAIN} attendue`); return; }
+    if(!v.endsWith('@'+PLAT.DOMAIN) || /\.student\d*@/.test(v)){ toast(`Adresse de prof @${PLAT.DOMAIN} attendue`); return; }
     if(S.access.profs.some(p=>p.mail===v)){ toast('Déjà enregistré'); return; }
     if(!nom){ const parts=v.split('@')[0].split('.'); nom = parts.length>1? `${parts[0][0].toUpperCase()}. ${parts.slice(1).join(' ').replace(/^./,c=>c.toUpperCase())}` : v; }
     S.access.profs.push({nom, mail:v, role:'Professeur'}); pushProfs(); };

@@ -69,7 +69,7 @@ function makeApi(store, deps) {
     if ((c.blocked || []).indexOf(mail) >= 0) throw err('denied', 'Cette adresse est bloquée. Adresse-toi à ton professeur.');
     var p = profs().filter(function(x){ return x.mail === mail; })[0];
     if (p) return { mail: mail, role: 'prof', nom: p.nom, coord: p.role === 'Coordinateur' };
-    if (/\.student@/.test(mail)) {
+    if (/\.student\d*@/.test(mail)) {
       var el = doc('eleve:' + mail, null);
       if (!el && c.open === false) throw err('denied', 'L’accès est limité aux élèves déjà inscrits. Adresse-toi à ton professeur.');
       return { mail: mail, role: 'eleve', nom: nameOf(mail), classe: el ? el.classe : null, ct: el && el.ct || '' };
@@ -208,7 +208,7 @@ function makeApi(store, deps) {
     }
   };
   function nameOf(mail){
-    var parts = mail.split('@')[0].replace(/\.student$/, '').split('.');
+    var parts = mail.split('@')[0].replace(/\.student\d*$/, '').split('.');
     return parts.map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
   }
 
@@ -528,7 +528,7 @@ function makeApi(store, deps) {
     setProfs: function(me, p){
       need(Array.isArray(p.profs), 'Liste invalide.');
       var L = p.profs.map(function(x){ return { nom: str(x.nom, 60), mail: str(x.mail, 120).toLowerCase(), role: x.role === 'Coordinateur' ? 'Coordinateur' : 'Professeur' }; })
-        .filter(function(x){ return x.mail.slice(-(PLAT.DOMAIN.length + 1)) === '@' + PLAT.DOMAIN && !/\.student@/.test(x.mail); });
+        .filter(function(x){ return x.mail.slice(-(PLAT.DOMAIN.length + 1)) === '@' + PLAT.DOMAIN && !/\.student\d*@/.test(x.mail); });
       need(L.some(function(x){ return x.role === 'Coordinateur'; }), 'Il faut garder au moins un coordinateur.');
       put('profs', L, me.mail); return { ok: true };
     },
