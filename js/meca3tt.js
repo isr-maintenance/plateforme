@@ -90,15 +90,33 @@ const C_INK='var(--ink)', C_MU='var(--muted)', C_LN='var(--line)', C_AC='var(--m
 const arrowSVG = (x1,y1,x2,y2,c,w=2.5) => { const a=Math.atan2(y2-y1,x2-x1), h=9; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)} L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)} z" fill="${c}"/>`; };
 const discSVG = (cx,cy,R,ang,spokes=4) => `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C_INK}" stroke-width="2"/>${[...Array(spokes)].map((_,k)=>{ const a=ang+k*2*Math.PI/spokes; return `<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a)}" y2="${cy+R*Math.sin(a)}" stroke="${C_MU}" stroke-width="1.5"/>`; }).join('')}<circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`;
 
+
+/* petit graphique SVG tracé en direct : axes gradués, courbes, zone, point courant (couleurs du thème) */
+const ttNice = v => { const p=Math.pow(10,Math.floor(Math.log10(v))), m=v/p; return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=4?4:m<=5?5:10)*p; };
+function ttGraph(o){
+  if(o.nice) o.y1=ttNice(o.y1);
+  const W=520, H=o.h||200, L=52, R=14, T=16, B=38, X=x=>L+(x-(o.x0||0))/((o.x1)-(o.x0||0))*(W-L-R), Y=y=>H-B-(y-(o.y0||0))/((o.y1)-(o.y0||0))*(H-T-B);
+  const tick=(a,b,n)=>[...Array(n+1)].map((_,k)=>a+(b-a)*k/n);
+  const g=[], fmt=v=>n3(v, Math.abs(v)<10&&v%1?1:0);
+  tick(o.x0||0,o.x1,o.nx||5).forEach(v=>g.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${H-B}" stroke="${C_LN}"/><text x="${X(v)}" y="${H-B+14}" text-anchor="middle" font-size="10" fill="${C_MU}">${fmt(v)}</text>`));
+  tick(o.y0||0,o.y1,o.ny||4).forEach(v=>g.push(`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="${C_LN}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="${C_MU}">${fmt(v)}</text>`));
+  if(o.band) g.push(`<rect x="${L}" y="${Y(Math.min(o.band[1],o.y1))}" width="${W-L-R}" height="${Math.max(0,Y(Math.max(o.band[0],o.y0||0))-Y(Math.min(o.band[1],o.y1)))}" fill="var(--ok)" opacity="0.18"/><text x="${W-R-4}" y="${Y(Math.min(o.band[1],o.y1))+12}" text-anchor="end" font-size="10" fill="var(--ok)">${o.bandLbl||''}</text>`);
+  (o.series||[]).forEach(sr=>{ const pts=sr.pts.filter(([x,y])=>x>=(o.x0||0)&&x<=o.x1&&y>=(o.y0||0)-1e-9&&y<=o.y1*1.0001).map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`); if(pts.length>1) g.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${sr.c||C_AC}" stroke-width="${sr.w||2.5}" ${sr.dash?'stroke-dasharray="5 4"':''}/>`); });
+  (o.dots||[]).forEach(([x,y,c,lbl])=>{ if(x<(o.x0||0)||x>o.x1||y>o.y1) return; const right=X(x)>W-150; g.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${c||C_RED}"/>${lbl?`<text x="${right?X(x)-8:X(x)+8}" y="${Y(y)-8}" text-anchor="${right?'end':'start'}" font-size="11" font-weight="700" fill="${c||C_RED}">${lbl}</text>`:''}`); });
+  g.push(`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="${C_INK}"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="${C_INK}"/>
+    <text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="${C_INK}">${o.xl}</text><text x="${L+4}" y="${T-4}" font-size="11" fill="${C_INK}">${o.yl}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique : ${o.yl} en fonction de ${o.xl}" style="margin-top:8px">${g.join('')}</svg>`;
+}
+
 /* 1 · Compter les tours : un disque tourne, un chrono accéléré compte les tours pendant une minute */
 function ttTours(el){
   ttStyle(); el.classList.add('ttw');
   el.innerHTML=`<svg viewBox="0 0 520 220" role="img" aria-label="Disque qui tourne et chronomètre"></svg>
     <div class="ctrl">${ttSlider('tn','Vitesse du moteur',60,3000,60,1440)}</div>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Compter pendant 1 minute</button><span class="small muted">le chrono va dix fois plus vite que le vrai</span></div>
-    <div class="out"></div>`;
-  const s=el.querySelector('#tn'), o=el.querySelector('[data-o="tn"]'), out=el.querySelector('.out'), svg=el.querySelector('svg');
-  let ang=0, run=false, t=0, tours=0;
+    <div class="out"></div><div data-g></div>`;
+  const s=el.querySelector('#tn'), o=el.querySelector('[data-o="tn"]'), out=el.querySelector('.out'), svg=el.querySelector('svg'), gr=el.querySelector('[data-g]');
+  let ang=0, run=false, t=0, tours=0, last=-1;
   const upd=()=>{ o.textContent=s.value+' tr/min'; };
   s.oninput=()=>{ upd(); run=false; t=0; tours=0; };
   el.querySelector('[data-go]').onclick=()=>{ run=true; t=0; tours=0; };
@@ -112,6 +130,7 @@ function ttTours(el){
       <circle cx="380" cy="110" r="70" fill="none" stroke="${C_INK}" stroke-width="2"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6; return `<line x1="${380+62*Math.sin(a)}" y1="${110-62*Math.cos(a)}" x2="${380+70*Math.sin(a)}" y2="${110-70*Math.cos(a)}" stroke="${C_MU}"/>`;}).join('')}
       ${arrowSVG(380,110,380+58*Math.sin(t/60*2*Math.PI),110-58*Math.cos(t/60*2*Math.PI),C_AC,2.5)}
       <text x="380" y="205" text-anchor="middle" font-size="13" fill="${C_INK}">${sec} s</text>`;
+    if(Math.floor(t*4)!==last){ last=Math.floor(t*4); gr.innerHTML=ttGraph({x1:60,nx:6,y1:3000,ny:6,xl:'temps (s)',yl:'tours comptés',series:[{pts:[[0,0],[t,n*t/60]]}],dots:t>0?[[t,n*t/60,C_RED,t>=60?`${n3(n,0)} tours en 1 min`:'']]:[]}); }
     out.innerHTML=`<span>Tours comptés : <b>${n3(Math.floor(tours),0)}</b></span><span>Durée : <b>${sec} s</b></span>${t>=60?`<span>Vitesse de rotation : <b>${n3(n,0)} tr/min</b></span><span>Par seconde : <b>${n3(n/60,1)} tours</b></span>`:''}`;
   });
 }
@@ -119,12 +138,13 @@ function ttTours(el){
 /* 2 · La circonférence : une roue fait un tour en roulant et laisse sa trace au sol */
 function ttRoue(el){
   ttStyle(); el.classList.add('ttw');
-  el.innerHTML=`<svg viewBox="0 0 520 200" role="img" aria-label="Roue qui roule d’un tour"></svg>
+  el.innerHTML=`<svg viewBox="0 0 520 195" role="img" aria-label="Roue qui roule d’un tour" style="overflow:hidden"></svg>
     <div class="ctrl">${ttSlider('rd','Diamètre D',40,150,5,100)}</div>
-    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Faire un tour</button></div><div class="out"></div>`;
-  const s=el.querySelector('#rd'), o=el.querySelector('[data-o="rd"]'), out=el.querySelector('.out'), svg=el.querySelector('svg');
-  let p=0, run=false;                                       // p : fraction du tour
-  const draw=()=>{ const D=+s.value, R=D*0.5*0.9, x0=40+R, y=170, x=x0+p*Math.PI*D*0.9, ang=p*2*Math.PI;
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Faire un tour</button></div><div class="out"></div><div data-g></div>`;
+  const s=el.querySelector('#rd'), o=el.querySelector('[data-o="rd"]'), out=el.querySelector('.out'), svg=el.querySelector('svg'), gr=el.querySelector('[data-g]');
+  let p=0, run=false; const faits=[];
+  const graph=()=>{ gr.innerHTML=ttGraph({x1:160,nx:8,y1:500,ny:5,xl:'diamètre D (mm)',yl:'trace d’un tour (mm)',series:faits.length>1?[{pts:[[0,0],[155,155*Math.PI]],dash:true,c:C_MU}]:[],dots:faits.map(d=>[d,Math.PI*d,C_RED])})+`<div class="tiny muted">${faits.length<2?'Fais rouler deux ou trois roues de diamètres différents : les points s’alignent.':'Les points sont alignés sur une droite qui passe par 0 : la trace vaut toujours 3,14 fois le diamètre.'}</div>`; };                                       // p : fraction du tour
+  const draw=()=>{ const D=+s.value, K=0.74, R=D*0.5*K, x0=22+R, y=175, x=x0+p*Math.PI*D*K, ang=p*2*Math.PI;
     svg.innerHTML=`<line x1="10" y1="${y}" x2="510" y2="${y}" stroke="${C_INK}" stroke-width="2"/>
       <line x1="${x0}" y1="${y+2}" x2="${x}" y2="${y+2}" stroke="${C_RED}" stroke-width="5"/>
       ${discSVG(x,y-R,R,ang-Math.PI/2,4)}<circle cx="${x+R*Math.cos(ang+Math.PI/2)}" cy="${y-R+R*Math.sin(ang+Math.PI/2)}" r="6" fill="${C_RED}"/>
@@ -134,21 +154,23 @@ function ttRoue(el){
   s.oninput=()=>{ o.textContent=s.value+' mm'; p=0; run=false; draw(); };
   el.querySelector('[data-go]').onclick=()=>{ p=0; run=true; };
   o.textContent=s.value+' mm'; draw();
-  ttLoop(el, dt=>{ if(!run) return; p=Math.min(1,p+dt/2.2); if(p>=1) run=false; draw(); });
+  graph();
+  ttLoop(el, dt=>{ if(!run) return; p=Math.min(1,p+dt/2.2); if(p>=1){ run=false; const D=+s.value; if(!faits.includes(D)) faits.push(D); graph(); } draw(); });
 }
 
 /* 3 et 7 · Le disque : D, n et position du point ; vitesse du bord et d'un point intérieur, quatre unités */
 function ttDisque(el, opts={}){
   ttStyle(); el.classList.add('ttw');
   el.innerHTML=`<svg viewBox="0 0 520 260" role="img" aria-label="Disque, vitesse du bord et d’un point intérieur"></svg>
-    <div class="ctrl">${ttSlider('dd','Diamètre D',50,400,10,200)}${ttSlider('dn','Vitesse n',100,3000,50,1000)}${opts.pos!==false?ttSlider('dp','Point bleu',0,100,10,50):''}</div><div class="out"></div>`;
-  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), svg=el.querySelector('svg');
+    <div class="ctrl">${ttSlider('dd','Diamètre D',50,400,10,200)}${ttSlider('dn','Vitesse n',100,3000,50,1000)}${opts.pos!==false?ttSlider('dp','Point bleu',0,100,10,50):''}</div><div class="out"></div><div data-g></div>`;
+  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), svg=el.querySelector('svg'), gr=el.querySelector('[data-g]');
   let ang=0;
   const vals=()=>{ const D=+q('dd').value/1000, n=+q('dn').value, f=q('dp')?+q('dp').value/100:0.5; return {D,n,f,v:PI3*D*n}; };
   const upd=()=>{ const {D,n,f,v}=vals(); el.querySelector('[data-o="dd"]').textContent=q('dd').value+' mm'; el.querySelector('[data-o="dn"]').textContent=n+' tr/min'; if(q('dp')) el.querySelector('[data-o="dp"]').textContent=q('dp').value+' % du rayon';
     out.innerHTML = opts.units
       ? `<span>n = <b>${n3(n,0)} tr/min</b></span><span>ω = <b>${n3(n/60*6.28,1)} rad/s</b></span><span>Vc = <b>${n3(v,1)} m/min</b></span><span>v = <b>${n3(v/60,2)} m/s</b></span>`
-      : `<span>Un tour du bord : <b>${n3(PI3*D,3)} m</b></span><span>Bord : <b>${n3(v,1)} m/min</b> = <b>${n3(v/60,2)} m/s</b></span>${q('dp')?`<span style="color:${C_BLUE}">Point bleu : <b>${n3(v*f/60,2)} m/s</b></span>`:''}`; };
+      : `<span>Un tour du bord : <b>${n3(PI3*D,3)} m</b></span><span>Bord : <b>${n3(v,1)} m/min</b> = <b>${n3(v/60,2)} m/s</b></span>${q('dp')?`<span style="color:${C_BLUE}">Point bleu : <b>${n3(v*f/60,2)} m/s</b></span>`:''}`;
+    if(!opts.units){ const r=D/2*1000; gr.innerHTML=ttGraph({x1:200,nx:4,y1:65,ny:5,xl:'distance à l’axe (mm)',yl:'vitesse (m/s)',series:[{pts:[[0,0],[r,v/60]]}],dots:[[r,v/60,C_RED,'bord'],...(q('dp')?[[r*f,v*f/60,C_BLUE,'']]:[])]})+'<div class="tiny muted">Une droite qui part de l’axe : deux fois plus loin, deux fois plus vite.</div>'; } };
   ['dd','dn','dp'].forEach(id=>{ if(q(id)) q(id).oninput=upd; }); upd();
   ttLoop(el, dt=>{ const {D,n,f,v}=vals(); ang+=dt*2*Math.PI*n/60*0.08;
     const R=30+(D*1000-50)/350*85, cx=180, cy=130, bx=cx+R*Math.cos(ang), by=cy+R*Math.sin(ang), px=cx+R*f*Math.cos(ang), py=cy+R*f*Math.sin(ang), tx=-Math.sin(ang), ty=Math.cos(ang), L=Math.min(150, v/60*7);
@@ -167,12 +189,14 @@ function ttPerceuse(el){
   el.innerHTML=`<div class="ctrl"><label for="pm">Matière</label><select id="pm">${TT_VC.map(([m,a,b],i)=>`<option value="${i}">${m} · ${a}–${b}</option>`).join('')}</select><span></span>${ttSlider('pd','Foret D',2,25,1,10)}</div>
     <svg viewBox="0 0 520 170" role="img" aria-label="Perceuse et foret"></svg>
     <div class="small" style="margin-top:6px">Choisis le cran de la perceuse :</div><div class="seg" data-cr>${TT_CRANS.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')}</div>
-    <div class="out"></div><div class="verdict"></div>`;
-  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), ver=el.querySelector('.verdict'), svg=el.querySelector('svg');
+    <div class="out"></div><div class="verdict"></div><div data-g></div>`;
+  const q=id=>el.querySelector('#'+id), out=el.querySelector('.out'), ver=el.querySelector('.verdict'), svg=el.querySelector('svg'), gr=el.querySelector('[data-g]');
   let cran=null, ang=0;
   const state=()=>{ const [m,a,b]=TT_VC[+q('pm').value], D=+q('pd').value/1000, vm=(a+b)/2, n=vm/(PI3*D); return {m,a,b,D,n}; };
   const upd=()=>{ const {m,a,b,D,n}=state(); el.querySelector('[data-o="pd"]').textContent=q('pd').value+' mm';
     const sug=[...TT_CRANS].reverse().find(c=>c<=n)||TT_CRANS[0];
+    const ymax=Math.max(40, Math.ceil(PI3*D*2000*1.05/20)*20);
+    gr.innerHTML=ttGraph({x1:2000,nx:4,y1:ymax,ny:4,xl:'cran de la perceuse (tr/min)',yl:'Vc (m/min)',band:[a,b],bandLbl:`zone correcte : ${m.toLowerCase()}`,series:[{pts:[[0,0],[2000,PI3*D*2000]]}],dots:TT_CRANS.map(c=>[c,PI3*D*c,c===cran?C_RED:C_MU,c===cran?`${c}`:''])})+'<div class="tiny muted">Chaque point est un cran : le bon est celui qui tombe dans la zone verte, ou juste en dessous.</div>';
     out.innerHTML=`<span>Vc conseillée : <b>${a} à ${b} m/min</b></span><span>Avec ${n3((a+b)/2,1)} m/min : n = <b>${n3(n,0)} tr/min</b></span>`;
     el.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on', +x.dataset.c===cran));
     if(cran==null){ ver.innerHTML='<span class="muted">Choisis un cran.</span>'; return; }
@@ -238,8 +262,8 @@ function ttTransmission(el){
   ttStyle(); el.classList.add('ttw');
   const st={mode:'p'};
   el.innerHTML=`<div class="seg" data-md><button type="button" data-m="p" class="on">Poulies et courroie</button><button type="button" data-m="g">Engrenages</button></div>
-    <svg viewBox="0 0 520 220" role="img" aria-label="Transmission"></svg><div class="ctrl"></div><div class="out"></div>`;
-  const svg=el.querySelector('svg'), ctrl=el.querySelector('.ctrl'), out=el.querySelector('.out');
+    <svg viewBox="0 0 520 236" role="img" aria-label="Transmission" style="overflow:hidden"></svg><div class="ctrl"></div><div class="out"></div><div data-g></div>`;
+  const svg=el.querySelector('svg'), ctrl=el.querySelector('.ctrl'), out=el.querySelector('.out'), gr=el.querySelector('[data-g]');
   let a1=0, a2=0;
   const build=()=>{ ctrl.innerHTML = st.mode==='p' ? ttSlider('t1','D1 menante',40,300,10,100)+ttSlider('t2','D2 menée',40,300,10,300)+ttSlider('tn1','n1 moteur',300,3000,10,1440)
       : ttSlider('t1','Z1 menant',8,60,1,12)+ttSlider('t2','Z2 mené',8,60,1,24)+ttSlider('tn1','n1 moteur',100,3000,10,900);
@@ -247,17 +271,21 @@ function ttTransmission(el){
   const vals=()=>{ const g=id=>+el.querySelector('#'+id).value; const A=g('t1'), B=g('t2'), n1=g('tn1'); return {A,B,n1,n2:n1*A/B}; };
   const upd=()=>{ const {A,B,n1,n2}=vals(), u=st.mode==='p'?' mm':' dents', i=n2/n1;
     el.querySelector('[data-o="t1"]').textContent=A+u; el.querySelector('[data-o="t2"]').textContent=B+u; el.querySelector('[data-o="tn1"]').textContent=n1+' tr/min';
+    const lo=st.mode==='p'?40:8, hi=st.mode==='p'?300:60, pts=[]; for(let x=lo;x<=hi;x+=(hi-lo)/60) pts.push([x,n1*A/x]);
+    gr.innerHTML=ttGraph({x0:0,x1:hi,nx:st.mode==='p'?6:6,y1:Math.max(n1*A/lo,n1)*1.02,nice:true,ny:4,xl:st.mode==='p'?'D2 de la poulie menée (mm)':'Z2 de la roue menée (dents)',yl:'n2 (tr/min)',series:[{pts}],dots:[[B,n2,C_RED,`${n3(n2,0)} tr/min`]]})+'<div class="tiny muted">Plus la menée est grande, plus elle tourne lentement : la courbe descend.</div>';
     out.innerHTML=`<span>n2 = <b>${n3(n2,0)} tr/min</b></span><span>i = n2 ÷ n1 = <b>${n3(i,2)}</b></span><span><b>${i<0.995?'réducteur':i>1.005?'multiplicateur':'rien ne change'}</b></span>${st.mode==='p'?`<span>courroie : <b>${n3(PI3*A/1000*n1/60,2)} m/s</b> sur les deux poulies</span>`:''}`; };
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ st.mode=b.dataset.m; build(); });
   build();
-  const gear=(cx,cy,Z,ang)=>{ const R=Z*2.1, pts=[]; for(let k=0;k<Z*2;k++){ const a=ang+k*Math.PI/Z, r=k%2?R-5:R+3; pts.push(`${cx+r*Math.cos(a-0.12)},${cy+r*Math.sin(a-0.12)}`,`${cx+r*Math.cos(a+0.12)},${cy+r*Math.sin(a+0.12)}`); } return {R, s:`<polygon points="${pts.join(' ')}" fill="none" stroke="${C_INK}" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(ang)}" y2="${cy+(R-8)*Math.sin(ang)}" stroke="${C_RED}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`}; };
+  const gear=(cx,cy,Z,ang,m)=>{ const R=Z*m, pts=[]; const h=Math.PI/Z*0.32, dt=Math.min(4, R*0.08); for(let k=0;k<Z*2;k++){ const a=ang+k*Math.PI/Z, r=k%2?R-dt:R+dt*0.6; pts.push(`${cx+r*Math.cos(a-h)},${cy+r*Math.sin(a-h)}`,`${cx+r*Math.cos(a+h)},${cy+r*Math.sin(a+h)}`); } return {R, s:`<polygon points="${pts.join(' ')}" fill="none" stroke="${C_INK}" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${cx+R*0.75*Math.cos(ang)}" y2="${cy+R*0.75*Math.sin(ang)}" stroke="${C_RED}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C_INK}"/>`}; };
   ttLoop(el, dt=>{ const {A,B,n1,n2}=vals(); a1+=dt*2*Math.PI*n1/60*0.04; a2+=dt*2*Math.PI*n2/60*0.04*(st.mode==='g'?-1:1);
     if(st.mode==='p'){ const k=0.55, r1=A/2*k, r2=B/2*k, x1=120, x2=370, y=110, d=x2-x1, g=Math.asin((r2-r1)/d), sg=Math.sin(g), cg=Math.cos(g);
       svg.innerHTML=`<path d="M${x1-r1*sg} ${y-r1*cg} L${x2-r2*sg} ${y-r2*cg} M${x1-r1*sg} ${y+r1*cg} L${x2-r2*sg} ${y+r2*cg}" stroke="${C_MU}" stroke-width="4"/>
         <path d="M${x1-r1*sg} ${y-r1*cg} A${r1} ${r1} 0 1 0 ${x1-r1*sg} ${y+r1*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/><path d="M${x2-r2*sg} ${y-r2*cg} A${r2} ${r2} 0 1 1 ${x2-r2*sg} ${y+r2*cg}" fill="none" stroke="${C_MU}" stroke-width="4"/>
-        ${discSVG(x1,y,r1,a1,3)}${discSVG(x2,y,r2,a2,3)}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · menante</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · menée</text>`; }
-    else { const g1=gear(0,0,A,0), g2=gear(0,0,B,0), y=110, x1=200-g1.R, x2=x1+g1.R+g2.R+1; const G1=gear(x1,y,A,a1), G2=gear(x2,y,B,a2+Math.PI/B);
-      svg.innerHTML=`${G1.s}${G2.s}<text x="${x1}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">1 · pignon menant</text><text x="${x2}" y="210" text-anchor="middle" font-size="12" fill="${C_INK}">2 · roue menée</text>`; }
+        ${discSVG(x1,y,r1,a1,3)}${discSVG(x2,y,r2,a2,3)}<text x="${x1+8}" y="228" text-anchor="end" font-size="12" fill="${C_INK}">1 · menante</text><text x="${x2-8}" y="228" text-anchor="start" font-size="12" fill="${C_INK}">2 · menée</text>`; }
+    else { /* échelle : les deux roues tiennent dans le dessin (largeur 500, hauteur 190), quel que soit le nombre de dents */
+      const m=Math.min(3.2, 235/(A+B), 92/Math.max(A,B)), R1=A*m, R2=B*m, y=105, x1=260-(R1+R2)/2, x2=x1+R1+R2+1;
+      const G1=gear(x1,y,A,a1,m), G2=gear(x2,y,B,a2+Math.PI/B,m);
+      svg.innerHTML=`${G1.s}${G2.s}<text x="${x1+8}" y="228" text-anchor="end" font-size="12" fill="${C_INK}">1 · pignon menant</text><text x="${x2-8}" y="228" text-anchor="start" font-size="12" fill="${C_INK}">2 · roue menée</text>`; }
   });
 }
 
