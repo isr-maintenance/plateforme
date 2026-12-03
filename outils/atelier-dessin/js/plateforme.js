@@ -11,6 +11,7 @@
      #/dessin/rapport/<rapport>/<titre>  planche vierge (3 vues) liée à un rapport de TP : bouton « Joindre au rapport »
    ===================================================================== */
 import { stockage, surEcriture, toast, esc } from './utils.js';
+import { appliquerEnLigne } from './dao/retouches.js';
 
 const CLE = 'planches', COURANTE = 'dao.courante';
 const API_ = () => (typeof API !== 'undefined' ? API : null);
@@ -38,6 +39,18 @@ function setEtat(e) { etat = e; badge(); }
 
 /** Enseignant connecté ? (la solution et la retouche des cotes ne sont montrées qu'aux profs) */
 export const estProf = () => !!moi && moi.role === 'prof';
+/* ---------- cotation des perspectives retouchée par un prof : la même pour tout le monde ---------- */
+async function chargerCotes() {
+  if (!API_() || !API_().hasToken()) return;
+  try { const r = await API_().call('cotesGet'); if (r.ok && appliquerEnLigne(r.cotes)) window.dispatchEvent(new Event('cotes-maj')); } catch (e) { /* hors ligne : la cotation reste celle d'avant */ }
+}
+/** Enregistre la cotation d'une pièce pour tous (objs = null : retour à l'automatique). */
+export async function enregistrerCotes(id, objs) {
+  if (!estProf()) return { ok: false, msg: 'Réservé aux enseignants connectés.' };
+  const r = await API_().call('cotesSet', objs ? { id, objs } : { id, auto: true });
+  if (r.ok) { await chargerCotes(); window.dispatchEvent(new Event('cotes-maj')); }
+  return r;
+}
 function montrerProf() { document.querySelectorAll('[data-prof]').forEach((x) => { x.hidden = !estProf(); }); }
 
 /* ---------- envoi des planches modifiées (regroupé toutes les 2 s) ---------- */
@@ -156,6 +169,9 @@ export async function demarrerPlateforme() {
   try { await Promise.race([synchroniser(), new Promise((res) => setTimeout(res, 8000))]); } catch (e) { console.warn(e); }
   badge(); montrerProf();
   if (!moi) return;
+  await chargerCotes();
+  setInterval(chargerCotes, 90000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chargerCotes(); });
   surEcriture((cle, ancien, nouveau) => {
     if (silence || cle !== CLE || !moi) return;
     const a = ancien || {}, n = nouveau || {};

@@ -11,6 +11,7 @@
 
 import { esc, stockage, toast } from '../utils.js';
 import { estProf } from '../plateforme.js';
+import { ouvrirRetouche } from './retouche.js';
 import { icone } from '../icones.js';
 import { styleMatiere } from '../matieres.js';
 import { matiere } from '../store.js';
@@ -129,6 +130,9 @@ const GROUPES = [
 
 const fmt = (v) => (Math.round(v * 10) / 10).toLocaleString('fr-BE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+/* cotation retouchée en ligne (js/plateforme.js) : la fenêtre « Pièce » ouverte se redessine */
+let rafraichirPiece = () => {};
+window.addEventListener('cotes-maj', () => rafraichirPiece());
 let corrigerAuMontage = false;
 const PERSP = ['iso', 'cav'];
 /** Pièce de l'exercice (sans trous pour les perspectives). */
@@ -515,6 +519,7 @@ function monterPage(el, remonter) {
         <div class="panel dao-piece" hidden>
           <div class="dao-piece-t" title="Glisse ici pour déplacer la fenêtre"><b class="dao-piece-nom"></b>
             <span class="dao-piece-z">
+              <button class="btn sm" type="button" data-pz="cotes" data-prof title="Retoucher la cotation de cette perspective (enseignants) : les élèves la voient aussi"${estProf() ? '' : ' hidden'}>✎ Cotes</button>
               <button class="btn icon" type="button" data-pz="moins" title="Dézoomer">−</button>
               <button class="btn icon" type="button" data-pz="plus" title="Zoomer">+</button>
               <button class="btn icon" type="button" data-pz="ajuster" title="Revoir toute la pièce">⤢</button>
@@ -708,8 +713,11 @@ function monterPage(el, remonter) {
     }
     pan.querySelector('.dao-piece-nom').textContent = pc.nom;
     pan.querySelector('.dao-piece-fig').innerHTML = svgPerspective(pc, { largeur: 300 });
+    const bc = pan.querySelector('[data-pz=cotes]'); if (bc) bc.hidden = !estProf() || !pc.p3;
     pan.hidden = false; zoomPiece();
+    pieceOuverte = pc; rafraichirPiece = () => { if (!pan.isConnected || pan.hidden || pieceOuverte !== pc) return; const vb = pzVb; montrerPiece(pc); if (vb) { pzVb = vb; pzAppliquer(); } };
   };
+  let pieceOuverte = null;
   /* Fenêtre « Pièce » : zoom et déplacement dans la perspective (viewBox), fenêtre déplaçable et redimensionnable. */
   let pzVb = null, pzVb0 = null;
   const pzSvg = () => el.querySelector('.dao-piece-fig > svg');
@@ -742,6 +750,7 @@ function monterPage(el, remonter) {
     fig.addEventListener('pointerup', lacher); fig.addEventListener('pointercancel', lacher);
     pan.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-pz]'); if (!b) return;
+      if (b.dataset.pz === 'cotes') { if (pieceOuverte) ouvrirRetouche(pieceOuverte, { surFin: () => rafraichirPiece() }); return; }
       if (b.dataset.pz === 'plus') pzZoom(1 / 1.3); else if (b.dataset.pz === 'moins') pzZoom(1.3);
       else if (b.dataset.pz === 'ajuster') { if (pzVb0) { pzVb = [...pzVb0]; pzAppliquer(); } }
       else { const z = pan.parentElement.getBoundingClientRect(), g = !pan.classList.contains('grand'); pan.classList.toggle('grand', g); pan.style.width = g ? `${Math.round(z.width * 0.6)}px` : ''; pan.style.height = g ? `${Math.round(Math.min(z.height * 0.8, 640))}px` : ''; if (g) { pan.style.left = ''; pan.style.top = ''; pan.style.right = '8px'; } }
