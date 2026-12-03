@@ -65,9 +65,9 @@ async function appCle(app, neuve){
   AN.cle[app]=r.data.cle; try{ sessionStorage.setItem(k, r.data.cle); }catch(e){}
   return r.data.cle;
 }
-async function appAppel(app, a){
-  let cle = await appCle(app), r = await appPost(app, { a, cle });
-  if(!r.ok && r.auth){ cle = await appCle(app, true); r = await appPost(app, { a, cle }); }   // clé expirée : une nouvelle
+async function appAppel(app, a, extra){
+  let cle = await appCle(app), r = await appPost(app, Object.assign({}, extra||{}, { a, cle }));
+  if(!r.ok && r.auth){ cle = await appCle(app, true); r = await appPost(app, Object.assign({}, extra||{}, { a, cle })); }   // clé expirée : une nouvelle
   if(!r.ok) throw new Error(/professeur/i.test(r.erreur||'') ? `Tu n’es pas inscrit comme prof dans ${APP_NOTES[app].nom} (onglet Profs de son Google Sheet).` : (r.erreur || 'Erreur de l’app'));
   return r.data;
 }

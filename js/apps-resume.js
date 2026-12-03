@@ -39,6 +39,17 @@ function resClassesApp(app){
   resAppEleves(app).forEach(v=>{ if(v.classe) L.add(v.classe); });
   return [...L].filter(c=>c && !connues.has(c.toLowerCase())).sort((x,y)=>x.localeCompare(y,'fr'));
 }
+/* classes de la plateforme qui manquent dans la liste de l'app (le Banc et le Labo gardent leur propre liste) */
+function resManquantes(app){
+  const B=AN.data[app]; if(!B || !B.classes) return [];
+  const ici=new Set(B.classes.map(c=>c.toLowerCase()));
+  return CLASSES.filter(c=>!ici.has(c.nom.toLowerCase()));
+}
+async function resSynchro(app){
+  const L=resManquantes(app); let n=0;
+  for(const c of L){ await appAppel(app, 'adminClasse', { classe:c.nom, prof:'' }); n++; }
+  await appCharger(app, true); return n;
+}
 function resEleves(){
   const app=RES.app, appC=RES.cl.startsWith('app:') ? RES.cl.slice(4) : '', plat=appC ? [] : (RES.cl ? [RES.cl] : resClasses().map(c=>c.id)), m=new Map();
   plat.forEach(id=>elevesOf(id).forEach(e=>{ if(!m.has(e.mail)) m.set(e.mail, { mail:e.mail, nom:e.nom, classe:cls(id).nom }); }));
@@ -135,7 +146,7 @@ function pageApps(){
   <div class="card">
     <div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>${esc(nom)} — ${RES.cl.startsWith('app:') ? esc(RES.cl.slice(4))+' (classe de l’app)' : RES.cl ? esc(cls(RES.cl).nom) : 'toutes mes classes'} · ${studs.length} élève${studs.length>1?'s':''}</h3>
       <div class="small muted">${AN.err[app] ? `<span style="color:var(--bad)">⚠ ${esc(AN.err[app])}</span>` : fin ? `✓ lu à ${new Date(fin).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}` : 'Lecture en cours…'} · les élèves sont rangés par leur classe dans la plateforme</div></div>
-      <div class="row wrap"><button class="btn sm ghost" data-resmaj>↻ Relire maintenant</button>${pts ? '<button class="btn sm" data-rescopy>Copier le tableau</button>' : ''}</div></div>
+      <div class="row wrap"><button class="btn sm ghost" data-resmaj>↻ Relire maintenant</button>${(app==='banc'||app==='arduino') && isCoord() && resManquantes(app).length ? `<button class="btn sm" data-ressync>Ajouter les ${resManquantes(app).length} classes de la plateforme dans l’app</button>` : ''}${pts ? '<button class="btn sm" data-rescopy>Copier le tableau</button>' : ''}</div></div>
     ${pts ? `<div class="pad row wrap" style="gap:14px;border-bottom:1px solid var(--line)"><label class="small">Points pour avoir le maximum <input type="number" min="1" step="1" data-resobj value="${B.obj}" style="width:5em"></label>
       <label class="small">Note sur <input type="number" min="1" step="1" data-ressur value="${B.sur}" style="width:4.5em"></label>
       <span class="small muted">${app==='banc' ? `Chaque défi pèse selon sa complexité et son niveau${maxB ? ` (tous les défis au niveau 1 : ${resFmt(maxB)} points)` : ''}` : 'Chaque défi pèse son niveau (1 à 6 points)'} · réglages gardés sur cet appareil</span></div>` : ''}
@@ -154,6 +165,8 @@ function bindApps(m){
   const save=()=>{ const o=m.querySelector('[data-resobj]'), s=m.querySelector('[data-ressur]');
     try{ localStorage.setItem(RES_KEY+RES.app, JSON.stringify({ obj:Math.max(1, Number(o.value)||1), sur:Math.max(1, Number(s.value)||20) })); }catch(e){} render(); };
   ['[data-resobj]','[data-ressur]'].forEach(q=>{ const i=m.querySelector(q); if(i) i.onchange=save; });
+  const sy=m.querySelector('[data-ressync]'); if(sy) sy.onclick=async()=>{ sy.disabled=true; sy.textContent='Ajout en cours…';
+    try{ const n=await resSynchro(RES.app); toast(n+' classe'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' dans l’app.'); }catch(e){ toast(e.message||'Ajout impossible : tu dois être administrateur de l’app.'); } render(); };
   const cp=m.querySelector('[data-rescopy]'); if(cp) cp.onclick=async()=>{
     const app=RES.app, B=resBareme(app), { lignes }=resLignes(app, resEleves());
     const txt=[['Élève','Classe','Défis réussis','Points','Note']].concat(lignes.map(L=>[L.s.nom, L.s.classe, parseInt(L.cells[0])||0, resFmt(L.pts), resNote(L.pts,B)+' / '+B.sur])).map(r=>r.join('\t')).join('\n');
