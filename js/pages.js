@@ -488,7 +488,7 @@ function pageCarnet(){
       <td><input type="text" data-ev="${i}|total" value="${String(e.total).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|seuil" value="${String(e.seuil).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|poids" value="${String(e.poids).replace('.',',')}" style="width:48px;text-align:center"></td>
-      <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10 ; capsule pas validée = 0</div>`
+      <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>${typeof appPersoBtn==='function'?appPersoBtn(e,i):''}`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10 ; capsule pas validée = 0</div>`
         :e.src==='plateforme'?`<span class="chip elec">plateforme</span>${e.orig&&+e.orig!==+e.total?`<div class="tiny muted">sur ${e.orig} à l'origine</div>`:''}${(S.bilans||[]).some(b=>b.course===co&&b.kind==='formative'&&'F'+b.ch===e.id)?'<div class="tiny muted">faite en ligne</div>':''}`:'<span class="chip">encodée par le prof</span>'}</td>
       <td>${e.src==='plateforme'?'':`<button class="btn sm ghost" data-edel="${i}">Supprimer</button>`}</td></tr>`; }).join('')}
     </table></div></div>
@@ -542,7 +542,7 @@ function bindCarnet(m){
     const a=ON[0]||N[0], z=ON[ON.length-1]||N[0];
     ev.push({ id:'Cap'+Date.now().toString(36).slice(-4), lib:`Capsules ${chapLbl(a)}${a!==z?' à '+chapLbl(z):''}`, caps:[a,z], src:'capsules', orig:10, total:10, seuil:5, poids:1, date:d }); rer(); pushEvals(); toast('Colonne « Capsules » ajoutée : choisis les chapitres et le poids'); };
   const eab=m.querySelector('[data-eapp]'); if(eab) eab.onclick=()=>{ const P=periodes().find(x=>x.id===S.carnet.per), today=new Date().toISOString().slice(0,10), d = P && today>=P.debut && today<=P.fin ? today : (P?P.fin:today);
-    ajouterColonneApp(ev, d, ()=>{ rer(); pushEvals(); }, key.split('|')[1]); };
+    ajouterColonneApp(ev, d, ()=>{ rer(); pushEvals(); }, key.split('|')[1], key); };
   if(typeof bindAppNotes==='function') bindAppNotes(m, key);
   m.querySelector('[data-eadd]').onclick=()=>{ const P=periodes().find(x=>x.id===S.carnet.per); const today=new Date().toISOString().slice(0,10);
     const d = P && today>=P.debut && today<=P.fin ? today : (P?P.debut:today);

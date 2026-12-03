@@ -20,6 +20,37 @@ const DOSSIER_GRILLE = [['normes',40],['processus',80],['communication',50],['pr
 const AN = { cle:{}, data:{}, t:{}, err:{}, charge:{}, tps:null, dessinsT:0 };
 const AN_FRAIS = 60000;   // relu au plus toutes les minutes
 
+/* ---------- poids des défis (mêmes formules que « Points pour le bulletin » dans les apps) ----------
+   Banc de câblage : poids = 1 + liaisons à câbler / 4 (au demi-point), niveau 2 ×1,25, niveau 3 ×1,5 ;
+     QCM de fiche (identification, principe) 1 pt ; simulateur libre 0 ; recherche de pannes 4 pts × note /20.
+     La liste des défis (EX) est lue dans l'app publiée. À garder identique à bancPoids() du Banc.
+   Labo Arduino : le poids d'un défi est son niveau (1 à 6). */
+const BANC_PAGE = 'https://olivier7887.github.io/banc-de-cablage/index.html', PANNE_PTS = 4;
+async function bancEX(){
+  if(AN.ex) return AN.ex;
+  const t = await fetch(BANC_PAGE, { cache:'no-store' }).then(r=>r.text());
+  const m = t.match(/^const EX = (\{.*\});\s*$/m), d = t.match(/^const DEP = (\{.*\});\s*$/m);
+  if(!m) throw new Error('La liste des défis du Banc est illisible');
+  return (AN.ex = { EX:JSON.parse(m[1]), nDep:d ? Object.keys(JSON.parse(d[1])).length : 0 });
+}
+const r05 = x => Math.round(x*2)/2;
+const bancBase = ex => ex.sv && ex.sv.free ? 0 : Math.max(1, r05(1 + (((ex.ref||{}).nets) || ((ex.spec && ex.spec.c || []).length/3)) / 4));
+function bancPoids(k, type){
+  const [key, lvl] = String(k).split(':'), ex = AN.ex && AN.ex.EX[key];
+  if(key==='panne') return PANNE_PTS;
+  if(!ex) return 1;   // liste du Banc pas encore lue : 1 point
+  if(type==='Fiche · identification' || type==='Fiche · principe') return 1;
+  const b = bancBase(ex); if(!b) return 0;
+  return Math.max(1, r05(b * (ex.sv || ex.pup || ex.q3 ? 1 : [1, 1.25, 1.5][Math.min(3, +lvl||1)-1])));
+}
+const appPoids = (app, r) => app==='banc' ? bancPoids(r.k, r.type) : Math.max(1, +r.lvl||1);
+function appPoidsId(app, id){ const [k, lvl] = String(id).split('|'), r = ((AN.data[app]||{}).res||[]).find(x=>x.k===k); return appPoids(app, r || { k, lvl }); }
+/* tous les défis vus dans les résultats d'une app (clé « k|niveau »), pour les choisir dans le carnet */
+function defisConnus(app){
+  const D = new Map(); (((AN.data[app]||{}).res)||[]).forEach(r=>{ const id = r.k+'|'+(r.lvl||''); if(!D.has(id)) D.set(id, { id, titre:r.titre||r.k, lvl:r.lvl, type:r.type }); });
+  return [...D.values()].sort(app==='arduino' ? (a,b)=>(+a.lvl||0)-(+b.lvl||0) || a.titre.localeCompare(b.titre,'fr',{numeric:true}) : (a,b)=>a.titre.localeCompare(b.titre,'fr',{numeric:true}));
+}
+
 async function appPost(app, body){
   const r = await fetch(APP_NOTES[app].api, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(body), credentials:'omit', cache:'no-store' });
   return r.json();
@@ -46,13 +77,13 @@ async function appCharger(app, force){
   AN.charge[app]=true; const etat=()=>JSON.stringify(app==='dessin'?S.dessins:app==='rapport'?S.rapports:AN.data[app]||null), avant=etat();
   try{
     if(app==='dossier') AN.data.dossier = { eleves: await appAppel('dossier', 'profEleves') };
-    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [] }; }
+    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [] }; if(app==='banc') await bancEX().catch(()=>{}); }
     else if(app==='dessin' || app==='rapport'){ const r = await API.call('dessinRes'); if(r.ok){ S.dessins = r.dessins || {}; if(r.rapports) S.rapports = r.rapports; } }
     AN.err[app]=''; AN.t[app]=Date.now();
   }catch(e){ AN.err[app]=e.message||String(e); AN.t[app]=Date.now(); }
   AN.charge[app]=false;
   const apres=etat();
-  if((avant!==apres || AN.err[app]) && S.tab==='carnet'){ const f=document.activeElement; if(!(f && /INPUT|SELECT|TEXTAREA/.test(f.tagName) && f.closest('#main'))){ const y=window.scrollY; render(); window.scrollTo(0,y); } }
+  if((avant!==apres || AN.err[app]) && (S.tab==='carnet' || S.tab==='apps')){ const f=document.activeElement; if(!(f && /INPUT|SELECT|TEXTAREA/.test(f.tagName) && f.closest('#main'))){ const y=window.scrollY; render(); window.scrollTo(0,y); } }
 }
 /* la liste des TP de Dossier TP (titres), lue dans l'app publiée */
 async function dossierTPs(){
@@ -89,16 +120,29 @@ function appScore(e, stud, key){
       if(!L.length) return null; const ok=L.filter(r=>r.reussi); if(!ok.length) return 0;
       const notes=ok.filter(r=>r.note!=null).map(r=>r.note*5); return notes.length ? Math.max(...notes) : 100; };   // pannes : note sur 20
     if(d.k==='defi') return un(d.id);
-    const v=(d.ids||[]).map(un); if(v.every(x=>x==null)) return null;
-    return Math.round(v.reduce((a,x)=>a+(x||0),0)/v.length*10)/10;
+    const val = r => r.type==='panne' || r.note!=null ? (r.reussi ? (r.note!=null ? r.note*5 : 100) : 0) : (r.reussi ? 100 : 0);
+    if(d.k==='periode'){   // les défis essayés pendant la période : chaque élève est coté sur les siens
+      const P=periodes().find(p=>e.date>=p.debut && e.date<=p.fin); if(!P) return null;
+      const deb=new Date(P.debut+'T00:00:00').getTime(), fin=new Date(P.fin+'T23:59:59').getTime();
+      const L=R.filter(r=>(r.dernier||0)>=deb && (r.premier||r.dernier||0)<=fin && appPoids(d.a, r)>0); if(!L.length) return null;
+      let sw=0, sv=0; L.forEach(r=>{ const w=appPoids(d.a, r); sw+=w; sv+=w*val(r); });
+      return Math.round(sv/sw*10)/10;
+    }
+    const ids=(d.perso && d.perso[stud]) || d.ids || [];   // liste propre à l'élève, sinon celle de la colonne
+    const v=ids.map(un); if(!ids.length || v.every(x=>x==null)) return null;
+    let sw=0, sv=0; ids.forEach((id,i)=>{ const w=appPoidsId(d.a, id); sw+=w; sv+=w*(v[i]||0); });
+    return sw ? Math.round(sv/sw*10)/10 : null;
   }
   return null;
 }
 function appDesc(e){ const d=e.app||{};
   if(d.a==='dossier') return d.k==='tp' ? 'Dossier TP : correction publiée de ce TP (points / 215)' : 'Dossier TP : moyenne des TP remis pendant la période (points obtenus / total)';
   if(d.a==='rapport') return `Rapports de TP${d.type?' ('+RAP_TYPES[d.type].nom.toLowerCase()+')':''} : moyenne des notes /100 des rapports remis pendant la période`;
-  if(d.a==='banc') return d.k==='defi' ? 'Banc de câblage : défi réussi = 100 %, pas réussi = 0 (pannes : la note /20)' : `Banc de câblage : moyenne de ${(d.ids||[]).length} défis (pas fait = 0)`;
-  if(d.a==='arduino') return d.k==='defi' ? 'Labo Arduino : défi réussi = 100 %, pas réussi = 0' : `Labo Arduino : moyenne de ${(d.ids||[]).length} défis (pas fait = 0)`;
+  if(d.a==='banc' || d.a==='arduino'){ const nom = d.a==='banc' ? 'Banc de câblage' : 'Labo Arduino';
+    if(d.k==='defi') return `${nom} : défi réussi = 100 %, pas réussi = 0${d.a==='banc' ? ' (pannes : la note /20)' : ''}`;
+    if(d.k==='periode') return `${nom} : défis essayés pendant la période ; chacun pèse ses points (réussi = 100 %, pas réussi = 0) : un élève plus lent a simplement moins de défis`;
+    const n = Object.keys(d.perso||{}).length;
+    return `${nom} : moyenne pondérée de ${(d.ids||[]).length} défis (chacun pèse ses points ; pas fait = 0)${n ? ` · ${n} élève${n>1?'s':''} avec une liste à lui` : ''}`; }
   return ''; }
 
 /* ---------- le carnet : quelles apps relire, et la petite ligne d'état au-dessus du tableau ---------- */
@@ -111,14 +155,37 @@ function appEtat(key){
     <button class="btn sm ghost" data-appmaj>↻ Relire maintenant</button><span class="tiny">relu tout seul chaque minute</span></div>`;
 }
 function bindAppNotes(m, key){
+  m.querySelectorAll('[data-eperso]').forEach(b=>b.onclick=()=>persoEditor(key, +b.dataset.eperso));
   const b=m.querySelector('[data-appmaj]'); if(b) b.onclick=()=>{ appsDuCarnet(key).forEach(a=>appCharger(a, true)); toast('Lecture des applications…'); };
   clearInterval(AN.timer); AN.timer=null;
   if(appsDuCarnet(key).length) AN.timer=setInterval(()=>{ if(S.tab!=='carnet' || document.visibilityState!=='visible'){ return; } appsDuCarnet(S.carnet.key).forEach(a=>appCharger(a)); }, AN_FRAIS);
 }
 
+/* ---------- « Défis par élève » : un élève qui avance moins vite n'a pas la même liste ---------- */
+function appPersoBtn(e, i){ const d=e.app||{}; if(!((d.a==='banc'||d.a==='arduino') && d.k==='liste')) return '';
+  const n=Object.keys(d.perso||{}).length; return `<div style="margin-top:4px"><button class="btn sm" data-eperso="${i}">Défis par élève${n?` (${n})`:''}</button></div>`; }
+async function persoEditor(key, idx){
+  const ev=evalsOf(key)[idx]; if(!ev || !ev.app) return; const d=ev.app, app=d.a, studs=carnetEleves(key);
+  if(!AN.data[app]) await appCharger(app, true);
+  const L=defisConnus(app); (d.ids||[]).forEach(id=>{ if(!L.some(x=>x.id===id)) L.push({ id, titre:id.split('|')[0], lvl:id.split('|')[1] }); });
+  const liste = m => (d.perso && d.perso[m]) || d.ids || [];
+  const optS = () => studs.map(m=>`<option value="${esc(m)}">${esc(nomEl(m))} · ${d.perso && d.perso[m] ? d.perso[m].length+' défis (à lui)' : 'liste de la colonne'}</option>`).join('');
+  const md=modal('Défis par élève · '+ev.lib, `<p class="small muted" style="margin-top:0">Par défaut, tous les élèves ont la liste de la colonne (${(d.ids||[]).length} défis). Un élève qui avance moins vite peut en avoir moins, ou d’autres : sa note se calcule sur sa liste, chaque défi pesant ses points. Ce qu’il a réussi hors de sa liste ne compte pas.</p>
+    <select data-pes style="width:100%;margin-bottom:8px">${optS()}</select>
+    <div data-pel style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px"></div>
+    <div class="row wrap" style="justify-content:space-between;margin-top:10px"><button class="btn ghost" data-pereset>Revenir à la liste de la colonne</button><button class="btn primary" data-peok>Enregistrer pour cet élève</button></div>`, {wide:true});
+  const sel=md.querySelector('[data-pes]'), box=md.querySelector('[data-pel]');
+  const draw = () => { const cur=new Set(liste(sel.value)); box.innerHTML = L.map(x=>`<label class="row small" style="gap:8px;padding:3px 0"><input type="checkbox" value="${esc(x.id)}" ${cur.has(x.id)?'checked':''}> ${esc(x.titre)}${x.lvl?` <span class="tiny muted">niveau ${esc(x.lvl)}</span>`:''} <span class="tiny muted">· ${String(appPoidsId(app,x.id)).replace('.',',')} pt</span></label>`).join(''); };
+  const save = () => { act('setEvals', { key, evals:evalsOf(key) }); const v=sel.value; sel.innerHTML=optS(); sel.value=v; render(); };
+  sel.onchange = draw; draw();
+  md.querySelector('[data-peok]').onclick = () => { const ids=[...box.querySelectorAll('input:checked')].map(i=>i.value); d.perso=d.perso||{}; d.perso[sel.value]=ids; save(); toast('Liste enregistrée pour '+nomEl(sel.value)); };
+  md.querySelector('[data-pereset]').onclick = () => { if(d.perso){ delete d.perso[sel.value]; if(!Object.keys(d.perso).length) delete d.perso; } save(); draw(); toast('Cet élève suit de nouveau la liste de la colonne'); };
+}
+
 /* ---------- « + Note d'une application » ---------- */
-async function ajouterColonneApp(ev, date, apres, co){
+async function ajouterColonneApp(ev, date, apres, co, key){
   const meca=(COURS.find(x=>x.id===co)||{}).type==='meca';
+  const autres = key && typeof myPairs==='function' ? myPairs().filter(p=>p[0]!==key) : [];
   const md=modal('Note d’une application', `<p class="small muted" style="margin-top:0">La colonne se remplit toute seule avec les résultats de l’application, relus à chaque ouverture du carnet puis chaque minute. Tu peux toujours modifier une note à la main.</p>
     <div class="grid g3" style="gap:8px">
       <button class="card pad" style="text-align:left;cursor:pointer" data-capp="dossier"><b>Dossier TP</b><div class="small muted">la correction d’un TP, ou la moyenne des TP de la période</div></button>
@@ -126,9 +193,15 @@ async function ajouterColonneApp(ev, date, apres, co){
       <button class="card pad" style="text-align:left;cursor:pointer" data-capp="arduino"><b>Labo Arduino</b><div class="small muted">un défi, ou plusieurs défis (réussi ou pas)</div></button>
       ${typeof RAP_COURS==='function' && RAP_COURS().includes(co)?`<button class="card pad" style="text-align:left;cursor:pointer" data-capp="rapport"><b>Rapports de TP</b><div class="small muted">la moyenne des rapports notés de la période</div></button>`:''}
       <button class="card pad" style="text-align:left;cursor:pointer" data-capp="dessin"><b>Atelier de dessin</b><div class="small muted">un exercice, une série ou un examen${meca?'':' (cours de mécanique)'}</div></button>
-    </div><div data-cappz style="margin-top:12px"></div>`, {wide:true});
+    </div><div data-cappz style="margin-top:12px"></div>
+    ${autres.length?`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><div class="small"><b>Ajouter aussi cette colonne dans d’autres classes</b> <span class="muted">(même date, mêmes réglages ; chaque classe garde ses notes)</span></div>
+      ${autres.map(([k,l])=>`<label class="row small" style="gap:8px;padding:2px 0"><input type="checkbox" data-autre value="${esc(k)}"> ${esc(l)}</label>`).join('')}</div>`:''}`, {wide:true});
   const z=md.querySelector('[data-cappz]');
-  const ajouter=(lib, app)=>{ ev.push({ id:'Ap'+Date.now().toString(36).slice(-4), lib, app, src:'app', orig:100, total:20, seuil:10, poids:1, date }); closeModal(); apres(); toast('Colonne ajoutée : règle la date, les points et le poids'); };
+  const ajouter=(lib, app)=>{ const col={ id:'Ap'+Date.now().toString(36).slice(-4), lib, app, src:'app', orig:100, total:20, seuil:10, poids:1, date };
+    const cibles=[...md.querySelectorAll('[data-autre]:checked')].map(i=>i.value);
+    ev.push(col);
+    cibles.forEach(k2=>{ const L2=evalsOf(k2); L2.push(JSON.parse(JSON.stringify(col))); act('setEvals', { key:k2, evals:L2 }); });
+    closeModal(); apres(); toast(cibles.length ? `Colonne ajoutée dans ${cibles.length+1} classes : règle la date, les points et le poids` : 'Colonne ajoutée : règle la date, les points et le poids'); };
   md.querySelector('[data-capp="dessin"]').onclick=()=>{ closeModal(); ajouterColonneDessin(ev, date, apres); };
   const crp=md.querySelector('[data-capp="rapport"]'); if(crp) crp.onclick=()=>{ z.innerHTML=`<label class="small">Quels rapports ? <select data-rtype><option value="">tous</option>${Object.entries(RAP_TYPES).map(([k,t])=>`<option value="${k}">${esc(t.nom)}</option>`).join('')}</select></label>
       <p class="tiny muted">La note de chaque rapport est le TOTAL /100 que tu donnes en le corrigeant ; la colonne fait la moyenne des rapports remis pendant la période de la colonne.</p><div class="row" style="justify-content:flex-end"><button class="btn primary" data-dok>Ajouter la colonne</button></div>`;
@@ -149,15 +222,21 @@ async function ajouterColonneApp(ev, date, apres, co){
     z.innerHTML=`<p class="small muted">Lecture des défis dans ${esc(nom)}…</p>`;
     await appCharger(app, true);
     if(AN.err[app]){ z.innerHTML=`<p class="small" style="color:var(--bad)">${esc(AN.err[app])}</p>`; return; }
-    const D=new Map(); (AN.data[app].res||[]).forEach(r=>{ const id=r.k+'|'+(r.lvl||''); if(!D.has(id)) D.set(id, { id, titre:r.titre||r.k, lvl:r.lvl, type:r.type }); });
-    const L=[...D.values()].sort(app==='arduino' ? (a,b)=>(+a.lvl||0)-(+b.lvl||0) || a.titre.localeCompare(b.titre,'fr',{numeric:true}) : (a,b)=>a.titre.localeCompare(b.titre,'fr',{numeric:true}));
+    const L=defisConnus(app), D=new Map(L.map(x=>[x.id, x]));
     if(!L.length){ z.innerHTML=`<p class="small muted">Aucun résultat dans ${esc(nom)} pour l’instant : les défis apparaissent ici dès qu’un élève en a essayé un.</p>`; return; }
-    z.innerHTML=`<p class="small muted" style="margin:0 0 6px">Coche un ou plusieurs défis (ceux qu’un élève a déjà essayés). Réussi = 100 %, essayé mais pas réussi = 0${app==='banc'?', pannes : la note sur 20':''}. Plusieurs défis : la moyenne (pas fait = 0).</p>
-      <div class="row" style="margin:0 0 6px"><button class="btn sm ghost" data-tout>Tout cocher</button></div>
-      <div style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${L.map(x=>`<label class="row small" style="gap:8px;padding:3px 0"><input type="checkbox" value="${esc(x.id)}"> ${esc(x.titre)}${x.lvl?` <span class="tiny muted">niveau ${esc(x.lvl)}</span>`:''}</label>`).join('')}</div>
+    const pt = id => String(appPoidsId(app, id)).replace('.',',');
+    z.innerHTML=`<p class="small muted" style="margin:0 0 6px">Réussi = 100 %, essayé mais pas réussi = 0${app==='banc'?', pannes : la note sur 20':''}. <b>Chaque défi pèse ses points</b> : un défi plus compliqué compte plus qu’un simple défi.</p>
+      <label class="row small" style="gap:8px;margin:6px 0"><input type="radio" name="dmode" value="liste" checked> <b>Les défis que je coche</b> <span class="muted">(la même liste pour tous ; ensuite, « Défis par élève » donne une autre liste à un élève plus lent)</span></label>
+      <label class="row small" style="gap:8px;margin:6px 0"><input type="radio" name="dmode" value="periode"> <b>Les défis essayés pendant la période</b> <span class="muted">(chaque élève est coté sur les siens, sans rien cocher)</span></label>
+      <div data-dliste><div class="row" style="margin:6px 0"><button class="btn sm ghost" data-tout>Tout cocher</button></div>
+      <div style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${L.map(x=>`<label class="row small" style="gap:8px;padding:3px 0"><input type="checkbox" value="${esc(x.id)}"> ${esc(x.titre)}${x.lvl?` <span class="tiny muted">niveau ${esc(x.lvl)}</span>`:''} <span class="tiny muted">· ${pt(x.id)} pt</span></label>`).join('')}</div></div>
       <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn primary" data-dok>Ajouter la colonne</button></div>`;
-    z.querySelector('[data-tout]').onclick=()=>{ const bs=[...z.querySelectorAll('input[type=checkbox]')], tous=bs.every(i=>i.checked); bs.forEach(i=>{ i.checked=!tous; }); };
-    z.querySelector('[data-dok]').onclick=()=>{ const ids=[...z.querySelectorAll('input:checked')].map(i=>i.value); if(!ids.length){ toast('Coche au moins un défi'); return; }
+    const mode=()=>z.querySelector('[name="dmode"]:checked').value;
+    z.querySelectorAll('[name="dmode"]').forEach(r=>r.onchange=()=>{ z.querySelector('[data-dliste]').style.display = mode()==='periode' ? 'none' : ''; });
+    z.querySelector('[data-tout]').onclick=()=>{ const bs=[...z.querySelectorAll('[data-dliste] input[type=checkbox]')], tous=bs.every(i=>i.checked); bs.forEach(i=>{ i.checked=!tous; }); };
+    z.querySelector('[data-dok]').onclick=()=>{
+      if(mode()==='periode'){ ajouter(`${court} : défis de la période`, {a:app, k:'periode'}); return; }
+      const ids=[...z.querySelectorAll('[data-dliste] input:checked')].map(i=>i.value); if(!ids.length){ toast('Coche au moins un défi'); return; }
       const t=D.get(ids[0]); if(ids.length===1) ajouter(court+' : '+t.titre, {a:app, k:'defi', id:ids[0]}); else ajouter(`${court} : ${ids.length} défis`, {a:app, k:'liste', ids}); }; };
   md.querySelector('[data-capp="banc"]').onclick=()=>choixDefis('banc');
   md.querySelector('[data-capp="arduino"]').onclick=()=>choixDefis('arduino');
