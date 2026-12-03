@@ -134,7 +134,8 @@ function mountOrderW(box, key, cfg){
   const draw = ()=>{
     if(P().ex[key]){ wDone(box, `<b>${cfg.ok||'Ordre correct.'}</b><ol style="margin:6px 0 0 18px">${cfg.items.map(x=>`<li>${x}</li>`).join('')}</ol>`); return; }
     const n=cfg.items.length;
-    box.innerHTML = `<div class="ordw">${cfg.items.map((_,i)=>`<button class="slot" data-oslot="${i}"><span class="n">${i+1}</span>${st.slots[i]!=null?cfg.items[st.slots[i]]:'<span class="muted">…</span>'}</button>`).join('')}</div>
+    box.innerHTML = `<p class="small" style="margin:0 0 8px">${cfg.intro?cfg.intro+' ':''}<b>Comment faire :</b> clique sur les étiquettes du bas, dans le bon ordre. La première que tu cliques va dans la case 1, la suivante dans la case 2, et ainsi de suite. Tu t’es trompé ? Clique sur une case pour la vider. Quand les cases sont remplies, clique sur « Vérifier ».</p>
+      <div class="ordw">${cfg.items.map((_,i)=>`<button class="slot" data-oslot="${i}"><span class="n">${i+1}</span>${st.slots[i]!=null?cfg.items[st.slots[i]]:'<span class="muted">…</span>'}</button>`).join('')}</div>
       <div class="order-pool" style="margin-top:10px">${order.filter(i=>!st.slots.includes(i)).map(i=>`<button data-opool="${i}">${cfg.items[i]}</button>`).join('')}</div>
       <div class="row" style="margin-top:10px"><button class="btn sm primary" data-ock ${st.slots.filter(x=>x!=null).length<n?'disabled':''}>Vérifier</button><button class="btn sm ghost" data-oclr>Tout reprendre</button><span class="small">${st.fb}</span></div>`;
     box.querySelectorAll('[data-opool]').forEach(b=>b.onclick=()=>{ const i=[...Array(n).keys()].find(i=>st.slots[i]==null); st.slots[i]=+b.dataset.opool; st.fb=''; draw(); });

@@ -282,7 +282,7 @@ defChapter({
         ['4. Mettre à la terre et en court-circuit','Systématique en haute tension. En basse tension, selon le risque de réalimentation : retour par un autre circuit, induction par une ligne voisine, capacité d’un long câble.'],
         ['5. Délimiter et signaler','Baliser la zone de travail et protéger par des écrans les pièces nues voisines restées sous tension.']])}
       <div class="note warn" style="margin-top:14px"><b>Point de vigilance</b>La vérification d'absence de tension ne remplace jamais la condamnation. Un circuit peut être hors tension au moment de la mesure et réalimenté trente secondes plus tard par quelqu'un qui ne sait pas que vous êtes en train de travailler.</div>
-      ${exbox('ordbox','Remets les cinq règles d’or dans l’ordre','Clique sur une règle pour la placer ; clique sur une case pour la retirer.')}`,
+      ${exbox('ordbox','Remets les cinq règles d’or dans l’ordre')}`,
      mount:root=>mountOrderW(root.querySelector('#ordbox'),'a2ord',{items:['Séparer','Condamner','Vérifier l’absence de tension','Mettre à la terre et en court-circuit','Délimiter et signaler'],shuffle:[2,4,0,3,1],ok:'Les cinq règles d’or, dans l’ordre.',hint:'Chaque étape rend la suivante possible : on ne condamne que ce qu’on a ouvert.'})},
     {id:'a3', sec:'2.1.1 c-e', t:'EPI, marquages et habilitation', pdf:10, quiz:['a3q1','a3q2','a3q3'], ex:{keys:['a3sort'], lbl:'Classer EPI et EPC'},
      body:()=>`<p class="lead">Les équipements de protection, et les tensions qu'on lit dessus — qui ne veulent pas toutes dire la même chose.</p>
