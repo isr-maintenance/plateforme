@@ -86,7 +86,7 @@ export async function vueAtelier(el, params = []) {
       <div class="crumb"><span>Atelier de dessin</span></div>
       <div class="page-head">
         <span class="m-ic">${icone('crayon')}</span>
-        <div><h2>Atelier de dessin</h2><p class="muted">Dessine sur une vraie planche en mm (logiciel de DAO) : correction automatique, solution, impression à l'échelle.</p></div>
+        <div><h2>Atelier de dessin</h2><p class="muted">Dessine sur une vraie planche en mm (logiciel de DAO) : correction automatique, impression à l'échelle.</p></div>
       </div>
       ${ongletsMatiere(m, 'atelier')}
       <div class="at-stats">

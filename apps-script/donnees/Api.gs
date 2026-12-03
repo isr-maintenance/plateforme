@@ -205,6 +205,21 @@ function makeApi(store, deps) {
       var id = str(p.id, 40); D().del(dKey(me.mail, id));
       var R = doc('dessinres:' + me.mail, null); if (R && R[id]) { delete R[id]; put('dessinres:' + me.mail, R, me.mail); }
       return { ok: true };
+    },
+    /* Cotation des perspectives retouchée par un prof (« cotes:<id pièce> ») : lue par tout le monde au démarrage de l'atelier.
+       { objs: [...] } remplace la cotation automatique ; { auto: 1 } revient à l'automatique. */
+    cotesGet: function(me){
+      var o = {}; store.list('cotes:').forEach(function(r){ o[r.key.slice(6)] = r.value; });
+      return { ok: true, cotes: o };
+    },
+    cotesSet: function(me, p){
+      need(me.role === 'prof', 'Réservé aux enseignants.');
+      var id = str(p.id, 40); need(/^[A-Za-z0-9_-]{2,40}$/.test(id), 'Pièce invalide.');
+      if (p.auto) { put('cotes:' + id, { auto: 1, maj: deps.now() }, me.mail); return { ok: true }; }
+      need(Array.isArray(p.objs) && p.objs.length <= 80, 'Cotation invalide.');
+      var objs = p.objs.filter(function(o){ return o && typeof o === 'object' && ['q', 'r', 'x'].indexOf(o.t) >= 0; });
+      need(JSON.stringify(objs).length <= 30000, 'Cotation trop grande.');
+      put('cotes:' + id, { objs: objs, maj: deps.now() }, me.mail); return { ok: true };
     }
   };
   function nameOf(mail){
