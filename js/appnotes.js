@@ -77,7 +77,7 @@ async function appCharger(app, force){
   AN.charge[app]=true; const etat=()=>JSON.stringify(app==='dessin'?S.dessins:app==='rapport'?S.rapports:AN.data[app]||null), avant=etat();
   try{
     if(app==='dossier') AN.data.dossier = { eleves: await appAppel('dossier', 'profEleves') };
-    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [] }; if(app==='banc') await bancEX().catch(()=>{}); }
+    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [], autorises: d.autorises || [], classes: d.classes || [] }; if(app==='banc') await bancEX().catch(()=>{}); }
     else if(app==='dessin' || app==='rapport'){ const r = await API.call('dessinRes'); if(r.ok){ S.dessins = r.dessins || {}; if(r.rapports) S.rapports = r.rapports; } }
     AN.err[app]=''; AN.t[app]=Date.now();
   }catch(e){ AN.err[app]=e.message||String(e); AN.t[app]=Date.now(); }

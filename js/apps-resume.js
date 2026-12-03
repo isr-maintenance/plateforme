@@ -24,9 +24,33 @@ function resClasses(){
   const ids = isCoord() ? CLASSES.map(c=>c.id) : [...new Set(myPairs().map(p=>p[0].split('|')[0]))];
   return CLASSES.filter(c=>ids.includes(c.id));   // toutes les classes du prof, même sans élève placé (groupes de CT)
 }
+/* élèves connus de l'app (Banc, Labo) avec la classe qu'ils y ont saisie : { mail, nom, classe } */
+function resAppEleves(app){
+  const B=AN.data[app], m=new Map(); if(!B) return m;
+  (B.autorises||[]).forEach(a=>{ if(a.adresse && a.adresse[0]!=='@') m.set(String(a.adresse).toLowerCase(), { nom:a.nom, classe:a.classe||'' }); });
+  (B.res||[]).forEach(r=>{ const k=String(r.adresse).toLowerCase(); if(!m.has(k)) m.set(k, { nom:r.nom, classe:r.classe||'' }); else if(!m.get(k).classe && r.classe) m.get(k).classe=r.classe; });
+  return m;
+}
+/* classes saisies dans l'app (ex. « Temps T ») qui n'existent pas dans la plateforme */
+function resClassesApp(app){
+  if(app!=='banc' && app!=='arduino') return [];
+  const B=AN.data[app]; if(!B) return [];
+  const connues=new Set(CLASSES.map(c=>c.nom.toLowerCase())), L=new Set([...(B.classes||[])]);
+  resAppEleves(app).forEach(v=>{ if(v.classe) L.add(v.classe); });
+  return [...L].filter(c=>c && !connues.has(c.toLowerCase())).sort((x,y)=>x.localeCompare(y,'fr'));
+}
 function resEleves(){
-  const ids = RES.cl ? [RES.cl] : resClasses().map(c=>c.id), m = new Map();
-  ids.forEach(id=>elevesOf(id).forEach(e=>{ if(!m.has(e.mail)) m.set(e.mail, { mail:e.mail, nom:e.nom, classe:cls(id).nom }); }));
+  const app=RES.app, appC=RES.cl.startsWith('app:') ? RES.cl.slice(4) : '', plat=appC ? [] : (RES.cl ? [RES.cl] : resClasses().map(c=>c.id)), m=new Map();
+  plat.forEach(id=>elevesOf(id).forEach(e=>{ if(!m.has(e.mail)) m.set(e.mail, { mail:e.mail, nom:e.nom, classe:cls(id).nom }); }));
+  /* élèves de l'app qui ne sont pas (encore) dans la plateforme : rangés par la classe saisie dans l'app */
+  if(app==='banc' || app==='arduino'){
+    const ici=new Set(Object.keys(S.eleves||{})), mesPlat=new Set(resClasses().map(c=>c.nom.toLowerCase()));
+    resAppEleves(app).forEach((v,mail)=>{
+      if(m.has(mail)) return;
+      if(appC ? v.classe===appC : (!RES.cl && v.classe && !mesPlat.has(v.classe.toLowerCase()) && !ici.has(mail) && resClassesApp(app).includes(v.classe)))
+        m.set(mail, { mail, nom:v.nom||mail, classe:v.classe });
+    });
+  }
   return [...m.values()].sort((a,b)=>a.classe.localeCompare(b.classe,'fr') || a.nom.localeCompare(b.nom,'fr'));
 }
 /* points d'un élève dans le Banc (un défi compte une fois, au meilleur niveau réussi) ou le Labo (un défi = ses points) */
@@ -63,7 +87,7 @@ function resLignes(app, studs){
     const par=new Map(); B.res.forEach(r=>{ const m=String(r.adresse).toLowerCase(); if(!par.has(m)) par.set(m, []); par.get(m).push(r); });
     studs.forEach(s=>{ const rs=par.get(s.mail)||[], ok=rs.filter(r=>r.type!=='panne' && r.reussi).length, p=resPts(app, rs);
       lignes.push({ s, rs, cells:[ `${ok} réussi${ok>1?'s':''}`, resFmt(p), '__note__' ], pts:p, last:Math.max(0, ...rs.map(r=>r.dernier||0)), detail:resDetail(app, rs) }); });
-    const hors=[...par.keys()].filter(m=>!vus.has(m) && !(S.eleves||{})[m]);
+    const hors=[...par.keys()].filter(m=>!vus.has(m) && !(S.eleves||{})[m] && !RES.cl.startsWith('app:'));
     return { lignes, hors };
   }
   if(app==='dossier'){
@@ -93,7 +117,7 @@ const RES_ENTETES = {
 function pageApps(){
   const classes=resClasses();
   if(!classes.length) return `<div class="page-head"><div><div class="kicker">Résumé des cotes par application</div><h1>Applications</h1></div></div><div class="card pad"><p class="muted" style="margin:0">Aucune classe avec des élèves pour l’instant.</p></div>`;
-  if(RES.cl && !classes.some(c=>c.id===RES.cl)) RES.cl='';
+  if(RES.cl && !RES.cl.startsWith('app:') && !classes.some(c=>c.id===RES.cl)) RES.cl='';
   const app=RES.app, nom=(RES_APPS.find(a=>a[0]===app)||[])[1];
   appCharger(app);
   if(app==='banc' && !AN.ex) bancEX().then(()=>{ if(S.tab==='apps') render(); }).catch(()=>{});
@@ -106,10 +130,10 @@ function pageApps(){
       + (op ? `<tr><td colspan="${L.cells.length+3}" style="background:var(--paper)">${L.detail}</td></tr>` : ''); }).join('');
   const entetes = RES_ENTETES[app].map((h,i)=> pts && i===2 ? `Note /${B.sur}` : h);
   return `<div class="page-head"><div><div class="kicker">Résumé des cotes par application · lu en direct dans les apps</div><h1>Applications</h1></div>
-    <div class="row wrap"><select data-rescl><option value="">Toutes mes classes</option>${classes.map(c=>`<option value="${c.id}" ${c.id===RES.cl?'selected':''}>${esc(c.nom)} (${elevesOf(c.id).length})</option>`).join('')}</select></div></div>
+    <div class="row wrap"><select data-rescl><option value="">Toutes mes classes</option>${classes.map(c=>`<option value="${c.id}" ${c.id===RES.cl?'selected':''}>${esc(c.nom)} (${elevesOf(c.id).length})</option>`).join('')}${resClassesApp(app).length ? `<optgroup label="Classes saisies dans l’app">${resClassesApp(app).map(c=>`<option value="app:${esc(c)}" ${RES.cl==='app:'+c?'selected':''}>${esc(c)}</option>`).join('')}</optgroup>` : ''}</select></div></div>
   <nav class="tabs" style="margin-bottom:14px">${RES_APPS.map(([k,l])=>`<button class="tab ${k===app?'on':''}" data-resapp="${k}">${esc(l)}</button>`).join('')}</nav>
   <div class="card">
-    <div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>${esc(nom)} — ${RES.cl ? esc(cls(RES.cl).nom) : 'toutes mes classes'} · ${studs.length} élève${studs.length>1?'s':''}</h3>
+    <div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>${esc(nom)} — ${RES.cl.startsWith('app:') ? esc(RES.cl.slice(4))+' (classe de l’app)' : RES.cl ? esc(cls(RES.cl).nom) : 'toutes mes classes'} · ${studs.length} élève${studs.length>1?'s':''}</h3>
       <div class="small muted">${AN.err[app] ? `<span style="color:var(--bad)">⚠ ${esc(AN.err[app])}</span>` : fin ? `✓ lu à ${new Date(fin).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}` : 'Lecture en cours…'} · les élèves sont rangés par leur classe dans la plateforme</div></div>
       <div class="row wrap"><button class="btn sm ghost" data-resmaj>↻ Relire maintenant</button>${pts ? '<button class="btn sm" data-rescopy>Copier le tableau</button>' : ''}</div></div>
     ${pts ? `<div class="pad row wrap" style="gap:14px;border-bottom:1px solid var(--line)"><label class="small">Points pour avoir le maximum <input type="number" min="1" step="1" data-resobj value="${B.obj}" style="width:5em"></label>
