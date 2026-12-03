@@ -22,11 +22,11 @@ const resNote = (p, B) => resFmt(Math.min(B.sur, Math.round(p/B.obj*B.sur*2)/2))
 /* les classes que le prof peut voir : les siennes (le coordinateur les voit toutes), avec au moins un élève */
 function resClasses(){
   const ids = isCoord() ? CLASSES.map(c=>c.id) : [...new Set(myPairs().map(p=>p[0].split('|')[0]))];
-  return CLASSES.filter(c=>ids.includes(c.id) && elevesOf(c.id).length);
+  return CLASSES.filter(c=>ids.includes(c.id));   // toutes les classes du prof, même sans élève placé (groupes de CT)
 }
 function resEleves(){
   const ids = RES.cl ? [RES.cl] : resClasses().map(c=>c.id), m = new Map();
-  ids.forEach(id=>elevesOf(id).forEach(e=>{ if(!m.has(e.mail)) m.set(e.mail, { mail:e.mail, nom:e.nom, classe:cls(RES.cl ? id : (e.classe||id)).nom }); }));
+  ids.forEach(id=>elevesOf(id).forEach(e=>{ if(!m.has(e.mail)) m.set(e.mail, { mail:e.mail, nom:e.nom, classe:cls(id).nom }); }));
   return [...m.values()].sort((a,b)=>a.classe.localeCompare(b.classe,'fr') || a.nom.localeCompare(b.nom,'fr'));
 }
 /* points d'un élève dans le Banc (un défi compte une fois, au meilleur niveau réussi) ou le Labo (un défi = ses points) */
@@ -106,7 +106,7 @@ function pageApps(){
       + (op ? `<tr><td colspan="${L.cells.length+3}" style="background:var(--paper)">${L.detail}</td></tr>` : ''); }).join('');
   const entetes = RES_ENTETES[app].map((h,i)=> pts && i===2 ? `Note /${B.sur}` : h);
   return `<div class="page-head"><div><div class="kicker">Résumé des cotes par application · lu en direct dans les apps</div><h1>Applications</h1></div>
-    <div class="row wrap"><select data-rescl><option value="">Toutes mes classes</option>${classes.map(c=>`<option value="${c.id}" ${c.id===RES.cl?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></div></div>
+    <div class="row wrap"><select data-rescl><option value="">Toutes mes classes</option>${classes.map(c=>`<option value="${c.id}" ${c.id===RES.cl?'selected':''}>${esc(c.nom)} (${elevesOf(c.id).length})</option>`).join('')}</select></div></div>
   <nav class="tabs" style="margin-bottom:14px">${RES_APPS.map(([k,l])=>`<button class="tab ${k===app?'on':''}" data-resapp="${k}">${esc(l)}</button>`).join('')}</nav>
   <div class="card">
     <div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>${esc(nom)} — ${RES.cl ? esc(cls(RES.cl).nom) : 'toutes mes classes'} · ${studs.length} élève${studs.length>1?'s':''}</h3>
