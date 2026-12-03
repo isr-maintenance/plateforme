@@ -10,6 +10,7 @@
    ===================================================================== */
 
 import { esc, stockage, toast } from '../utils.js';
+import { estProf } from '../plateforme.js';
 import { icone } from '../icones.js';
 import { styleMatiere } from '../matieres.js';
 import { matiere } from '../store.js';
@@ -468,7 +469,7 @@ function monterPage(el, remonter) {
             ${p.exo.examen && !p.exo.examen.fini
               ? `<button class="btn primary" type="button" data-exo="rendre">Rendre la copie</button> <span class="dao-chrono" title="Temps restant">⏱ ${p.exo.examen.duree}:00</span>`
               : `<button class="btn primary" type="button" data-exo="corriger">${icone('check')} Corriger</button>
-            ${p.exo.mode === 'cotes' ? '' : '<button class="btn" type="button" data-exo="solution" aria-pressed="false">Voir la solution</button>'}`}
+            ${p.exo.mode === 'cotes' ? '' : `<button class="btn" type="button" data-exo="solution" data-prof aria-pressed="false" title="Visible seulement pour les enseignants"${estProf() ? '' : ' hidden'}>Voir la solution</button>`}`}
             ${PERSP.includes(p.exo.mode) || (p.exo.mode === 'ancien' && !p.exo.vox && !p.exo.persp) ? '' : '<button class="btn" type="button" data-exo="piece">Pièce</button>'}
             ${(() => {   // exercice du catalogue : précédent / suivant (ordre de l'Atelier)
               const i = p.exo.cat && !p.exo.examen ? EXERCICES.findIndex((x) => x.id === p.exo.cat) : -1;
@@ -478,7 +479,7 @@ function monterPage(el, remonter) {
             })()}
           </span>
           ${mepAFaire(p) ? formMep(p) : p.exo.mep?.note && p.exo.mep.ok ? `<span class="dao-mep-ok">Mise en page validée${p.exo.mep.essais > 1 ? ` en ${p.exo.mep.essais} essais` : ' du premier coup'} : les 4 coins de chaque vue sont marqués en trait fin (accroches) : dessine le contour de chaque vue en trait fort entre ses coins.</span>` : ''}
-          <span class="dao-exo-res">${p.exo.examen && !p.exo.examen.fini ? '<b>Mode examen</b> : pas de correction ni de solution avant d\'avoir rendu la copie.' : p.exo.score != null ? `Meilleur score : <b>${p.exo.score} %</b>` : ''}</span>
+          <span class="dao-exo-res">${p.exo.examen && !p.exo.examen.fini ? '<b>Mode examen</b> : pas de correction ni de solution avant d\'avoir rendu la copie.' : p.exo.score != null ? `Meilleur score : <b>${p.exo.score} %</b>${p.exo.essais ? ` · ${p.exo.essais} essai${p.exo.essais > 1 ? 's' : ''}` : ''}` : ''}</span>
           ${p.exo.examen?.note != null ? `<span class="dao-exam-note">Note d'examen : <b>${p.exo.examen.note} %</b> · rendu en ${p.exo.examen.temps} min sur ${p.exo.examen.duree}</span>` : ''}
         </div>` : ''}
         <div class="dao-zone" ${p.exo && mepAFaire(p) ? 'data-bloque' : ''}>
@@ -589,7 +590,7 @@ function monterPage(el, remonter) {
   traceur = creerTraceur({
     feuille,
     planche: () => p,
-    enregistrer: (entites) => { p = { ...p, entites }; sauver(); if (p.exo) dessinerExo(null); },
+    enregistrer: (entites) => { p = { ...p, entites }; sauver(); if (p.exo) { dessinerExo(null); surEdition(); } },
     surOutil: (t) => {
       marquer('outil', t); stockage.ecrire('dao.outil', t);
       el.querySelectorAll('.dao-menu[data-groupe]').forEach((m) => {   // la rubrique affiche l'outil choisi
@@ -770,6 +771,12 @@ function monterPage(el, remonter) {
     return svg;
   };
   let voirSolution = false, resultat = null;
+  /* Corriger → Reprendre : après une correction, le bouton devient « Reprendre » (efface la correction, on continue
+     le dessin) ; chaque correction compte un essai (p.exo.essais, gardé avec la planche). */
+  let corrige = false;
+  const libelleCorriger = () => `${icone('check')} Corriger`;
+  const boutonCorriger = (etat) => { corrige = etat; const b = el.querySelector('[data-exo=corriger]'); if (b) { b.innerHTML = etat ? '↺ Reprendre' : libelleCorriger(); b.classList.toggle('primary', !etat); b.title = etat ? 'Efface la correction et continue ton dessin' : 'Corrige ton dessin (compte un essai)'; } };
+  function surEdition() { if (corrige) boutonCorriger(false); }
   let minuteur = null;
   function dessinerExo(res) {
     resultat = res;
@@ -860,10 +867,20 @@ function monterPage(el, remonter) {
         rendre(); return;
       }
       if (b.dataset.exo === 'solution') {
+        if (!estProf()) return;
         voirSolution = !voirSolution; b.setAttribute('aria-pressed', String(voirSolution)); b.classList.toggle('on', voirSolution);
         dessinerExo(resultat); return;
       }
       const n = (k, s, pl) => `${k} ${k > 1 ? pl : s}`;
+      if (corrige) {   // « Reprendre » : on enlève la correction et on continue
+        boutonCorriger(false); dessinerExo(null);
+        resTxt.innerHTML = `Meilleur score : <b>${p.exo.score ?? 0} %</b> · ${n(p.exo.essais || 0, 'essai', 'essais')}`;
+        return;
+      }
+      const essais = (p.exo.essais || 0) + 1;
+      p = { ...p, exo: { ...p.exo, essais } };
+      boutonCorriger(true);
+      const nEss = ` · essai n° ${essais}`;
       if (p.exo.mode === 'cotes') {
         const r = corrigerCotes(pc, p.exo, p.entites || []);
         const meilleur = Math.max(r.score, p.exo.score ?? 0);
@@ -878,7 +895,7 @@ function monterPage(el, remonter) {
           + (r.double.length ? ` · <span class="dao-l-type">${n(r.double.length, 'cote en double', 'cotes en double')}</span>` : '')
           + (r.surab.length ? ` · <span class="dao-l-trop">${n(r.surab.length, 'cote surabondante (chaîne fermée)', 'cotes surabondantes (chaînes fermées)')}</span>` : '')
           + (r.fausses.length ? ` · <span class="dao-l-trop">${n(r.fausses.length, 'cote mal placée', 'cotes mal placées')}</span>` : '')
-          + ` · meilleur : ${meilleur} %`
+          + ` · meilleur : ${meilleur} %${nEss}`
           + (r.regles.length ? `<span class="dao-regles">Présentation (cotes en violet) : ${r.regles.map((x) => `<span class="dao-l-type">${esc(x.txt)}${x.cotes.length > 1 ? ` ×${x.cotes.length}` : ''}</span>`).join(' · ')}</span>` : '');
         return;
       }
@@ -929,7 +946,7 @@ function monterPage(el, remonter) {
         + (r.type.length ? ` · <span class="dao-l-type">${n(r.type.length, 'mauvais type de trait', 'mauvais types de trait')}</span>` : '')
         + (r.trop.length ? ` · <span class="dao-l-trop">${n(r.trop.length, 'trait en trop', 'traits en trop')}</span>` : '')
         + (r.hach ? ` · hachures : <b>${r.hach.score} %</b>${r.hach.manque.length ? ' <span class="dao-l-man">(points rouges : matière non hachurée)</span>' : ''}${r.hach.trop.length ? ' <span class="dao-l-trop">(points orange : hachures dans un vide)</span>' : ''}` : '')
-        + ` · meilleur : ${meilleur} %`
+        + ` · meilleur : ${meilleur} %${nEss}`
         + (r.aRepasser ? `<span class="dao-regles"><span class="dao-l-man">${n(r.aRepasser, 'trait', 'traits')} du contour manque${r.aRepasser > 1 ? 'nt' : ''} sur le cadre de construction</span> : le cadre est en trait fin (aide), il faut repasser le contour de la vue en trait fort.</span>` : '')
         + (r.mep ? `<span class="dao-regles">Vues : <b>${r.scoreVues} %</b> · mise en page : <b>${r.mep.ok}/4</b>${r.mep.d ? ` (${r.mep.items.map((i) => `<span class="${i.ok ? '' : 'dao-l-man'}">${i.nom} ${nombreFr(i.v)}${i.ok ? ' ✓' : ` au lieu de ${nombreFr(i.att)}`}</span>`).join(' · ')})` : ''}${r.mep.ok < 4 ? ' — emplacement attendu en tirets rouges' : ''}. Calcul : ${texteCalcul(r.mep.a)}.</span>` : '');
     });

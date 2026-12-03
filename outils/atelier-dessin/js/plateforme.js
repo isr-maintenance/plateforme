@@ -36,6 +36,10 @@ function badge() {
 }
 function setEtat(e) { etat = e; badge(); }
 
+/** Enseignant connecté ? (la solution et la retouche des cotes ne sont montrées qu'aux profs) */
+export const estProf = () => !!moi && moi.role === 'prof';
+function montrerProf() { document.querySelectorAll('[data-prof]').forEach((x) => { x.hidden = !estProf(); }); }
+
 /* ---------- envoi des planches modifiées (regroupé toutes les 2 s) ---------- */
 async function envoyer() {
   minuterie = null; if (!moi) return;
@@ -150,7 +154,7 @@ export async function demarrerPlateforme() {
   badge();
   if (!A.hasToken()) return;
   try { await Promise.race([synchroniser(), new Promise((res) => setTimeout(res, 8000))]); } catch (e) { console.warn(e); }
-  badge();
+  badge(); montrerProf();
   if (!moi) return;
   surEcriture((cle, ancien, nouveau) => {
     if (silence || cle !== CLE || !moi) return;
