@@ -23,9 +23,16 @@ const f2 = (v) => Math.round(v * 100) / 100;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const POLICE = 'font-size="9" font-family="Segoe UI,Arial,sans-serif"';
 
-let RETOUCHES = {};
-/** Retouches chargées au démarrage (objet { id: { objs } }). */
-export function definirRetouches(r) { RETOUCHES = r && typeof r === 'object' ? r : {}; }
+let RETOUCHES = {}, FIGEES = {};
+/** Retouches chargées au démarrage (objet { id: { objs } }) : la copie figée de l'appli d'origine. */
+export function definirRetouches(r) { FIGEES = r && typeof r === 'object' ? r : {}; RETOUCHES = { ...FIGEES }; }
+/** Retouches faites en ligne par les profs (action cotesGet) : { id: { objs } | { auto: 1 } }, par-dessus la copie figée.
+ *  @returns {boolean} vrai si quelque chose a changé */
+export function appliquerEnLigne(srv) {
+  const n = { ...FIGEES };
+  for (const [id, v] of Object.entries(srv || {})) { if (v?.auto) delete n[id]; else if (Array.isArray(v?.objs)) n[id] = { objs: v.objs }; }
+  const change = JSON.stringify(n) !== JSON.stringify(RETOUCHES); RETOUCHES = n; return change;
+}
 export const toutesRetouches = () => RETOUCHES;
 export const retouche = (id) => (id && RETOUCHES[id]?.objs) || null;
 
