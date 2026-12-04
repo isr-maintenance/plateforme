@@ -361,6 +361,7 @@ table.t tr.mine td:first-child{box-shadow:inset 5px 0 0 var(--hl)}
 .drow .din input{width:110px;text-align:right}
 .drow .din .u{min-width:34px;font-weight:700;color:var(--muted);font-size:13px}
 .drow .dh{grid-column:2/4;font-size:12.5px;color:var(--bad)}
+.drow .ddec{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .drow.good{border-color:var(--ok);background:var(--ok-soft)}
 .drow.wrong{border-color:var(--bad);background:var(--bad-soft)}
 @media (max-width:560px){.drow{grid-template-columns:24px 1fr}.drow .din{grid-column:2}}

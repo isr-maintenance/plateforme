@@ -292,18 +292,16 @@ addDessin('2.4', [
    2.5 — Dessin 8 à 10 : sécurité positive, verrouillage, la feuille complète
    ========================================================= */
 addDessin('2.5', [
- {id:'e8', sec:'Dessin 8', t:'La sécurité positive : tout ce qui arrête est à ouverture', quiz:['e8q1','e8q2'], ex:{keys:['e8srt', defiKey('banc','mn',1)], lbl:'NO ou NC · Banc'},
+ {id:'e8', sec:'Dessin 8', t:'La sécurité positive : tout ce qui arrête est à ouverture', quiz:['e8q1','e8q2'], ex:{keys:['e8srt'], lbl:'NO ou NC'},
   body:()=>`<p class="lead">Un bouton d’arrêt est câblé en contact à ouverture : au repos il laisse passer le courant, et c’est l’appui qui l’interrompt. Cela paraît inversé la première fois. C’est pourtant le seul choix acceptable.</p>
    <p>Imagine que le fil du bouton d’arrêt se casse, ou que le contact s’oxyde. Avec un contact NC, le circuit s’ouvre : la machine s’arrête toute seule. On perd la production, on ne perd personne. Avec un contact NO, la même rupture rendrait le bouton d’arrêt totalement inopérant, et <b>personne ne s’en apercevrait tant que quelqu’un n’en aurait pas besoin</b>.</p>
    ${schbox('e8sch','Démarre, puis coche « fil cassé » : avec un arrêt à ouverture, la machine s’arrête d’elle-même. La panne se voit tout de suite.')}
    ${regle('Tout ce qui doit <b>arrêter</b> est câblé en contact à ouverture : arrêt d’urgence, arrêt normal, contacts de porte et de capot, fin de course de sécurité, contact de défaut du relais thermique (95-96). La défaillance du composant ou de son câblage doit conduire à l’arrêt, jamais au maintien en marche.','La règle de la sécurité positive')}
    <p>Les coupures se montent en série, en tête : c’est un NON-OU. <b>Chacune garde à elle seule le pouvoir de couper.</b></p>
-   ${exbox('e8box','Contact à fermeture ou à ouverture ?','Pour chaque fonction, le bon type de contact.')}
-   ${exbox('e8banc','Au Banc de câblage : disjoncteur-moteur avec bobine à minimum de tension','Niveau 1. La bobine MN, alimentée à travers l’arrêt d’urgence, est elle aussi une sécurité positive.')}`,
+   ${exbox('e8box','Contact à fermeture ou à ouverture ?','Pour chaque fonction, le bon type de contact.')}`,
   mount:root=>{
     schemaW(box(root,'e8sch'),{c:[AU(),{...ARR(),brk:'casse'},TH(),{par:[[MAR_D()],[MT_D()]]},BOB_D()], rails:R24, toggles:[{id:'casse',lbl:'Fil cassé sur l’arrêt -2S3D'}], status:st=>st.opt.casse?'<b>Fil cassé</b> : la branche est ouverte, la machine ne peut pas tourner. C’est le bon sens de la panne.':st.coil.KM3H?'<b>-2KM3H collé</b>.':'<span class="muted">Au repos.</span>'});
     mountSortW(box(root,'e8box'),'e8srt',{cats:[['no','NO · à fermeture'],['nc','NC · à ouverture']],items:[['Arrêt d’urgence','nc'],['Arrêt normal','nc'],['Contact de capot de protection','nc'],['Fin de course de sécurité','nc'],['Défaut du relais thermique dans la commande (95-96)','nc'],['Bouton de marche','no'],['Contact d’auto-maintien','no'],['Contact qui allume le voyant de marche','no']],ok:'Juste. Ce qui arrête : NC. Ce qui donne un ordre : NO.'});
-    defi(root,'e8banc','mn',1,'Disjoncteur-moteur avec bobine MN');
   }},
  {id:'e9', sec:'Dessin 9', t:'Le second sens et le verrouillage', quiz:['e9q1','e9q2','e9q3'], ex:{keys:['e9srt', defiKey('banc','inv',2)], lbl:'Deux sens · Banc niveau 2'},
   body:()=>`<p class="lead">Le tapis doit tourner dans les deux sens. On ajoute une seconde branche, construite exactement comme la première : marche ${rp('-2S6E')}, auto-maintien de ${rp('-2KM6H')}, fin de course ${rp('-2S6G')}, bobine ${rp('-2KM6H')}. Les coupures communes restent <b>en amont</b> de la dérivation : elles arrêtent les deux sens à la fois.</p>
