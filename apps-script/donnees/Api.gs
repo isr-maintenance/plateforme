@@ -582,9 +582,210 @@ function makeApi(store, deps) {
     setAccess: function(me, p){ var c = cfg(); if ('open' in p) c.open = !!p.open; if (Array.isArray(p.blocked)) c.blocked = p.blocked.map(function(x){ return String(x).toLowerCase(); }); put('cfg', c, me.mail); return { ok: true }; }
   };
 
+  /* =========================================================
+     GMAO — pannes sur les machines des ateliers (cartes relais Waveshare)
+     « gmao:cfg »      = { ateliers:[{id, nom}], machines:[{id, nom, at, poste, ip, port, mode, nb, actif}] }   (nb = relais de la carte)
+     « gmao:cat:<id> » = catalogue de pannes d'une machine { relais:[{n, nom, type, symptome, organe, niveau, actif}], composants:[...] }
+     « gmao:rep:<cl> » = répartition d'une classe sur les postes { at, postes:{ <machine>:[mails] }, maj, by }
+     « gmao:ot:<n> »   = un ordre de travail ; « gmao:seq » = dernier numéro ; « gmao:test » = pannes de test { <machine>:{ <relais>:'on'|'int' } }
+     Les ordres envoyés aux cartes (« cmd ») et l'état renvoyé par l'agent du PC de l'atelier (« agent ») ne passent PAS
+     par le Google Sheet : deps.live (propriétés du script), lu et écrit sans verrou, pour ne pas ralentir la plateforme.
+     Type de panne : 'nf' = coupure (contact NF en série), 'no' = court-circuit (contact NO en parallèle), 'int' = faux contact.
+     ========================================================= */
+  var GM_TYPES = ['nf', 'no', 'int'], GM_NBS = [8, 16, 30, 32], GM_NB = 32;   // nombre de relais d'une carte (8, 16, 30 ou 32)
+  var LIVE = deps.live || { get: function(k){ return store.get('live:' + k); }, set: function(k, v){ store.set('live:' + k, v, 'live'); } };
+  function gmCfg(){ var c = doc('gmao:cfg', null) || {}; return { ateliers: c.ateliers || [], machines: c.machines || [] }; }
+  function gmMachine(id){ return gmCfg().machines.filter(function(m){ return m.id === id; })[0] || null; }
+  function gmNbDe(m){ return m && GM_NBS.indexOf(+m.nb) >= 0 ? +m.nb : 16; }
+  function gmCat(id){ var c = doc('gmao:cat:' + id, null) || {}; return { relais: c.relais || [], composants: c.composants || [] }; }
+  function gmOts(){ return store.list('gmao:ot:').map(function(r){ return r.value; }).filter(Boolean); }
+  function gmOt(n){ var o = doc('gmao:ot:' + (+n), null); need(o, 'Ordre de travail introuvable.'); return o; }
+  function gmNorm(s){ return norm(s); }
+  /* ce que l'agent doit appliquer : pannes des OT ouverts + pannes de test, carte par carte */
+  function gmLive(){
+    var cfg = gmCfg(), T = doc('gmao:test', {}) || {}, cartes = {};
+    cfg.machines.forEach(function(m){ if (m.ip) cartes[m.id] = { ip: m.ip, port: +m.port || 4196, mode: m.mode === 'tcp' ? 'tcp' : 'rtu', nb: gmNbDe(m), bits: [], inter: [] }; });
+    function pose(mid, n, type){ var c = cartes[mid]; if (!c || !(n >= 1 && n <= c.nb)) return;
+      if (type === 'int') { if (c.inter.indexOf(n) < 0) c.inter.push(n); } else if (c.bits.indexOf(n) < 0) c.bits.push(n); }
+    gmOts().forEach(function(o){ if (o.statut === 'ouvert') pose(o.mid, o.rel, o.type); });
+    Object.keys(T).forEach(function(mid){ Object.keys(T[mid] || {}).forEach(function(n){ pose(mid, +n, T[mid][n] === 'int' ? 'int' : 'on'); }); });
+    LIVE.set('cmd', { rev: deps.now(), cartes: cartes });
+  }
+  function gmRev(){ var c = LIVE.get('cmd'); return c && c.rev || 0; }
+  /* ce qu'un élève voit de son OT : jamais l'organe à trouver */
+  function gmOtEleve(o){
+    var x = JSON.parse(JSON.stringify(o)), cat = gmCat(o.mid), L = {};
+    cat.relais.forEach(function(r){ if (r.organe) L[r.organe] = 1; }); cat.composants.forEach(function(c){ if (c) L[c] = 1; });
+    x.choix = Object.keys(L).sort(function(a, b){ return a.localeCompare(b, 'fr'); });
+    x.noms = (o.eleves || []).map(nameOf);
+    if (o.statut === 'ouvert') { delete x.organe; delete x.nom; }
+    delete x.vu; return x;
+  }
+  function gmPropre(v, n){ return str(v, n).trim(); }
+  var GMAO_EL = {
+    gmaoMesOT: function(me){
+      var lim = deps.now() - 14 * 864e5, cfg = gmCfg(), poste = null;
+      var ots = gmOts().filter(function(o){ return (o.eleves || []).indexOf(me.mail) >= 0 && o.statut !== 'annule' && (o.statut === 'ouvert' || o.statut === 'leve' || (o.tClos || o.t0) > lim); })
+        .sort(function(a, b){ return b.n - a.n; }).map(gmOtEleve);
+      store.list('gmao:rep:').forEach(function(r){ var P = (r.value && r.value.postes) || {};
+        Object.keys(P).forEach(function(mid){ if ((P[mid] || []).indexOf(me.mail) >= 0) { var m = cfg.machines.filter(function(x){ return x.id === mid; })[0];
+          if (m) poste = { mid: mid, nom: m.nom, poste: m.poste, at: (cfg.ateliers.filter(function(a){ return a.id === m.at; })[0] || {}).nom || '', avec: (P[mid] || []).filter(function(x){ return x !== me.mail; }).map(nameOf) }; } }); });
+      return { ok: true, ots: ots, poste: poste, rev: gmRev() };
+    },
+    gmaoBon: function(me, p){
+      var o = gmOt(p.n); need((o.eleves || []).indexOf(me.mail) >= 0, 'Cet ordre de travail n’est pas le tien.'); need(o.statut !== 'clos' && o.statut !== 'annule', 'Ordre de travail clôturé.');
+      var b = p.bon || {}; o.bon = o.bon || {};
+      ['mesures', 'diag', 'action', 'cr'].forEach(function(k){ if (k in b) o.bon[k] = str(b[k], 2000); });
+      o.bon.maj = deps.now(); o.bon.par = me.mail; put('gmao:ot:' + o.n, o, me.mail); return { ok: true };
+    },
+    /* l'élève désigne l'organe en défaut : juste = la panne est levée (le relais retombe), le prof est prévenu */
+    gmaoDiag: function(me, p){
+      var o = gmOt(p.n); need((o.eleves || []).indexOf(me.mail) >= 0, 'Cet ordre de travail n’est pas le tien.'); need(o.statut === 'ouvert', 'Cette panne n’est plus en cours.');
+      var choix = gmPropre(p.organe, 120); need(choix, 'Désigne l’organe en défaut.');
+      o.essais = (o.essais || []).concat([{ t: deps.now(), organe: choix, par: me.mail }]).slice(-30);
+      var juste = gmNorm(choix) === gmNorm(o.organe);
+      if (juste) { o.statut = 'leve'; o.tLeve = deps.now(); o.leveur = me.mail; o.vu = false; }
+      put('gmao:ot:' + o.n, o, me.mail);
+      gmLive();
+      return { ok: true, juste: juste, ot: gmOtEleve(o) };
+    },
+    gmaoClore: function(me, p){
+      var o = gmOt(p.n); need((o.eleves || []).indexOf(me.mail) >= 0, 'Cet ordre de travail n’est pas le tien.'); need(o.statut === 'leve', 'La panne doit d’abord être levée.');
+      o.bon = o.bon || {}; if (p.cr != null) o.bon.cr = str(p.cr, 2000);
+      o.statut = 'clos'; o.tClos = deps.now(); put('gmao:ot:' + o.n, o, me.mail); gmLive();
+      return { ok: true, ot: gmOtEleve(o) };
+    }
+  };
+  var GMAO_PR = {
+    gmaoGet: function(me, p){
+      var cfg = gmCfg(), cats = {}, reps = {}, lim = deps.now() - (Math.min(365, +p.jours || 60)) * 864e5;
+      cfg.machines.forEach(function(m){ cats[m.id] = gmCat(m.id); });
+      store.list('gmao:rep:').forEach(function(r){ reps[r.key.slice(9)] = r.value; });
+      var ots = gmOts().filter(function(o){ return o.statut === 'ouvert' || o.statut === 'leve' || (o.tClos || o.tAnnule || o.t0) > lim; });
+      return { ok: true, cfg: cfg, cats: cats, reps: reps, ots: ots, test: doc('gmao:test', {}) || {}, agent: LIVE.get('agent') || null, cmd: LIVE.get('cmd') || null, rev: gmRev() };
+    },
+    gmaoCfgSet: function(me, p){
+      var c = p.cfg || {}; need(Array.isArray(c.ateliers) && Array.isArray(c.machines), 'Configuration invalide.');
+      var at = c.ateliers.slice(0, 12).map(function(a){ return { id: str(a.id, 20), nom: gmPropre(a.nom, 60) }; }).filter(function(a){ return /^[a-z0-9-]{2,20}$/.test(a.id) && a.nom; });
+      var ids = {}, ms = c.machines.slice(0, 60).map(function(m){
+        var id = str(m.id, 20); need(/^[a-z0-9-]{2,20}$/.test(id) && !ids[id], 'Identifiant de machine invalide.'); ids[id] = 1;
+        var ip = gmPropre(m.ip, 40); need(!ip || /^[0-9a-zA-Z.-]{3,40}$/.test(ip), 'Adresse IP invalide : ' + ip);
+        return { id: id, nom: gmPropre(m.nom, 60) || id, at: str(m.at, 20), poste: gmPropre(m.poste, 10), ip: ip, port: Math.max(1, Math.min(65535, +m.port || 4196)), mode: m.mode === 'tcp' ? 'tcp' : 'rtu', nb: gmNbDe(m), actif: m.actif !== false, desc: gmPropre(m.desc, 300) };
+      });
+      var ouverts = gmOts().filter(function(o){ return o.statut === 'ouvert' && !ids[o.mid]; });
+      need(!ouverts.length, 'Une machine supprimée a encore une panne en cours (OT ' + (ouverts[0] || {}).n + ') : annule-la d’abord.');
+      put('gmao:cfg', { ateliers: at, machines: ms }, me.mail); gmLive(); return { ok: true, cfg: gmCfg() };
+    },
+    gmaoCatSet: function(me, p){
+      var id = str(p.mid, 20), mm = gmMachine(id); need(mm, 'Machine inconnue.'); var c = p.cat || {}, nb = gmNbDe(mm);
+      var vus = {}, rel = (Array.isArray(c.relais) ? c.relais : []).slice(0, nb).map(function(r){
+        var n = +r.n; need(n >= 1 && n <= nb && !vus[n], 'Numéro de relais invalide (la carte a ' + nb + ' relais).'); vus[n] = 1;
+        return { n: n, nom: gmPropre(r.nom, 120), type: GM_TYPES.indexOf(r.type) >= 0 ? r.type : 'nf', symptome: gmPropre(r.symptome, 400), organe: gmPropre(r.organe, 120),
+          niveau: Math.max(1, Math.min(3, +r.niveau || 1)), actif: !!r.actif };
+      });
+      var comp = (Array.isArray(c.composants) ? c.composants : []).slice(0, 60).map(function(x){ return gmPropre(x, 120); }).filter(Boolean);
+      put('gmao:cat:' + id, { relais: rel, composants: comp }, me.mail); return { ok: true };
+    },
+    gmaoRepSet: function(me, p){
+      var cl = str(p.cl, 20); need(PLAT.CLASSES.concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.');
+      var r = p.rep || {}, cfg = gmCfg(), postes = {}, deja = {};
+      Object.keys(r.postes || {}).forEach(function(mid){
+        need(cfg.machines.some(function(m){ return m.id === mid; }), 'Machine inconnue.');
+        var L = (Array.isArray(r.postes[mid]) ? r.postes[mid] : []).map(function(x){ return str(x, 120).toLowerCase(); }).filter(function(x){ return x && !deja[x]; }).slice(0, 2);
+        L.forEach(function(x){ deja[x] = 1; }); if (L.length) postes[mid] = L;
+      });
+      put('gmao:rep:' + cl, { at: str(r.at, 20), postes: postes, maj: deps.now(), by: me.nom }, me.mail); return { ok: true };
+    },
+    /* une panne au hasard pour chaque poste occupé de la classe : pas une panne déjà eue par ces élèves, tant qu'il en reste */
+    gmaoLancer: function(me, p){
+      var cl = str(p.cl, 20), rep = doc('gmao:rep:' + cl, null); need(rep && rep.postes && Object.keys(rep.postes).length, 'Place d’abord les élèves sur les postes.');
+      var niv = Math.max(1, Math.min(3, +p.niv || 3)), only = Array.isArray(p.mids) ? p.mids : null, cfg = gmCfg(), ots = gmOts(), faits = [], sautes = [];
+      var seq = +doc('gmao:seq', 0) || 0;
+      Object.keys(rep.postes).forEach(function(mid){
+        if (only && only.indexOf(mid) < 0) return;
+        var m = cfg.machines.filter(function(x){ return x.id === mid; })[0], el = rep.postes[mid] || [];
+        if (!m || !el.length) return;
+        if (!m.actif) { sautes.push({ mid: mid, pourquoi: 'machine désactivée' }); return; }
+        if (ots.some(function(o){ return o.mid === mid && o.statut === 'ouvert'; })) { sautes.push({ mid: mid, pourquoi: 'une panne est déjà en cours' }); return; }
+        var cands = gmCat(mid).relais.filter(function(r){ return r.actif && r.organe && r.niveau <= niv && r.n <= gmNbDe(m); });
+        if (!cands.length) { sautes.push({ mid: mid, pourquoi: 'aucune panne active au niveau choisi dans le catalogue' }); return; }
+        var eues = {}; ots.forEach(function(o){ if (o.mid === mid && o.statut !== 'annule' && (o.eleves || []).some(function(x){ return el.indexOf(x) >= 0; })) eues[o.rel] = 1; });
+        var neuves = cands.filter(function(r){ return !eues[r.n]; }), pool = neuves.length ? neuves : cands;
+        var r = pool[Math.floor(Math.random() * pool.length)];
+        seq++;
+        var o = { n: seq, mid: mid, mnom: m.nom, poste: m.poste, at: m.at, rel: r.n, type: r.type, nom: r.nom, symptome: r.symptome, organe: r.organe, niveau: r.niveau,
+          eleves: el.slice(), cl: cl, t0: deps.now(), statut: 'ouvert', essais: [], par: me.nom, repet: !neuves.length };
+        put('gmao:ot:' + seq, o, me.mail); ots.push(o); faits.push(o);
+      });
+      put('gmao:seq', seq, me.mail);
+      if (faits.length) gmLive();
+      return { ok: true, ots: faits, sautes: sautes };
+    },
+    /* un OT précis pour un poste (panne choisie par le prof) */
+    gmaoOtCreer: function(me, p){
+      var mid = str(p.mid, 20), m = gmMachine(mid); need(m, 'Machine inconnue.');
+      need(!gmOts().some(function(o){ return o.mid === mid && o.statut === 'ouvert'; }), 'Une panne est déjà en cours sur cette machine.');
+      var r = gmCat(mid).relais.filter(function(x){ return x.n === +p.rel; })[0]; need(r && r.organe, 'Panne inconnue ou sans organe à trouver.');
+      var el = (Array.isArray(p.eleves) ? p.eleves : []).map(function(x){ return str(x, 120).toLowerCase(); }).filter(Boolean).slice(0, 2); need(el.length, 'Choisis le ou les élèves.');
+      var seq = (+doc('gmao:seq', 0) || 0) + 1;
+      var o = { n: seq, mid: mid, mnom: m.nom, poste: m.poste, at: m.at, rel: r.n, type: r.type, nom: r.nom, symptome: r.symptome, organe: r.organe, niveau: r.niveau,
+        eleves: el, cl: str(p.cl, 20), t0: deps.now(), statut: 'ouvert', essais: [], par: me.nom };
+      put('gmao:ot:' + seq, o, me.mail); put('gmao:seq', seq, me.mail); gmLive(); return { ok: true, ot: o };
+    },
+    gmaoOtAnnuler: function(me, p){
+      var o = gmOt(p.n); need(o.statut === 'ouvert' || o.statut === 'leve', 'Cet ordre de travail est déjà terminé.');
+      o.statut = 'annule'; o.tAnnule = deps.now(); o.annulePar = me.nom; put('gmao:ot:' + o.n, o, me.mail); gmLive(); return { ok: true };
+    },
+    gmaoOtNote: function(me, p){ var o = gmOt(p.n); o.com = str(p.com, 1000); if (p.note != null) o.note = p.note === '' ? '' : Math.max(0, Math.min(20, +p.note)); put('gmao:ot:' + o.n, o, me.mail); return { ok: true }; },
+    gmaoVu: function(me, p){
+      (Array.isArray(p.ns) ? p.ns : []).slice(0, 60).forEach(function(n){ var o = doc('gmao:ot:' + (+n), null); if (o && o.vu === false) { o.vu = true; put('gmao:ot:' + o.n, o, me.mail); } });
+      return { ok: true };
+    },
+    /* panne de test, sans OT (vérifier le câblage d'une machine) : v = 'on', 'int' ou '' */
+    gmaoTest: function(me, p){
+      var mid = str(p.mid, 20), n = +p.n, mm = gmMachine(mid); need(mm, 'Machine inconnue.'); need(n >= 1 && n <= gmNbDe(mm), 'Relais invalide.');
+      var T = doc('gmao:test', {}) || {}; T[mid] = T[mid] || {};
+      if (p.v === 'on' || p.v === 'int') T[mid][n] = p.v; else delete T[mid][n];
+      if (!Object.keys(T[mid]).length) delete T[mid];
+      put('gmao:test', T, me.mail); gmLive(); return { ok: true, test: T };
+    },
+    /* tout remettre au repos : pannes de test effacées, OT ouverts annulés (d'un atelier, ou de tous) */
+    gmaoToutLever: function(me, p){
+      var at = str(p.at, 20), cfg = gmCfg(), dans = function(mid){ if (!at) return true; var m = cfg.machines.filter(function(x){ return x.id === mid; })[0]; return m && m.at === at; };
+      var T = doc('gmao:test', {}) || {}; Object.keys(T).forEach(function(mid){ if (dans(mid)) delete T[mid]; }); put('gmao:test', T, me.mail);
+      var n = 0; gmOts().forEach(function(o){ if ((o.statut === 'ouvert' || o.statut === 'leve') && dans(o.mid)) { o.statut = 'annule'; o.tAnnule = deps.now(); o.annulePar = me.nom; put('gmao:ot:' + o.n, o, me.mail); n++; } });
+      gmLive(); return { ok: true, annules: n };
+    }
+  };
+  /* ---------- chemin léger, sans Google Sheet ni verrou (Code.gs l'appelle avant tout le reste) ----------
+     « agent » : le PC de l'atelier (clé secrète) envoie l'état des cartes et reçoit les ordres.
+     « gmaoRev » : un navigateur connecté demande si quelque chose a changé (numéro de version + agent en ligne). */
+  function light(req){
+    try {
+      var p = req.p || {};
+      if (req.a === 'agent') {
+        var k = deps.agentKey ? deps.agentKey() : '';
+        if (!k || String(p.k || '') !== k) return { ok: false, code: 'auth', msg: 'Clé de l’agent refusée.' };
+        var old = LIVE.get('agent') || {}, nv = { t: deps.now(), v: str(p.v, 20), cartes: {} };
+        Object.keys(p.cartes || {}).slice(0, 60).forEach(function(mid){ var c = p.cartes[mid] || {};
+          nv.cartes[str(mid, 20)] = { ok: !!c.ok, bits: (Array.isArray(c.bits) ? c.bits : []).slice(0, GM_NB).map(Number), err: str(c.err, 120) }; });
+        var pareil = JSON.stringify(old.cartes || {}) === JSON.stringify(nv.cartes) && old.v === nv.v;
+        if (!pareil || deps.now() - (old.t || 0) > 20000) LIVE.set('agent', nv);   // écrit seulement si ça change, ou toutes les 20 s
+        return { ok: true, cmd: LIVE.get('cmd') || { rev: 0, cartes: {} } };
+      }
+      if (req.a === 'gmaoRev') {
+        readToken(req.t);
+        var ag = LIVE.get('agent');
+        return { ok: true, rev: gmRev(), agent: ag ? ag.t : 0 };
+      }
+      return { ok: false, code: 'bad', msg: 'Action inconnue.' };
+    } catch (e) { return { ok: false, code: e.code || 'error', msg: e.message || String(e) }; }
+  }
+
   /* ---------- point d'entrée ---------- */
   function handle(req){
     try {
+      if (req && (req.a === 'agent' || req.a === 'gmaoRev')) return light(req);
       if (req && req.a === 'ssoCheck') return ssoCheck(req.p || {});     // appelé par le script d'une autre app, sans jeton
       if (req && req.a === 'inviteLogin') return inviteLogin(req.p || {}); // lien d'invitation d'une personne extérieure, sans jeton
       var mail = readToken(req && req.t), me = identify(mail), a = req.a, p = req.p || {};
@@ -594,7 +795,8 @@ function makeApi(store, deps) {
       if (a === 'checkMail') { try { var who = identify(p.mail); return { ok: true, res: { ok: true, role: who.role, nom: who.nom } }; } catch (e) { return { ok: true, res: { ok: false, msg: e.message } }; } }
       if (DESSIN[a]) return DESSIN[a](me, p);
       if (RAPPORT[a]) return RAPPORT[a](me, p);
-      if (me.role === 'eleve') { need(ELEVE[a], 'Action non autorisée.'); return ELEVE[a](me, p); }
+      if (me.role === 'eleve') { if (GMAO_EL[a]) return GMAO_EL[a](me, p); need(ELEVE[a], 'Action non autorisée.'); return ELEVE[a](me, p); }
+      if (GMAO_PR[a]) return GMAO_PR[a](me, p);
       if (PROF[a]) return PROF[a](me, p);
       if (COORD[a]) { need(me.coord, 'Réservé au coordinateur.'); return COORD[a](me, p); }
       need(false, 'Action inconnue.');
@@ -609,5 +811,5 @@ function makeApi(store, deps) {
     if (!store.get('cfg')) put('cfg', { open: true, blocked: [] }, 'install');
   }
 
-  return { handle: handle, makeToken: makeToken, readToken: readToken, identify: identify, install: install };
+  return { handle: handle, light: light, makeToken: makeToken, readToken: readToken, identify: identify, install: install };
 }

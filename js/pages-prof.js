@@ -33,7 +33,7 @@ function pagePresentation(){
     <p class="muted" style="max-width:780px;margin-top:6px">${eleve?'Tes cours, tes évaluations et ton stage au même endroit. Avance à ton rythme : chaque capsule se termine par une vérification, et ton prof voit où tu en es.':'Les cours de la 4e à la 6e EQEM et EQMM, plus la 3QEM jusqu’à sa disparition. Suivi des élèves, cotes du bulletin et stages.'}</p></div></div>`;
   if(eleve){
     const c=cls(S.eleveClass); const list=coursFor(c.fil,c.annee);
-    return head+`<div class="grid g3">${list.map(courseCard).join('')}</div>
+    return head+(typeof gmBanniere==='function'?gmBanniere():'')+`<div class="grid g3">${list.map(courseCard).join('')}</div>
       <div class="grid g2" style="margin-top:18px"><button class="ccard tp" data-go="monstage"><span class="kicker">Stage</span><span class="t1">Mon stage et mon journal</span><span class="small muted">Lieu, dates, tuteur, et ce que tu fais chaque jour.</span></button>
       <button class="ccard" data-go="biblio"><span class="kicker">Bibliothèque</span><span class="t1">Les cours en PDF</span><span class="small muted">Rangés par année et par filière.</span></button></div>`;
   }

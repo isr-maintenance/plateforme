@@ -353,3 +353,67 @@ console.log(`✓ ${n} vérifications réussies`);
   ok(H(e1, 'rapportGet', { id: 'r1abc' }).r.prof.total === 84, 'note publiée : l’élève la voit');
   ok(H(co, 'rapportNoter', { mail: e1, id: 'r1abc', rendre: true }).ok && H(e1, 'rapportSave', { id: 'r1abc', r: { type: 'fabrication', description: 'Support corrigé' } }).ok, 'rapport rendu : l’élève peut le compléter');
   console.log(`✓ ${n} vérifications réussies (avec rapports de TP)`); }
+
+// --- GMAO : pannes sur les machines (cartes relais), ordres de travail
+{ const s = memStore(), live = {}, d = Object.assign({}, deps, { live: { get: k => live[k] ? JSON.parse(live[k]) : null, set: (k, v) => { live[k] = JSON.stringify(v); } }, agentKey: () => 'cle-agent' });
+  const A = ctx.makeApi(s, d); A.install('olivier.lesenfants@elmarche.be', 'O. Lesenfants');
+  const H = (m, a, p) => A.handle({ t: A.makeToken(m), a, p });
+  const co = 'olivier.lesenfants@elmarche.be', e1 = 'ana.dupont.student@elmarche.be', e2 = 'bob.leroy.student@elmarche.be', e3 = 'carl.noel.student@elmarche.be';
+  [e1, e2, e3].forEach(e => H(e, 'setClasse', { classe: '4eqem' }));
+  const cfg = { ateliers: [{ id: 'elec', nom: 'Atelier électricité' }], machines: [
+    { id: 'trieuse', nom: 'Trieuse métaux', at: 'elec', poste: 'E1', ip: '192.168.50.11', port: 4196, mode: 'rtu' },
+    { id: 'feux', nom: 'Feux rouges', at: 'elec', poste: 'E2', ip: '192.168.50.12' }] };
+  ok(H(e1, 'gmaoCfgSet', { cfg }).ok === false, 'GMAO : un élève ne règle pas les machines');
+  ok(H(co, 'gmaoCfgSet', { cfg: { ateliers: [], machines: [{ id: 'a', ip: 'x y' }] } }).ok === false, 'GMAO : IP invalide refusée');
+  ok(H(co, 'gmaoCfgSet', { cfg }).ok, 'GMAO : machines enregistrées');
+  ok(H(co, 'gmaoCatSet', { mid: 'trieuse', cat: { relais: [
+    { n: 1, nom: 'Signal capteur inductif B1', type: 'nf', symptome: 'Les pièces métalliques ne sont plus éjectées', organe: 'B1', niveau: 1, actif: true },
+    { n: 2, nom: 'Bobine KM1', type: 'nf', symptome: 'Le tapis ne démarre pas', organe: 'KM1', niveau: 2, actif: true },
+    { n: 3, nom: 'BP S2 shunté', type: 'no', symptome: 'Le tapis ne s’arrête plus', organe: 'S2', niveau: 3, actif: false }], composants: ['B2', 'Q1'] } }).ok, 'GMAO : catalogue enregistré');
+  ok(H(co, 'gmaoCatSet', { mid: 'feux', cat: { relais: [{ n: 5, nom: 'Lampe rouge', type: 'int', symptome: 'Le feu rouge clignote', organe: 'H1', niveau: 1, actif: true }] } }).ok, 'GMAO : catalogue 2');
+  ok(H(co, 'gmaoLancer', { cl: '4eqem' }).ok === false, 'GMAO : lancer sans répartition refusé');
+  ok(H(co, 'gmaoRepSet', { cl: '4eqem', rep: { at: 'elec', postes: { trieuse: [e1, e2, e3], feux: [e1, e3] } } }).ok, 'GMAO : répartition');
+  let R = s.get('gmao:rep:4eqem');
+  ok(R.postes.trieuse.length === 2 && R.postes.feux.length === 1 && R.postes.feux[0] === e3, 'GMAO : deux élèves au plus par poste, un élève à un seul poste');
+  let m = H(e1, 'gmaoMesOT'); ok(m.ok && m.poste.mid === 'trieuse' && m.poste.avec[0] === 'Bob Leroy' && !m.ots.length, 'GMAO : l’élève voit son poste et son binôme');
+  let L = H(co, 'gmaoLancer', { cl: '4eqem', niv: 2 });
+  ok(L.ok && L.ots.length === 2, 'GMAO : une panne par poste occupé');
+  const otT = L.ots.find(o => o.mid === 'trieuse');
+  ok([1, 2].includes(otT.rel), 'GMAO : panne inactive ou trop difficile jamais tirée');
+  let cmd = A.handle({ a: 'agent', p: { k: 'cle-agent', cartes: {} } }).cmd;
+  ok(cmd.cartes.trieuse.bits.includes(otT.rel) && cmd.cartes.feux.inter.includes(5) && !cmd.cartes.feux.bits.length, 'GMAO : l’agent reçoit les relais à exciter (faux contact à part)');
+  ok(A.handle({ a: 'agent', p: { k: 'mauvaise', cartes: {} } }).code === 'auth', 'GMAO : clé d’agent fausse refusée');
+  ok(H(co, 'gmaoLancer', { cl: '4eqem' }).sautes.length === 2, 'GMAO : pas deux pannes en même temps sur une machine');
+  m = H(e1, 'gmaoMesOT'); const vu = m.ots[0];
+  ok(vu.n === otT.n && vu.organe === undefined && vu.nom === undefined && vu.symptome && vu.choix.includes('B1') && vu.choix.includes('Q1'), 'GMAO : l’élève voit le symptôme, jamais l’organe à trouver');
+  ok(H(e3, 'gmaoDiag', { n: otT.n, organe: 'B1' }).ok === false, 'GMAO : un autre élève ne touche pas à cet OT');
+  ok(H(e2, 'gmaoBon', { n: otT.n, bon: { mesures: '24 V absent sur I0.2', diag: 'capteur' } }).ok, 'GMAO : le binôme remplit le bon');
+  const faux = otT.organe === 'B1' ? 'KM1' : 'B1';
+  let D = H(e1, 'gmaoDiag', { n: otT.n, organe: faux }); ok(D.ok && D.juste === false && D.ot.statut === 'ouvert', 'GMAO : mauvais organe, la panne reste');
+  const rv = A.handle({ t: A.makeToken(co), a: 'gmaoRev' }).rev;
+  clock += 1000;
+  D = H(e1, 'gmaoDiag', { n: otT.n, organe: ' ' + otT.organe.toLowerCase() }); ok(D.juste && D.ot.statut === 'leve' && D.ot.organe === otT.organe, 'GMAO : bon organe (casse et espaces ignorés), panne levée');
+  cmd = A.handle({ a: 'agent', p: { k: 'cle-agent', cartes: { trieuse: { ok: true, bits: [] } } } }).cmd;
+  ok(!cmd.cartes.trieuse.bits.length && A.handle({ t: A.makeToken(e1), a: 'gmaoRev' }).rev > rv, 'GMAO : le relais retombe, la version change');
+  let G = H(co, 'gmaoGet'); const g = G.ots.find(o => o.n === otT.n);
+  ok(g.vu === false && g.essais.length === 2 && G.agent.cartes.trieuse.ok, 'GMAO : le prof est prévenu, voit les essais et l’agent');
+  ok(H(co, 'gmaoVu', { ns: [otT.n] }).ok && s.get('gmao:ot:' + otT.n).vu === true, 'GMAO : notification lue');
+  ok(H(e1, 'gmaoClore', { n: otT.n, cr: 'Capteur remplacé' }).ok && s.get('gmao:ot:' + otT.n).statut === 'clos', 'GMAO : OT clôturé');
+  ok(H(e1, 'gmaoDiag', { n: otT.n, organe: 'B1' }).ok === false, 'GMAO : OT clôturé, plus de diagnostic');
+  // deuxième tour : la panne déjà eue n'est pas redonnée tant qu'il en reste une autre
+  const otF = L.ots.find(o => o.mid === 'feux'); H(co, 'gmaoOtAnnuler', { n: otF.n });
+  L = H(co, 'gmaoLancer', { cl: '4eqem', niv: 2, mids: ['trieuse'] });
+  ok(L.ots.length === 1 && L.ots[0].rel !== otT.rel && !L.ots[0].repet, 'GMAO : une autre panne que celle déjà eue');
+  ok(H(co, 'gmaoCfgSet', { cfg: { ateliers: cfg.ateliers, machines: [cfg.machines[1]] } }).ok === false, 'GMAO : pas de suppression d’une machine en panne');
+  ok(H(co, 'gmaoTest', { mid: 'feux', n: 20, v: 'on' }).ok === false, 'GMAO : relais 20 refusé sur une carte de 16');
+  cfg.machines[1].nb = 30; H(co, 'gmaoCfgSet', { cfg }); ok(H(co, 'gmaoTest', { mid: 'feux', n: 20, v: 'on' }).ok && H(co, 'gmaoTest', { mid: 'feux', n: 20, v: '' }).ok, 'GMAO : carte de 30 relais');
+  ok(A.handle({ a: 'agent', p: { k: 'cle-agent', cartes: {} } }).cmd.cartes.feux.nb === 30 && s.get('gmao:cfg').machines[0].nb === 16, 'GMAO : nombre de relais envoyé à l’agent (16 par défaut)');
+  ok(H(co, 'gmaoTest', { mid: 'feux', n: 7, v: 'on' }).ok, 'GMAO : panne de test');
+  cmd = A.handle({ a: 'agent', p: { k: 'cle-agent', cartes: {} } }).cmd; ok(cmd.cartes.feux.bits.includes(7), 'GMAO : panne de test envoyée à la carte');
+  ok(H(co, 'gmaoToutLever', { at: 'elec' }).annules === 1, 'GMAO : tout remettre au repos');
+  cmd = A.handle({ a: 'agent', p: { k: 'cle-agent', cartes: {} } }).cmd; ok(!cmd.cartes.feux.bits.length && !cmd.cartes.trieuse.bits.length, 'GMAO : plus aucun relais excité');
+  ok(A.handle({ a: 'gmaoRev', t: 'x.y' }).code === 'auth', 'GMAO : « quelque chose a changé ? » demande une connexion');
+  ok(H(co, 'gmaoOtCreer', { mid: 'trieuse', rel: 2, eleves: [e3], cl: '4eqem' }).ot.organe === 'KM1', 'GMAO : OT choisi par le prof');
+  const inv = 'abcd'; s.set('invites', [{ id: inv, nom: 'X', actif: true }]);
+  ok(A.handle({ t: A.makeToken('invite:' + inv), a: 'gmaoGet' }).ok === false, 'GMAO : un invité ne voit rien');
+  console.log(`✓ ${n} vérifications réussies (avec GMAO)`); }

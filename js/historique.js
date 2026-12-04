@@ -88,6 +88,8 @@ function histFichier(f){
     'js/api.js':'Liaison avec le serveur', 'js/calculette.js':'Calculatrice scientifique', 'js/rapports.js':'Rapports de TP (feuilles de l’atelier)', 'js/appnotes.js':'Notes des applications dans le carnet (Dossier TP, Banc)', 'js/dessins.js':'Atelier de dessin : carnet et planches (vue prof)', 'outils/atelier-dessin/js/plateforme.js':'Atelier de dessin : connexion et enregistrement en ligne', 'js/historique.js':'Cette page d’historique', 'index.html':'Page principale (liste des fichiers chargés)', 'sw.js':'Mise en cache (hors ligne, mises à jour)', 'CLAUDE.md':'Mode d’emploi pour Claude', 'README.md':'Présentation du dépôt',
     'outils/simulateur-plc.html':'Outil : Simulateur PLC', 'manifest.webmanifest':'Installation sur téléphone', '.github/CODEOWNERS':'Qui valide les pull requests' };
   if(T[f]) return T[f];
+  if(f==='js/gmao.js') return 'GMAO : pannes des ateliers et ordres de travail';
+  if(f.startsWith('agent-atelier/')) return 'GMAO : agent du PC de l’atelier (cartes relais)';
   if(f.startsWith('css/')) return 'Apparence (couleurs, mise en page)';
   if(f.startsWith('tests/')) return 'Tests automatiques';
   if(f.startsWith('outils/atelier-dessin/')) return 'Outil : Atelier de dessin technique';

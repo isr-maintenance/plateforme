@@ -50,15 +50,31 @@ function sheetStore_(nom) {
   };
 }
 
-function api_() {
-  var secret = PropertiesService.getScriptProperties().getProperty('SECRET');
-  return makeApi(sheetStore_(), {
+function deps_() {
+  var props = PropertiesService.getScriptProperties(), secret = props.getProperty('SECRET');
+  return {
     now: function(){ return Date.now(); },
     dessins: function(){ return sheetStore_('dessins'); },   // les planches de l'Atelier de dessin, à part (lourdes)
     hmac: function(s){ return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, secret)).replace(/=+$/, ''); },
     b64: function(s){ return Utilities.base64EncodeWebSafe(s, Utilities.Charset.UTF_8).replace(/=+$/, ''); },
-    unb64: function(s){ while (s.length % 4) s += '='; return Utilities.newBlob(Utilities.base64DecodeWebSafe(s)).getDataAsString('UTF-8'); }
-  });
+    unb64: function(s){ while (s.length % 4) s += '='; return Utilities.newBlob(Utilities.base64DecodeWebSafe(s)).getDataAsString('UTF-8'); },
+    /* GMAO : ordres des cartes relais et état de l'agent, dans les propriétés du script (rapide, sans le Sheet) */
+    live: {
+      get: function(k){ var v = props.getProperty('GMAO_' + k); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+      set: function(k, v){ props.setProperty('GMAO_' + k, JSON.stringify(v)); }
+    },
+    agentKey: function(){ return props.getProperty('AGENT_KEY') || ''; }
+  };
+}
+function api_() { return makeApi(sheetStore_(), deps_()); }
+
+/* ---------- GMAO : clé de l'agent du PC de l'atelier (à lancer une fois depuis l'éditeur) ----------
+   La clé s'affiche dans le journal d'exécution : recopie-la dans le fichier agent-config.json du PC de l'atelier.
+   La relancer donne une nouvelle clé (l'ancienne ne marche plus). */
+function cleAgent() {
+  var k = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+  PropertiesService.getScriptProperties().setProperty('AGENT_KEY', k);
+  Logger.log('Clé de l’agent (à mettre dans agent-config.json) : ' + k);
 }
 
 function doGet() { return json_({ ok: true, app: 'Plateforme technique — données' }); }
@@ -66,10 +82,17 @@ function doGet() { return json_({ ok: true, app: 'Plateforme technique — donn�
 /* ---------- API (déploiement « Données ») ----------
    Exécuter en tant que : moi · Accès : tout le monde */
 function doPost(e) {
+  var req0 = null;
+  try { req0 = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) {}
+  /* GMAO : l'agent de l'atelier et les « quelque chose a changé ? » passent sans verrou et sans lire le Sheet */
+  if (req0 && (req0.a === 'agent' || req0.a === 'gmaoRev')) {
+    var vide = { get: function(){ return null; }, set: function(){}, list: function(){ return []; }, del: function(){} };
+    return json_(makeApi(vide, deps_()).light(req0));
+  }
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var req = req0 || JSON.parse((e && e.postData && e.postData.contents) || '{}');
     return json_(api_().handle(req));
   } catch (err) {
     return json_({ ok: false, code: 'error', msg: 'Serveur occupé ou erreur : ' + err.message });
