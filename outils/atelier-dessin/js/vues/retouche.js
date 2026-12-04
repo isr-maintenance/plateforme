@@ -10,7 +10,7 @@
      (les lignes d'attache suivent) ; glisser le chiffre : il bouge seul.
      Glisser un renvoi : son coude bouge (le point visé reste).
    ===================================================================== */
-import { svgPrisme } from '../dao/prisme.js';
+import { brutPerspective } from '../dao/perspective.js';
 import { svgObjet, bornesObjet } from '../dao/retouches.js';
 import { esc, toast } from '../utils.js';
 import { enregistrerCotes, estProf } from '../plateforme.js';
@@ -35,8 +35,8 @@ function placerChiffre(o) {
 }
 
 export function ouvrirRetouche(pc, { surFin } = {}) {
-  if (!estProf() || !pc?.p3) return;
-  const B = svgPrisme(pc, { brut: true });
+  if (!estProf() || !pc?.id) return;
+  const B = brutPerspective(pc);
   let objs = copie(B.objs), sel = null, mode = 'choisir', debut = null, survol = null, drag = null, modifie = false, confirmeAuto = false;
   const pile = [];
   const memo = () => { pile.push(copie(objs)); if (pile.length > 60) pile.shift(); modifie = true; };
@@ -45,7 +45,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), M = 36;
   const vb = [Math.min(...xs) - M, Math.min(...ys) - M, Math.max(...xs) - Math.min(...xs) + 2 * M, Math.max(...ys) - Math.min(...ys) + 2 * M];
   const centre = [(Math.min(...B.corpsBornes.map((p) => p[0])) + Math.max(...B.corpsBornes.map((p) => p[0]))) / 2, (Math.min(...B.corpsBornes.map((p) => p[1])) + Math.max(...B.corpsBornes.map((p) => p[1]))) / 2];
-  const accroches = B.sommets.map((s) => ({ p: [s[0], s[1]], a: s[2], d: s[3] }));
+  const accroches = B.sommets.map((s) => ({ p: [s[0], s[1]], a: Array.isArray(s[2]) ? s[2] : null, d: s[3] }));
 
   const fond = document.createElement('div');
   fond.className = 'rt-fond';

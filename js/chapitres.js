@@ -173,6 +173,17 @@ function mountSortW(box, key, cfg){
 
 /* ---------- exercice : série de calculs corrigés ---------- */
 /* rows : [{q, unit, ans, tol (relative, défaut 2 %), hint}] — les réponses sont calculées dans le code, pas recopiées */
+/* Nombre de décimales à donner : le plus petit arrondi qui reste juste (dans la moitié de la tolérance). r.dec impose la valeur. */
+function decRequis(r){
+  if(r.dec!=null) return r.dec;
+  const a=Number(r.ans); if(!isFinite(a)) return null;
+  for(let d=0; d<=3; d++){ const k=10**d; if(Math.abs(Math.round(a*k)/k-a)<1e-9) return d; }   // valeur exacte courte (57,5) : ses décimales
+  const tol=Math.max(Math.abs(a)*(r.tol!=null?r.tol:0.02), r.abs||1e-9);
+  for(let d=0; d<=4; d++){ const k=10**d; if(Math.abs(Math.round(a*k)/k-a)<=tol/2) return d; }
+  return null;
+}
+const decTxt = r => { const d=decRequis(r); if(d==null) return ''; return `<span class="ddec">→ réponse ${d>0?`avec ${d} décimale${d>1?'s':''}`:Number.isInteger(Number(r.ans))?'en nombre entier':'arrondie à l’unité'}</span>`; };
+
 function mountDrillW(box, key, cfg){
   box._w={key,cfg};
   const dr=DR(), vals = dr[key] || (dr[key]={});
@@ -182,11 +193,11 @@ function mountDrillW(box, key, cfg){
     const done=!!P().ex[key];
     box.innerHTML = `${cfg.intro?`<p class="small" style="margin-top:0">${cfg.intro}</p>`:''}<div class="drill">${cfg.rows.map((r,i)=>{
       const ok=okRow(r,i), show=done||st.checked&&vals[i]!=null&&vals[i]!=='';
-      return `<div class="drow ${show?(ok||done?'good':'wrong'):''}"><span class="dn">${i+1}</span><span class="dq">${r.q}</span>
+      return `<div class="drow ${show?(ok||done?'good':'wrong'):''}"><span class="dn">${i+1}</span><span class="dq">${r.q}${done?'':decTxt(r)}</span>
         <span class="din"><input type="text" inputmode="decimal" data-dv="${i}" value="${esc(done&&!ok?fr(r.ans,4):vals[i]||'')}" ${done?'disabled':''} aria-label="Réponse ${i+1}"><span class="u">${r.unit||''}</span></span>
         ${show&&!ok&&!done&&r.hint?`<span class="dh">${r.hint}</span>`:''}</div>`; }).join('')}</div>
       ${done?`<div class="fb good" style="margin-top:10px"><b>${cfg.ok||'Toutes les réponses sont justes.'}</b></div>`
-        :`<div class="row" style="margin-top:10px"><button class="btn sm primary" data-dck>Vérifier</button><span class="small" data-dfb></span></div>`}`;
+        :`<div class="row" style="margin-top:10px"><button class="btn sm primary" data-dck>Vérifier</button>${typeof calcBtn==='function'?calcBtn():''}<span class="small" data-dfb></span></div>`}`;
     if(done) return;
     box.querySelectorAll('[data-dv]').forEach(inp=>inp.oninput=()=>{ vals[+inp.dataset.dv]=inp.value; st.checked=false; inp.closest('.drow').className='drow'; });
     box.querySelector('[data-dck]').onclick=()=>{

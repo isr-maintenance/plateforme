@@ -18,6 +18,7 @@ const r3 = (v) => Math.round(v * 1000) / 1000;
 const DEB = 3;   // dépassement des axes (mm)
 const INF = 1e9;
 import { flecheFace } from './perspective.js';
+import { retouche, svgObjets, bornesObjet, coteObj, accroches } from './retouches.js';
 
 const L = (x1, y1, x2, y2, s) => ({ t: 'l', x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2), s });
 
@@ -251,7 +252,7 @@ function enveloppe(pts) {
   return [...lo.slice(0, -1), ...hi.slice(0, -1)];
 }
 
-export function svgRevolution(pc, { cotes = true, largeur = 420 } = {}) {
+export function svgRevolution(pc, { cotes = true, largeur = 420, brut = false } = {}) {
   const ets = etagesDe(pc), R = pc.prof / 2, W = ets[ets.length - 1].xb;
   const pr = ([x, Y, Z]) => { const y = R + Y, z = R + Z; return [(x - y) * C30, -((x + y) * S30 + z)]; };
   const trait = 'stroke="#111" stroke-width="1.6" stroke-linejoin="round"';
@@ -286,7 +287,9 @@ export function svgRevolution(pc, { cotes = true, largeur = 420 } = {}) {
   corps += `<path d="M${f2(a0[0])} ${f2(a0[1])}L${f2(a1[0])} ${f2(a1[1])}" stroke="#111" stroke-width="0.6" stroke-dasharray="8 2 1.5 2" fill="none"/>`;
 
   let cot = '';
-  if (cotes) {
+  const nCorps = tous.length, objs = [];
+  const sommetsR = brut ? accroches([a0, a1, ...ets.flatMap((e) => [pr([e.xa, 0, 0]), pr([e.xb, 0, 0]), pr([e.xa, -e.sec.r, 0]), pr([e.xb, -e.sec.r, 0]), pr([e.xa, 0, e.sec.r]), pr([e.xb, 0, e.sec.r]), pr([e.xa, -R, -R]), pr([e.xb, -R, -R])])]) : [];
+  if (cotes || brut) {
     const fin = 'stroke="#1d5fd1" stroke-width="0.9"';
     const txt = (p, t, anc = 'start') => `<text x="${f2(p[0])}" y="${f2(p[1])}" text-anchor="${anc}" font-size="7.5" font-family="Segoe UI,Arial,sans-serif" fill="#1d5fd1">${t}</text>`;
     const fl = (t, u) => { const n = [-u[1], u[0]], Lf = 5; return `<path d="M${f2(t[0])} ${f2(t[1])}L${f2(t[0] - u[0] * Lf + n[0] * 1.6)} ${f2(t[1] - u[1] * Lf + n[1] * 1.6)}L${f2(t[0] - u[0] * Lf - n[0] * 1.6)} ${f2(t[1] - u[1] * Lf - n[1] * 1.6)}Z" fill="#1d5fd1"/>`; };
@@ -295,6 +298,7 @@ export function svgRevolution(pc, { cotes = true, largeur = 420 } = {}) {
       const vs = [...new Set(xs.map(r3))].sort((p, q) => p - q);
       for (let k = 0; k + 1 < vs.length; k++) {
         const A = pr([vs[k], -R, -R]), B = pr([vs[k + 1], -R, -R]), Ao = pr([vs[k], -R, -R - D]), Bo = pr([vs[k + 1], -R, -R - D]);
+        objs.push(coteObj(A, B, Ao, Bo, nb(vs[k + 1] - vs[k])));
         cot += `<path d="M${f2(A[0])} ${f2(A[1])}L${f2(Ao[0])} ${f2(Ao[1])}M${f2(B[0])} ${f2(B[1])}L${f2(Bo[0])} ${f2(Bo[1])}" ${fin} stroke-dasharray="2 2" fill="none"/>`;
         tous.push(Ao, Bo, [Ao[0], Ao[1] + 12], [Bo[0], Bo[1] + 12]);
         const Lg = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (Lg < 1) continue;
@@ -310,6 +314,7 @@ export function svgRevolution(pc, { cotes = true, largeur = 420 } = {}) {
     ets.forEach((e, i) => {
       const xm = (e.xa + e.xb) / 2, p = pr([xm, 0, Math.min(e.sec.r, e.sec.zt)]);
       const q = [p[0] + 12, p[1] - 20 - 11 * i];
+      objs.push({ t: 'r', c: p.map(f2), q: q.map(f2), sg: 1, txt: `Ø${nb(e.d)}${e.plat != null ? ` · méplat à ${nb(e.plat)}` : ''}${e.plats != null || e.platsY != null ? ` · plats ${nb(e.plats ?? e.platsY)}` : ''}` });
       const t = `Ø${nb(e.d)}${e.plat != null ? ` · méplat à ${nb(e.plat)}` : ''}${e.plats != null || e.platsY != null ? ` · plats ${nb(e.plats ?? e.platsY)}` : ''}`;
       cot += `<path d="M${f2(p[0])} ${f2(p[1])}L${f2(q[0])} ${f2(q[1])}h${f2(t.length * 3.9)}" ${fin} fill="none"/><circle cx="${f2(p[0])}" cy="${f2(p[1])}" r="1.2" fill="#1d5fd1"/>` + txt([q[0] + 2, q[1] - 2], t);
       tous.push(q, [q[0] + t.length * 3.9, q[1] - 10]);
@@ -318,11 +323,17 @@ export function svgRevolution(pc, { cotes = true, largeur = 420 } = {}) {
       const e = ets.find((q) => t.x > q.xa && t.x < q.xb); if (!e) continue;
       const c = t.axe === 'z' ? pr([t.x, 0, Math.min(e.sec.r, e.sec.zt)]) : pr([t.x, Math.max(-e.sec.r, e.sec.yb), 0]);
       const q = [c[0] - 35, c[1] - 32 - 11 * ets.length];
+      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: -1, txt: `Ø${nb(t.d)} traversant` });
       cot += `<path d="M${f2(c[0])} ${f2(c[1])}L${f2(q[0])} ${f2(q[1])}h-40" ${fin} fill="none"/><circle cx="${f2(c[0])}" cy="${f2(c[1])}" r="1.2" fill="#1d5fd1"/>` + txt([q[0] - 2, q[1] - 2], `Ø${nb(t.d)} traversant`, 'end');
       tous.push([q[0] - 80, q[1] - 10]);
     }
   }
-  if (cotes) { const r = flecheFace(pr([W / 2, -R - 34, R * 0.3]), pr([W / 2, -R - 3, R * 0.3])); cot += r.svg; tous.push(...r.pts); }
+  const vf = cotes || brut ? flecheFace(pr([W / 2, -R - 34, R * 0.3]), pr([W / 2, -R - 3, R * 0.3])) : { svg: '', pts: [] };
+  const ret = retouche(pc.id);
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
+  if (!cotes) cot = '';
+  else if (ret) { tous.length = nCorps; cot = svgObjets(ret); for (const o of ret) tous.push(...bornesObjet(o)); }
+  cot += vf.svg; tous.push(...vf.pts);
   const m = cotes ? 14 : 8;
   const us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);
   const x0 = Math.min(...us) - m, y0 = Math.min(...vs) - m, w = Math.max(...us) - Math.min(...us) + 2 * m, h = Math.max(...vs) - Math.min(...vs) + 2 * m;

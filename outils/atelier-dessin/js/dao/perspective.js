@@ -14,6 +14,7 @@ import { boite, intervallesZ } from './pieces.js';
 import { svgRevolution } from './revolution.js';
 import { svgPrisme } from './prisme.js';
 import { svgSolide, perspSolide } from './solide.js';
+import { retouche, svgObjets, bornesObjet, coteObj, accroches } from './retouches.js';
 
 const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 const f2 = (v) => Math.round(v * 100) / 100;
@@ -29,10 +30,18 @@ export function flecheFace(s, e) {
   return { svg, pts: [s, e] };
 }
 
-export function svgPerspective(piece, { cotes = true, largeur = 420 } = {}) {
-  if (piece.rev) return svgRevolution(piece, { cotes, largeur });
-  if (piece.p3) return svgPrisme(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
-  if (piece.cs) return svgSolide(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
+/** Pièce « à plat » pour l'éditeur de cotes : { corps, vf, auto, objs, sommets, corpsBornes }, quel que soit le type. */
+export function brutPerspective(piece) {
+  if (piece.rev) return svgRevolution(piece, { brut: true });
+  if (piece.p3) return svgPrisme(piece, { brut: true, fleche: flecheFace });
+  if (piece.cs) return svgSolide(piece, { brut: true, fleche: flecheFace });
+  return svgPerspective(piece, { brut: true });
+}
+
+export function svgPerspective(piece, { cotes = true, largeur = 420, brut = false } = {}) {
+  if (!brut && piece.rev) return svgRevolution(piece, { cotes, largeur });
+  if (!brut && piece.p3) return svgPrisme(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
+  if (!brut && piece.cs) return svgSolide(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
   const b = boite(piece), P = piece.prof;
   const pr = ([x, y, z]) => [(x - y) * C30, -((x + y) * S30 + z)];   // y écran vers le bas
   const prof = piece.profil;
@@ -75,6 +84,7 @@ export function svgPerspective(piece, { cotes = true, largeur = 420 } = {}) {
 
   // ----- cotes
   let cot = '';
+  const objs = [];
   const bornes = [];   // points des cotes et textes : pour que rien ne soit coupé au bord
   const fin = 'stroke="#1d5fd1" stroke-width="0.9"';
   const texteC = (p, ang, txt) => {
@@ -89,6 +99,7 @@ export function svgPerspective(piece, { cotes = true, largeur = 420 } = {}) {
       const A3 = pt3(vs[k]), B3 = pt3(vs[k + 1]);
       const A = pr(A3), B = pr(B3);
       const Ao = pr([A3[0] + off[0], A3[1] + off[1], A3[2] + off[2]]), Bo = pr([B3[0] + off[0], B3[1] + off[1], B3[2] + off[2]]);
+      objs.push(coteObj(A, B, Ao, Bo, nb(vs[k + 1] - vs[k])));
       cot += `<path d="M${f2(A[0])} ${f2(A[1])}L${f2(Ao[0])} ${f2(Ao[1])}M${f2(B[0])} ${f2(B[1])}L${f2(Bo[0])} ${f2(Bo[1])}" ${fin} stroke-dasharray="2 2" fill="none"/>`;
       const L = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (L < 1) continue;
       const u = [(Bo[0] - Ao[0]) / L, (Bo[1] - Ao[1]) / L];
@@ -108,7 +119,7 @@ export function svgPerspective(piece, { cotes = true, largeur = 420 } = {}) {
       cot += texteC(mm, ang, txt);
     }
   };
-  if (cotes) {
+  if (cotes || brut) {
     const D = 14;
     const xs = [...prof.map((p) => p[0]), ...(piece.trous || []).map((t) => t.x)];
     chaine(xs, (x) => [x, 0, b.z0], [0, 0, -D]);                                       // abscisses sous la face avant
@@ -119,16 +130,18 @@ export function svgPerspective(piece, { cotes = true, largeur = 420 } = {}) {
     for (const t of piece.trous || []) {
       const c = t.axe === 'y' ? pr([t.x, 0, t.z]) : pr([t.x, t.y, Math.max(...intervallesZ(prof, t.x).map((v) => v[1]))]);
       const q = [c[0] + 22, c[1] - 22];
+      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: 1, txt: `Ø${nb(t.d)}` });
       cot += `<path d="M${f2(c[0])} ${f2(c[1])}L${f2(q[0])} ${f2(q[1])}h16" ${fin} fill="none"/><text x="${f2(q[0] + 2)}" y="${f2(q[1] - 2)}" font-size="9" font-family="Segoe UI,Arial,sans-serif" fill="#1d5fd1">Ø${nb(t.d)}</text>`;
       bornes.push([q[0] + 20, q[1] - 12]);
     }
   }
   // flèche « Vue de face » : regarde la face avant (y = 0)
-  if (cotes) {
-    const xm = (b.x0 + b.x1) / 2, zf = b.z0 + (b.z1 - b.z0) * 0.85;
-    const r = flecheFace(pr([xm, -30, zf]), pr([xm, -3, zf]));
-    cot += r.svg; bornes.push(...r.pts);
-  }
+  const xm = (b.x0 + b.x1) / 2, zf = b.z0 + (b.z1 - b.z0) * 0.85;
+  const vf = cotes || brut ? flecheFace(pr([xm, -30, zf]), pr([xm, -3, zf])) : { svg: '', pts: [] };
+  const ret = retouche(piece.id), ptsCorps = [...faces.flatMap((f) => f.pts), ...avant.pts];
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, sommets: accroches([...faces.filter((f) => f.vue).flatMap((f) => f.pts), ...avant.pts]), corpsBornes: ptsCorps.concat(vf.pts) };
+  if (ret && cotes) { cot = svgObjets(ret); bornes.length = 0; for (const o of ret) bornes.push(...bornesObjet(o)); }
+  cot += vf.svg; bornes.push(...vf.pts);
   // cadre de la figure
   const tous = [...faces.flatMap((f) => f.pts), ...avant.pts, ...bornes];
   const us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);

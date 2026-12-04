@@ -71,6 +71,20 @@ function texte(o) {
 }
 export const svgObjets = (objs) => objs.map((o) => svgObjet(o)).join('');
 
+/** Cote automatique en objet (même placement du chiffre que les perspectives) : base de la retouche. */
+export function coteObj(A, B, Ao, Bo, txt) {
+  const o = { t: 'q', e1: [A, Ao].map((p) => p.map(f2)), e2: [B, Bo].map((p) => p.map(f2)), d: [Ao, Bo].map((p) => p.map(f2)), txt: String(txt) };
+  const Lg = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (Lg < 1) return o;
+  const u = [(Bo[0] - Ao[0]) / Lg, (Bo[1] - Ao[1]) / Lg];
+  if (Math.abs(u[0]) < 0.15) { o.m = [f2(Math.max(Ao[0], Bo[0]) + 3), f2((Ao[1] + Bo[1]) / 2 + 3)]; o.ang = 0; o.an = 'start'; return o; }
+  let ang = (Math.atan2(u[1], u[0]) * 180) / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+  const n = [u[1], -u[0]], s = n[1] < 0 ? 1 : -1;
+  o.m = [f2((Ao[0] + Bo[0]) / 2 + s * n[0] * 3), f2((Ao[1] + Bo[1]) / 2 + s * n[1] * 3)]; o.ang = f2(ang); o.an = 'middle';
+  return o;
+}
+/** Points d'accroche (sans doublon) pour la retouche : [x, y écran]. */
+export const accroches = (pts) => { const vu = new Set(), r = []; for (const p of pts) { const k = `${Math.round(p[0] * 2)}|${Math.round(p[1] * 2)}`; if (!vu.has(k)) { vu.add(k); r.push(p); } } return r; };
+
 /** Boîte [x0, y0, x1, y1] d'un texte d'objet (chiffre de cote ou texte de renvoi). */
 export function boiteTexte(o) {
   if (o.t === 'r') { const w = largeurTexte(o.txt) + 2; return o.sg < 0 ? [o.q[0] - 18 - w, o.q[1] - 11, o.q[0] - 2, o.q[1]] : [o.q[0] + 2, o.q[1] - 11, o.q[0] + 18 + w, o.q[1]]; }

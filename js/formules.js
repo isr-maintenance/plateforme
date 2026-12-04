@@ -226,7 +226,7 @@ function mountDIFS(box, key){
         <div class="mcell ${ok?'ro':''}" data-mc="${k}">${ok?'':`<textarea data-mta="${k}" maxlength="${DIFS_MAX}" rows="${cfg.texte?6:4}" placeholder="${esc(ph)}" spellcheck="false" aria-label="${l}">${esc(d[k]||'')}</textarea>`}
         <div class="mview" data-mv="${k}">${String(d[k]||'').trim()?fmath(d[k]):`<span class="muted tiny">${ok?'—':'Clique pour écrire'}</span>`}</div></div></div>`).join('');
     const res=(cfg.res||[]).map((r,i)=>{ const v=d.r[i]||'', good=ok||okVal(r,v), show=ok||st.checked&&v!=='';
-      return `<div class="drow ${show?(good?'good':'wrong'):''}"><span class="dn">${r.lbl?'':i+1}</span><span class="dq">${r.lbl||'Résultat'}</span>
+      return `<div class="drow ${show?(good?'good':'wrong'):''}"><span class="dn">${r.lbl?'':i+1}</span><span class="dq">${r.lbl||'Résultat'}${ok||typeof decTxt!=='function'?'':decTxt(r)}</span>
         <span class="din"><input type="text" inputmode="decimal" data-rv="${i}" value="${esc(ok&&!okVal(r,v)?frN(r.ans):v)}" ${ok?'disabled':''} aria-label="${esc(r.lbl||'Résultat '+(i+1))}"><span class="u">${r.unit||''}</span></span>
         ${show&&!good&&(difsErr(r,v)||r.hint)?`<span class="dh">${difsErr(r,v)||r.hint}</span>`:''}</div>`; }).join('');
     box.innerHTML=`<div class="row between wrap" style="gap:8px"><div class="row" style="gap:8px"><span class="exn">${cfg.n}</span><b>${cfg.nom||'Exercice'} ${cfg.n}</b></div>

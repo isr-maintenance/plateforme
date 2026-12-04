@@ -713,7 +713,7 @@ function monterPage(el, remonter) {
     }
     pan.querySelector('.dao-piece-nom').textContent = pc.nom;
     pan.querySelector('.dao-piece-fig').innerHTML = svgPerspective(pc, { largeur: 300 });
-    const bc = pan.querySelector('[data-pz=cotes]'); if (bc) bc.hidden = !estProf() || !pc.p3;
+    const bc = pan.querySelector('[data-pz=cotes]'); if (bc) bc.hidden = !estProf() || !pc.id;
     pan.hidden = false; zoomPiece();
     pieceOuverte = pc; rafraichirPiece = () => { if (!pan.isConnected || pan.hidden || pieceOuverte !== pc) return; const vb = pzVb; montrerPiece(pc); if (vb) { pzVb = vb; pzAppliquer(); } };
   };
