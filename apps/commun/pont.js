@@ -36,6 +36,30 @@
     return;
   }
 
+  /* 1 bis. arrivé par une ancienne adresse (#ancien=1, posé par la page de déménagement) : message à acquitter
+     qui demande de réinstaller depuis la nouvelle adresse. Montré à chaque passage par l'ancien lien. */
+  if (/[#&]ancien=1/.test(h)) {
+    h = h.replace(/[#&]ancien=1/, '').replace(/^&/, '#');
+    try { history.replaceState(null, '', location.pathname + location.search + (h && h !== '#' ? h : '')); } catch (e) {}
+    var NOMS = { banc: 'Le Banc de câblage', arduino: 'Le Labo Arduino', dossier: 'Le Dossier TP' };
+    var NOUVEAU = 'https://isr-maintenance.github.io/plateforme/';
+    var montrer = function(){
+      var f = document.createElement('div');
+      f.setAttribute('role', 'alertdialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-labelledby', 'pont-titre');
+      f.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(20,24,22,.6);display:grid;place-items:center;padding:16px;font:16px/1.5 system-ui,sans-serif';
+      f.innerHTML = '<div style="background:#fff;color:#1d2321;border-radius:14px;max-width:460px;width:100%;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.3)">'
+        + '<h2 id="pont-titre" style="margin:0 0 10px;font-size:1.3rem">' + (NOMS[APP] || 'Cette app') + ' a déménagé</h2>'
+        + '<p style="margin:0 0 10px">Tu es arrivé par un <b>ancien lien</b>. L’app est maintenant dans la <b>Plateforme technique</b>, et l’ancienne ne sera plus mise à jour.</p>'
+        + '<ol style="margin:0 0 14px;padding-left:20px"><li>Désinstalle l’ancienne app si elle est installée.</li>'
+        + '<li>Installe la plateforme depuis ce lien : <a href="' + NOUVEAU + '" target="_blank" rel="noopener" style="color:#1d5fc4;font-weight:600;overflow-wrap:anywhere">' + NOUVEAU + '</a></li>'
+        + '<li>Tu y retrouves ' + (NOMS[APP] ? NOMS[APP].replace(/^L[ea] /, function(x){ return x.toLowerCase(); }) : 'l’app') + ', avec tout ton travail.</li></ol>'
+        + '<button type="button" style="background:#1d5fc4;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 16px system-ui,sans-serif;cursor:pointer">J’ai compris</button></div>';
+      document.body.appendChild(f);
+      var bt = f.querySelector('button'); bt.onclick = function(){ f.remove(); }; try { bt.focus(); } catch (e) {}
+    };
+    if (document.body) montrer(); else document.addEventListener('DOMContentLoaded', montrer);
+  }
+
   /* message après le déménagement */
   var msg = ''; if (ss) try { msg = ss.getItem('pont-message') || ''; ss.removeItem('pont-message'); } catch (e) {}
   if (msg) document.addEventListener('DOMContentLoaded', function(){
