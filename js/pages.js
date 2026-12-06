@@ -130,6 +130,7 @@ function courseCard(c, filId){
   const t=TYPE[c.type]; let prog='';
   if(c.statut==='demo'){ const ON=chapNums(c.id).filter(chapOpen), ALL=ON.flatMap(k=>CHAPTERS[k].caps), n=ALL.filter(capDone).length; prog=`<div class="small muted">${ON.length>1?`Chapitres ${chapLbl(ON[0])} à ${chapLbl(ON[ON.length-1])}`:`Chapitre ${ON[0]?chapLbl(ON[0]):'—'}`} · ${n}/${ALL.length} capsules</div><div class="bar ${ALL.length&&n===ALL.length?'ok':''}"><i style="width:${ALL.length?n/ALL.length*100:0}%"></i></div>`; }
   if(c.statut==='demo-tp'){ const n=FEUVERT.filter(x=>feuVert(x.k)).length; prog=`<div class="small muted">Feu vert É03 · ${n}/${FEUVERT.length} prérequis</div><div class="bar ${n===6?'ok':''}"><i style="width:${n/6*100}%"></i></div>`; }
+  if(c.statut==='outils') prog=`<span class="small muted">Le Banc de câblage, le Labo Arduino et tous les outils de la plateforme.</span>`;
   if(c.statut==='app') prog=`<span class="small muted">S’ouvre dans l’app ${esc((MODULES[c.module]||{}).t||'')}, avec ton compte de la plateforme.</span>`;
   return `<button class="ccard ${c.type}" data-open-course="${c.id}"><div class="row between"><span class="chip ${t.chip}">${t.l}</span>${perDe(c,filId)?`<span class="tiny muted">${perDe(c,filId)} p./sem.</span>`:''}</div>
     <span class="t1">${esc(c.titre)}</span>${c.sous?`<span class="small muted">${esc(c.sous)}</span>`:''}

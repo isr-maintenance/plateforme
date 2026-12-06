@@ -254,9 +254,40 @@ console.log(`✓ ${n} vérifications réussies`);
   r = H(co, 'setClassesPerso', { classes: [{ id: 'x-tempst', nom: 'Temps T (5e)', modele: '' }, { nom: 'Temps T', modele: '4eqem' }] });
   ok(r.ok && r.classes[0].id === 'x-tempst' && r.classes[1].id === 'x-tempst2', 'renommer garde l’identifiant ; nouvelle classe, nouvel identifiant');
   ok(H(co, 'setEleveClasse', { mail: eC, classe: 'x-tempst2' }).ok, 'un prof peut placer un élève dans une classe créée');
+  r = H(co, 'inscrireEleves', { classe: 'x-tempst2', mails: ['zoe.z.student@elmarche.be', eC, 'ext@gmail.com', 'prof.x@elmarche.be'] });
+  ok(r.ok && r.n === 1 && r.deja === 1 && r.refus === 2, 'inscription d’élèves : nouveaux inscrits, déjà inscrits gardés, autres adresses refusées');
+  ok(H('zoe.z.student@elmarche.be', 'boot').data.me.classe === 'x-tempst2', 'élève inscrit : sa classe est prête à sa première connexion');
+  ok(H('philippe.dachelet@elmarche.be', 'inscrireEleves', { classe: 'x-tempst2', mails: [] }).ok === false, 'inscription réservée au coordinateur');
   console.log(`✓ ${n} vérifications réussies (avec classes créées)`); }
 
+// horaires en PDF : par classe et par prof
+{ const stH = memStore(), aH = ctx.makeApi(stH, deps); aH.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
+  const H = (m, a, p) => aH.handle({ t: aH.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', pd = 'philippe.dachelet@elmarche.be', e1 = 'ana.a.student@elmarche.be', e2 = 'bob.b.student@elmarche.be';
+  H(co, 'setProfs', { profs: [{ nom: 'O. Lesenfants', mail: co, role: 'Coordinateur' }, { nom: 'P. Dachelet', mail: pd, role: 'Professeur' }] });
+  H(co, 'setAffect', { affect: [{ cl: '4eqem', c: '4eqem-tpe', profs: ['P. Dachelet'] }] });
+  H(e1, 'setClasse', { classe: '4eqem' }); H(e2, 'setClasse', { classe: '3qem1' }); H(co, 'setEleveCt', { mail: e2, ct: '3qemct1' });
+  const pdf = 'data:application/pdf;base64,' + 'A'.repeat(90000);
+  ok(H(co, 'horaireSet', { cible: 'classe:4eqem', nom: '4EQEM.pdf', data: pdf }).ok, 'coordinateur : horaire de classe déposé');
+  ok(H(pd, 'horaireSet', { cible: 'classe:3qem1', data: pdf }).ok === false, 'prof : pas l’horaire d’une classe où il ne donne pas cours');
+  ok(H(pd, 'horaireSet', { cible: 'classe:4eqem', data: pdf }).ok, 'prof : l’horaire de sa classe');
+  ok(H(pd, 'horaireSet', { cible: 'prof:' + co, data: pdf }).ok === false, 'prof : pas l’horaire d’un autre prof');
+  ok(H(pd, 'horaireSet', { cible: 'prof:' + pd, nom: 'moi.pdf', data: pdf }).ok, 'prof : son propre horaire');
+  ok(H(pd, 'horaireSet', { cible: 'prof:' + pd, data: 'data:image/png;base64,AAA' }).ok === false, 'seulement des PDF');
+  ok(H(e1, 'horaireSet', { cible: 'classe:4eqem', data: pdf }).ok === false, 'élève : pas de dépôt');
+  ok(H(e1, 'horaireGet', { cible: 'classe:4eqem' }).data === pdf, 'élève : l’horaire de sa classe, en entier');
+  ok(H(e1, 'horaireGet', { cible: 'prof:' + pd }).ok === false, 'élève : pas l’horaire d’un prof');
+  ok(H(e2, 'horaireGet', { cible: 'classe:4eqem' }).ok === false, 'élève : pas l’horaire d’une autre classe');
+  H(co, 'horaireSet', { cible: 'classe:3qemct1', data: pdf });
+  ok(H(e2, 'horaireGet', { cible: 'classe:3qemct1' }).ok, 'élève de 3QEM : l’horaire de son groupe de CT');
+  ok(Object.keys(H(e1, 'boot').data.horaires).join() === 'classe:4eqem', 'boot élève : seulement ses horaires');
+  ok(Object.keys(H(pd, 'boot').data.horaires).length === 3, 'boot prof : tous les horaires');
+  ok(H(pd, 'horaireGet', { cible: 'prof:' + pd }).data === pdf, 'prof : relit son horaire');
+  const petit = 'data:application/pdf;base64,QUJD';
+  ok(H(co, 'horaireSet', { cible: 'classe:4eqem', data: petit }).ok && H(e1, 'horaireGet', { cible: 'classe:4eqem' }).data === petit, 'remplacer par un plus petit : pas de reste de l’ancien');
+  ok(H(co, 'horaireDel', { cible: 'classe:4eqem' }).ok && H(e1, 'horaireGet', { cible: 'classe:4eqem' }).ok === false, 'horaire retiré');
+  console.log(`✓ ${n} vérifications réussies (avec horaires)`); }
 
+// 3QEM : groupe de TP (classe) + groupe de CT (placé par un prof)
 { const st8 = memStore(), a8 = ctx.makeApi(st8, deps); a8.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
   const H = (m, a, p) => a8.handle({ t: a8.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', e8 = 'nina.r.student@elmarche.be', e9 = 'paul.z.student@elmarche.be';
   H(e8, 'setClasse', { classe: '3qem2' }); H(e9, 'setClasse', { classe: '4eqem' });

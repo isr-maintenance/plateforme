@@ -75,7 +75,11 @@ const CT_GROUPES = CLASSES.filter(c=>c.ct);
 /* classes créées par le coordinateur dans Accès (ex. Temps T), reçues au démarrage (boot) :
    avec un modèle, elles reprennent les cours de cette classe ; sans modèle, pas de cours (outils et apps seulement) */
 function appliquerClassesPerso(L){
-  [CLASSES, CLASSES_ELEVE, FILIERES].forEach(T=>{ for(let i=T.length-1;i>=0;i--) if(T[i].perso) T.splice(i,1); });
+  [CLASSES, CLASSES_ELEVE, FILIERES, COURS].forEach(T=>{ for(let i=T.length-1;i>=0;i--) if(T[i].perso) T.splice(i,1); });
+  /* une classe sans modèle reçoit un « cours » Outils et apps : il permet de lui attribuer un prof (Admin), de la suivre
+     et d'avoir son carnet de cotes, avec les notes du Banc et du Labo (« + Note d'une application ») */
+  const sans = (L||[]).filter(c=>!c.modele);
+  if(sans.length) COURS.push({ id:'outils-apps', titre:'Outils et apps', sous:'Banc de câblage, Labo Arduino et les outils de la plateforme', type:'tp', per:0, pour:sans.map(c=>[c.id,0]), statut:'outils', perso:true });
   (L||[]).forEach(c=>{
     const m = c.modele && CLASSES.find(x=>x.id===c.modele);
     const o = { id:c.id, nom:c.nom, fil:m?m.fil:c.id, annee:m?m.annee:0, mode:'souple', perso:true, modele:c.modele||'' };

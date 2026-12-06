@@ -30,7 +30,7 @@ function loadPrefs(){ try{ const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{
 /* Les enregistrements partent en arrière-plan : l'écran est déjà à jour, l'indicateur en haut
    passe à « enregistrement… » puis au vert quand tout est arrivé. On peut donc enchaîner plusieurs
    changements sans attendre. Deux changements de la même donnée partent l'un après l'autre, dans l'ordre. */
-const LECTURES = ['fcor','checkMail','boot','ssoTicket','bilan','bilanCopies','bilanReps'];
+const LECTURES = ['fcor','checkMail','boot','ssoTicket','bilan','bilanCopies','bilanReps','horaireGet'];
 let PENDING = 0, PEND_ERR = '';
 const CHAINS = {};
 async function act(a, p, okMsg){
@@ -144,7 +144,7 @@ async function boot(){
   const r = await API.call('boot');
   if(!r.ok){ S.error=r.msg; S.booted=false; render(); return; }
   const d=r.data; S.me=d.me; ME=d.me.nom; S.booted=true; S.error=null;
-  S.classesPerso=d.classesPerso||[]; appliquerClassesPerso(S.classesPerso);
+  S.classesPerso=d.classesPerso||[]; appliquerClassesPerso(S.classesPerso); S.horaires=d.horaires||{};
   S.modes=Object.assign({}, ...CLASSES.map(c=>({[c.id]:c.mode})), d.modes||{});
   AFFECT=d.affect||[]; S.rapports=d.rapports||{}; S.bilans=d.bilans||[]; S.bilanouv=d.bilanouv||{}; S.pdfs=d.pdfs||{}; S.fcor=d.fcor||[]; S.ouv=d.ouv||{};
   S.stage.periodes = d.stage.periodes || JSON.parse(JSON.stringify(STAGE_PER_DEF));
@@ -183,6 +183,7 @@ function statutChip(c){
   if(c.statut==='demo') return `<span class="chip ok"><span class="dot"></span>${c.chip||'Chapitre 2.3 en ligne + PDF'}</span>`;
   if(c.statut==='demo-tp') return `<span class="chip ok"><span class="dot"></span>Feu vert TP É03</span>`;
   if(c.statut==='app') return `<span class="chip ok"><span class="dot"></span>${esc((MODULES[c.module]||{}).t||'App')} ↗</span>`;
+  if(c.statut==='outils') return `<span class="chip ok"><span class="dot"></span>Onglet Outils</span>`;
   if(S.pdfs[c.id]) return `<span class="chip elec"><span class="dot"></span>PDF disponible</span>`;
   return `<span class="chip"><span class="dot"></span>Contenu en préparation</span>`;
 }
@@ -254,6 +255,7 @@ function openCourse(id){
   if(c.statut==='demo'){ S.tab=viewTab; S.view={page:'course',course:id}; render(); window.scrollTo(0,0); return; }
   if(c.type==='tp' && c.statut==='attente' && S.role==='eleve' && typeof RAP_COURS==='function' && RAP_COURS().includes(id)){ S.tab='cours'; S.view={page:'rapports',course:id}; render(); window.scrollTo(0,0); return; }   // TP de 4e : les rapports
   if(c.statut==='demo-tp'){ S.tab=viewTab; S.view={page:'tp',course:id}; render(); window.scrollTo(0,0); return; }
+  if(c.statut==='outils'){ go('outils'); return; }   // classe ajoutée sans cours : ses outils et ses apps
   if(c.statut==='app'){ openApp(c.module); return; }   // ouvre l'app (connexion automatique), dans un nouvel onglet
   const filtxt = c.pour.map(([f,a])=>clsCode(f,a)).join(' · ');
   modal(esc(c.titre), `<p class="muted small">${filtxt}${c.per?` · ${c.per} périodes/semaine`:''}</p>

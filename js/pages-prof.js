@@ -33,7 +33,7 @@ function pagePresentation(){
     <p class="muted" style="max-width:780px;margin-top:6px">${eleve?'Tes cours, tes évaluations et ton stage au même endroit. Avance à ton rythme : chaque capsule se termine par une vérification, et ton prof voit où tu en es.':'Les cours de la 4e à la 6e EQEM et EQMM, plus la 3QEM jusqu’à sa disparition. Suivi des élèves, cotes du bulletin et stages.'}</p></div></div>`;
   if(eleve){
     const c=cls(S.eleveClass); const list=coursFor(c.fil,c.annee);
-    return head+(typeof gmBanniere==='function'?gmBanniere():'')+`<div class="grid g3">${list.map(courseCard).join('')}</div>
+    return head+(typeof gmBanniere==='function'?gmBanniere():'')+horaireEleve()+`<div class="grid g3">${list.map(courseCard).join('')}</div>
       <div class="grid g2" style="margin-top:18px"><button class="ccard tp" data-go="monstage"><span class="kicker">Stage</span><span class="t1">Mon stage et mon journal</span><span class="small muted">Lieu, dates, tuteur, et ce que tu fais chaque jour.</span></button>
       <button class="ccard" data-go="biblio"><span class="kicker">Bibliothèque</span><span class="t1">Les cours en PDF</span><span class="small muted">Rangés par année et par filière.</span></button></div>`;
   }
@@ -73,7 +73,7 @@ function scoreCell(v,total,seuil){
 function capsCell(v){ if(!v) return `<span class="cell none">Pas commencé</span>`; if(v>=CAPS.length) return `<span class="cell ok">${CAPS.length}/${CAPS.length} capsules</span>`; return `<span class="cell run">${v}/${CAPS.length} capsules</span>`; }
 const fmtAgo = t => { if(!t) return '—'; const d=Math.floor((Date.now()-t)/864e5); return d<=0?'aujourd’hui':d===1?'hier':`il y a ${d} jours`; };
 /* coordinateur : toutes les classes et tous les cours qui ont du contenu sur la plateforme (ses cours d'abord) */
-const coursSuivi = co => co.statut==='demo' || co.statut==='demo-tp' || co.statut==='app';
+const coursSuivi = co => co.statut==='demo' || co.statut==='demo-tp' || co.statut==='app' || co.statut==='outils';
 function allPairs(){
   const mine=new Set(myPairs().map(p=>p[0]));
   const L=CLASSES.flatMap(c=>coursDe(c).filter(coursSuivi).map(co=>({ k:c.id+'|'+co.id, cl:c.id, co:co.id, l:`${c.nom} — ${co.titre}`, profs:profsOf(c.id,co.id), mine:mine.has(c.id+'|'+co.id) })));
@@ -302,10 +302,11 @@ function classesPersoCard(){
   const L=S.classesPerso||[], nb=id=>Object.values(S.eleves).filter(e=>e.classe===id).length;
   const modeles=sel=>`<option value="">Pas de cours : outils et apps seulement</option>`+CLASSES_ELEVE.filter(c=>!c.perso).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>Les cours de la ${esc(c.nom)}</option>`).join('');
   return `<div class="card" style="margin-bottom:16px"><div class="pad" style="border-bottom:1px solid var(--line)"><h3>Classes ajoutées</h3>
-    <p class="small muted" style="margin:4px 0 0">Une classe qui n’est pas prévue dans la plateforme (ex. Temps T). Ses élèves la choisissent à leur première connexion, et elle apparaît aussi dans le Banc, le Labo et le Dossier TP. Elle peut reprendre les cours d’une classe existante, ou n’avoir que les outils et les apps.</p></div>
+    <p class="small muted" style="margin:4px 0 0">Une classe qui n’est pas prévue dans la plateforme (ex. Temps T). Ses élèves la choisissent à leur première connexion, et elle apparaît aussi dans le Banc, le Labo et le Dossier TP. Elle peut reprendre les cours d’une classe existante, ou n’avoir que les outils et les apps : elle reçoit alors un cours « Outils et apps », à attribuer à son prof dans Admin, pour la suivre et avoir son carnet de cotes avec les points du Banc et du Labo.</p></div>
     ${L.length?`<div class="scroll-x"><table class="t"><tr><th>Nom</th><th>Cours</th><th>Élèves</th><th></th></tr>
     ${L.map((c,i)=>`<tr><td><input type="text" data-cpnom="${i}" value="${esc(c.nom)}" maxlength="40" style="min-width:140px"></td><td><select data-cpmod="${i}">${modeles(c.modele)}</select></td><td>${nb(c.id)}</td>
-      <td><button class="btn sm ghost" data-cpdel="${i}" ${nb(c.id)?'disabled title="Change d’abord la classe de ses élèves"':''}>Supprimer</button></td></tr>`).join('')}</table></div>`:''}
+      <td><div class="row wrap" style="gap:4px;justify-content:flex-end"><button class="btn sm" data-cpins="${i}" title="Les élèves rangés dans « ${esc(c.nom)} » dans le Banc ou le Labo Arduino : inscrits ici, avec leurs points">Inscrire ses élèves du Banc et du Labo</button>
+        <button class="btn sm ghost" data-cpdel="${i}" ${nb(c.id)?'disabled title="Change d’abord la classe de ses élèves"':''}>Supprimer</button></div></td></tr>`).join('')}</table></div>`:''}
     <div class="pad row wrap" style="gap:8px"><input type="text" data-cpnew placeholder="Nom de la classe (ex. Temps T)" maxlength="40" style="min-width:200px;flex:1"><select data-cpnewmod>${modeles('')}</select><button class="btn primary" data-cpadd>+ Ajouter la classe</button></div></div>`;
 }
 function bindClassesPerso(m, rer){
@@ -316,6 +317,16 @@ function bindClassesPerso(m, rer){
     add.disabled=true; await envoyer(copie().concat([{ nom, modele:m.querySelector('[data-cpnewmod]').value }]), 'Classe ajoutée'); add.disabled=false; };
   m.querySelectorAll('[data-cpnom]').forEach(i=>i.onchange=()=>{ const L=copie(); L[+i.dataset.cpnom].nom=i.value.trim(); envoyer(L, 'Classe renommée'); });
   m.querySelectorAll('[data-cpmod]').forEach(s=>s.onchange=()=>{ const L=copie(); L[+s.dataset.cpmod].modele=s.value; envoyer(L, 'Cours de la classe enregistrés'); });
+  /* rapatrier les élèves qu'une app range déjà dans cette classe (même nom, ex. « Temps T » dans le Banc) */
+  m.querySelectorAll('[data-cpins]').forEach(b=>b.onclick=async()=>{
+    const c=(S.classesPerso||[])[+b.dataset.cpins]; if(!c) return; b.disabled=true; b.textContent='Lecture du Banc et du Labo…';
+    const mails=new Set();
+    for(const app of ['banc','arduino']){ try{ await appCharger(app, true); resAppEleves(app).forEach((v,mail)=>{ if(String(v.classe||'').toLowerCase()===c.nom.toLowerCase() && !S.eleves[mail]) mails.add(mail); }); }catch(e){} }
+    if(!mails.size){ toast(`Aucun élève de « ${c.nom} » à inscrire : ils sont déjà ici, ou ils n’ont pas cette classe dans le Banc ni le Labo.`); rer(); return; }
+    const r=await act('inscrireEleves',{ classe:c.id, mails:[...mails] });
+    if(r){ toast(`${r.n} élève${r.n>1?'s':''} inscrit${r.n>1?'s':''} dans « ${c.nom} »${r.refus?` · ${r.refus} adresse${r.refus>1?'s':''} hors de l’école ignorée${r.refus>1?'s':''}`:''}.`); await boot(); }
+    else rer();
+  });
   m.querySelectorAll('[data-cpdel]').forEach(b=>b.onclick=()=>{ const L=copie(), c=L[+b.dataset.cpdel]; if(!confirm(`Supprimer la classe « ${c.nom} » ?`)) return; L.splice(+b.dataset.cpdel,1); envoyer(L, 'Classe supprimée'); });
 }
 /* ---------- personnes extérieures à l'école : invitations (consultation seule) ---------- */
@@ -398,7 +409,7 @@ function pageAdmin(){
   return `<div class="page-head"><div><div class="kicker">Réservé au coordinateur</div><h1>Administration</h1></div><span class="chip elec">Année scolaire 2026-2027</span></div>
   <div class="card" style="margin-bottom:16px"><div class="pad" style="border-bottom:1px solid var(--line)"><h3>Classes</h3><p class="small muted" style="margin:4px 0 0">Chaque classe est liée à une année et une filière : l'élève choisit sa classe à la première connexion et voit automatiquement ses cours.</p></div>
   <div class="scroll-x"><table class="t"><tr><th>Classe</th><th>Année</th><th>Filière</th><th>Élèves</th><th>Chapitres ouverts (Électricité)</th><th>Profs</th></tr>
-    ${CLASSES.map(c=>`<tr><td><b>${c.nom}</b>${c.fil==='3qem'?`<div class="tiny muted">${c.ct?'cours techniques · élèves placés dans Accès · ':'TP · '}dernière année : 2027-2028</div>`:''}</td><td>${c.annee}e</td><td class="small">${fil(c.fil).nom}</td><td>${elevesOf(c.id).length}</td>
+    ${CLASSES.map(c=>`<tr><td><b>${c.nom}</b>${c.fil==='3qem'?`<div class="tiny muted">${c.ct?'cours techniques · élèves placés dans Accès · ':'TP · '}dernière année : 2027-2028</div>`:''}</td><td>${c.annee?c.annee+'e':'—'}</td><td class="small">${fil(c.fil).nom}</td><td>${elevesOf(c.id).length}</td>
       <td class="small">${c.annee===4?chapsOuverts(c.id).join(', ')+'<div class="tiny muted">ouverts par le prof dans Suivi</div>':'—'}</td>
       <td class="small muted">${[...new Set(AFFECT.filter(x=>x.cl===c.id).flatMap(x=>x.profs))].join(', ')||'—'}</td></tr>`).join('')}
   </table></div></div>
@@ -429,13 +440,14 @@ function agendaSrc(mode, ids){
   return `https://calendar.google.com/calendar/embed?${src}&ctz=Europe%2FBrussels&hl=fr&wkst=2&mode=${mode}&showTitle=0&showPrint=0&showTz=0&showCalendars=0`; }
 function pageAgenda(){
   const L=agendas();
-  if(!L.length) return `<div class="page-head"><div><h1>Agenda</h1></div></div><div class="card pad"><p class="muted" style="margin:0">Aucun agenda n'est encore relié (CONFIG.AGENDAS).</p></div>`;
+  if(!L.length) return `<div class="page-head"><div><h1>Agenda</h1></div></div>${horairesCard()}<div class="card pad"><p class="muted" style="margin:0">Aucun agenda n'est encore relié (CONFIG.AGENDAS).</p></div>`;
   const mode=S.agendaMode||'MONTH', sel=agendaSel(), ouvrir='https://calendar.google.com/calendar/u/0/r?cid='+encodeURIComponent((L.find(a=>sel.includes(a.id))||L[0]).id);
   const coches=`<div class="row wrap" style="gap:14px;margin:0 0 12px">${L.map(a=>`<label class="row small" style="gap:6px;cursor:pointer"><input type="checkbox" data-agsel="${esc(a.id)}" ${sel.includes(a.id)?'checked':''} style="width:18px;height:18px;accent-color:${a.couleur}"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${a.couleur}"></span><b>${esc(a.nom)}</b></label>`).join('')}</div>`;
   return `<div class="page-head"><div><div class="kicker">Réservé aux profs</div><h1>Agenda</h1>
       <p class="muted small" style="margin-top:4px">Les événements s'affichent si ton navigateur est connecté au compte Google de l'école (…@${PLAT.DOMAIN}).</p></div>
     <div class="row wrap"><div class="seg">${[['WEEK','Semaine'],['MONTH','Mois'],['AGENDA','Liste']].map(([k,l])=>`<button class="${k===mode?'on':''}" data-agm="${k}">${l}</button>`).join('')}</div>
       <a class="btn" href="${ouvrir}" target="_blank" rel="noopener">Ouvrir dans Google Agenda ↗</a></div></div>
+  ${horairesCard()}
   ${L.length>1?coches:''}
   ${sel.length?`<div class="card agenda"><iframe title="Agenda" src="${agendaSrc(mode, sel)}" loading="lazy"></iframe></div>
     <p class="small muted" style="margin:8px 2px 0">Tu vois « Impossible d’accéder à votre compte Google » ? Ton navigateur bloque les cookies de Google à l’intérieur de la page (fréquent sur iPhone et en navigation privée). Utilise le bouton « Ouvrir dans Google Agenda », ou connecte-toi d’abord à ton compte de l’école dans Google Agenda, puis recharge cette page.</p>`

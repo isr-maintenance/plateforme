@@ -171,6 +171,48 @@ function makeApi(store, deps) {
   }
   function rapLire(mail, id){ var r = D().get(rKey(mail, id)); need(r, 'Rapport introuvable.'); return r; }
   function rapJoint(mail, id, j, n){ var s = ''; for (var k = 0; k < n; k++){ var v = D().get(rjKey(mail, id, j, k)); if (v == null) break; s += v.d; } return s; }
+  /* ---------- horaires en PDF : un par classe (ou groupe de CT) et un par prof ----------
+     Méta « horaires » = { 'classe:<id>' | 'prof:<adresse>': {nom, taille, n, maj, par} } ; le PDF (base64) découpé dans
+     l'onglet « dessins » sous « hor:<cible>:<k> ». Un prof voit tout ; un élève, seulement l'horaire de sa classe et de son groupe de CT.
+     Dépôt : l'horaire d'une classe par un prof de cette classe ou le coordinateur ; l'horaire d'un prof par lui-même ou le coordinateur. */
+  var HOR_CH = 40000, HOR_MAX = 2000000;   // 2 000 000 caractères base64 ≈ 1,5 Mo de PDF
+  function horaires(){ return doc('horaires', {}); }
+  function horCible(c){ var m = /^(classe|prof):([^:]{1,120})$/.exec(String(c || '')); if (!m) return null;
+    if (m[1] === 'classe') return classesEleve().concat(PLAT.CT).indexOf(m[2]) >= 0 ? { type: 'classe', id: m[2] } : null;
+    return profs().some(function(x){ return x.mail === m[2]; }) ? { type: 'prof', id: m[2] } : null; }
+  function horVisible(me, c){ if (me.role === 'prof') return true; if (me.role !== 'eleve') return false;
+    return c === 'classe:' + me.classe || (!!me.ct && c === 'classe:' + me.ct); }
+  function horPeutDeposer(me, h){ return me.coord || (h.type === 'prof' ? h.id === me.mail : isProfOf(me, h.id)); }
+  function horPourMoi(me){ var H = horaires(), o = {}; Object.keys(H).forEach(function(c){ if (horVisible(me, c)) o[c] = H[c]; }); return o; }
+  function horEcrire(c, data, n0, by){   // pas de suppression de lignes : les morceaux en trop sont vidés
+    var n = Math.ceil(data.length / HOR_CH);
+    for (var k = 0; k < Math.max(n, n0 || 0); k++) D().set('hor:' + c + ':' + k, { d: k < n ? data.slice(k * HOR_CH, (k + 1) * HOR_CH) : '' }, by);
+    return n;
+  }
+  var HORAIRE = {
+    horaireSet: function(me, p){
+      need(me.role === 'prof', 'Réservé aux profs.');
+      var c = str(p.cible, 140), h = horCible(c); need(h, 'Horaire inconnu.');
+      need(horPeutDeposer(me, h), h.type === 'prof' ? 'Tu ne peux déposer que ton propre horaire.' : 'Tu ne donnes pas cours dans cette classe.');
+      var data = String(p.data || ''); need(/^data:application\/pdf;base64,/.test(data), 'Envoie un fichier PDF.');
+      need(data.length <= HOR_MAX, 'PDF trop lourd : 1,5 Mo au plus.');
+      var H = horaires(), old = H[c];
+      var n = horEcrire(c, data, old ? old.n : 0, me.mail);
+      H[c] = { nom: str(p.nom || 'horaire.pdf', 80), taille: Math.round(data.length * 3 / 4), n: n, maj: deps.now(), par: me.nom };
+      put('horaires', H, me.mail); return { ok: true, h: H[c] };
+    },
+    horaireDel: function(me, p){
+      need(me.role === 'prof', 'Réservé aux profs.');
+      var c = str(p.cible, 140), h = horCible(c), H = horaires(); need(h && H[c], 'Horaire inconnu.'); need(horPeutDeposer(me, h), 'Tu ne peux pas retirer cet horaire.');
+      horEcrire(c, '', H[c].n, me.mail); delete H[c]; put('horaires', H, me.mail); return { ok: true };
+    },
+    horaireGet: function(me, p){
+      var c = str(p.cible, 140), h = horaires()[c]; need(h, 'Pas encore d’horaire.'); need(horVisible(me, c), 'Cet horaire ne t’est pas accessible.');
+      var s = ''; for (var k = 0; k < h.n; k++) s += (D().get('hor:' + c + ':' + k) || {}).d || '';
+      return { ok: true, data: s, nom: h.nom };
+    }
+  };
+
   var RAPPORT = {
     rapportGet: function(me, p){ var r = rapLire(me.mail, str(p.id, 30)); if (!r.pub) delete r.prof; return { ok: true, r: r }; },
     rapportSave: function(me, p){
@@ -319,6 +361,7 @@ function makeApi(store, deps) {
     }
     var out = { me: me, cfg: { open: cfg().open !== false }, modes: doc('modes', {}), affect: doc('affect', []), pdfs: doc('pdfs', {}), ouv: doc('ouv', {}), classesPerso: classesPerso() };
     out.stage = { periodes: doc('stage:periodes', null), lieux: doc('stage:lieux', []) };
+    out.horaires = horPourMoi(me);
     if (me.role === 'eleve') {
       var el = doc('eleve:' + me.mail, null);
       if (el) { el.last = deps.now(); put('eleve:' + me.mail, el, me.mail); }
@@ -599,6 +642,21 @@ function makeApi(store, deps) {
       });
       put('classesPerso', L, me.mail); return { ok: true, classes: L };
     },
+    /* inscrire d'un coup des élèves connus d'une app (ex. la classe Temps T du Banc) : ils apparaissent tout de suite
+       dans la plateforme (Suivi, carnet), sans attendre leur première connexion. Un élève déjà inscrit garde sa classe. */
+    inscrireEleves: function(me, p){
+      var cl = str(p.classe, 30); need(classesEleve().indexOf(cl) >= 0, 'Classe inconnue.');
+      need(Array.isArray(p.mails) && p.mails.length <= 200, 'Liste invalide.');
+      var n = 0, deja = 0, refus = 0;
+      p.mails.forEach(function(m){
+        m = str(m, 120).toLowerCase();
+        if (!/^[^@\s]+\.student\d*@/.test(m) || m.slice(-(PLAT.DOMAIN.length + 1)) !== '@' + PLAT.DOMAIN) { refus++; return; }
+        var k = 'eleve:' + m, el = doc(k, null);
+        if (el && el.classe) { deja++; return; }
+        put(k, { mail: m, nom: nameOf(m), classe: cl, first: deps.now(), last: 0, par: me.mail }, me.mail); n++;
+      });
+      return { ok: true, n: n, deja: deja, refus: refus };
+    },
     setAffect: function(me, p){ need(Array.isArray(p.affect), 'Liste invalide.'); put('affect', p.affect.filter(function(a){ return a && a.cl && a.c && a.profs && a.profs.length; }), me.mail); return { ok: true }; },
     setModes: function(me, p){ put('modes', p.modes || {}, me.mail); return { ok: true }; },
     setFcor: function(me, p){
@@ -848,6 +906,7 @@ function makeApi(store, deps) {
       if (a === 'checkMail') { try { var who = identify(p.mail); return { ok: true, res: { ok: true, role: who.role, nom: who.nom } }; } catch (e) { return { ok: true, res: { ok: false, msg: e.message } }; } }
       if (DESSIN[a]) return DESSIN[a](me, p);
       if (RAPPORT[a]) return RAPPORT[a](me, p);
+      if (HORAIRE[a]) return HORAIRE[a](me, p);
       if (me.role === 'eleve') { if (GMAO_EL[a]) return GMAO_EL[a](me, p); need(ELEVE[a], 'Action non autorisée.'); return ELEVE[a](me, p); }
       if (GMAO_PR[a]) return GMAO_PR[a](me, p);
       if (PROF[a]) return PROF[a](me, p);

@@ -46,7 +46,7 @@ function sheetStore_(nom) {
       val[k] = v;
     },
     list: function(prefix){ return Object.keys(val).filter(function(k){ return k.indexOf(prefix) === 0; }).map(function(k){ return { key: k, value: val[k] }; }); },
-    del: function(k){ if (idx[k]) { sh.deleteRow(idx[k]); delete val[k]; delete idx[k]; } }
+    del: function(k){ if (idx[k]) { var r = idx[k]; sh.deleteRow(r); delete val[k]; delete idx[k]; Object.keys(idx).forEach(function(x){ if (idx[x] > r) idx[x]--; }); } }   // les lignes du dessous remontent d'un cran
   };
 }
 

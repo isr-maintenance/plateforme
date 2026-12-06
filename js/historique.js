@@ -75,6 +75,7 @@ function histFichier(f){
   let m;
   if((m=/^apps-script\/(banc|arduino|dossier-tp)\//.exec(f))) return 'Serveur de '+({banc:'Banc de câblage',arduino:'Labo Arduino','dossier-tp':'Dossier TP'})[m[1]]+' — à recoller et redéployer';
   if(f.startsWith('apps-script/')) return 'Serveur (Apps Script) — à redéployer';
+  if(f==='js/horaires.js') return 'Horaires en PDF (classes et profs)';
   if((m=/^apps\/(banc|arduino|dossier-tp|commun)\//.exec(f))) return ({banc:'Banc de câblage',arduino:'Labo Arduino','dossier-tp':'Dossier TP',commun:'Lien entre les apps et la plateforme'})[m[1]];
   if(f==='js/api-core.js') return 'Serveur, copie pour le mode test';
   if((m=/^js\/chap2(\d+)\.js$/.exec(f))) return 'Électricité 4e · chapitre 2.'+m[1];
