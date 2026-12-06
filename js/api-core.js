@@ -68,7 +68,7 @@ function makeApi(store, deps) {
       return { mail: m, nom: v.nom || nameOf(m), classe: v.classe || '', ct: v.ct || '' };
     });
     return { ok: true, t: deps.now(), domaine: PLAT.DOMAIN, open: c.open !== false, bloques: c.blocked || [],
-      classes: PLAT.CLASSES.concat(PLAT.CT).map(function(id){ return { id: id, nom: PLAT.NOMS[id] || id, ct: PLAT.CT.indexOf(id) >= 0 }; }),
+      classes: classesEleve().concat(PLAT.CT).map(function(id){ return { id: id, nom: nomClasse(id), ct: PLAT.CT.indexOf(id) >= 0 }; }),
       profs: profs().map(function(x){ return { mail: x.mail, nom: x.nom, coord: x.role === 'Coordinateur', classes: classesDe(x.nom) }; }),
       eleves: eleves };
   }
@@ -81,6 +81,11 @@ function makeApi(store, deps) {
   }
   function cfg(){ return doc('cfg', { open: true, blocked: [] }); }
   function profs(){ return doc('profs', []); }
+  /* classes créées par le coordinateur dans Accès (ex. Temps T) : [{id, nom, modele}]
+     modele = classe dont elle reprend les cours ; '' = pas de cours, seulement les outils et les apps */
+  function classesPerso(){ return doc('classesPerso', []); }
+  function classesEleve(){ return PLAT.CLASSES.concat(classesPerso().map(function(c){ return c.id; })); }
+  function nomClasse(id){ var c = classesPerso().filter(function(x){ return x.id === id; })[0]; return c ? c.nom : (PLAT.NOMS[id] || id); }
 
   /* ---------- qui est-ce ? ---------- */
   function identify(mail){
@@ -309,10 +314,10 @@ function makeApi(store, deps) {
       var pd = doc('pdfs', {}), pdfs = {};
       Object.keys(pd).forEach(function(k){ if (!/prof|cor|eval/i.test(k)) pdfs[k] = pd[k]; });   // seulement les versions élèves
       var mp0 = doc('profprog:' + me.mail, null);
-      return { me: me, cfg: { open: true }, modes: {}, affect: [], pdfs: pdfs, ouv: {}, stage: { periodes: null, lieux: [] }, bilans: [], fcor: [],
+      return { me: me, cfg: { open: true }, modes: {}, affect: [], pdfs: pdfs, ouv: {}, stage: { periodes: null, lieux: [] }, bilans: [], fcor: [], classesPerso: classesPerso(),
         myProg: mp0 && mp0.annee === anneeSco(deps.now()) ? mp0.prog : null };
     }
-    var out = { me: me, cfg: { open: cfg().open !== false }, modes: doc('modes', {}), affect: doc('affect', []), pdfs: doc('pdfs', {}), ouv: doc('ouv', {}) };
+    var out = { me: me, cfg: { open: cfg().open !== false }, modes: doc('modes', {}), affect: doc('affect', []), pdfs: doc('pdfs', {}), ouv: doc('ouv', {}), classesPerso: classesPerso() };
     out.stage = { periodes: doc('stage:periodes', null), lieux: doc('stage:lieux', []) };
     if (me.role === 'eleve') {
       var el = doc('eleve:' + me.mail, null);
@@ -352,7 +357,7 @@ function makeApi(store, deps) {
   /* ---------- actions élève ---------- */
   var ELEVE = {
     setClasse: function(me, p){
-      need(PLAT.CLASSES.indexOf(p.classe) >= 0, 'Classe inconnue.');
+      need(classesEleve().indexOf(p.classe) >= 0, 'Classe inconnue.');
       var el = doc('eleve:' + me.mail, null);
       need(!el || !el.classe, 'Ta classe est déjà choisie : demande à ton professeur pour la changer.');
       put('eleve:' + me.mail, { mail: me.mail, nom: me.nom, classe: p.classe, first: deps.now(), last: deps.now() }, me.mail);
@@ -480,7 +485,7 @@ function makeApi(store, deps) {
     },
     setBanc: function(me, p){ var k = 'prog:' + str(p.mail, 120), pr = doc(k, {}) || {}; pr.banc = !!p.v; put(k, pr, me.mail); return { ok: true }; },
     setEleveClasse: function(me, p){
-      need(PLAT.CLASSES.indexOf(p.classe) >= 0, 'Classe inconnue.');
+      need(classesEleve().indexOf(p.classe) >= 0, 'Classe inconnue.');
       var k = 'eleve:' + str(p.mail, 120), el = doc(k, null); need(el, 'Élève inconnu.');
       el.classe = p.classe; if (!/^3qem/.test(p.classe)) delete el.ct; put(k, el, me.mail); return { ok: true };
     },
@@ -526,7 +531,7 @@ function makeApi(store, deps) {
     /* chapitres ouverts pour une classe et un cours, par un prof de cette classe : {key:'4eqmm|4-elec', chaps:['2.1',…]} */
     setOuv: function(me, p){
       var key = str(p.key, 60), cl = key.split('|')[0];
-      need(PLAT.CLASSES.concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.'); need(isProfOf(me, cl), 'Tu ne donnes pas cours dans cette classe.');
+      need(classesEleve().concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.'); need(isProfOf(me, cl), 'Tu ne donnes pas cours dans cette classe.');
       need(Array.isArray(p.chaps), 'Liste invalide.');
       var O = doc('ouv', {}); O[key] = p.chaps.map(function(c){ return str(c, 10); }).filter(function(c){ return /^\d+\.\d+$/.test(c); }).slice(0, 60);
       put('ouv', O, me.mail); return { ok: true, chaps: O[key] };
@@ -534,7 +539,7 @@ function makeApi(store, deps) {
     fcor: fcorGet,
     bilanOuvrir: function(me, p){
       var id = str(p.id, 40), cl = str(p.cl, 20); need(doc('bilan:' + id, null), 'Bilan inconnu.');
-      need(PLAT.CLASSES.concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.'); need(isProfOf(me, cl), 'Tu ne donnes pas cours dans cette classe.');
+      need(classesEleve().concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.'); need(isProfOf(me, cl), 'Tu ne donnes pas cours dans cette classe.');
       var O = doc('bilanouv', {}); if (p.open) O[id + '|' + cl] = deps.now(); else delete O[id + '|' + cl];
       put('bilanouv', O, me.mail); return { ok: true, ouv: O };
     },
@@ -569,6 +574,30 @@ function makeApi(store, deps) {
         .filter(function(x){ return x.mail.slice(-(PLAT.DOMAIN.length + 1)) === '@' + PLAT.DOMAIN && !/\.student\d*@/.test(x.mail); });
       need(L.some(function(x){ return x.role === 'Coordinateur'; }), 'Il faut garder au moins un coordinateur.');
       put('profs', L, me.mail); return { ok: true };
+    },
+    /* classes créées dans Accès : la liste complète à chaque fois ; une classe retirée ne doit plus avoir d'élèves */
+    setClassesPerso: function(me, p){
+      need(Array.isArray(p.classes) && p.classes.length <= 30, 'Liste invalide.');
+      var avant = classesPerso(), L = [], vus = {}, noms = {};
+      PLAT.CLASSES.concat(PLAT.CT).forEach(function(id){ noms[String(PLAT.NOMS[id] || id).toLowerCase()] = 1; });
+      p.classes.forEach(function(c){
+        var nom = str(c && c.nom, 40).replace(/^\s+|\s+$/g, ''); need(nom, 'Donne un nom à la classe.');
+        need(!noms[nom.toLowerCase()], 'La classe « ' + nom + ' » existe déjà.'); noms[nom.toLowerCase()] = 1;
+        var modele = str(c.modele || '', 20); need(modele === '' || PLAT.CLASSES.indexOf(modele) >= 0, 'Classe modèle inconnue.');
+        var id = str(c.id || '', 30);
+        if (!avant.some(function(x){ return x.id === id; })) {
+          var base = 'x-' + (nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '').slice(0, 16) || 'classe'), k = 2;
+          id = base; while (vus[id] || avant.some(function(x){ return x.id === id; }) || p.classes.some(function(y){ return y && y.id === id; })) id = base + (k++);
+        }
+        need(!vus[id], 'Classe en double.'); vus[id] = 1;
+        L.push({ id: id, nom: nom, modele: modele });
+      });
+      avant.forEach(function(c){
+        if (vus[c.id]) return;
+        var n = store.list('eleve:').filter(function(r){ return (r.value || {}).classe === c.id; }).length;
+        need(!n, 'La classe « ' + c.nom + ' » a encore ' + n + ' élève' + (n > 1 ? 's' : '') + ' : change d’abord leur classe.');
+      });
+      put('classesPerso', L, me.mail); return { ok: true, classes: L };
     },
     setAffect: function(me, p){ need(Array.isArray(p.affect), 'Liste invalide.'); put('affect', p.affect.filter(function(a){ return a && a.cl && a.c && a.profs && a.profs.length; }), me.mail); return { ok: true }; },
     setModes: function(me, p){ put('modes', p.modes || {}, me.mail); return { ok: true }; },
@@ -710,7 +739,7 @@ function makeApi(store, deps) {
       put('gmao:cat:' + id, { relais: rel, composants: comp }, me.mail); return { ok: true };
     },
     gmaoRepSet: function(me, p){
-      var cl = str(p.cl, 20); need(PLAT.CLASSES.concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.');
+      var cl = str(p.cl, 20); need(classesEleve().concat(PLAT.CT).indexOf(cl) >= 0, 'Classe inconnue.');
       var r = p.rep || {}, cfg = gmCfg(), postes = {}, deja = {};
       Object.keys(r.postes || {}).forEach(function(mid){
         need(cfg.machines.some(function(m){ return m.id === mid; }), 'Machine inconnue.');

@@ -237,7 +237,26 @@ console.log(`✓ ${n} vérifications réussies`);
   ok(aA.handle({ a: 'annuaire', p: { app: 'dossier', cle: aA.appKey('dossier') } }).ok, 'annuaire : clé du Dossier TP');
   console.log(`✓ ${n} vérifications réussies (avec liste commune des comptes)`); }
 
-// 3QEM : groupe de TP (classe) + groupe de CT (placé par un prof)
+// classes créées par le coordinateur (ex. Temps T)
+{ const stC = memStore(), aC = ctx.makeApi(stC, deps); aC.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
+  const H = (m, a, p) => aC.handle({ t: aC.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', eC = 'tim.t.student@elmarche.be';
+  ok(H(eC, 'setClasse', { classe: 'x-tempst' }).ok === false, 'classe inconnue avant sa création');
+  let r = H(co, 'setClassesPerso', { classes: [{ nom: 'Temps T', modele: '' }] });
+  ok(r.ok && r.classes[0].id === 'x-tempst', 'classe créée, identifiant tiré du nom');
+  ok(H(co, 'setClassesPerso', { classes: [{ nom: '4EQEM' }] }).ok === false, 'nom d’une classe existante refusé');
+  ok(H(co, 'setClassesPerso', { classes: [{ nom: 'Y', modele: 'zzz' }] }).ok === false, 'classe modèle inconnue refusée');
+  ok(H('philippe.dachelet@elmarche.be', 'setClassesPerso', { classes: [] }).ok === false, 'réservé au coordinateur');
+  ok(H(eC, 'setClasse', { classe: 'x-tempst' }).ok, 'l’élève choisit la classe créée');
+  ok(H(eC, 'boot').data.classesPerso[0].nom === 'Temps T', 'boot : classes créées envoyées');
+  const an = aC.handle({ a: 'annuaire', p: { app: 'banc', cle: aC.appKey('banc') } });
+  ok(an.classes.find(c => c.id === 'x-tempst').nom === 'Temps T' && an.eleves.find(e => e.mail === eC).classe === 'x-tempst', 'annuaire : la classe créée et ses élèves');
+  ok(/encore 1 élève/.test(H(co, 'setClassesPerso', { classes: [] }).msg), 'classe avec des élèves : pas de suppression');
+  r = H(co, 'setClassesPerso', { classes: [{ id: 'x-tempst', nom: 'Temps T (5e)', modele: '' }, { nom: 'Temps T', modele: '4eqem' }] });
+  ok(r.ok && r.classes[0].id === 'x-tempst' && r.classes[1].id === 'x-tempst2', 'renommer garde l’identifiant ; nouvelle classe, nouvel identifiant');
+  ok(H(co, 'setEleveClasse', { mail: eC, classe: 'x-tempst2' }).ok, 'un prof peut placer un élève dans une classe créée');
+  console.log(`✓ ${n} vérifications réussies (avec classes créées)`); }
+
+
 { const st8 = memStore(), a8 = ctx.makeApi(st8, deps); a8.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
   const H = (m, a, p) => a8.handle({ t: a8.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', e8 = 'nina.r.student@elmarche.be', e9 = 'paul.z.student@elmarche.be';
   H(e8, 'setClasse', { classe: '3qem2' }); H(e9, 'setClasse', { classe: '4eqem' });

@@ -72,6 +72,17 @@ const CLASSES = [
 const perDe = (c, filId) => (c.perPar && c.perPar[filId]) || c.per;
 const CLASSES_ELEVE = CLASSES.filter(c=>!c.ct);   // ce qu'on choisit comme classe (en 3QEM : le groupe de TP)
 const CT_GROUPES = CLASSES.filter(c=>c.ct);
+/* classes créées par le coordinateur dans Accès (ex. Temps T), reçues au démarrage (boot) :
+   avec un modèle, elles reprennent les cours de cette classe ; sans modèle, pas de cours (outils et apps seulement) */
+function appliquerClassesPerso(L){
+  [CLASSES, CLASSES_ELEVE, FILIERES].forEach(T=>{ for(let i=T.length-1;i>=0;i--) if(T[i].perso) T.splice(i,1); });
+  (L||[]).forEach(c=>{
+    const m = c.modele && CLASSES.find(x=>x.id===c.modele);
+    const o = { id:c.id, nom:c.nom, fil:m?m.fil:c.id, annee:m?m.annee:0, mode:'souple', perso:true, modele:c.modele||'' };
+    if(!m) FILIERES.push({ id:c.id, code:c.nom, nom:'Outils et apps', court:c.nom, annees:[0], type:'elec', perso:true });
+    CLASSES.push(o); CLASSES_ELEVE.push(o);
+  });
+}
 /* cours donnés à un groupe : en 3QEM, les TP vont aux groupes de TP et les cours techniques aux groupes de CT */
 function coursDe(c){ const L=coursFor(c.fil,c.annee); if(c.fil!=='3qem') return L; return L.filter(co=> c.ct ? co.type!=='tp' : co.type==='tp'); }
 /* exemple d'attributions, utilisé seulement en mode test local */

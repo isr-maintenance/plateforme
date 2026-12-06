@@ -286,6 +286,7 @@ function pageAcces(){
       <td class="small muted">${AFFECT.filter(x=>x.profs.includes(p.nom)).map(x=>`${cls(x.cl).nom} ${(COURS.find(c=>c.id===x.c)||{titre:''}).titre}`).join(' · ')||'—'}</td>
       <td>${p.mail===S.me.mail?'':`<button class="btn sm ghost" data-pdel="${i}">Retirer</button>`}</td></tr>`).join('')}
     </table></div></div>
+  ${classesPersoCard()}
   ${invitesCard()}
   <div class="card"><div class="pad" style="border-bottom:1px solid var(--line)"><h3>Élèves (${all.length})</h3><p class="small muted" style="margin:4px 0 0">Ils apparaissent à leur première connexion. Tu peux changer leur classe ou bloquer une adresse. En 3QEM, la classe est le groupe de TP ; le groupe de CT se règle dans sa colonne.</p></div>
     ${all.length?`<div class="scroll-x"><table class="t"><tr><th>Élève</th><th>Classe</th><th>Groupe de CT</th><th>Dernière connexion</th><th>Statut</th><th></th></tr>
@@ -295,6 +296,27 @@ function pageAcces(){
       <td>${/^3qem/.test(e.classe||'')?`<select data-ect="${esc(e.mail)}" ${e.ct?'':'style="border-color:var(--amber)"'}><option value="">— à placer —</option>${CT_GROUPES.map(c=>`<option value="${c.id}" ${c.id===e.ct?'selected':''}>${c.nom.replace('3QEM ','')}</option>`).join('')}</select>`:'<span class="muted small">—</span>'}</td>
       <td class="small muted">${fmtAgo(e.last)}</td><td>${b?'<span class="chip bad">Bloqué</span>':'<span class="chip ok">Actif</span>'}</td><td><button class="btn sm ghost" data-block="${esc(e.mail)}">${b?'Débloquer':'Bloquer'}</button></td></tr>`; }).join('')}
     </table></div>`:'<div class="pad"><p class="small muted" style="margin:0">Aucun élève connecté pour l’instant.</p></div>'}</div>`;
+}
+/* ---------- classes créées ici (ex. Temps T) : nom et cours repris d'une classe existante, ou aucun cours ---------- */
+function classesPersoCard(){
+  const L=S.classesPerso||[], nb=id=>Object.values(S.eleves).filter(e=>e.classe===id).length;
+  const modeles=sel=>`<option value="">Pas de cours : outils et apps seulement</option>`+CLASSES_ELEVE.filter(c=>!c.perso).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>Les cours de la ${esc(c.nom)}</option>`).join('');
+  return `<div class="card" style="margin-bottom:16px"><div class="pad" style="border-bottom:1px solid var(--line)"><h3>Classes ajoutées</h3>
+    <p class="small muted" style="margin:4px 0 0">Une classe qui n’est pas prévue dans la plateforme (ex. Temps T). Ses élèves la choisissent à leur première connexion, et elle apparaît aussi dans le Banc, le Labo et le Dossier TP. Elle peut reprendre les cours d’une classe existante, ou n’avoir que les outils et les apps.</p></div>
+    ${L.length?`<div class="scroll-x"><table class="t"><tr><th>Nom</th><th>Cours</th><th>Élèves</th><th></th></tr>
+    ${L.map((c,i)=>`<tr><td><input type="text" data-cpnom="${i}" value="${esc(c.nom)}" maxlength="40" style="min-width:140px"></td><td><select data-cpmod="${i}">${modeles(c.modele)}</select></td><td>${nb(c.id)}</td>
+      <td><button class="btn sm ghost" data-cpdel="${i}" ${nb(c.id)?'disabled title="Change d’abord la classe de ses élèves"':''}>Supprimer</button></td></tr>`).join('')}</table></div>`:''}
+    <div class="pad row wrap" style="gap:8px"><input type="text" data-cpnew placeholder="Nom de la classe (ex. Temps T)" maxlength="40" style="min-width:200px;flex:1"><select data-cpnewmod>${modeles('')}</select><button class="btn primary" data-cpadd>+ Ajouter la classe</button></div></div>`;
+}
+function bindClassesPerso(m, rer){
+  const envoyer=async(L, msg)=>{ const r=await act('setClassesPerso',{classes:L}, msg); if(!r) return false; S.classesPerso=r.classes; appliquerClassesPerso(S.classesPerso); rer(); return true; };
+  const copie=()=>(S.classesPerso||[]).map(c=>Object.assign({},c));
+  const add=m.querySelector('[data-cpadd]'); if(!add) return;
+  add.onclick=async()=>{ const nom=m.querySelector('[data-cpnew]').value.trim(); if(!nom){ toast('Indique le nom de la classe'); return; }
+    add.disabled=true; await envoyer(copie().concat([{ nom, modele:m.querySelector('[data-cpnewmod]').value }]), 'Classe ajoutée'); add.disabled=false; };
+  m.querySelectorAll('[data-cpnom]').forEach(i=>i.onchange=()=>{ const L=copie(); L[+i.dataset.cpnom].nom=i.value.trim(); envoyer(L, 'Classe renommée'); });
+  m.querySelectorAll('[data-cpmod]').forEach(s=>s.onchange=()=>{ const L=copie(); L[+s.dataset.cpmod].modele=s.value; envoyer(L, 'Cours de la classe enregistrés'); });
+  m.querySelectorAll('[data-cpdel]').forEach(b=>b.onclick=()=>{ const L=copie(), c=L[+b.dataset.cpdel]; if(!confirm(`Supprimer la classe « ${c.nom} » ?`)) return; L.splice(+b.dataset.cpdel,1); envoyer(L, 'Classe supprimée'); });
 }
 /* ---------- personnes extérieures à l'école : invitations (consultation seule) ---------- */
 const INV_TYPES = { prof:'Prof d’une autre école', stage:'Maître de stage', invite:'Invité (formateur, inspecteur…)' };
@@ -349,6 +371,7 @@ function bindInvites(m, rer){
 function bindAcces(m){
   const rer=()=>{ const y=window.scrollY; render(); window.scrollTo(0,y); };
   bindInvites(m, rer);
+  bindClassesPerso(m, rer);
   const go=m.querySelector('[data-atestgo]'), inp=m.querySelector('[data-atest]');
   const test=async()=>{ const r=await act('checkMail',{mail:inp.value}); if(!r) return; const x=r.res; m.querySelector('#atestres').innerHTML=`<div class="note ${x.ok?'ok':'bad'}"><b>${x.ok?'Accès accordé':'Accès refusé'}</b>${x.ok?(x.role==='prof'?'Professeur : '+esc(x.nom):'Élève : '+esc(x.nom)):esc(x.msg)}</div>`; };
   go.onclick=test; inp.onkeydown=e=>{ if(e.key==='Enter') test(); };

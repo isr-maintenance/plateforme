@@ -124,7 +124,7 @@ function pageCours(){
   return `<div class="page-head"><div><div class="kicker">${c.nom} · ${f.nom}</div><h1>${isInvite()?'Les cours':'Mes cours'}</h1></div>
     ${isProf()||isInvite()?`<label class="small row" style="gap:8px"><span class="muted">${isInvite()?'Les cours de la classe':'Aperçu comme un élève de'}</span><select data-eclass>${CLASSES.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.nom}</option>`).join('')}</select></label>`:''}</div>
   <div class="grid g3">${list.map(co=>courseCard(co,c.fil)).join('')}</div>
-  ${list.every(x=>!x.statut.startsWith('demo')&&x.statut!=='app')?`<div class="note" style="margin-top:18px"><b>Le contenu arrive bientôt.</b>Tes cours sont en place : les chapitres seront ajoutés au fil de l'année. En attendant, les PDF sont dans la Bibliothèque.</div>`:''}`;
+  ${!list.length?`<div class="note" style="margin-top:18px"><b>Pas de cours dans la plateforme pour ta classe.</b>Tu as accès aux Outils et aux apps (Banc de câblage, Labo Arduino…) : ouvre l’onglet Outils.</div>`:list.every(x=>!x.statut.startsWith('demo')&&x.statut!=='app')?`<div class="note" style="margin-top:18px"><b>Le contenu arrive bientôt.</b>Tes cours sont en place : les chapitres seront ajoutés au fil de l'année. En attendant, les PDF sont dans la Bibliothèque.</div>`:''}`;
 }
 function courseCard(c, filId){
   const t=TYPE[c.type]; let prog='';
