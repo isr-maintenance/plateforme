@@ -301,18 +301,19 @@ const MODULES = {
   mesure:{t:'Labo de mesure',k:'Labo en ligne · ouvert à tous',d:'Pied à coulisse (1/10, 1/20 et 1/50), micromètres d’extérieur et d’intérieur, tolérances, cales étalons et multimètres (brancher, régler le calibre, lire l’aiguille et l’afficheur) : explore l’instrument, puis entraîne-toi avec des mesures tirées au hasard et une correction tout de suite.',c:'var(--meca)',url:'outils/labo-mesure.html'},
   dessin:{t:'Atelier de dessin technique',k:'Labo en ligne · ouvert à tous',d:'Une vraie planche en mm (A4 ou A3, cadre et cartouche, échelle au choix) : vues d’une pièce en projection européenne, coupes, demi-coupes, sections, perspectives isométrique et cavalière, cotation. 85 exercices du plus simple au plus difficile, pièces au hasard et mode examen, avec correction automatique, solution et impression à l’échelle.',c:'var(--meca)',url:'outils/atelier-dessin/index.html'},
   capteurs:{t:'Les capteurs',k:'Cours en ligne · ouvert à tous',d:'Cours interactif sur les capteurs, du contact au codeur : détecteurs inductifs, capacitifs, magnétiques, photoélectriques, à ultrasons, effet Hall, codeurs, pressostats, température, niveau, débit, position, sécurité. Chaque chapitre a son banc d’essai animé et son quiz, puis le raccordement des capteurs (couleurs des fils, PNP/NPN) et un guide de choix.',c:'var(--meca)',url:'outils/capteurs/index.html'},
-  banc:{t:'Banc de câblage',k:'App · connexion automatique',d:'Simulateur de câblage : l’élève câble un schéma et le teste. Tu entres avec ton compte de la plateforme ; l’accès d’un élève reste à autoriser par son prof dans le Banc.',c:'var(--amber)',app:'banc'},
+  banc:{t:'Banc de câblage',k:'App · connexion automatique',d:'Simulateur de câblage : l’élève câble un schéma et le teste. Tu entres avec ton compte de la plateforme.',c:'var(--amber)',app:'banc'},
   dossier:{t:'Dossier TP',k:'App · 3QEM et 3Pélec · connexion automatique',d:'Schéma de principe, unifilaire et de câblage, bon de commande avec catalogue, liste d’outillage, photo du schéma fait à la main.',c:'var(--tp)',app:'dossier',pour:cl=>/^(3qem|3pelec)/.test(cl)},
   arduino:{t:'Labo Arduino',k:'App · ouverte à tous · connexion automatique',d:'Simulateur d’électronique et d’Arduino : montages sur platine, programmation en blocs ou en code, défis par niveaux. Tu entres avec ton compte de la plateforme : ton prof suit tes défis.',c:'var(--meca)',app:'arduino'},
 };
-/* les apps séparées : chacune garde son adresse et son propre serveur. Pour Dossier TP, le Banc et le Labo Arduino,
-   la plateforme remet un ticket de 2 minutes que l'app échange contre sa propre connexion.
+/* les apps (Dossier TP, Banc, Labo Arduino) sont rangées dans la plateforme (apps/…) et gardent leur propre serveur
+   (leurs données). La plateforme remet un ticket de 2 minutes que l'app échange contre sa propre connexion ;
+   ouverte seule, l'app le demande elle-même (apps/commun/pont.js). Les comptes viennent tous de la plateforme.
    panel:true → l'app s'ouvre DANS la plateforme (panneau plein écran), sinon dans un nouvel onglet.
    Seules les apps qui savent parler à la plateforme (bouton retour, défis réussis) ont panel:true. */
 const APPS = {
-  banc:{url:'https://olivier7887.github.io/banc-de-cablage/', sso:true, panel:true},
-  dossier:{url:'https://olivier7887.github.io/dossier-tp/', sso:true, panel:true},
-  arduino:{url:'https://olivier7887.github.io/Labo-Arduino/', sso:true, ssoOpt:true, panel:true},
+  banc:{url:'apps/banc/', sso:true, panel:true},
+  dossier:{url:'apps/dossier-tp/', sso:true, panel:true},
+  arduino:{url:'apps/arduino/', sso:true, ssoOpt:true, panel:true},
 };
 const appOrigin = k => { try{ return new URL(APPS[k].url, location.href).origin; }catch(e){ return ''; } };
 /* opts.defi : 'clé:niveau' d'un défi à ouvrir directement (Banc) */
@@ -366,7 +367,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#appPanel') &
    et compte aussi pour les niveaux inférieurs : c'est cette clé que les capsules demandent (defiApp). */
 window.addEventListener('message',e=>{
   const d=e.data; if(!d || typeof d!=='object') return;
-  const k=d.src; if(!APPS[k] || appOrigin(k)!==e.origin) return;     // les apps partagent la même adresse (olivier7887.github.io) : on se fie à src
+  const k=d.src; if(!APPS[k] || appOrigin(k)!==e.origin) return;     // les apps sont à la même adresse que la plateforme : on se fie à src
   if(d.type==='fermer'){ closePanel(); return; }
   if(d.type==='reussi' && typeof d.k==='string' && /^[\w.\-:]{1,80}$/.test(d.k)){
     if(d.complet===false) return;                      // une étape d'une fiche (identification, principe) : on attend la fin

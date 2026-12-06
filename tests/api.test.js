@@ -219,6 +219,24 @@ console.log(`✓ ${n} vérifications réussies`);
   H(co, 'setAccess', { blocked: [e7] }); ok(!a7.handle({ a: 'ssoCheck', p: { ticket: tk, app: 'dossier' } }).ok, 'élève bloqué entre-temps : refusé');
   console.log(`✓ ${n} vérifications réussies (avec connexion unique)`); }
 
+// liste commune des comptes, lue par le script des apps (action « annuaire » + clé de l'app)
+{ const stA = memStore(), aA = ctx.makeApi(stA, deps); aA.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
+  const H = (m, a, p) => aA.handle({ t: aA.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', eA = 'lea.m.student@elmarche.be', eB = 'tom.v.student@elmarche.be';
+  H(co, 'setProfs', { profs: [{ nom: 'O. Lesenfants', mail: co, role: 'Coordinateur' }, { nom: 'G. Baudson', mail: 'gregory.baudson@elmarche.be', role: 'Professeur' }] });
+  H(co, 'setAffect', { affect: [{ cl: '3qem3', c: '3em-tp', profs: ['G. Baudson'] }] });
+  H(eA, 'setClasse', { classe: '3qem3' }); H(eB, 'setClasse', { classe: '4eqem' }); H(co, 'setAccess', { blocked: [eB] });
+  ok(aA.handle({ a: 'annuaire', p: { app: 'banc' } }).ok === false, 'annuaire : sans clé, refusé');
+  ok(aA.handle({ a: 'annuaire', p: { app: 'banc', cle: aA.appKey('arduino') } }).ok === false, 'annuaire : clé d’une autre app refusée');
+  ok(aA.handle({ a: 'annuaire', p: { app: 'inconnue', cle: aA.appKey('inconnue') } }).ok === false, 'annuaire : app inconnue refusée');
+  const r = aA.handle({ a: 'annuaire', p: { app: 'banc', cle: aA.appKey('banc') } });
+  ok(r.ok && r.profs.length === 2, 'annuaire : les profs');
+  ok(r.profs.find(x => x.mail === co).coord === true && r.profs.find(x => x.nom === 'G. Baudson').classes.join() === '3qem3', 'annuaire : coordinateur et classes de chaque prof');
+  ok(r.eleves.find(x => x.mail === eA).classe === '3qem3', 'annuaire : classe de l’élève');
+  ok(r.bloques.indexOf(eB) >= 0, 'annuaire : adresses bloquées');
+  ok(r.classes.find(c => c.id === '3qemct1').ct === true && r.classes.find(c => c.id === '3pelec').nom === '3P Élec', 'annuaire : classes et noms');
+  ok(aA.handle({ a: 'annuaire', p: { app: 'dossier', cle: aA.appKey('dossier') } }).ok, 'annuaire : clé du Dossier TP');
+  console.log(`✓ ${n} vérifications réussies (avec liste commune des comptes)`); }
+
 // 3QEM : groupe de TP (classe) + groupe de CT (placé par un prof)
 { const st8 = memStore(), a8 = ctx.makeApi(st8, deps); a8.install('olivier.lesenfants@elmarche.be','O. Lesenfants');
   const H = (m, a, p) => a8.handle({ t: a8.makeToken(m), a, p }), co = 'olivier.lesenfants@elmarche.be', e8 = 'nina.r.student@elmarche.be', e9 = 'paul.z.student@elmarche.be';

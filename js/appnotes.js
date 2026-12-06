@@ -1,17 +1,18 @@
 /* =========================================================
    NOTES DES APPLICATIONS DANS LE CARNET DE COTES (en direct)
-   Dossier TP et Banc de câblage ont leur propre serveur (Apps Script, dépôts olivier7887).
+   Dossier TP, le Banc de câblage et le Labo Arduino sont rangés dans la plateforme (apps/…), mais gardent leur propre
+   serveur (Apps Script + Google Sheet, code dans apps-script/<app>/) : leurs résultats et leurs dossiers y restent.
    Le navigateur du prof s'y connecte avec son compte de la plateforme (ticket ssoTicket → action « sso » de l'app,
    qui le fait vérifier par la plateforme et remet la clé de l'app), puis lit les résultats comme la vue prof de l'app :
      Dossier TP      : profEleves → par élève et par TP : remis, date de remise, grille de la correction publiée
      Banc de câblage : profDonnees → par élève et par défi : essais, réussi, note de la recherche de pannes (/20)
      Labo Arduino    : profDonnees → par élève et par défi : essais, réussi (même serveur que le Banc, ses propres données)
    Rien n'est recopié sur le serveur de la plateforme : le carnet relit les apps à l'ouverture, puis toutes les minutes.
-   Le prof doit être inscrit comme prof dans l'app (onglet Profs de son Google Sheet), sinon l'app le voit comme élève.
+   Les comptes (profs, coordinateur, élèves, classes) viennent de la plateforme : l'app les lit avec l'action « annuaire ».
    L'Atelier de dessin (même serveur que la plateforme) est relu aussi (action dessinRes).
    ========================================================= */
 const APP_NOTES = {
-  dossier: { nom:'Dossier TP', api:'https://script.google.com/macros/s/AKfycbygq4swq478-XIIcwafYAEEPflSJeO8ocO0ArUqx7NixK8ZO8XbAnC8tNITk9Yvm7UL/exec', liste:'https://olivier7887.github.io/dossier-tp/data.js' },
+  dossier: { nom:'Dossier TP', api:'https://script.google.com/macros/s/AKfycbygq4swq478-XIIcwafYAEEPflSJeO8ocO0ArUqx7NixK8ZO8XbAnC8tNITk9Yvm7UL/exec', liste:'apps/dossier-tp/data.js' },
   banc:    { nom:'Banc de câblage', api:'https://script.google.com/macros/s/AKfycbwcEiD-t69me_16NUq0a87jlMjNtlnpxxckAeyh6jvi5AYcXMThXoLF2vWC90Vz2lMEaw/exec' },
   arduino: { nom:'Labo Arduino', api:'https://script.google.com/macros/s/AKfycbzaOrKmj7-bws1_D2I72r52MChRJICcvzHMzsCyav3YTSnXiUvltH8yTkNohlVU7vpeig/exec' },
 };
@@ -25,7 +26,7 @@ const AN_FRAIS = 60000;   // relu au plus toutes les minutes
      QCM de fiche (identification, principe) 1 pt ; simulateur libre 0 ; recherche de pannes 4 pts × note /20.
      La liste des défis (EX) est lue dans l'app publiée. À garder identique à bancPoids() du Banc.
    Labo Arduino : le poids d'un défi est son niveau (1 à 6). */
-const BANC_PAGE = 'https://olivier7887.github.io/banc-de-cablage/index.html', PANNE_PTS = 4;
+const BANC_PAGE = 'apps/banc/index.html', PANNE_PTS = 4;
 async function bancEX(){
   if(AN.ex) return AN.ex;
   const t = await fetch(BANC_PAGE, { cache:'no-store' }).then(r=>r.text());
@@ -68,7 +69,7 @@ async function appCle(app, neuve){
 async function appAppel(app, a, extra){
   let cle = await appCle(app), r = await appPost(app, Object.assign({}, extra||{}, { a, cle }));
   if(!r.ok && r.auth){ cle = await appCle(app, true); r = await appPost(app, Object.assign({}, extra||{}, { a, cle })); }   // clé expirée : une nouvelle
-  if(!r.ok) throw new Error(/professeur/i.test(r.erreur||'') ? `Tu n’es pas inscrit comme prof dans ${APP_NOTES[app].nom} (onglet Profs de son Google Sheet).` : (r.erreur || 'Erreur de l’app'));
+  if(!r.ok) throw new Error(/professeur/i.test(r.erreur||'') ? `Tu n’es pas inscrit comme prof dans la plateforme (Accès) : ${APP_NOTES[app].nom} te voit comme élève.` : (r.erreur || 'Erreur de l’app'));
   return r.data;
 }
 /* relit une app (ou l'atelier) ; à la fin, le carnet se redessine s'il est affiché et que rien n'est en cours de saisie */
@@ -77,7 +78,7 @@ async function appCharger(app, force){
   AN.charge[app]=true; const etat=()=>JSON.stringify(app==='dessin'?S.dessins:app==='rapport'?S.rapports:AN.data[app]||null), avant=etat();
   try{
     if(app==='dossier') AN.data.dossier = { eleves: await appAppel('dossier', 'profEleves') };
-    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [], autorises: d.autorises || [], classes: d.classes || [] }; if(app==='banc') await bancEX().catch(()=>{}); }
+    else if(app==='banc' || app==='arduino'){ const d = await appAppel(app, 'profDonnees'); AN.data[app] = { res: d.resultats || [], autorises: d.autorises || [], classes: d.classes || [], plateforme: !!d.plateforme }; if(app==='banc') await bancEX().catch(()=>{}); }
     else if(app==='dessin' || app==='rapport'){ const r = await API.call('dessinRes'); if(r.ok){ S.dessins = r.dessins || {}; if(r.rapports) S.rapports = r.rapports; } }
     AN.err[app]=''; AN.t[app]=Date.now();
   }catch(e){ AN.err[app]=e.message||String(e); AN.t[app]=Date.now(); }

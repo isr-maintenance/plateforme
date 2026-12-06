@@ -8,6 +8,8 @@ var PLAT = {
   TOKEN_DAYS: 30,
   CLASSES: ['3qem1','3qem2','3qem3','4eqem','4eqmm','5eqem','5eqmm','6eqem','6eqmm','3ttem','4ttem','3pelec'],   // en 3QEM : groupes de TP
   CT: ['3qemct1','3qemct2'],                                                             // groupes de CT des 3QEM (placés par un prof)
+  NOMS: { '3qem1':'3QEM TP groupe 1', '3qem2':'3QEM TP groupe 2', '3qem3':'3QEM TP groupe 3', '3qemct1':'3QEM CT groupe 1', '3qemct2':'3QEM CT groupe 2',
+          '3pelec':'3P Élec', '3ttem':'3TTEM', '4ttem':'4TTEM', '4eqem':'4EQEM', '4eqmm':'4EQMM', '5eqem':'5EQEM', '5eqmm':'5EQMM', '6eqem':'6EQEM', '6eqmm':'6EQMM' },   // noms affichés (comme CLASSES de js/catalog.js)
   MAX_DOC: 45000
 };
 
@@ -48,6 +50,27 @@ function makeApi(store, deps) {
       var me = identify(o.e);                              // compte toujours autorisé (pas bloqué, etc.)
       return { ok: true, mail: me.mail, nom: me.nom, role: me.role };
     } catch (e) { return { ok: false, code: e.code || 'error', msg: e.message || String(e) }; }
+  }
+
+  /* ---------- liste commune des comptes, lue par le script de chaque app ----------
+     La plateforme est la seule à tenir les profs (et le coordinateur), les élèves avec leur classe et leur groupe de CT,
+     les profs de chaque classe et les adresses bloquées. Le Banc, le Labo Arduino et le Dossier TP la lisent ici
+     (action « annuaire », sans jeton) avec la clé de leur app : signature de « app.<nom> », donnée par clesApps() dans Code.gs.
+     Elles la gardent quelques minutes en mémoire ; leurs onglets Profs / Autorisés ne servent plus qu'aux personnes extérieures. */
+  function appKey(app){ return deps.hmac('app.' + app); }
+  function annuaire(p){
+    var app = String(p.app || '');
+    if (SSO_APPS.indexOf(app) < 0 || !p.cle || String(p.cle) !== appKey(app)) return { ok: false, code: 'auth', msg: 'Clé d’application invalide : relance clesApps() dans le script de la plateforme.' };
+    var aff = doc('affect', []), c = cfg();
+    var classesDe = function(nom){ var s = {}; aff.forEach(function(a){ if ((a.profs || []).indexOf(nom) >= 0) s[a.cl] = 1; }); return Object.keys(s); };
+    var eleves = store.list('eleve:').map(function(r){
+      var v = r.value || {}, m = r.key.slice(6);
+      return { mail: m, nom: v.nom || nameOf(m), classe: v.classe || '', ct: v.ct || '' };
+    });
+    return { ok: true, t: deps.now(), domaine: PLAT.DOMAIN, open: c.open !== false, bloques: c.blocked || [],
+      classes: PLAT.CLASSES.concat(PLAT.CT).map(function(id){ return { id: id, nom: PLAT.NOMS[id] || id, ct: PLAT.CT.indexOf(id) >= 0 }; }),
+      profs: profs().map(function(x){ return { mail: x.mail, nom: x.nom, coord: x.role === 'Coordinateur', classes: classesDe(x.nom) }; }),
+      eleves: eleves };
   }
 
   /* ---------- documents ---------- */
@@ -787,6 +810,7 @@ function makeApi(store, deps) {
     try {
       if (req && (req.a === 'agent' || req.a === 'gmaoRev')) return light(req);
       if (req && req.a === 'ssoCheck') return ssoCheck(req.p || {});     // appelé par le script d'une autre app, sans jeton
+      if (req && req.a === 'annuaire') return annuaire(req.p || {});     // liste commune des comptes, pour le script d'une app (avec sa clé)
       if (req && req.a === 'inviteLogin') return inviteLogin(req.p || {}); // lien d'invitation d'une personne extérieure, sans jeton
       var mail = readToken(req && req.t), me = identify(mail), a = req.a, p = req.p || {};
       if (me.role === 'invite') { need(INVITE_OK.indexOf(a) >= 0, 'Action non autorisée pour une personne invitée.'); if (a === 'boot') return { ok: true, data: boot(me) }; return PROF[a](me, p); }
@@ -811,5 +835,5 @@ function makeApi(store, deps) {
     if (!store.get('cfg')) put('cfg', { open: true, blocked: [] }, 'install');
   }
 
-  return { handle: handle, light: light, makeToken: makeToken, readToken: readToken, identify: identify, install: install };
+  return { handle: handle, light: light, makeToken: makeToken, readToken: readToken, identify: identify, install: install, appKey: appKey };
 }

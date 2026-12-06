@@ -39,9 +39,10 @@ function resClassesApp(app){
   resAppEleves(app).forEach(v=>{ if(v.classe) L.add(v.classe); });
   return [...L].filter(c=>c && !connues.has(c.toLowerCase())).sort((x,y)=>x.localeCompare(y,'fr'));
 }
-/* classes de la plateforme qui manquent dans la liste de l'app (le Banc et le Labo gardent leur propre liste) */
+/* classes de la plateforme qui manquent dans la liste de l'app : plus rien à ajouter quand l'app lit
+   les comptes de la plateforme (B.plateforme) ; reste utile tant que son script n'est pas mis à jour */
 function resManquantes(app){
-  const B=AN.data[app]; if(!B || !B.classes) return [];
+  const B=AN.data[app]; if(!B || !B.classes || B.plateforme) return [];
   const ici=new Set(B.classes.map(c=>c.toLowerCase()));
   return CLASSES.filter(c=>!ici.has(c.nom.toLowerCase()));
 }

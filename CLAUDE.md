@@ -13,14 +13,14 @@ Lis ce fichier en entier avant de toucher au dépôt. Il remplace les longues ex
 
 | Tu peux | Demande d'abord à Olivier |
 |---|---|
-| Ajouter ou corriger un chapitre, des capsules, des quiz, des exercices (`js/chapXX.js`) | Toucher à `apps-script/` (le serveur) : chaque changement doit être redéployé par Olivier |
+| Ajouter ou corriger un chapitre, des capsules, des quiz, des exercices (`js/chapXX.js`) | Toucher à `apps-script/` (le serveur de la plateforme ou d'une app) : chaque changement doit être redéployé par Olivier |
 | Corriger un texte, une coquille, une page PDF | Ajouter un nouveau cours interactif (voir « Les cours interactifs ») |
 | Ajouter un outil autonome dans `outils/` | Changer la connexion, les droits, le carnet de cotes, les stages |
 | Ajouter ou corriger un exercice du Simulateur PLC (`outils/simulateur-plc.html`, voir plus bas) | |
 
 **Publier** : regarde d'abord avec quel compte GitHub la session travaille : `gh api user --jq .login`.
 - **`isr-maintenance`** (le compte d'Olivier, administrateur du dépôt) : fais les vérifications ci-dessous, puis pousse directement sur `main`. Pas de *pull request* : Olivier ne veut pas valider ses propres demandes.
-- **Tout autre compte** (un collègue) : travaille sur une branche, puis ouvre une *pull request* vers `main`. Olivier relit et fusionne. GitHub refuse de toute façon un envoi direct sur `main` depuis ces comptes (règle « Protection main », validation par `@olivier7887`).
+- **Tout autre compte** (un collègue) : travaille sur une branche, puis ouvre une *pull request* vers `main`, et fusionne-la toi-même une fois les vérifications faites (pas besoin d'attendre Olivier). Un envoi direct sur `main` reste refusé (règle « Protection main ») : tout passe par une *pull request*, et GitHub prévient Olivier de chacune (`CODEOWNERS`).
 
 ## Ajouter un chapitre (cours d'Électricité 4e)
 
@@ -135,8 +135,17 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - Le navigateur du prof lit les apps lui-même : `ssoTicket` → action `sso` de l'app (clé de l'app) → `profEleves` (Dossier TP) ou `profDonnees` (Banc). Rien n'est recopié sur le serveur de la plateforme ; relu à l'ouverture du carnet puis chaque minute (`AN_FRAIS`). Atelier : action `dessinRes`.
 - **Poids des défis** (Banc, Labo) : chaque défi pèse ses points (Banc : `bancPoids`, 1 + liaisons à câbler / 4 au demi-point, niveau 2 ×1,25, niveau 3 ×1,5, QCM de fiche 1, pannes 4 × note/20 ; la liste `EX` du Banc est lue dans l'app publiée ; Labo : le niveau du défi). La formule est la même dans le Banc (`bancPoids` de son `index.html`) : à garder identique. Une colonne peut être `k:'defi'` (un défi), `k:'liste'` (défis cochés, moyenne pondérée ; `perso[mail]` = liste propre à un élève, bouton « Défis par élève ») ou `k:'periode'` (les défis essayés pendant la période, chacun cote les siens). Au moment de l'ajout, la colonne peut être copiée dans d'autres classes du prof.
 - **Onglet « Apps »** (`js/apps-resume.js`, vue prof) : un onglet par app (Banc, Labo, Dossier TP, Atelier de dessin), tri par classe de la plateforme (l'adresse de l'élève fait le lien avec l'app), détail par élève cliquable, points et note réglables (points pour avoir le maximum, note sur…), copie du tableau.
-- **Classes des apps** : le Banc et le Labo gardent leur propre liste de classes (onglet « Classes » de leur Sheet). L'onglet Apps montre aussi les classes saisies dans l'app (ex. « Temps T ») et, pour le coordinateur, un bouton « Ajouter les classes de la plateforme dans l'app » (`resSynchro`, action `adminClasse` de l'app ; il faut être administrateur de l'app).
-- Le prof doit être dans l'onglet **Profs** du Google Sheet de chaque app, sinon l'app le voit comme élève (message dans le carnet). La grille de Dossier TP est recopiée dans `DOSSIER_GRILLE` : à tenir à jour si elle change dans `correction.js` de l'app.
+- **Classes et comptes des apps** : ils viennent de la plateforme (action `annuaire`, voir « Les apps dans la plateforme »). L'onglet Apps montre aussi les classes saisies dans l'app pour des personnes extérieures (ex. « Temps T »). Le bouton « Ajouter les classes de la plateforme dans l'app » (`resSynchro`) ne s'affiche plus quand l'app lit les comptes de la plateforme (`plateforme:true` dans `profDonnees`).
+- La grille de Dossier TP est recopiée dans `DOSSIER_GRILLE` : à tenir à jour si elle change dans `apps/dossier-tp/correction.js`.
+
+## Les apps dans la plateforme (Banc de câblage, Labo Arduino, Dossier TP)
+
+- **Où** : `apps/banc/`, `apps/arduino/`, `apps/dossier-tp/`, servies à la même adresse que la plateforme (`…/plateforme/apps/banc/`). Une seule app à installer : la plateforme (les apps n'ont plus leur propre service worker ni leur manifeste).
+- **Leurs données ne bougent pas** : chaque app garde son serveur (Apps Script + Google Sheet sur le compte de l'école d'Olivier) : résultats, journal, dossiers, corrections, catalogue, exercices. Le code de ces serveurs est dans `apps-script/banc/`, `apps-script/arduino/`, `apps-script/dossier-tp/` ; Olivier le recolle dans le script du Google Sheet de l'app et redéploie (« Gérer les déploiements › Nouvelle version », pour chaque déploiement de l'app). Comme pour `apps-script/donnees/`, demande-lui avant d'y toucher.
+- **Une seule liste de comptes** : profs, coordinateur, élèves avec leur classe et leur groupe de CT, profs de chaque classe et adresses bloquées sont tenus par la plateforme. Le script de chaque app les lit avec l'action `annuaire` (sans jeton, avec la clé de l'app : propriété `PLATEFORME_CLE` du script de l'app, donnée par `clesApps()` dans `apps-script/donnees/Code.gs`), et les garde 5 minutes en cache. Coordinateur = administrateur de l'app ; prof de la plateforme = prof de l'app. Les onglets Profs, Classes et Autorisés du Sheet d'une app ne servent plus qu'aux personnes extérieures à l'école (et à la case « voit les solutions » d'un élève). La classe d'un élève de la plateforme se change dans la plateforme (Suivi), son accès se ferme dans Accès (bloquer).
+- **Connexion** : la plateforme ouvre l'app avec un ticket (`#pt=`, `ssoTicket`), comme avant. Ouverte seule, l'app le demande elle-même si la plateforme est connectée dans ce navigateur : `apps/commun/pont.js`, chargé en premier dans chaque app (`data-app`, `data-compte`).
+- **Anciennes adresses** (`olivier7887.github.io/banc-de-cablage/`, `…/Labo-Arduino/`, `…/dossier-tp/`) : une page de déménagement emporte ce que le navigateur gardait pour l'app (clés `banc-…`, `labo-…`, `tp3pelec:…`) dans `#migrer=…`, reprise une seule fois par `pont.js` sans rien écraser. La dernière version autonome de chaque app (pour une autre école) est gardée dans ces dépôts, étiquette `autonome-2026-12`.
+- **Modifier une app** : comme le reste (branche puis *pull request*). Le Banc et le Labo restent des fichiers uniques (`index.html`) ; `bancPoids` du Banc doit rester identique à celui de `js/appnotes.js`.
 
 ## Les rapports de TP (4e)
 
@@ -178,7 +187,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - **Taille de la progression** : tout ce qu'un élève fait est enregistré dans un seul document, limité à 45 000 caractères par le serveur. Les cases du tableau en quatre colonnes sont limitées à 250 caractères pour cette raison.
 - **Les PDF des cours** sont sur Google Drive (liens dans `js/config.js` ou réglés dans Bibliothèque) ; ils ne vont pas dans le dépôt.
 - **3QEM** : la classe de l'élève est son groupe de TP (`3qem1` à `3qem3`). Les cours techniques sont donnés aux groupes de CT (`3qemct1`, `3qemct2`), dans lesquels un prof place les élèves.
-- **Les apps séparées** (Banc de câblage, Dossier TP, Labo Arduino) ont leurs propres dépôts, sur le compte `olivier7887`. On ne les modifie pas depuis ici.
+- **Les apps** (Banc de câblage, Dossier TP, Labo Arduino) sont dans ce dépôt, dans `apps/` : voir « Les apps dans la plateforme ».
 - **Ouverture dans la plateforme** : `APPS` (`js/pages.js`). Avec `panel:true`, l'app s'ouvre dans un panneau plein écran (`openPanel`), sinon dans un nouvel onglet. Les trois apps ont `panel:true` : chacune sait qu'elle est dans la plateforme (`#plateforme&embed` : pas de bouton « ← Plateforme »). Le Banc et le Labo Arduino ouvrent un défi précis (`#defi=…`) et signalent leurs défis réussis (`postMessage` `{src, type:'reussi', k, complet, titre}` vers `https://isr-maintenance.github.io`) ; le Dossier TP n'a pas de défis. Les outils de la plateforme (`outils/…` : Lois de base, Simulateur PLC) s'ouvrent aussi dans le panneau.
 
 

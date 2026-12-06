@@ -77,6 +77,15 @@ function cleAgent() {
   Logger.log('Clé de l’agent (à mettre dans agent-config.json) : ' + k);
 }
 
+/* ---------- Comptes communs : clé de chaque app (à lancer une fois depuis l'éditeur) ----------
+   Le Banc de câblage, le Labo Arduino et le Dossier TP lisent la liste des comptes de la plateforme (action « annuaire »).
+   Le journal d'exécution affiche une clé par app : colle-la dans le script de cette app, Paramètres du projet ›
+   Propriétés du script, sous le nom PLATEFORME_CLE. La clé dépend de SECRET : elle reste la même si on relance. */
+function clesApps() {
+  var d = deps_();
+  ['banc', 'arduino', 'dossier'].forEach(function(app){ Logger.log(app + ' → PLATEFORME_CLE = ' + d.hmac('app.' + app)); });
+}
+
 function doGet() { return json_({ ok: true, app: 'Plateforme technique — données' }); }
 
 /* ---------- API (déploiement « Données ») ----------
