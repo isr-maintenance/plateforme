@@ -316,6 +316,17 @@ const APPS = {
   arduino:{url:'apps/arduino/', sso:true, ssoOpt:true, panel:true},
 };
 const appOrigin = k => { try{ return new URL(APPS[k].url, location.href).origin; }catch(e){ return ''; } };
+/* L'app garde sa propre clé (plusieurs mois). Comme elle est à la même adresse que la plateforme, on la lit ici :
+   si elle est déjà connectée avec le même compte, on l'ouvre directement, sans ticket ni aller-retour aux serveurs. */
+const APP_CLE = { banc:['banc-cablage-compte', v=>JSON.parse(v).cle], arduino:['labo-arduino-compte', v=>JSON.parse(v).cle], dossier:['tp3pelec:cle', v=>JSON.parse(v)] };
+function appDejaConnectee(k){
+  try{
+    const d=APP_CLE[k], v=d && localStorage.getItem(d[0]), cle=v && d[1](v); if(!cle || !S.me) return false;
+    let b=String(cle).split('.')[0].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+    return String(o.e||'').toLowerCase()===String(S.me.mail||'').toLowerCase() && (+o.x||0) > Date.now()+864e5;
+  }catch(e){ return false; }
+}
 /* opts.defi : 'clé:niveau' d'un défi à ouvrir directement (Banc) */
 async function openApp(k, opts={}){
   const A=APPS[k]; if(!A) return;
@@ -323,7 +334,7 @@ async function openApp(k, opts={}){
   if(A.panel){
     const pan=openPanel((MODULES[k]||{}).t||'App', null, k);
     let u=A.url+'#plateforme&embed'+extra;
-    if(A.sso && !LOCAL && !isInvite()){
+    if(A.sso && !LOCAL && !isInvite() && !appDejaConnectee(k)){
       const r=await API.call('ssoTicket',{app:k});
       if(r.ok) u+='&pt='+r.ticket;
       else if(!A.ssoOpt){ closePanel(); toast(r.msg||'Ouverture impossible'); return; }
@@ -333,7 +344,7 @@ async function openApp(k, opts={}){
   }
   const w=window.open('about:blank','_blank');            // ouvert tout de suite (sinon bloqué), gardé lié à la plateforme pour le bouton retour
   const to=u=>{ if(w) w.location.href=u; else location.href=u; };
-  if(!A.sso || LOCAL){ to(A.url+'#plateforme'+extra); return; }
+  if(!A.sso || LOCAL || appDejaConnectee(k)){ to(A.url+'#plateforme'+extra); return; }
   const r=await API.call('ssoTicket',{app:k});
   if(!r.ok && A.ssoOpt){ to(A.url+'#plateforme'+extra); return; }   // app ouverte à tous : sans ticket, elle s'ouvre quand même
   if(!r.ok){ if(w) w.close(); toast(r.msg||'Ouverture impossible'); return; }
