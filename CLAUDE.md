@@ -151,7 +151,8 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 - `js/horaires.js` : un PDF par classe (ou groupe de CT) et un par prof. Carte « Horaires » en haut de l'Agenda (profs) ; bouton « 🗓 Mon horaire » sur l'accueil de l'élève, et carte à déplier en haut de « Mes cours » (`horaireCours`, PDF dans la page ; « Ouvrir » seulement quand le navigateur n'affiche pas les PDF, `navigator.pdfViewerEnabled===false`).
 - Serveur : `horaireSet` / `horaireGet` / `horaireDel`, méta `horaires` = `{'classe:<id>'|'prof:<adresse>': {nom, taille, n, maj, par}}`, PDF en base64 découpé dans l'onglet « dessins » (`hor:<cible>:<k>`, 40 000 caractères ; jamais de suppression de ligne, les morceaux en trop sont vidés). 1,5 Mo au plus.
-- Droits : un prof voit tout ; un élève seulement sa classe et son groupe de CT (`horVisible`). Dépôt : l'horaire d'une classe par un prof de cette classe ou le coordinateur, l'horaire d'un prof par lui-même ou le coordinateur.
+- Droits : un prof voit tout ; un élève seulement sa classe et son groupe de CT (`horVisible`).
+- **3QEM, horaire par combinaison** : cible `classe:<groupe TP>+<groupe CT>` (ex. `classe:3qem1+3qemct1`, lignes `horCombis()`), déposée par un prof de l'un des deux groupes. Quand elle existe, l'élève ne voit qu'elle (`horDeLEleve`), à la place des horaires de son groupe de TP et de son groupe de CT. Dépôt : l'horaire d'une classe par un prof de cette classe ou le coordinateur, l'horaire d'un prof par lui-même ou le coordinateur.
 
 ## Les rapports de TP (4e)
 

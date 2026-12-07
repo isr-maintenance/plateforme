@@ -173,16 +173,21 @@ function makeApi(store, deps) {
   function rapJoint(mail, id, j, n){ var s = ''; for (var k = 0; k < n; k++){ var v = D().get(rjKey(mail, id, j, k)); if (v == null) break; s += v.d; } return s; }
   /* ---------- horaires en PDF : un par classe (ou groupe de CT) et un par prof ----------
      Méta « horaires » = { 'classe:<id>' | 'prof:<adresse>': {nom, taille, n, maj, par} } ; le PDF (base64) découpé dans
-     l'onglet « dessins » sous « hor:<cible>:<k> ». Un prof voit tout ; un élève, seulement l'horaire de sa classe et de son groupe de CT.
+     l'onglet « dessins » sous « hor:<cible>:<k> ». Un prof voit tout ; un élève, seulement l'horaire de sa classe et de son groupe de CT,
+     et en 3QEM l'horaire « groupe de TP + groupe de CT » (cible « classe:3qem1+3qemct1 ») qui est le sien.
      Dépôt : l'horaire d'une classe par un prof de cette classe ou le coordinateur ; l'horaire d'un prof par lui-même ou le coordinateur. */
   var HOR_CH = 40000, HOR_MAX = 2000000;   // 2 000 000 caractères base64 ≈ 1,5 Mo de PDF
   function horaires(){ return doc('horaires', {}); }
   function horCible(c){ var m = /^(classe|prof):([^:]{1,120})$/.exec(String(c || '')); if (!m) return null;
-    if (m[1] === 'classe') return classesEleve().concat(PLAT.CT).indexOf(m[2]) >= 0 ? { type: 'classe', id: m[2] } : null;
+    if (m[1] === 'classe') {
+      var g = m[2].split('+');   // « 3qem1+3qemct1 » : l'horaire complet d'un élève de ce groupe de TP et de ce groupe de CT
+      if (g.length === 2) return classesEleve().indexOf(g[0]) >= 0 && PLAT.CT.indexOf(g[1]) >= 0 ? { type: 'combi', id: m[2], tp: g[0], ct: g[1] } : null;
+      return classesEleve().concat(PLAT.CT).indexOf(m[2]) >= 0 ? { type: 'classe', id: m[2] } : null;
+    }
     return profs().some(function(x){ return x.mail === m[2]; }) ? { type: 'prof', id: m[2] } : null; }
   function horVisible(me, c){ if (me.role === 'prof') return true; if (me.role !== 'eleve') return false;
-    return c === 'classe:' + me.classe || (!!me.ct && c === 'classe:' + me.ct); }
-  function horPeutDeposer(me, h){ return me.coord || (h.type === 'prof' ? h.id === me.mail : isProfOf(me, h.id)); }
+    return c === 'classe:' + me.classe || (!!me.ct && (c === 'classe:' + me.ct || c === 'classe:' + me.classe + '+' + me.ct)); }
+  function horPeutDeposer(me, h){ return me.coord || (h.type === 'prof' ? h.id === me.mail : h.type === 'combi' ? isProfOf(me, h.tp) || isProfOf(me, h.ct) : isProfOf(me, h.id)); }
   function horPourMoi(me){ var H = horaires(), o = {}; Object.keys(H).forEach(function(c){ if (horVisible(me, c)) o[c] = H[c]; }); return o; }
   function horEcrire(c, data, n0, by){   // pas de suppression de lignes : les morceaux en trop sont vidés
     var n = Math.ceil(data.length / HOR_CH);

@@ -12,7 +12,21 @@ const horDate = t => t ? new Date(t).toLocaleDateString('fr-BE', { day:'numeric'
 function horPeutDeposer(cible){
   if(!isProf()) return false; if(isCoord()) return true;
   const [type, id] = [cible.slice(0, cible.indexOf(':')), cible.slice(cible.indexOf(':')+1)];
-  return type==='prof' ? id===S.me.mail : AFFECT.some(a=>a.cl===id && a.profs.includes(ME));
+  const prof = cl => AFFECT.some(a=>a.cl===cl && a.profs.includes(ME));
+  return type==='prof' ? id===S.me.mail : id.split('+').some(prof);   // « 3qem1+3qemct1 » : prof du groupe de TP ou du groupe de CT
+}
+/* 3QEM : un horaire complet par combinaison groupe de TP + groupe de CT */
+function horCombis(){
+  const ct = CLASSES.filter(c=>c.ct), L = [];
+  CLASSES.filter(c=>!c.ct && ct.some(g=>g.fil===c.fil)).forEach(tp=>ct.filter(g=>g.fil===tp.fil).forEach(g=>
+    L.push([tp.id+'+'+g.id, tp.nom.replace(/ groupe /, ' ')+' + '+g.nom.replace(/^.*CT groupe /, 'CT ')])));
+  return L;
+}
+/* les horaires d'un élève : l'horaire combiné de ses deux groupes, s'il existe, remplace les deux autres */
+function horDeLEleve(){
+  const H = S.horaires||{}, combi = S.me.classe+'+'+S.me.ct;
+  if(S.me.ct && H['classe:'+combi]) return [[combi, '']];
+  return [[S.me.classe, ''], [S.me.ct, 'cours techniques']].filter(([id])=>id && H['classe:'+id]);
 }
 
 /* le PDF relu sur le serveur (droits vérifiés là-bas), gardé en mémoire le temps de la session */
@@ -97,13 +111,14 @@ function horairesCard(){
     <div class="scroll-x"><table class="t">
       <tr><th colspan="3">Mon horaire</th></tr>${horLigne(moi, ME)}
       <tr><th colspan="3">Les classes</th></tr>${CLASSES.map(c=>horLigne('classe:'+c.id, c.nom)).join('')}
+      ${horCombis().length?`<tr><th colspan="3">3QEM : un horaire par élève (groupe de TP + groupe de CT)<div class="small muted" style="font-weight:normal">Déposé ici, il remplace pour ces élèves l’horaire de leur groupe de TP et celui de leur groupe de CT : chacun ne voit que le sien.</div></th></tr>${horCombis().map(([id, t])=>horLigne('classe:'+id, t)).join('')}`:''}
       ${autres.length?`<tr><th colspan="3">Les autres profs</th></tr>${autres.map(p=>horLigne('prof:'+p.mail, p.nom)).join('')}`:''}
     </table></div></div>`;
 }
 /* bouton de l'élève (accueil) */
 function horaireEleve(){
   if(S.role!=='eleve') return '';
-  const L = [[S.me.classe, ''], [S.me.ct, 'cours techniques']].filter(([id])=>id && (S.horaires||{})['classe:'+id]);
+  const L = horDeLEleve();
   if(!L.length) return '';
   return `<div class="row wrap" style="gap:10px;margin:0 0 16px">${L.map(([id, q])=>`<button class="btn primary" data-horvoir="classe:${esc(id)}">🗓 Mon horaire${q?' ('+q+')':''}</button>`).join('')}</div>`;
 }
@@ -111,7 +126,7 @@ function horaireEleve(){
 /* page « Mes cours » de l'élève : son horaire, à déplier dans la page (et à ouvrir en grand) */
 function horaireCours(){
   if(S.role!=='eleve') return '';
-  const L = [[S.me.classe, 'Mon horaire'], [S.me.ct, 'Mon horaire des cours techniques']].filter(([id])=>id && (S.horaires||{})['classe:'+id]);
+  const L = horDeLEleve().map(([id, q])=>[id, q ? 'Mon horaire des cours techniques' : 'Mon horaire']);
   return L.map(([id, t])=>{
     const c='classe:'+id, url=HOR_URL[c];
     // un téléphone Android n'affiche pas un PDF dans la page : on l'ouvre directement en grand
