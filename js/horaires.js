@@ -16,7 +16,7 @@ function horPeutDeposer(cible){
 }
 
 /* le PDF relu sur le serveur (droits vérifiés là-bas), gardé en mémoire le temps de la session */
-const HOR_URL = {};
+const HOR_URL = {}, HOR_ENVOI = {};
 async function horBlob(cible){
   if(HOR_URL[cible]) return HOR_URL[cible];
   const r = await act('horaireGet', { cible }); if(!r) return '';
@@ -39,18 +39,26 @@ async function horAfficher(cible){
   if(HOR_VU[cible] && !HOR_URL[cible]){ render(); await horBlob(cible); }
   render();
 }
+let HOR_INPUT = null;
 function horDeposer(cible){
-  const i = document.createElement('input'); i.type='file'; i.accept='application/pdf,.pdf';
+  /* le champ de fichier est accroché à la page : un champ « volant » peut être effacé par le navigateur
+     pendant que la fenêtre de choix est ouverte, et le fichier choisi n'arrive alors jamais (une fois sur deux) */
+  if(HOR_INPUT) HOR_INPUT.remove();
+  const i = HOR_INPUT = document.createElement('input'); i.type='file'; i.accept='application/pdf,.pdf';
+  i.style.cssText='position:fixed;left:-9999px;width:1px;height:1px;opacity:0'; document.body.appendChild(i);
   i.onchange = () => {
-    const f = i.files[0]; if(!f) return;
+    const f = i.files[0]; i.remove(); if(HOR_INPUT===i) HOR_INPUT=null; if(!f) return;
     if(f.type && f.type!=='application/pdf'){ toast('Choisis un fichier PDF'); return; }
     if(f.size > HOR_MAX){ toast('PDF trop lourd : 1,5 Mo au plus'); return; }
     const fr = new FileReader();
     fr.onload = async () => {
       let data = String(fr.result); if(!/^data:application\/pdf;base64,/.test(data)) data = 'data:application/pdf;base64,'+data.slice(data.indexOf(',')+1);
-      toast('Envoi de l’horaire…');
-      const r = await act('horaireSet', { cible, nom:f.name.slice(0,80), data }, 'Horaire enregistré');
-      if(r){ S.horaires = Object.assign({}, S.horaires, { [cible]: r.h }); render(); }
+      toast('Envoi de l’horaire…'); HOR_ENVOI[cible]=1; render();
+      let r = await act('horaireSet', { cible, nom:f.name.slice(0,80), data }, 'Horaire enregistré');
+      if(!r && PEND_ERR && /connexion|occupé/i.test(PEND_ERR)){ await new Promise(x=>setTimeout(x,2000)); r = await act('horaireSet', { cible, nom:f.name.slice(0,80), data }, 'Horaire enregistré'); }   // un second essai si le serveur était occupé
+      delete HOR_ENVOI[cible];
+      if(r){ S.horaires = Object.assign({}, S.horaires, { [cible]: r.h }); delete HOR_URL[cible]; }
+      render();
     };
     fr.readAsDataURL(f);
   };
@@ -77,7 +85,7 @@ function horLigne(cible, titre){
   return `<tr><td><b>${esc(titre)}</b></td>
     <td class="small muted">${h?`${esc(h.nom)} · ${horTaille(h.taille)} · ${horDate(h.maj)}${h.par?' · '+esc(h.par):''}`:'—'}</td>
     <td><div class="row wrap" style="gap:4px;justify-content:flex-end">${h?`<button class="btn sm" data-horvoir="${esc(cible)}">Voir</button>`:''}
-      ${dep?`<button class="btn sm ${h?'ghost':'primary'}" data-hordep="${esc(cible)}">${h?'Remplacer':'Déposer le PDF'}</button>`:''}
+      ${HOR_ENVOI[cible]?`<span class="small muted">Envoi en cours…</span>`:dep?`<button class="btn sm ${h?'ghost':'primary'}" data-hordep="${esc(cible)}">${h?'Remplacer':'Déposer le PDF'}</button>`:''}
       ${dep&&h?`<button class="btn sm ghost" data-hordel="${esc(cible)}">Retirer</button>`:''}</div></td></tr>`;
 }
 /* carte des profs (en haut de l'Agenda) */
