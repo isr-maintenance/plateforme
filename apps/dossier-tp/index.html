@@ -223,6 +223,16 @@ dialog::backdrop { background: rgba(15, 20, 28, .45); }
 .cat-list li:first-child { border-top: 0; }
 .cat-list li > div { display: grid; min-width: 0; }
 .cat-des { font-weight: 500; } .cat-meta { font-size: .8rem; color: var(--muted); }
+.cat-list li > .cat-txt { flex: 1; }
+
+/* illustrations du catalogue (illus.js) */
+.illu { display: block; width: 100%; height: 100%; }
+.illu-td { width: 46px; padding: 3px 4px !important; }
+.illu-td .illu { width: 40px; height: 40px; }
+.illu-th { flex: none; width: 44px; height: 44px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.tbl tr.locked td.illu-td .illu { opacity: .8; }
+.cat-edit .illu-td .illu { width: 34px; height: 34px; }
+@media print { .illu-td { width: 34px; } .illu-td .illu { width: 30px; height: 30px; } }
 
 /* en ligne : synchronisation, connexion, liste des élèves */
 .sync { font-size: .78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
@@ -284,7 +294,7 @@ dialog::backdrop { background: rgba(15, 20, 28, .45); }
 .corr-again { border: 1px dashed var(--accent); border-radius: 10px; padding: 12px; display: grid; gap: 8px; justify-items: start; }
 
 /* éditeur du catalogue (prof) */
-.cat-edit { min-width: 1040px; }
+.cat-edit { min-width: 1090px; }
 .cat-edit td { padding: 4px 6px; }
 .cat-edit input:not([type=checkbox]), .cat-edit select { width: 100%; min-width: 0; padding: 5px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--ink); }
 .cat-edit input:not([type=checkbox]):hover, .cat-edit select:hover { border-color: var(--line); }
@@ -612,7 +622,8 @@ dialog:has(.annot-dlg) { width: min(1000px, calc(100vw - 24px)); }
 <script src="correction.js?v=27"></script>
 <script src="pratique.js?v=27"></script>
 <script src="createur.js?v=27"></script>
-<script src="app.js?v=27"></script>
+<script src="illus.js?v=1"></script>
+<script src="app.js?v=28"></script>
 
 </body>
 </html>

@@ -653,6 +653,7 @@ function bdcSheet(sheet, ex, v, d) {
       const it = catItem(l.id) || RETIRE(l.id); const pt = it.prix * (l.q || 0); total += pt;
       return `<tr class="${l.lock ? 'locked' : ''}">
         <td class="mono c">${i + 1}</td>
+        <td class="illu-td">${illu(it)}</td>
         <td>${esc(it.des)}${it.marque && !it.des.includes(it.marque) ? ' — ' + esc(it.marque) : ''}${it.verif ? '<span class="verif" title="Prix à vérifier">*</span>' : ''}${l.lock ? '<span class="lock" title="Matériel de la planche, validé au TP 0">planche</span>' : ''}</td>
         <td class="mono">${esc(it.ref)}</td>
         <td class="num">${l.lock ? num(l.q) : `<input type="number" min="0" step="${it.unite === 'm' ? '0.1' : '1'}" value="${l.q}" data-q="${i - base.length}" aria-label="Quantité">`}</td>
@@ -662,7 +663,7 @@ function bdcSheet(sheet, ex, v, d) {
         <td>${l.lock ? '' : `<button type="button" class="ibtn" data-del="${i - base.length}" aria-label="Retirer la ligne">✕</button>`}</td></tr>`;
     }).join('');
     const tva = d.bdc.tva ? +d.bdc.tva : 0, mt = total * tva / 100;
-    sheet.querySelector('#bdc-body').innerHTML = body || `<tr><td colspan="8" class="empty">Aucune ligne. Ajoutez le matériel depuis le catalogue.</td></tr>`;
+    sheet.querySelector('#bdc-body').innerHTML = body || `<tr><td colspan="9" class="empty">Aucune ligne. Ajoutez le matériel depuis le catalogue.</td></tr>`;
     sheet.querySelector('#t-ht').textContent = eur(total);
     sheet.querySelector('#t-tva').textContent = d.bdc.tva ? eur(mt) : '—';
     sheet.querySelector('#t-ttc').textContent = d.bdc.tva ? eur(total + mt) : '—';
@@ -674,7 +675,7 @@ function bdcSheet(sheet, ex, v, d) {
     <div class="row between wrapr"><button type="button" class="btn primary" id="add">Ajouter depuis le catalogue</button>
       ${isPlanche ? `<span class="demo-inline">${planche.validee ? '<span class="state ok">Liste validée par le professeur</span>' : ''}${CTX.eleve ? `<button type="button" class="btn ${planche.validee ? 'ghost small' : 'primary'}" id="valid-prof">${planche.validee ? 'Valider à nouveau cette liste' : 'Valider cette liste (matériel de la planche)'}</button>` : ''}${!ONLINE && !planche.validee ? '<button type="button" class="btn ghost small" id="valid-demo" title="En vrai, c\'est le professeur qui valide depuis son app">Démo : simuler la validation par le prof</button>' : ''}<span id="valid-msg" class="muted small" role="status"></span></span>` : ''}</div>
     <div class="table-wrap"><table class="tbl bdc">
-      <thead><tr><th class="c">N°</th><th>Description</th><th>Réf.</th><th class="num">Quant.</th><th>Unité</th><th class="num">Prix unit.</th><th class="num">Prix total</th><th><span class="sr">Actions</span></th></tr></thead>
+      <thead><tr><th class="c">N°</th><th><span class="sr">Illustration</span></th><th>Description</th><th>Réf.</th><th class="num">Quant.</th><th>Unité</th><th class="num">Prix unit.</th><th class="num">Prix total</th><th><span class="sr">Actions</span></th></tr></thead>
       <tbody id="bdc-body"></tbody></table></div>
     <div class="totals">
       <div class="tva-box">
@@ -739,7 +740,7 @@ function openCatalogue(onPick) {
     const list = catalogueFiltered(state);
     dlg.innerHTML = `<div class="dlg-in"><div class="dlg-head"><h2>Catalogue</h2><button type="button" class="ibtn" data-close aria-label="Fermer">✕</button></div>
       ${catalogueFilters(state)}
-      <ul class="cat-list">${list.map(it => `<li><div><span class="cat-des">${esc(it.des)}</span><span class="cat-meta mono">${esc(it.ref)}${it.marque ? ' · ' + esc(it.marque) : ''} · ${eur(it.prix)} / ${it.unite}</span></div>
+      <ul class="cat-list">${list.map(it => `<li><span class="illu-th">${illu(it)}</span><div class="cat-txt"><span class="cat-des">${esc(it.des)}</span><span class="cat-meta mono">${esc(it.ref)}${it.marque ? ' · ' + esc(it.marque) : ''} · ${eur(it.prix)} / ${it.unite}</span></div>
         <button type="button" class="btn small" data-pick="${it.id}">Ajouter</button></li>`).join('') || '<li class="empty">Aucun article ne correspond.</li>'}</ul>
       <p class="muted small" id="cat-msg" role="status"></p></div>`;
     const qi = $('#cat-q', dlg); qi.addEventListener('input', () => { state.q = qi.value; const pos = qi.selectionStart; draw(); const n = $('#cat-q', dlg); n.focus(); n.setSelectionRange(pos, pos); });
@@ -757,8 +758,8 @@ function catalogueView(main) {
     const list = catalogueFiltered(state);
     main.innerHTML = `<section class="hello"><h1>Catalogue</h1><p>${list.length} articles. Appareillage Niko Original (100 = crème, 101 = blanc, 102 = gris clair), prix bruts HTVA de la ${NIKO_PRIX_SOURCE}. Les prix marqués <span class="verif">*</span> sont à vérifier.</p></section>
       ${catalogueFilters(state)}
-      <div class="table-wrap"><table class="tbl"><thead><tr><th>Catégorie</th><th>Description</th><th>Réf.</th><th>Marque</th><th>Unité</th><th class="num">Prix HTVA</th></tr></thead>
-      <tbody>${list.map(it => `<tr><td class="muted">${esc(it.cat)}</td><td>${esc(it.des)}${it.verif ? '<span class="verif">*</span>' : ''}</td><td class="mono">${esc(it.ref)}</td><td>${esc(it.marque)}</td><td>${esc(it.unite)}</td><td class="num mono">${eur(it.prix)}</td></tr>`).join('')}</tbody></table></div>`;
+      <div class="table-wrap"><table class="tbl"><thead><tr><th><span class="sr">Illustration</span></th><th>Catégorie</th><th>Description</th><th>Réf.</th><th>Marque</th><th>Unité</th><th class="num">Prix HTVA</th></tr></thead>
+      <tbody>${list.map(it => `<tr><td class="illu-td">${illu(it)}</td><td class="muted">${esc(it.cat)}</td><td>${esc(it.des)}${it.verif ? '<span class="verif">*</span>' : ''}</td><td class="mono">${esc(it.ref)}</td><td>${esc(it.marque)}</td><td>${esc(it.unite)}</td><td class="num mono">${eur(it.prix)}</td></tr>`).join('')}</tbody></table></div>`;
     bindCatFilters(main, state, draw);
   };
   draw();
@@ -792,9 +793,10 @@ function catalogueEditView(main) {
       ${catalogueFilters(state)}
       <datalist id="cat-list">${categories().map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       <div class="table-wrap"><table class="tbl cat-edit"><thead><tr>
-        <th class="c">Visible</th><th>Catégorie</th><th>Description</th><th>Réf.</th><th>Marque</th><th>Unité</th><th class="num">Prix HTVA (€)</th><th><span class="sr">Actions</span></th></tr></thead>
+        <th class="c">Visible</th><th><span class="sr">Illustration</span></th><th>Catégorie</th><th>Description</th><th>Réf.</th><th>Marque</th><th>Unité</th><th class="num">Prix HTVA (€)</th><th><span class="sr">Actions</span></th></tr></thead>
       <tbody>${list.map(it => `<tr data-id="${esc(it.id)}" class="${it.visible === false ? 'hidden-row' : ''}">
         <td class="c"><input type="checkbox" data-f="visible" ${it.visible === false ? '' : 'checked'} aria-label="Visible pour les élèves"></td>
+        <td class="illu-td" data-illu>${illu(it)}</td>
         <td><input data-f="cat" list="cat-list" value="${esc(it.cat)}" aria-label="Catégorie"></td>
         <td class="w-des"><input data-f="des" value="${esc(it.des)}" aria-label="Description"></td>
         <td><input data-f="ref" class="mono" value="${esc(it.ref)}" aria-label="Référence"></td>
@@ -802,7 +804,7 @@ function catalogueEditView(main) {
         <td><select data-f="unite" aria-label="Unité">${[...new Set([...UNITES, it.unite])].map(u => `<option ${u === it.unite ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></td>
         <td class="num"><span class="pr"><input data-f="prix" type="text" inputmode="decimal" class="mono num-in" value="${String(it.prix.toFixed(2)).replace('.', ',')}" aria-label="Prix HTVA">${it.verif ? '<span class="verif" title="Prix à vérifier">*</span>' : ''}</span></td>
         <td><button type="button" class="ibtn" data-delart="${esc(it.id)}" aria-label="Supprimer l'article">✕</button></td>
-      </tr>`).join('') || '<tr><td colspan="8" class="empty">Aucun article ne correspond.</td></tr>'}</tbody></table></div>`;
+      </tr>`).join('') || '<tr><td colspan="9" class="empty">Aucun article ne correspond.</td></tr>'}</tbody></table></div>`;
     bindCatFilters(main, state, draw);
     const saved = (txt) => { const el = $('#cat-saved'); if (el) el.textContent = txt; };
     main.querySelector('tbody').addEventListener('change', e => {
@@ -811,6 +813,7 @@ function catalogueEditView(main) {
       if (f === 'visible') { it.visible = inp.checked; tr.classList.toggle('hidden-row', !inp.checked); }
       else if (f === 'prix') { const v = Math.round((parseFloat(String(inp.value).replace(',', '.')) || 0) * 100) / 100; it.prix = v; it.verif = false; inp.value = v.toFixed(2).replace('.', ','); const m = inp.parentElement.querySelector('.verif'); if (m) m.remove(); }
       else it[f] = inp.value.trim();
+      if (f === 'des' || f === 'ref') { const cell = tr.querySelector('[data-illu]'); if (cell) cell.innerHTML = illu(it); }
       enregistrerArticle(it, saved);
     });
     main.querySelectorAll('[data-delart]').forEach(b => b.addEventListener('click', () => {
