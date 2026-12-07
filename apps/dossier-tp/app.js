@@ -690,7 +690,7 @@ function bdcSheet(sheet, ex, v, d) {
         <div class="grand"><dt>Total TVAC</dt><dd id="t-ttc" class="mono">—</dd></div>
       </dl>
     </div>
-    <p class="foot-note">Prix HTVA. Appareillage Niko : ${NIKO_PRIX_SOURCE}. <span class="verif">*</span> Autres articles : prix de l'ancienne liste ou estimés, à vérifier.</p>`;
+    <p class="foot-note">Prix HTVA. Appareillage Niko : ${NIKO_PRIX_SOURCE}, illustrations du catalogue général Niko 2026. <span class="verif">*</span> Autres articles : prix de l'ancienne liste ou estimés, à vérifier.</p>`;
   $('#tva').value = d.bdc.tva || '';
   $('#tva').addEventListener('change', e => { d.bdc.tva = e.target.value; save(); draw(); });
   $('#justif').addEventListener('input', e => { d.bdc.justif = e.target.value; save(); });

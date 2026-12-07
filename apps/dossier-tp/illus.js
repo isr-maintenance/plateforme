@@ -5,6 +5,7 @@
    reçoit aussi son dessin s'il contient les bons mots (« socle »,
    « set de finition », « borne à levier », « tube », « fil »…).
    Teinte : couleur de finition Niko (crème, blanc, gris clair) ou du fil.
+   Pour l'appareillage Niko, l'image du catalogue Niko remplace le dessin (voir plus bas).
    ========================================================= */
 (function () {
   const L = '#4a514e';                       // trait
@@ -238,7 +239,20 @@
     }
   }
 
-  // API : illu(article) → <svg> ; illuType(article) → nom du dessin (tests)
-  window.illu = (it) => { try { return it ? svg(dessin(it), '') : ''; } catch (e) { return svg(generique(''), ''); } };
+  /* ---------- illustrations du catalogue général Niko 2026 ----------
+     Dessins découpés dans le catalogue (img/niko/<réf>.png), fond transparent, faces teintées
+     pour le crème (100-) et le gris clair (102-). Les plaques n'ont pas de dessin dans le catalogue :
+     elles gardent le dessin ci-dessus, comme tout article sans image. */
+  const NIKO_IMG = new Set(['100-60000', '100-60005', '100-60010', '100-61100', '100-61105', '100-61200', '100-61500', '100-61505', '100-61507', '100-61600', '100-61700', '100-62200', '100-62600', '100-65000', '100-66100', '100-66101', '100-66600', '100-66601', '100-77100', '100-77500', '101-60000', '101-60005', '101-60010', '101-61100', '101-61105', '101-61200', '101-61500', '101-61505', '101-61507', '101-61600', '101-61700', '101-62200', '101-62600', '101-65000', '101-66100', '101-66101', '101-66600', '101-66601', '101-77100', '101-77500', '102-60005', '102-61105', '102-61505', '102-61507', '102-66101', '102-66601', '102-77100', '102-77500', '11-865', '11-866', '170-00000', '170-01100', '170-01200', '170-01500', '170-01600', '170-01700', '170-02200', '170-02600', '170-05000', '170-32100', '170-33100', '170-37323', '31-865', '31-866']);
+  const enSvg = it => { try { return svg(dessin(it), ''); } catch (e) { return svg(generique(''), ''); } };
+
+  // API : illu(article) → image ; illuType(article) → nom du dessin (tests)
+  window.illu = (it) => {
+    if (!it) return '';
+    const ref = String(it.ref || '').trim();
+    if (NIKO_IMG.has(ref)) return `<span class="illu-niko"><img class="illu" src="img/niko/${ref}.png" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('ko')">${enSvg(it)}</span>`;
+    return enSvg(it);
+  };
+  window.illuSource = (it) => NIKO_IMG.has(String((it && it.ref) || '').trim()) ? 'niko' : 'dessin';
   window.illuType = (it) => type(it).slice(0, 2).join(':');
 })();
