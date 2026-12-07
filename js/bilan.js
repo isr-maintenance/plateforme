@@ -5,11 +5,16 @@
            puis sa note et le corrigé quand le prof publie. S'il quitte la page, c'est noté et le prof le voit.
    Prof  : dans Suivi, la carte « Évaluations en ligne » : ouvrir / fermer pour sa classe, les copies,
            les sorties de page, la correction (points proposés), la publication. Aperçu depuis la page du cours.
-   Types de question (x.kind) : 'texte' (réponse ouverte, corrigée par le prof), sinon tableau en quatre
-           colonnes + résultats autocorrigés, avec ou sans dessin à compléter (x.scenes).
+   Types de question (x.kind) : 'texte' (réponse ouverte, corrigée par le prof), 'choix' (choisir le bon
+           schéma parmi x.choix, autocorrigé ; bonne réponse dans x.place.c, retirée par le serveur comme les
+           emplacements des dessins ; réponse de l'élève dans d.pl.c), sinon tableau en quatre colonnes +
+           résultats autocorrigés, avec ou sans dessin à compléter (x.scenes).
    ========================================================= */
+/* une copie remise après sa dernière correction (copie rendue puis remise à nouveau) est à corriger */
+const bilACorriger = R => !!(R && R.remis && (!R.note || (R.note.at||0) < R.remis));
 const BIL = { cur:null, cop:{}, reps:{}, timer:null, mon:null, poll:null, vus:{} };
 const bilTexte = x => x.kind==='texte';
+const bilChoix = x => x.kind==='choix';
 const bilPts = x => x.pts!=null ? +x.pts : 1 + (x.res||[]).length;      // points d'une question : donnés, sinon le dessin + chaque résultat
 const bilMax = def => (def.ex||[]).reduce((a,x)=>a+bilPts(x),0);
 const bilOkVal = (r, v) => r.ans!=null && okVal(r, v);
@@ -25,6 +30,13 @@ function bilAuto(x, d){
   const brut = (ids.length?(plOk?1:0):0) + rOk.filter(Boolean).length, max = (ids.length?1:0) + rOk.length;
   const pts = x.pts!=null && max ? Math.round(bilPts(x)*brut/max*2)/2 : brut;
   return { plOk, nPl: ids.filter(id=>pl[id]===x.place[id]).length, nIds: ids.length, rOk, pts };
+}
+
+/* une question à choix : les propositions dans un ordre propre à chaque élève (lettres A, B, C…) */
+function bilChoixHTML(x, key, sel, o){
+  o=o||{}; const n=(x.choix||[]).length, ordre=o.ordre||melange(key, n), juste=x.place?x.place.c:null;
+  return `<div class="bch-grid">${ordre.map((k,j)=>{ const pris=sel===k, bon=o.show&&juste===k, faux=o.show&&pris&&juste!==k;
+    return `<label class="bch ${pris?'pris':''} ${bon?'good':''} ${faux?'wrong':''}"><span class="bch-l"><input type="radio" name="${esc(key)}" data-bch="${o.i}" value="${k}" ${pris?'checked':''} ${o.ro?'disabled':''}> ${String.fromCharCode(65+j)}${bon?' · bonne réponse':faux?' · choix de l’élève':''}</span>${choixFig(x.choix[k])}</label>`; }).join('')}</div>`;
 }
 
 /* ---------- dans la page du cours ---------- */
@@ -59,6 +71,8 @@ function pageBilan(){
     const head=`<div class="row between wrap" style="gap:8px"><div class="row" style="gap:8px"><span class="exn">${i+1}</span><b>${bilNom(def)} ${i+1}</b></div>
         <span class="chip ${pts!=null?(pts>=max?'ok':'amber'):''}">${pts!=null?`${fr(pts,1)} / ${fr(max,1)}`:`${fr(max,1)} point${max>1?'s':''}`}</span></div><div class="difs-en">${x.enonce}</div>`;
     const cor = show&&x.cor?`<div class="note" style="margin:10px 0 0"><b>Corrigé</b><span style="white-space:pre-wrap">${esc(x.cor)}</span></div>`:'';
+    if(bilChoix(x)) return `<div class="bil-ex" data-bex="${i}">${head}
+      ${bilChoixHTML(x, 'bch|'+def.id+'|'+i, B.apercu?(x.place||{}).c:(d.pl||{}).c, {i, ro, show:show&&!!x.place})}${cor}</div>`;
     if(bilTexte(x)) return `<div class="bil-ex" data-bex="${i}">${head}
       ${ro?`<div class="mcell ro" style="padding:10px;white-space:pre-wrap">${B.apercu?'<span class="muted tiny">Réponse de l’élève</span>':String(d.s||'').trim()?esc(d.s):'<span class="muted tiny">—</span>'}</div>`
         :`<textarea data-bt="${i}|s" maxlength="1500" rows="5" style="width:100%" placeholder="Ta réponse, en phrases complètes" aria-label="Ta réponse">${esc(d.s||'')}</textarea>`}${cor}</div>`;
@@ -111,6 +125,8 @@ function bindBilan(m){
     BIL.timer=setTimeout(async()=>{ const r=await act('bilanSave',{id:B.id, d:D}); const s2=m.querySelector('[data-bsave]'); if(s2) s2.textContent=r?'Enregistré.':'Non enregistré : vérifie ta connexion.'; }, 1500); };
   m.querySelectorAll('[data-bt]').forEach(t=>{ const [i,c]=t.dataset.bt.split('|'); t.oninput=()=>{ ex(i)[c]=t.value; const v=m.querySelector(`[data-bv="${i}|${c}"]`); if(v) v.innerHTML=t.value.trim()?fmath(t.value):''; later(); }; });
   m.querySelectorAll('[data-br]').forEach(t=>{ const [i,k]=t.dataset.br.split('|'); t.oninput=()=>{ const e=ex(i); e.r=e.r||[]; e.r[+k]=t.value; later(); }; });
+  m.querySelectorAll('[data-bch]').forEach(r=>r.onchange=()=>{ if(!r.checked) return; const e=ex(r.dataset.bch); e.pl={c:+r.value};
+    r.closest('.bch-grid').querySelectorAll('.bch').forEach(l=>l.classList.toggle('pris', l.contains(r))); later(); });
   m.querySelectorAll('[data-bex]').forEach(box=>{ const i=box.dataset.bex; box.querySelectorAll('[data-pl]').forEach(s=>s.onchange=()=>{ const e=ex(i); e.pl=e.pl||{}; if(s.value==='') delete e.pl[s.dataset.pl]; else e.pl[s.dataset.pl]=+s.value; later(); }); });
   const fsb=m.querySelector('[data-bfull]'); if(fsb) fsb.onclick=()=>{ document.documentElement.requestFullscreen().then(()=>{ BIL.plein=true; }).catch(()=>toast('Le plein écran n’est pas disponible ici')); };
   const rb=m.querySelector('[data-bremet]'); if(rb) rb.onclick=async()=>{
@@ -141,21 +157,21 @@ function bilanDash(cl, co, studs){
   const R=BIL.reps[co]; if(!R) bilChargerReps(co);
   const mails=studs.map(s=>s.mail);
   const lignes=L.map(b=>{ const open=!!(S.bilanouv||{})[b.id+'|'+cl], reps=(R&&R[b.id])||{}, mine=mails.filter(m=>reps[m]);
-    const nRem=mine.filter(m=>reps[m].remis).length, nCor=mine.filter(m=>reps[m].remis&&!reps[m].note).length, nNonPub=mine.filter(m=>reps[m].note&&!reps[m].pub).length, nSort=mine.reduce((a,m)=>a+(reps[m].sorties||[]).length,0);
+    const nRem=mine.filter(m=>reps[m].remis).length, nCor=mine.filter(m=>bilACorriger(reps[m])).length, nNonPub=mine.filter(m=>reps[m].note&&!reps[m].pub&&!bilACorriger(reps[m])).length, nSort=mine.reduce((a,m)=>a+(reps[m].sorties||[]).length,0);
     const exp=BIL.exp===b.id;
     return `<tr class="${open?'mine':''}"><td><b>${esc(b.titre)}</b></td><td>${open?'<span class="cell ok" style="min-width:0">ouvert</span>':'<span class="cell none" style="min-width:0">🔒 verrouillé</span>'}</td>
       <td class="small">${R?`${nRem}/${studs.length} remises${nCor?` · <b style="color:var(--warn)">${nCor} à corriger</b>`:''}${nSort?` · <b style="color:var(--bad)">⚠ ${nSort} sortie${nSort>1?'s':''}</b>`:''}`:'…'}</td>
-      <td><div class="row wrap" style="gap:4px;justify-content:flex-end"><button class="btn sm" data-bilan="${esc(b.id)}">Aperçu</button><button class="btn sm" data-bexp="${esc(b.id)}">${exp?'Fermer':'Copies'}</button>${nNonPub?`<button class="btn sm" data-bpuball="${esc(b.id)}">Publier ${nNonPub}</button>`:''}<button class="btn sm ${open?'':'primary'}" data-bouv="${esc(b.id)}|${esc(cl)}|${open?0:1}">${open?'Verrouiller':'Déverrouiller'}</button></div></td></tr>
-      ${exp?`<tr><td colspan="4" style="background:var(--surface-2,transparent)">${bilCopiesTable(b, studs, reps)}</td></tr>`:''}`; }).join('');
+      <td><div class="row wrap" style="gap:4px;justify-content:flex-end"><button class="btn sm" data-bilan="${esc(b.id)}">Aperçu</button><button class="btn sm" data-bexp="${esc(b.id)}">${exp?'Fermer':'Copies'}</button>${nNonPub?`<button class="btn sm" data-bpuball="${esc(b.id)}">Publier ${nNonPub}</button>`:''}${nRem?`<button class="btn sm" data-brend="${esc(b.id)}|${esc(cl)}|*" title="Rend les copies remises aux élèves de la classe : ils peuvent les modifier puis les remettre à nouveau">↺ Rendre ${nRem} copie${nRem>1?'s':''}</button>`:''}<button class="btn sm ${open?'':'primary'}" data-bouv="${esc(b.id)}|${esc(cl)}|${open?0:1}">${open?'Verrouiller':'Déverrouiller'}</button></div></td></tr>
+      ${exp?`<tr><td colspan="4" style="background:var(--surface-2,transparent)">${bilCopiesTable(b, studs, reps, cl)}</td></tr>`:''}`; }).join('');
   return `<div class="card" style="margin-bottom:16px"><div class="pad" style="border-bottom:1px solid var(--line)"><h3 style="margin:0">📝 Évaluations en ligne — ${esc(cls(cl).nom)}</h3>
       <p class="small muted" style="margin:4px 0 0">Déverrouille une évaluation pour la classe le jour où vous la faites. Les sorties de page des élèves (autre onglet, autre application) apparaissent ici en rouge ; la page se met à jour toute seule.</p></div>
     <div class="scroll-x"><table class="t">${lignes}</table></div></div>`;
 }
-function bilCopiesTable(b, studs, reps){
+function bilCopiesTable(b, studs, reps, cl){
   const C=BIL.cop[b.id], max=C?bilMax(C.def):null;
   const rows=studs.map(s=>{ const R=reps[s.mail]; const pts=R&&R.note&&R.note.pts?Object.values(R.note.pts).reduce((a,x)=>a+(+x||0),0):null, so=(R&&R.sorties)||[];
-    const st=!R?'<span class="cell none">pas commencé</span>':R.pub?`<span class="cell ok">publié</span>`:R.note?`<span class="cell run">corrigé, pas publié</span>`:R.remis?`<span class="cell wait">remis : à corriger</span>`:'<span class="cell run">en cours</span>';
-    return `<tr><td>${esc(s.nom)}</td><td>${st}</td><td>${so.length?`<span style="color:var(--bad)" title="${esc(so.map(x=>hhmm(x.t)+' · '+dureeTxt(x.dur||0)+' · '+(x.quoi||'')).join('\n'))}">⚠ ${so.length} · ${so.slice(-2).map(x=>hhmm(x.t)).join(', ')}</span>`:'—'}</td><td>${pts!=null?`<b>${fr(pts,1)}</b>${max!=null?` / ${fr(max,1)}`:''}`:'—'}</td><td>${R?`<button class="btn sm" data-bcor="${esc(b.id)}|${esc(s.mail)}">${R.note?'Revoir':'Corriger'}</button>`:''}</td></tr>`; }).join('');
+    const st=!R?'<span class="cell none">pas commencé</span>':bilACorriger(R)&&R.note?'<span class="cell wait">remise à nouveau : à corriger</span>':R.pub?`<span class="cell ok">publié</span>`:R.note?`<span class="cell run">corrigé, pas publié</span>`:R.remis?`<span class="cell wait">remis : à corriger</span>`:'<span class="cell run">en cours</span>';
+    return `<tr><td>${esc(s.nom)}</td><td>${st}</td><td>${so.length?`<span style="color:var(--bad)" title="${esc(so.map(x=>hhmm(x.t)+' · '+dureeTxt(x.dur||0)+' · '+(x.quoi||'')).join('\n'))}">⚠ ${so.length} · ${so.slice(-2).map(x=>hhmm(x.t)).join(', ')}</span>`:'—'}</td><td>${pts!=null?`<b>${fr(pts,1)}</b>${max!=null?` / ${fr(max,1)}`:''}`:'—'}</td><td><div class="row" style="gap:4px">${R?`<button class="btn sm" data-bcor="${esc(b.id)}|${esc(s.mail)}">${R.note?'Revoir':'Corriger'}</button>`:''}${R&&R.remis?`<button class="btn sm" data-brend="${esc(b.id)}|${esc(cl)}|${esc(s.mail)}" title="Rendre la copie à l’élève : il peut la modifier puis la remettre">↺ Rendre</button>`:''}</div></td></tr>`; }).join('');
   return `<table class="t"><tr><th>Élève</th><th>Copie</th><th>Sorties de page</th><th>Note</th><th></th></tr>${rows||'<tr><td colspan="5" class="muted">Aucun élève.</td></tr>'}</table>`;
 }
 function bindBilanDash(m){
@@ -169,8 +185,23 @@ function bindBilanDash(m){
   m.querySelectorAll('[data-bcor]').forEach(b=>b.onclick=async()=>{ const [id,mail]=b.dataset.bcor.split('|');
     if(!BIL.cop[id]){ const r=await act('bilanCopies',{id}); if(!r) return; BIL.cop[id]={def:r.def, reps:r.reps}; }
     corrigerBilan(id, mail); });
+  /* rendre des copies remises (une, ou toutes celles de la classe) : l'élève peut les modifier et les remettre à nouveau.
+     L'évaluation est déverrouillée pour la classe si elle ne l'est pas, sinon l'élève ne pourrait pas enregistrer. */
+  m.querySelectorAll('[data-brend]').forEach(b=>b.onclick=async()=>{
+    const [id,cl,qui]=b.dataset.brend.split('|'), co=(S.bilans.find(x=>x.id===id)||{}).course, reps=(BIL.reps[co]||{})[id]||{};
+    const classe=new Set(elevesOf(cl).map(x=>x.mail));
+    const mails = qui==='*' ? Object.keys(reps).filter(mail=>reps[mail].remis && classe.has(mail)) : [qui];
+    if(!mails.length) return;
+    if(!b.dataset.sure){ b.dataset.sure='1'; const t=b.textContent; b.textContent=`Confirmer : rendre ${mails.length>1?mails.length+' copies':'la copie'}`; b.classList.add('danger');
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent=t; b.classList.remove('danger'); } },6000); return; }
+    b.disabled=true; const k=id+'|'+cl; S.bilanouv=S.bilanouv||{};
+    if(!S.bilanouv[k]){ const r=await act('bilanOuvrir',{id, cl, open:true}); if(!r){ b.disabled=false; return; } S.bilanouv[k]=Date.now(); }
+    let n=0; for(const mail of mails){ const r=await act('bilanNoter',{id, mail, rouvrir:true}); if(!r) continue; n++;
+      [reps[mail], BIL.cop[id]&&BIL.cop[id].reps[mail]].forEach(R=>{ if(R){ R.remis=0; R.pub=0; } }); }
+    toast(`${n} copie${n>1?'s':''} rendue${n>1?'s':''} : l’évaluation est ouverte pour la classe. Verrouille-la quand ils ont fini.`);
+    const y=window.scrollY; render(); window.scrollTo(0,y); });
   m.querySelectorAll('[data-bpuball]').forEach(b=>b.onclick=async()=>{ const id=b.dataset.bpuball, co=(S.bilans.find(x=>x.id===id)||{}).course, reps=(BIL.reps[co]||{})[id]||{};
-    const L=Object.keys(reps).filter(mail=>{ const R=reps[mail]; return R.note&&!R.pub; });
+    const L=Object.keys(reps).filter(mail=>{ const R=reps[mail]; return R.note&&!R.pub&&!bilACorriger(R); });
     L.forEach(mail=>{ const R=reps[mail]; R.pub=Date.now(); act('bilanNoter',{id, mail, pts:R.note.pts, com:R.note.com, pub:true}); });
     toast(`${L.length} copie${L.length>1?'s':''} publiée${L.length>1?'s':''}`); const y=window.scrollY; render(); window.scrollTo(0,y); });
   /* une évaluation est ouverte pour cette classe : on relit les copies toutes les 30 secondes (sorties, remises) */
@@ -186,6 +217,8 @@ function corrigerBilan(id, mail){
     const top=`<div class="row between wrap" style="gap:8px"><b>${bilNom(def)} ${i+1}</b><label class="row small" style="gap:6px">Points <input type="number" min="0" max="${max}" step="0.5" value="${pts}" placeholder="?" data-cpts="${i}" style="width:70px"> / ${fr(max,1)}</label></div>
       <div class="small muted" style="margin:4px 0 8px">${x.enonce}</div>`;
     const cor=x.cor?`<details class="small" style="margin-top:6px" ${bilTexte(x)?'open':''}><summary style="cursor:pointer"><b>Corrigé</b></summary><div style="white-space:pre-wrap;margin-top:4px">${esc(x.cor)}</div></details>`:'';
+    if(bilChoix(x)) return `<div class="bil-ex">${top}<div class="small" style="margin-bottom:6px">${(d.pl||{}).c==null?'<span class="muted">Pas de réponse.</span>':a.plOk?'<b style="color:var(--ok)">Bon schéma choisi.</b>':'<b style="color:var(--bad)">Mauvais schéma choisi.</b>'}</div>
+      ${bilChoixHTML(x, 'cor|'+i, (d.pl||{}).c, {i, ro:true, show:true, ordre:(x.choix||[]).map((_,k)=>k)})}${cor}</div>`;
     if(bilTexte(x)) return `<div class="bil-ex">${top}<div class="mcell ro" style="padding:10px;white-space:pre-wrap">${String(d.s||'').trim()?esc(d.s):'<span class="muted tiny">pas de réponse</span>'}</div>${cor}</div>`;
     const sch=schemaHTML(x.scenes||[]);
     return `<div class="bil-ex">${top}

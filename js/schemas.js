@@ -152,3 +152,67 @@ function mountPlaceW(box, key, cfg){
   };
   draw();
 }
+
+/* =========================================================
+   CIRCUITS SIMPLES (symboles normalisés) — pour les questions « choisis le bon schéma »
+   circuitSVG(p) : un circuit en boucle rectangulaire, sans aucun nom d'appareil (l'élève reconnaît les symboles).
+     p.g / p.h / p.d / p.b : appareils du côté gauche, haut, droit, bas (dans l'ordre du parcours) ;
+       appareils : 'pile', 'fusible', 'inter', 'lampe', 'resist', 'moteur', 'A' (ampèremètre), 'V' (voltmètre).
+     p.par : [{cote:'d', i:0, el:'inter'}] : un appareil branché en parallèle sur l'appareil n° i d'un côté ;
+     p.ouvert : 'b' : il manque un bout de fil au milieu de ce côté.
+   Le dessin ne dit pas s'il est juste : la bonne réponse reste sur le serveur.
+   ========================================================= */
+function circSym(el, ang){
+  const up = (x,y,t) => `<text transform="translate(${x},${y}) rotate(${-ang})" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="800" fill="var(--ink)" stroke="none">${t}</text>`;
+  const S = {
+    pile:`<path d="M-20 0 H-4 M4 0 H20"/><line x1="-4" y1="-17" x2="-4" y2="17" stroke-width="3"/><line x1="4" y1="-9" x2="4" y2="9" stroke-width="7"/>${up(-14,-14,'+')}`,
+    fusible:`<rect x="-18" y="-7" width="36" height="14" fill="var(--surface)"/><line x1="-20" y1="0" x2="20" y2="0"/>`,
+    resist:`<path d="M-20 0 H-18 M18 0 H20"/><rect x="-18" y="-7" width="36" height="14" fill="var(--surface)"/>`,
+    inter:`<path d="M-20 0 H-13 M13 0 H20"/><line x1="-13" y1="0" x2="12" y2="-13"/><circle cx="-13" cy="0" r="2.6" fill="var(--ink)"/><circle cx="13" cy="0" r="2.6" fill="var(--ink)"/>`,
+    lampe:`<path d="M-20 0 H-13 M13 0 H20"/><circle r="13" fill="var(--surface)"/><path d="M-9.2 -9.2 L9.2 9.2 M9.2 -9.2 L-9.2 9.2"/>`,
+  };
+  if(S[el]) return S[el];
+  const lettre = {moteur:'M', A:'A', V:'V'}[el] || '?';
+  return `<path d="M-20 0 H-13 M13 0 H20"/><circle r="13" fill="var(--surface)"/>${up(0,0,lettre)}`;
+}
+function circuitSVG(p){
+  p = p || {};
+  const x0=80, x1=340, y0=70, y1=200, LG=20, OUT=52;
+  const sides = {
+    h:{s:[x0,y0], dir:[1,0],  out:[0,-1], L:x1-x0, ang:0},
+    d:{s:[x1,y0], dir:[0,1],  out:[1,0],  L:y1-y0, ang:90},
+    b:{s:[x1,y1], dir:[-1,0], out:[0,1],  L:x1-x0, ang:0},
+    g:{s:[x0,y1], dir:[0,-1], out:[-1,0], L:y1-y0, ang:90},
+  };
+  const pt = (sd, t, o=0) => [sd.s[0]+sd.dir[0]*t+sd.out[0]*o, sd.s[1]+sd.dir[1]*t+sd.out[1]*o];
+  const seg = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  const put = (el, c, ang) => `<g transform="translate(${c[0]},${c[1]}) rotate(${ang})">${circSym(el, ang)}</g>`;
+  let fils='', apps='', points='';
+  const pos = {};
+  Object.entries(sides).forEach(([k, sd])=>{
+    const L = p[k] || [], n = L.length;
+    pos[k] = L.map((_, j) => sd.L*(j+1)/(n+1));
+    const trous = pos[k].map(t=>[t-LG, t+LG]);
+    if(p.ouvert===k) trous.push(n ? [pos[k][0]/2-14, pos[k][0]/2+14] : [sd.L/2-16, sd.L/2+16]);
+    trous.sort((a,b)=>a[0]-b[0]);
+    let t=0; trous.forEach(([a,b])=>{ if(a>t) fils+=seg(pt(sd,t), pt(sd,a)); t=Math.max(t,b); }); if(t<sd.L) fils+=seg(pt(sd,t), pt(sd,sd.L));
+    L.forEach((el, j)=>{ apps+=put(el, pt(sd,pos[k][j]), sd.ang); });
+  });
+  (p.par||[]).forEach(q=>{
+    const sd=sides[q.cote], t=(pos[q.cote]||[])[q.i]; if(!sd || t==null) return;
+    const a=pt(sd,t-34), b=pt(sd,t+34), a2=pt(sd,t-34,OUT), b2=pt(sd,t+34,OUT), m=pt(sd,t,OUT);
+    fils += seg(a,a2)+seg(b,b2)+seg(a2, pt(sd,t-LG,OUT))+seg(pt(sd,t+LG,OUT), b2);
+    apps += put(q.el, m, sd.ang);
+    points += [a,b].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.6" fill="var(--ink)"/>`).join('');
+  });
+  const pars=(p.par||[]).map(q=>q.cote), m=k=>pars.includes(k)?OUT+22:34;
+  const vb=[x0-m('g'), y0-m('h'), x1-x0+m('g')+m('d'), y1-y0+m('h')+m('b')];
+  return `<svg viewBox="${vb.join(' ')}" role="img" aria-label="Schéma d’un circuit"><g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round">${fils}${apps}</g>${points}</svg>`;
+}
+/* une proposition d'une question à choix : un circuit, un dessin de SCENES, ou un texte */
+function choixFig(c){
+  if(!c) return '';
+  if(c.type==='circuit') return circuitSVG(c.p);
+  if(c.type && SCENES[c.type]) return schemaHTML([c]).html;
+  return `<div style="padding:8px">${esc(c.t||'')}</div>`;
+}
