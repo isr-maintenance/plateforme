@@ -186,7 +186,7 @@ function logicW(el){
   const st=WS.logic||(WS.logic={m:'et'});
   const draw=()=>{
     el.innerHTML=`<div class="ctrls" style="margin:0 0 8px"><div class="seg">${Object.entries(LOG).map(([k,v])=>`<button class="${st.m===k?'on':''}" data-lg="${k}">${v.lbl}</button>`).join('')}</div></div><div data-lgw></div><p class="small" style="margin:8px 0 0">${LOG[st.m].txt}</p>`;
-    schemaW(el.querySelector('[data-lgw]'), {c:LOG[st.m].c, rails:['L+ 24 V','0 V'], table:{in:['S1','S2'], out:'H1', lbl:['S1','S2','H1']}, hint:'Garde le doigt sur S1, sur S2, puis sur les deux (un doigt sur chaque nom sur tablette). La ligne de la table qui correspond s’allume. 1 = organe actionné, 0 = au repos.'});
+    schemaW(el.querySelector('[data-lgw]'), {c:LOG[st.m].c, rails:['L+ 24 V','0 V'], table:{in:['S1','S2'], out:'H1', lbl:['S1','S2','H1']}, ensemble:['S1','S2'], hint:'Garde le doigt sur S1, sur S2, puis sur « les deux ensemble » (ou un doigt sur chaque nom sur tablette). La ligne de la table qui correspond s’allume. 1 = organe actionné, 0 = au repos.'});
     el.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{ st.m=b.dataset.lg; draw(); });
   };
   draw();

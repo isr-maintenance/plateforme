@@ -266,7 +266,7 @@ function schemaW(box, spec){
     const tv = spec.table ? truthTable(spec, st) : '';
     const sideHtml = side||tv ? `<div>${side}${tv?`<div style="margin-top:${side?10:0}px">${tv}</div>`:''}</div>` : '';
     box.innerHTML = `<div class="schw"><div class="sch-grid ${sideHtml?'two':''}"><div>${r.svg}</div>${sideHtml}</div>
-      <div class="sch-org">${manual().map(e=>`<button type="button" data-org="${e.o}" data-mom="${e.a==='bp'?1:0}" class="${st.act[e.o]?'on':''}">${esc2(e.r||e.o)}${e.t?` · ${esc2(e.t)}`:''}</button>`).join('')}${st.trip?`<button type="button" data-reset class="on">Réarmer ${esc2((spec.puiss.r||{}).Q||'-3Q4C')}</button>`:''}</div>
+      <div class="sch-org">${manual().map(e=>`<button type="button" data-org="${e.o}" data-mom="${e.a==='bp'?1:0}" class="${st.act[e.o]?'on':''}">${esc2(e.r||e.o)}${e.t?` · ${esc2(e.t)}`:''}</button>`).join('')}${spec.ensemble?(()=>{ const m=manual(), ids=spec.ensemble.filter(o=>m.some(e=>e.o===o)); return ids.length>1?`<button type="button" data-ens="${ids.join(',')}" class="${ids.every(o=>st.act[o])?'on':''}">${ids.map(o=>esc2((m.find(e=>e.o===o)||{}).r||o)).join(' + ')} · les deux ensemble</button>`:''; })():''}${st.trip?`<button type="button" data-reset class="on">Réarmer ${esc2((spec.puiss.r||{}).Q||'-3Q4C')}</button>`:''}</div>
       ${(spec.toggles||[]).length?`<div class="sch-tg">${spec.toggles.map(t=>`<label><input type="checkbox" data-tg="${t.id}" ${st.opt[t.id]?'checked':''}> ${t.lbl}</label>`).join('')}</div>`:''}
       <div class="sch-st">${spec.status?spec.status(st):defStatus(seq, st)}</div>
       <div class="tiny muted">${spec.hint||'Bouton-poussoir : garde le doigt appuyé (sur le symbole ou sur son nom). Arrêt d’urgence, corde, fin de course, thermique : un clic actionne, un autre clic relâche.'}${spec.num?' Clique sur un fil : tous les fils du même potentiel s’allument.':''}</div></div>`;
@@ -278,12 +278,18 @@ function schemaW(box, spec){
         el.addEventListener('contextmenu', ev=>ev.preventDefault());
       } else el.addEventListener('click', ()=>{ st.act[o]=!st.act[o]; paint(); });
     });
+    box.querySelectorAll('[data-ens]').forEach(el=>{
+      const L=el.dataset.ens.split(',');
+      el.addEventListener('pointerdown', ev=>{ ev.preventDefault(); held=L; L.forEach(o=>st.act[o]=true); paint(); });
+      el.addEventListener('click', ev=>{ if(ev.detail===0){ L.forEach(o=>st.act[o]=true); paint(); setTimeout(()=>{ L.forEach(o=>st.act[o]=false); paint(); }, 700); } });
+      el.addEventListener('contextmenu', ev=>ev.preventDefault());
+    });
     box.querySelectorAll('[data-tg]').forEach(c=>c.onchange=()=>{ st.opt[c.dataset.tg]=c.checked; st.coil={}; st.trip=false; paint(); });
     box.querySelectorAll('[data-nd]').forEach(el=>el.addEventListener('click', ()=>{ const n=el.dataset.nd; st.hl = st.hl===n ? null : n; paint(); }));
     const rs=box.querySelector('[data-reset]'); if(rs) rs.onclick=()=>{ st.trip=false; st.coil={}; paint(); };
     if(spec.onPaint) spec.onPaint(st, box);
   };
-  const release=()=>{ if(held){ st.act[held]=false; held=null; paint(); } };
+  const release=()=>{ if(held){ [].concat(held).forEach(o=>st.act[o]=false); held=null; paint(); } };
   document.addEventListener('pointerup', release); document.addEventListener('pointercancel', release);
   if(spec.auto){ let t0=performance.now(); timer=setInterval(()=>{ if(!document.body.contains(box)){ clearInterval(timer); document.removeEventListener('pointerup', release); return; } const t=performance.now(); if(spec.auto(st,(t-t0)/1000)) paint(); t0=t; }, 120); }
   st.repaint=paint;
