@@ -15,17 +15,29 @@ function horPeutDeposer(cible){
   return type==='prof' ? id===S.me.mail : AFFECT.some(a=>a.cl===id && a.profs.includes(ME));
 }
 
-/* ouvrir : le PDF est relu sur le serveur (droits vérifiés là-bas), puis montré dans un nouvel onglet */
-async function horOuvrir(cible){
-  const w = window.open('about:blank', '_blank');   // ouvert tout de suite, sinon le navigateur le bloque
-  if(w) try{ w.document.write('<p style="font:16px system-ui;padding:20px">Chargement de l’horaire…</p>'); }catch(e){}
-  const r = await act('horaireGet', { cible });
-  if(!r){ if(w) w.close(); return; }
-  const b64 = r.data.slice(r.data.indexOf(',')+1), bin = atob(b64), u = new Uint8Array(bin.length);
+/* le PDF relu sur le serveur (droits vérifiés là-bas), gardé en mémoire le temps de la session */
+const HOR_URL = {};
+async function horBlob(cible){
+  if(HOR_URL[cible]) return HOR_URL[cible];
+  const r = await act('horaireGet', { cible }); if(!r) return '';
+  const bin = atob(r.data.slice(r.data.indexOf(',')+1)), u = new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
-  const url = URL.createObjectURL(new Blob([u], { type:'application/pdf' }));
-  if(w) w.location.href = url; else location.href = url;
-  setTimeout(()=>URL.revokeObjectURL(url), 120000);
+  return HOR_URL[cible] = URL.createObjectURL(new Blob([u], { type:'application/pdf' }));
+}
+/* ouvrir en grand, dans un nouvel onglet */
+async function horOuvrir(cible){
+  const w = HOR_URL[cible] ? null : window.open('about:blank', '_blank');   // ouvert tout de suite, sinon le navigateur le bloque
+  if(w) try{ w.document.write('<p style="font:16px system-ui;padding:20px">Chargement de l’horaire…</p>'); }catch(e){}
+  const url = await horBlob(cible);
+  if(!url){ if(w) w.close(); return; }
+  if(w) w.location.href = url; else window.open(url, '_blank');
+}
+/* afficher dans la page (Mes cours) : chargé une fois, puis gardé ouvert ou fermé */
+const HOR_VU = {};
+async function horAfficher(cible){
+  HOR_VU[cible] = !HOR_VU[cible];
+  if(HOR_VU[cible] && !HOR_URL[cible]){ render(); await horBlob(cible); }
+  render();
 }
 function horDeposer(cible){
   const i = document.createElement('input'); i.type='file'; i.accept='application/pdf,.pdf';
@@ -51,9 +63,10 @@ async function horRetirer(cible){
 }
 /* boutons (délégation : marche sur toutes les pages) */
 document.addEventListener('click', e=>{
-  const b = e.target.closest('[data-horvoir],[data-hordep],[data-hordel]'); if(!b) return;
+  const b = e.target.closest('[data-horvoir],[data-hordep],[data-hordel],[data-horvue]'); if(!b) return;
   e.preventDefault();
-  if(b.dataset.horvoir) horOuvrir(b.dataset.horvoir);
+  if(b.dataset.horvue) horAfficher(b.dataset.horvue);
+  else if(b.dataset.horvoir) horOuvrir(b.dataset.horvoir);
   else if(b.dataset.hordep) horDeposer(b.dataset.hordep);
   else horRetirer(b.dataset.hordel);
 });
@@ -85,4 +98,20 @@ function horaireEleve(){
   const L = [[S.me.classe, ''], [S.me.ct, 'cours techniques']].filter(([id])=>id && (S.horaires||{})['classe:'+id]);
   if(!L.length) return '';
   return `<div class="row wrap" style="gap:10px;margin:0 0 16px">${L.map(([id, q])=>`<button class="btn primary" data-horvoir="classe:${esc(id)}">🗓 Mon horaire${q?' ('+q+')':''}</button>`).join('')}</div>`;
+}
+
+/* page « Mes cours » de l'élève : son horaire, à déplier dans la page (et à ouvrir en grand) */
+function horaireCours(){
+  if(S.role!=='eleve') return '';
+  const L = [[S.me.classe, 'Mon horaire'], [S.me.ct, 'Mon horaire des cours techniques']].filter(([id])=>id && (S.horaires||{})['classe:'+id]);
+  return L.map(([id, t])=>{
+    const c='classe:'+id, url=HOR_URL[c];
+    // un téléphone Android n'affiche pas un PDF dans la page : on l'ouvre directement en grand
+    if(navigator.pdfViewerEnabled===false) return `<div class="card" style="margin:0 0 16px"><div class="pad row between wrap" style="gap:8px"><h3 style="margin:0">🗓 ${t}</h3>
+      <button class="btn sm primary" data-horvoir="${esc(c)}">Ouvrir ↗</button></div></div>`;
+    const vu=HOR_VU[c];
+    return `<div class="card" style="margin:0 0 16px"><div class="pad row between wrap" style="gap:8px"><h3 style="margin:0">🗓 ${t}</h3>
+      <div class="row wrap" style="gap:6px"><button class="btn sm ${vu?'ghost':'primary'}" data-horvue="${esc(c)}">${vu?'Masquer':'Afficher'}</button><button class="btn sm ghost" data-horvoir="${esc(c)}">Ouvrir en grand ↗</button></div></div>
+      ${vu?(url?`<iframe src="${url}#view=FitH" title="${t}" style="display:block;width:100%;height:70vh;border:0;border-top:1px solid var(--line)"></iframe>`:`<div class="pad small muted" style="border-top:1px solid var(--line)">Chargement de l’horaire…</div>`):''}</div>`;
+  }).join('');
 }

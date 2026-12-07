@@ -149,7 +149,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 ## Les horaires (PDF)
 
-- `js/horaires.js` : un PDF par classe (ou groupe de CT) et un par prof. Carte « Horaires » en haut de l'Agenda (profs) ; bouton « 🗓 Mon horaire » sur l'accueil de l'élève.
+- `js/horaires.js` : un PDF par classe (ou groupe de CT) et un par prof. Carte « Horaires » en haut de l'Agenda (profs) ; bouton « 🗓 Mon horaire » sur l'accueil de l'élève, et carte à déplier en haut de « Mes cours » (`horaireCours`, PDF dans la page ; « Ouvrir » seulement quand le navigateur n'affiche pas les PDF, `navigator.pdfViewerEnabled===false`).
 - Serveur : `horaireSet` / `horaireGet` / `horaireDel`, méta `horaires` = `{'classe:<id>'|'prof:<adresse>': {nom, taille, n, maj, par}}`, PDF en base64 découpé dans l'onglet « dessins » (`hor:<cible>:<k>`, 40 000 caractères ; jamais de suppression de ligne, les morceaux en trop sont vidés). 1,5 Mo au plus.
 - Droits : un prof voit tout ; un élève seulement sa classe et son groupe de CT (`horVisible`). Dépôt : l'horaire d'une classe par un prof de cette classe ou le coordinateur, l'horaire d'un prof par lui-même ou le coordinateur.
 
