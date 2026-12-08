@@ -305,6 +305,7 @@ const MODULES = {
   capteurs:{t:'Les capteurs',k:'Cours en ligne · ouvert à tous',d:'Cours interactif sur les capteurs, du contact au codeur : détecteurs inductifs, capacitifs, magnétiques, photoélectriques, à ultrasons, effet Hall, codeurs, pressostats, température, niveau, débit, position, sécurité. Chaque chapitre a son banc d’essai animé et son quiz, puis le raccordement des capteurs (couleurs des fils, PNP/NPN) et un guide de choix.',c:'var(--meca)',url:'outils/capteurs/index.html'},
   banc:{t:'Banc de câblage',k:'App · connexion automatique',d:'Simulateur de câblage : l’élève câble un schéma et le teste. Tu entres avec ton compte de la plateforme.',c:'var(--amber)',app:'banc'},
   dossier:{t:'Dossier TP',k:'App · 3QEM et 3Pélec · connexion automatique',d:'Schéma de principe, unifilaire et de câblage, bon de commande avec catalogue, liste d’outillage, photo du schéma fait à la main.',c:'var(--tp)',app:'dossier',pour:cl=>/^(3qem|3pelec)/.test(cl)},
+  plaques:{t:'Éditeur de plaques alu',k:'Outil · accès sur liste · profs et élèves choisis',d:'Dessine les faces avant du banc didactique : perçages (BP, douilles, voyants), symboles normalisés, lignes pleines ou en pointillé, accrochage aux objets et mode ortho. Export DXF pour la découpe jet d’eau, SVG pour la gravure laser.',c:'var(--tp)',url:'outils/editeur-plaques.html',restreint:'plaques'},
   arduino:{t:'Labo Arduino',k:'App · ouverte à tous · connexion automatique',d:'Simulateur d’électronique et d’Arduino : montages sur platine, programmation en blocs ou en code, défis par niveaux. Tu entres avec ton compte de la plateforme : ton prof suit tes défis.',c:'var(--meca)',app:'arduino'},
 };
 /* les apps (Dossier TP, Banc, Labo Arduino) sont rangées dans la plateforme (apps/…) et gardent leur propre serveur
@@ -392,10 +393,39 @@ window.addEventListener('message',e=>{
     toast(`Défi réussi : ${String(d.titre||key).slice(0,60)} ✓`);
   }
 });
-function modulesVisibles(){ return Object.entries(MODULES).filter(([k,m])=>!m.pour || isProf() || m.pour(S.eleveClass||'')); }
+/* outils à accès sur liste : les adresses sont dans le document « modes » du serveur (clé accesOutils), jamais dans le dépôt public.
+   C'est un filtre d'affichage : il ne remplace pas une vraie protection (l'outil lui-même ne contient aucune donnée). */
+function accesOutil(m){
+  if(!m.restreint || isProf()) return true;
+  const L=((S.modes||{}).accesOutils||{})[m.restreint]||[];
+  return !!(S.me && L.includes(String(S.me.mail||'').toLowerCase()));
+}
+function modulesVisibles(){ return Object.entries(MODULES).filter(([k,m])=>accesOutil(m) && (!m.pour || isProf() || m.pour(S.eleveClass||''))); }
+function accesOutilModal(key){
+  const m=MODULES[key], L=new Set(((S.modes.accesOutils||{})[key])||[]);
+  const els=Object.keys(S.eleves||{}).sort((a,b)=>nomEl(a).localeCompare(nomEl(b),'fr'));
+  const extra=[...L].filter(x=>!(S.eleves||{})[x]);
+  const row=x=>`<label class="row" style="gap:8px;padding:3px 0"><input type="checkbox" data-am="${esc(x)}" ${L.has(x)?'checked':''}> <span>${esc(nomEl(x))}</span> <span class="tiny muted">${esc(x)}</span></label>`;
+  const bg=modal('Accès : '+esc(m.t), `<p class="small muted">Les profs y ont toujours accès. Coche les élèves autorisés. Un élève qui ne s’est pas encore connecté s’ajoute avec son adresse.</p>
+    <div style="max-height:46vh;overflow:auto">${extra.map(row).join('')}${els.map(row).join('')||'<p class="muted small">Aucun élève connecté pour l’instant.</p>'}</div>
+    <div class="row" style="gap:8px;margin-top:10px"><input id="amMail" placeholder="prenom.nom.student@elmarche.be" style="flex:1"><button class="btn sm" id="amAdd" type="button">Ajouter</button></div>
+    <div style="margin-top:12px"><button class="btn primary" id="amSave" type="button">Enregistrer</button></div>`);
+  bg.querySelector('#amAdd').onclick=()=>{
+    const v=bg.querySelector('#amMail').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Adresse invalide'); return; }
+    if(!bg.querySelector(`[data-am="${CSS.escape(v)}"]`)){ const d=document.createElement('div'); d.innerHTML=row(v); bg.querySelector('[style*="max-height"]').prepend(d.firstElementChild); }
+    bg.querySelector(`[data-am="${CSS.escape(v)}"]`).checked=true; bg.querySelector('#amMail').value='';
+  };
+  bg.querySelector('#amSave').onclick=async()=>{
+    const sel=[...bg.querySelectorAll('[data-am]')].filter(c=>c.checked).map(c=>c.dataset.am);
+    S.modes.accesOutils=Object.assign({}, S.modes.accesOutils||{}, {[key]:sel});
+    const r=await act('setModes',{modes:S.modes},'Accès enregistré ('+sel.length+' élève(s))');
+    if(r){ closeModal(); render(); }
+  };
+}
 function pageOutils(){
   return `<div class="page-head"><div><div class="kicker">Une seule connexion</div><h1>Outils</h1><p class="muted small">Chaque app reste un projet séparé, avec sa propre adresse. Elle s'ouvre ici même, déjà connectée avec ton compte de la plateforme : « ← Retour » te ramène où tu étais. Celles marquées ↗ s'ouvrent encore dans un nouvel onglet.</p></div></div>
-  <div class="grid g2">${modulesVisibles().map(([k,m])=>`<div class="card pad" style="border-top:4px solid ${m.c}"><div class="kicker">${m.k}</div><h2 style="margin:4px 0 8px">${m.t}</h2><p class="small">${m.d}</p>${k==='cours'?'':m.url?`<button class="btn sm primary" data-panel="${m.url}" data-ptitle="${esc(m.t)}" type="button">Ouvrir</button>`:m.app?`<button class="btn sm primary" data-app="${m.app}">Ouvrir${APPS[m.app]&&APPS[m.app].panel?'':' ↗'}</button>${m.pour&&isProf()?' <span class="tiny muted">visible par les 3QEM et les profs</span>':''}`:''}</div>`).join('')}</div>`;
+  <div class="grid g2">${modulesVisibles().map(([k,m])=>`<div class="card pad" style="border-top:4px solid ${m.c}"><div class="kicker">${m.k}</div><h2 style="margin:4px 0 8px">${m.t}</h2><p class="small">${m.d}</p>${k==='cours'?'':m.url?`<button class="btn sm primary" data-panel="${m.url}" data-ptitle="${esc(m.t)}" type="button">Ouvrir</button>${m.restreint&&isProf()?` <button class="btn sm" data-acces="${m.restreint}" type="button">Qui a accès ? (${(((S.modes.accesOutils||{})[m.restreint])||[]).length})</button>`:''}`:m.app?`<button class="btn sm primary" data-app="${m.app}">Ouvrir${APPS[m.app]&&APPS[m.app].panel?'':' ↗'}</button>${m.pour&&isProf()?' <span class="tiny muted">visible par les 3QEM et les profs</span>':''}`:''}</div>`).join('')}</div>`;
 }
 function moduleInfo(k){
   const m=MODULES[k];
