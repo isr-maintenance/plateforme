@@ -1,0 +1,68 @@
+{
+ "id": "p53-puissances",
+ "titre": "Les trois puissances",
+ "chapitre": "CHAPITRE 3 · ALTERNATIF ET PUISSANCES",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_puissa_1",
+   "texte": "Dans cette capsule, tu vas calculer les trois puissances d’un moteur triphasé, et comprendre la compensation.",
+   "voix": "Dans cette capsule, tu vas calculer les trois puissances d’un moteur triphasé, et comprendre la compensation."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_puissa_2",
+   "texte": "La puissance active P se compte en watts, la réactive Q en vars, l’apparente S en voltampères.",
+   "voix": "La puissance active, pé, se compte en watts ; la réactive, ku, en vars ; l’apparente, èss, en voltampères."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_puissa_3",
+   "texte": "Elles forment un triangle : S² = P² + Q², et cos φ = P ÷ S.",
+   "voix": "Elles forment un triangle : èss au carré égale pé au carré plus ku au carré, et cosinus phi égale pé divisé par èss."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_puissa_4",
+   "texte": "Exemple : un moteur 400 V absorbe 8,2 A, avec un cos φ de 0,82.",
+   "voix": "Exemple : un moteur de quatre cents volts absorbe huit virgule deux ampères, avec un cosinus phi de zéro virgule quatrevin deux."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_puissa_4",
+   "texte": "Puissance absorbée : 1,732 × 400 × 8,2 × 0,82 = 4 658 W.",
+   "voix": "Puissance absorbée : un virgule sept cent trente-deux, fois quatre cents, fois huit virgule deux, fois zéro virgule quatrevin deux : quatre mille six cent cinquante-huit watts."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_puissa_4",
+   "texte": "Avec un rendement de 0,86, la puissance utile vaut environ 4 000 W : on retrouve les 4 kW de la plaque.",
+   "voix": "Avec un rendement de zéro virgule quatrevin six, la puissance utile vaut environ quatre mille watts : on retrouve les quatre kilowatts de la plaque."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_puissa_5",
+   "texte": "Un mauvais cos φ, pour la même puissance utile, augmente le courant : câbles plus chargés, pertes et pénalités.",
+   "voix": "Un mauvais cosinus phi, pour la même puissance utile, augmente le courant : câbles plus chargés, pertes et pénalités."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_puissa_6",
+   "texte": "On le relève avec une batterie de condensateurs : P ne change pas, S diminue, et le courant aussi.",
+   "voix": "On le relève avec une batterie de condensateurs : pé ne change pas, èss diminue, et le courant aussi."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_puissa_7",
+   "texte": "À retenir : P est la puissance active, Q la réactive que l’on compense, S l’apparente.",
+   "voix": "À retenir : pé est la puissance active, ku la réactive que l’on compense, èss l’apparente."
+  },
+  {
+   "cle": "s10",
+   "scene": "p5_puissa_7",
+   "texte": "À toi de calculer S, P, Q, puis une batterie.",
+   "voix": "À toi de calculer èss, pé, ku, puis une batterie."
+  }
+ ]
+}

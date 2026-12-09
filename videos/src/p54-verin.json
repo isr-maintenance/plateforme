@@ -1,0 +1,68 @@
+{
+ "id": "p54-verin",
+ "titre": "La force d’un vérin",
+ "chapitre": "CHAPITRE 4 · PNEUMATIQUE, HYDRAULIQUE, MÉCANIQUE",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_verin_1",
+   "texte": "Dans cette capsule, tu vas suivre l’air comprimé jusqu’au vérin, et calculer la force qu’il fournit.",
+   "voix": "Dans cette capsule, tu vas suivre l’air comprimé jusqu’au vérin, et calculer la force qu’il fournit."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_verin_2",
+   "texte": "L’air part du compresseur, passe par le réservoir et le sécheur, puis le réseau, jusqu’à l’unité FRL au pied de la machine.",
+   "voix": "L’air part du compresseur, passe par le réservoir et le sécheur, puis le réseau, jusqu’à l’unité èf-èr-èl, au pied de la machine."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_verin_3",
+   "texte": "F comme filtre, qui purge le condensat ; R comme régulateur, avec son manomètre ; L comme lubrificateur, de moins en moins utilisé.",
+   "voix": "èf comme filtre, qui purge le condensat ; èr comme régulateur, avec son manomètre ; èl comme lubrificateur, de moins en moins utilisé."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_verin_4",
+   "texte": "La force vaut la pression fois la surface du piston. Un bar, c’est dix newtons par centimètre carré.",
+   "voix": "La force vaut la pression fois la surface du piston. Un bar, c’est dix niouttonnes par centimètre carré."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_verin_5",
+   "texte": "Exemple : un vérin d’alésage 50 mm, sous 6 bar.",
+   "voix": "Exemple : un vérin d’alésage cinquante millimètres, sous six bars."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_verin_5",
+   "texte": "Surface du piston : π × 5² ÷ 4 = 19,6 cm².",
+   "voix": "La surface du piston vaut pi, fois cinq au carré, divisé par quatre : dix-neuf virgule six centimètres carrés."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_verin_5",
+   "texte": "Force : 6 × 10 × 19,6 = 1 178 N, environ 120 kg, en sortie de tige.",
+   "voix": "La force vaut six, fois dix, fois dix-neuf virgule six : mille cent septante-huit niouttonnes, environ cent vingt kilos, en sortie de tige."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_verin_6",
+   "texte": "En rentrée, on retire la surface de la tige : la force est plus petite.",
+   "voix": "En rentrée, on retire la surface de la tige : la force est plus petite."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_verin_7",
+   "texte": "À retenir : la force vaut la pression fois la surface.",
+   "voix": "À retenir : la force vaut la pression fois la surface."
+  },
+  {
+   "cle": "s10",
+   "scene": "p5_verin_7",
+   "texte": "À toi de calculer la force de ton vérin, puis la pression minimale.",
+   "voix": "À toi de calculer la force de ton vérin, puis la pression minimale."
+  }
+ ]
+}

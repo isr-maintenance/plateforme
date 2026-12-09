@@ -18,7 +18,7 @@ defTPT(5, 1, {
   },
   caps:[
     {id:'P51a', sec:'3.4 a-c, f', t:'Le disjoncteur : courbes, pouvoir de coupure, équivalent', quiz:['P51aq1','P51aq2'], ex:{keys:['P51a_mag','P51a_eq'], lbl:'Seuils et équivalent'},
-     body:()=>`${tpGoal('Je sais lire un disjoncteur (In, courbe, pouvoir de coupure, pôles) et justifier un équivalent.')}
+     body:()=>`${window.capVideo('videos/p51-disjoncteur/capsule.mp4','Choisir un disjoncteur équivalent (1 min 08)',1)}${tpGoal('Je sais lire un disjoncteur (In, courbe, pouvoir de coupure, pôles) et justifier un équivalent.')}
       <p>Un disjoncteur magnétothermique a deux déclencheurs : le <b>thermique</b> (bilame, lent) pour les surcharges et le <b>magnétique</b> (bobine, instantané) pour les courts-circuits. La courbe dit à partir de combien de fois In le magnétique coupe instantanément.</p>
       ${tbl(['Courbe','Seuil magnétique','Usage'],[['B','3 à 5 × In','grandes longueurs de câble, circuits résistifs, protection des personnes en TN'],['C','5 à 10 × In','usage général, éclairage, prises, petits moteurs'],['D','10 à 20 × In','forts appels de courant : transformateurs, moteurs à démarrage difficile']])}
       <p>Le <b>pouvoir de coupure</b> (Icn en kA) est le courant de court-circuit maximal que l’appareil coupe sans être détruit. Il doit être au moins égal au courant de court-circuit présumé à cet endroit. Le <b>calibre</b> protège le câble : il ne dépasse jamais le courant admissible de la canalisation (vérifie dans les tables du RGIE selon la pose).</p>
@@ -96,7 +96,7 @@ defTPT(5, 2, {
        mountOrderW(tpBox(root,'P52ar'),'P52a_reg',{items:['Relever fonction, gamme et valeur de l’ancien relais','Consigner et vérifier l’absence de tension','Remplacer le relais en reportant les fils un par un','Régler fonction, gamme et valeur sur le nouveau','Vérifier la temporisation au chronomètre'],ok:'Juste.'});
      }},
     {id:'P52b', sec:'3.7', t:'Bobines MN et MX, relais de surveillance, parafoudres', quiz:['P52bq1','P52bq2'], ex:{keys:['P52b_mn','P52b_seuil','P52b_spd'], lbl:'MN/MX, seuils, parafoudre'},
-     body:()=>`${tpGoal('Je sais distinguer MN et MX, régler un relais de surveillance de réseau et reconnaître un parafoudre.')}
+     body:()=>`${window.capVideo('videos/p52-mnmx/capsule.mp4','Les bobines MN et MX (1 min 03)',1)}${tpGoal('Je sais distinguer MN et MX, régler un relais de surveillance de réseau et reconnaître un parafoudre.')}
       ${tbl(['Auxiliaire','Fonctionnement','Usage'],[['MN — minimum de tension','maintient le disjoncteur fermé tant qu’elle est alimentée ; déclenche si la tension disparaît ou chute (≈ 35 à 70 % de Un)','empêche le redémarrage intempestif après une coupure ; boucle d’arrêt d’urgence en sécurité positive'],['MX — à émission de tension','déclenche quand on l’alimente','arrêt à distance, coupure pompier ; pas en sécurité positive']])}
       <p>Le <b>relais de surveillance</b> de réseau ouvre un contact en cas d’absence de phase, d’ordre des phases inversé, d’asymétrie, de sous-tension ou de surtension. Il protège les moteurs contre la marche sur deux phases et contre l’inversion du sens (pompes, compresseurs à vis). Son contact est câblé en série dans la commande du contacteur.</p>
       <p>Le <b>parafoudre</b> (SPD) limite les surtensions transitoires en écoulant le courant vers la terre. Caractéristiques : type, In et Imax (kA), Up (kV), Uc, nombre de pôles selon le SLT (TT : 3+1 ou 1+1 ; TN-S : 4 pôles ; TN-C : 3 pôles).</p>
@@ -140,7 +140,7 @@ defTPT(5, 3, {
        mountSortW(tpBox(root,'P53ar'),'P53a_rec',{cats:[['R','Résistance'],['L','Bobine'],['C','Condensateur'],['M','Moteur']],items:[['Le courant suit la tension','R'],['Courant en retard de 90°','L'],['Courant en avance de 90°','C'],['Retard φ entre 0 et 90°','M'],['Sa réactance augmente avec la fréquence','L'],['Sa réactance diminue quand la fréquence augmente','C']],ok:'Juste.'});
      }},
     {id:'P53b', sec:'3.8 c-e', t:'Les trois puissances et la compensation', quiz:['P53bq1','P53bq2'], ex:{keys:['P53b_pqs','P53b_qc'], lbl:'P, Q, S et compensation'},
-     body:()=>`${tpGoal('Je sais calculer P, Q et S en triphasé, et la batterie de condensateurs qui relève un cos φ.')}
+     body:()=>`${window.capVideo('videos/p53-puissances/capsule.mp4','Les trois puissances (1 min 12)',1)}${tpGoal('Je sais calculer P, Q et S en triphasé, et la batterie de condensateurs qui relève un cos φ.')}
       ${tbl(['Puissance','Monophasé','Triphasé','Unité'],[['Active P','U × I × cos φ','√3 × U × I × cos φ','W'],['Réactive Q','U × I × sin φ','√3 × U × I × sin φ','var'],['Apparente S','U × I','√3 × U × I','VA']])}
       ${formula('S² = P² + Q² · cos φ = P ÷ S · Q<sub>c</sub> = P × (tan φ<sub>1</sub> − tan φ<sub>2</sub>)')}
       ${tpEx('moteur 400 V, 8,2 A, cos φ 0,82, rendement 0,86.','P absorbée = 1,732 × 400 × 8,2 × 0,82 = 4 658 W. P utile = 4 658 × 0,86 ≈ 4 000 W : on retrouve les 4 kW de la plaque.')}
@@ -186,7 +186,7 @@ defTPT(5, 4, {
   },
   caps:[
     {id:'P54a', sec:'4.3', t:'La pneumatique : de l’air comprimé à la force du vérin', quiz:['P54aq1'], ex:{keys:['P54a_F'], lbl:'Force et pression'},
-     body:()=>`${tpGoal('Je sais décrire la chaîne de l’air comprimé et calculer la force d’un vérin.')}
+     body:()=>`${window.capVideo('videos/p54-verin/capsule.mp4','La force d’un vérin (1 min 03)',1)}${tpGoal('Je sais décrire la chaîne de l’air comprimé et calculer la force d’un vérin.')}
       <p>Compresseur → réservoir (purge, soupape) → sécheur → réseau → unité <b>FRL</b> au pied de chaque machine : Filtre (purge du condensat), Régulateur de pression (manomètre), Lubrificateur (de moins en moins utilisé).</p>
       ${formula('F = p × S · 1 bar = 10<sup>5</sup> Pa = 10 N/cm²','S en cm², p en bar → F = p × 10 × S en N')}
       ${tpEx('vérin d’alésage 50 mm sous 6 bar.','S = π × 5² ÷ 4 = 19,6 cm². F = 6 × 10 × 19,6 = 1 178 N (≈ 120 kg) en sortie. En rentrée, on retire la surface de la tige.')}
@@ -248,7 +248,7 @@ defTPT(5, 5, {
        mountSortW(tpBox(root,'P55af'),'P55a_fiche',{cats:[['v','Verbe d’action'],['d','Donnée']],items:[['ajouter','v'],['400 V','d'],['5,5 kW','d'],['45 m de l’armoire','d'],['raccorder','v'],['paramétrer','v'],['triphasée','d']],ok:'Juste : trois travaux et quatre données à reporter dans ta liste.'});
      }},
     {id:'P55b', sec:'5.3', t:'Dimensionner : courant, section, chute de tension', quiz:['P55bq1'], ex:{keys:['P55b_dim','P55b_meth'], lbl:'Dimensionnement'},
-     body:()=>`${tpGoal('Je sais calculer un courant d’emploi, vérifier une chute de tension et suivre la méthode de choix.')}
+     body:()=>`${window.capVideo('videos/p55-chute/capsule.mp4','Le courant et la chute de tension (1 min 14)',1)}${tpGoal('Je sais calculer un courant d’emploi, vérifier une chute de tension et suivre la méthode de choix.')}
       ${formula('I = P ÷ (√3 × U × cos φ × η) · ΔU<sub>tri</sub> = √3 × ρ × L × I ÷ S','ρ ≈ 0,0225 Ω.mm²/m · limites : 3 % en éclairage, 5 % pour les autres usages · en monophasé : 2 au lieu de √3')}
       ${tpEx('moteur 7,5 kW, In = 15 A sous 400 V, à 60 m, câble 2,5 mm².','ΔU = 1,732 × 0,0225 × 60 × 15 ÷ 2,5 = 14 V, soit 3,5 % : acceptable. Avec 1,5 mm² : 23,4 V = 5,8 % → refusé.')}
       ${(v=>exbox('P55bd',`Moteur triphasé 400 V de ${fr(v.P,1)} kW, cos φ ${fr(v.c,2)}, rendement ${fr(v.e,2)}, à ${v.L} m de l’armoire en ${fr(v.S,1)} mm²`,'Calcule le courant, la chute de tension et son pourcentage.'))(vx('P55b_dim',{P:[4,5.5,7.5,11],c:[0.82,0.84,0.86],e:[0.86,0.88,0.9],L:[40,60,80],S:[2.5,4]}))}
@@ -291,7 +291,7 @@ defTPT(5, 6, {
   },
   caps:[
     {id:'P56a', sec:'6.2-6.3', t:'Les formes de maintenance et le plan de maintenance', quiz:['P56aq1'], ex:{keys:['P56a_forme'], lbl:'Formes de maintenance'},
-     body:()=>`${tpGoal('Je sais distinguer les formes de maintenance et lire un plan de maintenance et un listing de contrôle.')}
+     body:()=>`${window.capVideo('videos/p56-maintenance/capsule.mp4','Les formes de maintenance (1 min 00)',1)}${tpGoal('Je sais distinguer les formes de maintenance et lire un plan de maintenance et un listing de contrôle.')}
       ${tbl(['Forme','Déclenchement','Exemple électrique'],[['Corrective palliative (dépannage)','après la panne, solution provisoire','pontage autorisé d’un capteur défectueux en attendant la pièce, avec l’accord du responsable'],['Corrective curative (réparation)','après la panne, solution définitive','remplacement du capteur'],['Préventive systématique','calendrier ou compteur (heures, cycles)','resserrage annuel des bornes, test mensuel de l’éclairage de secours'],['Préventive conditionnelle','selon l’état mesuré (seuil)','thermographie : intervention si l’échauffement dépasse le seuil'],['Prévisionnelle','selon l’évolution d’une mesure (tendance)','suivi de l’isolement d’un moteur dans le temps']])}
       <p>Le <b>plan de maintenance</b> donne pour chaque équipement les opérations, la périodicité, la durée, les compétences, les pièces et consommables, les consignes de sécurité. Prépare aussi ton matériel : clés dynamométriques, aspirateur, pinceaux non métalliques, caméra thermique, pince, mégohmmètre, testeur ; et les consommables (embouts, cosses, étiquettes, fusibles…). En agroalimentaire : lubrifiants H1 et outils comptés.</p>
       ${exbox('P56af','Quelle forme de maintenance ?','')}`,

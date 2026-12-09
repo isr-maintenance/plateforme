@@ -1,0 +1,62 @@
+{
+ "id": "p56-maintenance",
+ "titre": "Les formes de maintenance",
+ "chapitre": "CHAPITRE 6 · LA MAINTENANCE PRÉVENTIVE",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_mainte_1",
+   "texte": "Dans cette capsule, tu vas distinguer les formes de maintenance, avec un exemple électrique pour chacune.",
+   "voix": "Dans cette capsule, tu vas distinguer les formes de maintenance, avec un exemple électrique pour chacune."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_mainte_2",
+   "texte": "La maintenance corrective agit après la panne ; la préventive agit avant, pour l’éviter.",
+   "voix": "La maintenance corrective agit après la panne ; la préventive agit avant, pour l’éviter."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_mainte_3",
+   "texte": "Palliative : on ponte un capteur défectueux, avec l’accord du responsable, en attendant la pièce. Curative : on le remplace.",
+   "voix": "Palliative : on ponte un capteur défectueux, avec l’accord du responsable, en attendant la pièce. Curative : on le remplace."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_mainte_4",
+   "texte": "Systématique : selon le calendrier ou un compteur, comme le resserrage annuel des bornes ou le test mensuel de l’éclairage de secours.",
+   "voix": "Systématique : selon le calendrier ou un compteur, comme le resserrage annuel des bornes ou le test mensuel de l’éclairage de secours."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_mainte_5",
+   "texte": "Conditionnelle : on intervient selon l’état mesuré, par exemple quand la thermographie montre un échauffement au-dessus du seuil.",
+   "voix": "Conditionnelle : on intervient selon l’état mesuré, par exemple quand la thermographie montre un échauffement au-dessus du seuil."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_mainte_6",
+   "texte": "Prévisionnelle : on suit la tendance d’une mesure, comme l’isolement d’un moteur d’année en année.",
+   "voix": "Prévisionnelle : on suit la tendance d’une mesure, comme l’isolement d’un moteur d’année en année."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_mainte_7",
+   "texte": "Le plan de maintenance donne, pour chaque équipement, les opérations, la périodicité, la durée, les compétences, les pièces et les consignes.",
+   "voix": "Le plan de maintenance donne, pour chaque équipement, les opérations, la périodicité, la durée, les compétences, les pièces et les consignes."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_mainte_8",
+   "texte": "À retenir : corrective après la panne, préventive avant, selon le calendrier, l’état ou la tendance.",
+   "voix": "À retenir : corrective après la panne, préventive avant, selon le calendrier, l’état ou la tendance."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_mainte_8",
+   "texte": "À toi de classer six interventions.",
+   "voix": "À toi de classer six interventions."
+  }
+ ]
+}

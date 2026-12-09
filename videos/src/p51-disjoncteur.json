@@ -1,0 +1,68 @@
+{
+ "id": "p51-disjoncteur",
+ "titre": "Choisir un disjoncteur équivalent",
+ "chapitre": "CHAPITRE 1 · LES PROTECTIONS EN ARMOIRE",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_disjon_1",
+   "texte": "Dans cette capsule, tu vas lire un disjoncteur et choisir un équivalent, caractéristique par caractéristique.",
+   "voix": "Dans cette capsule, tu vas lire un disjoncteur et choisir un équivalent, caractéristique par caractéristique."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_disjon_2",
+   "texte": "Un disjoncteur a deux déclencheurs : le thermique, lent, pour les surcharges, et le magnétique, instantané, pour les courts-circuits.",
+   "voix": "Un disjoncteur a deux déclencheurs : le thermique, lent, pour les surcharges, et le magnétique, instantané, pour les courts-circuits."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_disjon_3",
+   "texte": "La courbe dit à partir de combien de fois In le magnétique coupe : B de 3 à 5, C de 5 à 10, D de 10 à 20 fois In.",
+   "voix": "La courbe dit à partir de combien de fois i n le magnétique coupe : bé, de trois à cinq ; cé, de cinq à dix ; dé, de dix à vingt fois i n."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_disjon_4",
+   "texte": "Le pouvoir de coupure, en kA, doit être au moins égal au courant de court-circuit présumé à cet endroit.",
+   "voix": "Le pouvoir de coupure, en kiloampères, doit être au moins égal au courant de court-circuit présumé à cet endroit."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_disjon_5",
+   "texte": "Le calibre protège le câble : il ne dépasse jamais le courant admissible de la canalisation.",
+   "voix": "Le calibre protège le câble : il ne dépasse jamais le courant admissible de la canalisation."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_disjon_6",
+   "texte": "Pour un équivalent : mêmes pôles, même calibre, même courbe ; pouvoir de coupure et tension d’emploi égaux ou supérieurs.",
+   "voix": "Pour un équivalent : mêmes pôles, même calibre, même courbe ; pouvoir de coupure et tension d’emploi égaux ou supérieurs."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_disjon_7",
+   "texte": "Vérifie aussi le format, en modules, le peigne, et les auxiliaires : contacts, bobine MN ou MX.",
+   "voix": "Vérifie aussi le format, en modules, le peigne, et les auxiliaires : contacts, bobine èm-ène ou èm-ikse."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_disjon_8",
+   "texte": "Un C16 remplacé par un D16 parce qu’il déclenche trop souvent ? La protection des personnes peut ne plus être assurée.",
+   "voix": "Un cé seize remplacé par un dé seize, parce qu’il déclenche trop souvent ? La protection des personnes peut ne plus être assurée."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_disjon_9",
+   "texte": "À retenir : on cherche la cause, on ne change pas la protection.",
+   "voix": "À retenir : on cherche la cause, on ne change pas la protection."
+  },
+  {
+   "cle": "s10",
+   "scene": "p5_disjon_9",
+   "texte": "À toi de calculer les seuils, puis de juger six équivalents.",
+   "voix": "À toi de calculer les seuils, puis de juger six équivalents."
+  }
+ ]
+}
