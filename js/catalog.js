@@ -40,7 +40,7 @@ const COURS = [
   ...[5,6].flatMap(a => ['eqem','eqmm'].flatMap(f => [
     f==='eqem'   // électricien : chapitres en ligne (js/tpt.js), cours de P. Dachelet UAA1 à UAA6
       ? { id:a+f+'-tpt', titre:'Traitement de problème technique', sous:a===5?'fin UAA2 et UAA3 · début UAA4 et UAA5':'fin UAA5 · UAA6 diagnostic · fin UAA4', type:'elec', per:8, pour:[[f,a]], statut:'demo', chip:a===5?'6 chapitres en ligne':'5 chapitres en ligne' }
-      : { id:a+f+'-tpt', titre:'Traitement de problème technique', sous:a===5?'UAA2 et UAA3 · UAA4 et UAA5 travaillées':'UAA6 diagnostic · fin UAA4 et UAA5', type:'meca', per:8, pour:[[f,a]], statut:'demo', chip:a===5?'12 chapitres en ligne':'7 chapitres en ligne' },   // mécanicien : js/tptm.js, cours de mécanique théorie 5e-6e
+      : { id:a+f+'-tpt', titre:'Traitement de problème technique', sous:a===5?'UAA2 et UAA3':'UAA4, UAA5 et UAA6 diagnostic', type:'meca', per:8, pour:[[f,a]], statut:'demo', chip:a===5?'6 chapitres en ligne':'13 chapitres en ligne' },   // mécanicien : js/tptm.js, cours de mécanique théorie 5e-6e
     { id:a+f+'-tp',  titre:'Travaux pratiques', type:'tp', per:8, pour:[[f,a]], statut:'attente', src:'cours 4-5-6 du collègue' },
   ])),
 ];
