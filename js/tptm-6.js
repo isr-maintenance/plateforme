@@ -29,7 +29,7 @@ defTPM(6, 1, {
        tmSort(root,'U61ag','U61a_gr',[['tach','Tachymètre'],['man','Manomètre'],['vib','Vibromètre'],['pin','Pince ampèremétrique']],[['Une courroie patine-t-elle ?','tach'],['Un filtre est-il colmaté ?','man'],['Le balourd d’un ventilateur','vib'],['Un couple résistant anormal','pin']]);
      }},
     {id:'U61b', sec:'5.1.2 – 5.1.4', t:'Valeur, écart, tendance et rapport', quiz:['U61bq1','U61bq2'], ex:{keys:['U61b_tr','U61b_nat'], lbl:'Tendance et rapport'},
-     body:()=>`${tpGoal('Je lis un relevé à trois niveaux, je chiffre un délai et j’écris un rapport qui distingue le mesuré de l’estimé.')}
+     body:()=>`${window.capVideo('videos/u61-tendance/capsule.mp4','Valeur, écart, tendance (0 min 40)',1)}${tpGoal('Je lis un relevé à trois niveaux, je chiffre un délai et j’écris un rapport qui distingue le mesuré de l’estimé.')}
       ${tbl(['Niveau','Se compare à','Répond à'],[['La valeur','la plage de référence','ai-je le droit de faire tourner ?'],['L’écart','l’historique, la machine jumelle, le point symétrique','qu’est-ce qui se distingue ?'],['La tendance','au moins trois relevés','combien de temps me reste-t-il ?']])}
       ${tmF('pente = (dernière − départ) ÷ nombre d’intervalles · délai = (seuil − dernière) ÷ pente','si la pente s’accélère, le délai calculé est un maximum optimiste : on le dit')}
       ${tpRet('Dans un rapport : <b>mesuré</b> (avec quoi, dans quelles conditions), <b>calculé</b> (à partir de quoi), <b>estimé</b> (sur quelle base), et <b>non mesuré</b> — une mesure manquante annoncée vaut mieux qu’un trou silencieux.')}
@@ -54,7 +54,7 @@ defTPM(6, 2, {
   },
   caps:[
     {id:'U62a', sec:'5.2.1 – 5.2.2', t:'Usures, grippage, corrosion, cavitation', quiz:['U62aq1','U62aq2'], ex:{keys:['U62a_act','U62a_l'], lbl:'Action utile et surcharge'},
-     body:()=>`${tpGoal('Je lis une pièce déposée pour remonter à la cause, et je chiffre l’effet d’une surcharge sur un roulement.')}
+     body:()=>`${window.capVideo('videos/u62-defaillance/capsule.mp4','Lire une pièce déposée (0 min 41)',1)}${tpGoal('Je lis une pièce déposée pour remonter à la cause, et je chiffre l’effet d’une surcharge sur un roulement.')}
       ${tbl(['Mode','Ce qu’on voit','Action qui empêche la récidive'],[['Abrasive','rayures parallèles, cotes qui diminuent','filtration, étanchéité, propreté'],['Adhésive','arrachements, transfert, coloration','produit, quantité, périodicité, refroidissement'],['Fatigue de contact','écaillage à bords nets','vérifier la charge réelle'],['Fretting','poudre rouge-brun, marques au pas des billes','isoler des vibrations, tourner l’arbre de secours']])}
       <p><b>Cavitation</b> : bruit de gravier, à l’aspiration, surface spongieuse. <b>Érosion</b> : particules qui usinent la paroi aux coudes et restrictions, surface polie orientée dans le sens de l’écoulement.</p>
       ${tmF('L₁₀ = (C ÷ P)³ · L₁₀h = L₁₀ × 10⁶ ÷ (60 × n)','+ 25 % de charge → durée ÷ 2 · × 2 → ÷ 8')}
@@ -91,7 +91,7 @@ defTPM(6, 3, {
   },
   caps:[
     {id:'U63a', sec:'5.3.1 – 5.3.3', t:'Fréquences de roulement et bandes latérales', quiz:['U63aq1','U63aq2'], ex:{keys:['U63a_f'], lbl:'Identifier un pic'},
-     body:()=>`${tpGoal('Je calcule les fréquences de défaut d’un roulement et je dis si un pic relevé en est un.')}
+     body:()=>`${window.capVideo('videos/u63-roulement/capsule.mp4','Reconnaître un défaut de roulement (0 min 39)',1)}${tpGoal('Je calcule les fréquences de défaut d’un roulement et je dis si un pic relevé en est un.')}
       ${tmF('bague extérieure ≈ 0,4 × Z × fr · bague intérieure ≈ 0,6 × Z × fr','Z : nombre d’éléments roulants · coefficients approchés (0,38 – 0,42 et 0,58 – 0,62) : 5 % d’écart est normal')}
       <p>La bague intérieure tourne avec l’arbre : son défaut entre et sort de la zone chargée à chaque tour, ce qui produit des <b>bandes latérales espacées de fr</b>. Un défaut de bague extérieure donne un pic net, sans bandes.</p>
       ${tpRet('L’ordre de lecture d’un spectre : fr et axe en multiples · pic dominant et son rang · harmoniques · bandes latérales · bruit de fond · trois directions.')}
@@ -126,7 +126,7 @@ defTPM(6, 4, {
   },
   caps:[
     {id:'U64a', sec:'5.4.1 – 5.4.2', t:'Le raisonnement par bilan et la perte de charge', quiz:['U64aq1','U64aq2'], ex:{keys:['U64a_v','U64a_cir'], lbl:'Attendu, relevé, écart'},
-     body:()=>`${tpGoal('Je calcule l’attendu d’un vérin, je l’oppose au relevé et je localise une perte de charge par mesures successives.')}
+     body:()=>`${window.capVideo('videos/u64-bilan/capsule.mp4','Le raisonnement par bilan (0 min 43)',1)}${tpGoal('Je calcule l’attendu d’un vérin, je l’oppose au relevé et je localise une perte de charge par mesures successives.')}
       ${tmF('attendu − relevé = écart','l’écart ferme la liste des hypothèses au lieu de l’ouvrir')}
       ${tbl(['Si…','Alors…'],[['la force manque, pression bonne au vérin','frottement interne, contre-pression, mauvaise section supposée'],['la pression n’arrive pas au vérin, bonne à la pompe','perte de charge : filtre, flexible, distributeur, limiteur'],['la pression tombe dès que le vérin travaille','la pompe ne suit pas : usure, fuite interne, limiteur']])}
       ${tmErr('la section côté tige','Un ⌀ 80 tige 36 perd 20 % de section au retour : la force y est 20 % plus faible, sans que rien ne soit usé. C’est le calcul qui était faux.')}
@@ -174,7 +174,7 @@ defTPM(6, 5, {
        tmDrill(root,'U65aw','U65a_v',[{q:'Angle d’hélice α',unit:'°',ans:deg(a)},{q:'Angle de frottement φ',unit:'°',ans:deg(f)},{q:'Rendement',unit:'%',ans:Math.tan(a)/Math.tan(a+f)*100},{q:'Distance h maximale sans arc-boutement',unit:'mm',ans:v.L/(2*v.mu2)}],'Juste : α < φ, la vis est irréversible et son rendement est sous 50 %.');
      }},
     {id:'U65b', sec:'5.5.3 – 5.5.4', t:'Chaîne cinématique et freinage', quiz:['U65bq1','U65bq2'], ex:{keys:['U65b_c','U65b_lec'], lbl:'Calculer et lire l’écart'},
-     body:()=>`${tpGoal('Je calcule une chaîne cinématique point par point, je lis l’écart au relevé et je calcule l’énergie d’un freinage.')}
+     body:()=>`${window.capVideo('videos/u65-chaine/capsule.mp4','Calculer une chaîne cinématique (0 min 37)',1)}${tpGoal('Je calcule une chaîne cinématique point par point, je lis l’écart au relevé et je calcule l’énergie d’un freinage.')}
       ${tmF('i global = i₁ × i₂ · η global = η₁ × η₂ · n sortie = n ÷ i · C sortie = C × i × η','vérification obligatoire : 9 550 × P ÷ n doit redonner le couple')}
       ${tmF('E = ½ J ω² · ω = 2π n ÷ 60 · P = E ÷ t','toute l’énergie devient de la chaleur dans la garniture')}
       ${tpRet('Un frein qui traîne : disque chaud, surconsommation moteur, odeur de garniture, poussière. Le contrôle décisif : alimentation coupée, faire tourner l’arbre à la main — il doit continuer sur sa lancée.')}
@@ -211,7 +211,7 @@ defTPM(6, 6, {
        tmOrder(root,'U66ap','U66a_par',['Détensionner avant usinage (relaxation 550 – 650 °C)','Vieillissement naturel ou vibratoire','Usiner en deux temps : ébauche, repos, finition','Usiner symétriquement']);
      }},
     {id:'U66b', sec:'5.6.3', t:'Montage à chaud, serrage et desserrage', quiz:['U66bq1','U66bq2'], ex:{keys:['U66b_m','U66b_des'], lbl:'Chauffe et précontrainte'},
-     body:()=>`${tpGoal('Je recalcule une température de montage et une précontrainte, et je décris la chronologie du desserrage.')}
+     body:()=>`${window.capVideo('videos/u66-desserrage/capsule.mp4','Montage à chaud et desserrage (0 min 43)',1)}${tpGoal('Je recalcule une température de montage et une précontrainte, et je décris la chronologie du desserrage.')}
       ${tmF('ΔT = (serrage + jeu de mise en place) ÷ (α × D) · F ≈ C ÷ (0,2 × d)','α acier 12 × 10⁻⁶ · roulement ≤ 120 °C · coefficient 0,2 sec, 0,14 à 0,16 lubrifié · d en m')}
       ${tbl(['Phase','Parade'],[['Tassement (premières heures, 5 à 15 %)','resserrage après quelques heures de service'],['Relaxation (fluage, surtout à chaud)','rondelles élastiques, vis plus longues'],['Desserrage (vibrations)','précontrainte suffisante, freins filetés']])}
       ${(v=>exbox('U66bw',`Bague ⌀ ${v.D} mm, serrage ${fr(v.s,2)} mm, jeu de mise en place ${fr(v.j,2)} mm · vis M${v.d} serrée à ${v.C} N·m`,'Atelier à 20 °C.'))(v66b())}
@@ -234,7 +234,7 @@ defTPM(6, 7, {
   },
   caps:[
     {id:'U67a', sec:'5.7 · 5.7.2', t:'La démarche en sept étapes', quiz:['U67aq1','U67aq2'], ex:{keys:['U67a_et','U67a_fil'], lbl:'Démarche et filtres'},
-     body:()=>`${tpGoal('Je déroule la démarche complète sur une machine inconnue et j’élimine une hypothèse en justifiant pourquoi.')}
+     body:()=>`${window.capVideo('videos/u67-demarche/capsule.mp4','La démarche en sept étapes (0 min 47)',1)}${tpGoal('Je déroule la démarche complète sur une machine inconnue et j’élimine une hypothèse en justifiant pourquoi.')}
       ${tpOl(['<b>Recueillir</b> — symptôme, historique, ce qui a changé (une question à l’opérateur)','<b>Calculer</b> — ce que la machine devrait faire','<b>Relever</b> — aux points repérés, conditions notées','<b>Comparer</b> — attendu moins relevé','<b>Hiérarchiser</b> — rapidité de contrôle, probabilité, accessibilité','<b>Contrôler</b> — un contrôle par hypothèse, avec le résultat attendu si elle est vraie et si elle est fausse','<b>Conclure</b> — deux indices concordants, rapport écrit'])}
       ${tbl(['Filtre','Ce qu’il élimine'],[['L’ordre de grandeur','une hypothèse qui explique 3 % d’un écart de 30 %'],['La cohérence entre deux mesures','température haute avec vibration normale : pas le roulement'],['L’explication partielle','« la courroie patine » n’explique pas un carter qui chauffe']])}
       ${tpRet('Sans valeur attendue, il n’y a pas d’écart ; et sans écart, il ne reste que l’intuition et le remplacement au hasard.')}

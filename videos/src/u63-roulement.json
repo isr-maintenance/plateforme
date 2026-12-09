@@ -1,0 +1,143 @@
+{
+ "id": "u63-roulement",
+ "titre": "Reconnaître un défaut de roulement",
+ "chapitre": "CHAPITRE 3 · VIBRATIONS ET ANALYSE",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u63_roulement_1": {
+   "k": "intro",
+   "title": "Le roulement",
+   "sub": "dans le spectre",
+   "chips": [
+    "fr",
+    "Bague ext.",
+    "Bague int."
+   ],
+   "fit": 600
+  },
+  "v_u63_roulement_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Bague extérieure ≈ 0,4 × Z × fr",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "Bague intérieure ≈ 0,6 × Z × fr",
+     48,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u63_roulement_3": {
+   "k": "pair",
+   "l": [
+    "Pic à 3,00×",
+    [
+     "multiple entier",
+     "→ défaut d’arbre"
+    ],
+    "#5b9bf5"
+   ],
+   "r": [
+    "Pic à 3,47×",
+    [
+     "non entier",
+     "→ roulement"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_u63_roulement_4": {
+   "k": "cards",
+   "items": [
+    [
+     "Bague intérieure",
+     "tourne avec l’arbre|bandes latérales à fr",
+     "#f5b82e"
+    ],
+    [
+     "Bague extérieure",
+     "fixe|pic net, sans bandes",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u63_roulement_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "5 % d’écart",
+     52,
+     "#45c47e"
+    ],
+    [
+     "entre calcul et relevé : normal",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u63_roulement_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "fr|n ÷ 60",
+     "#5b9bf5"
+    ],
+    [
+     "Non entier|roulement",
+     "#f5b82e"
+    ],
+    [
+     "Bandes|bague intérieure",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : identifie ton pic",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u63_roulement_1",
+   "texte": "Dans cette capsule, tu vas calculer les fréquences de défaut d’un roulement et identifier un pic.",
+   "voix": "Dans cette capsule, tu vas calculer les fréquences de défaut d’un roulement et identifier un pic."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u63_roulement_2",
+   "texte": "Bague extérieure : zéro virgule quatre fois le nombre de billes fois la fréquence de rotation. Intérieure : zéro virgule six.",
+   "voix": "Bague extérieure : zéro virgule quatre fois le nombre de billes fois la fréquence de rotation. Intérieure : zéro virgule six."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u63_roulement_3",
+   "texte": "Un pic sur un multiple entier vient de l’arbre. Un pic non entier vient du roulement.",
+   "voix": "Un pic sur un multiple entier vient de l’arbre. Un pic non entier vient du roulement."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u63_roulement_4",
+   "texte": "La bague intérieure tourne avec l’arbre : son pic porte des bandes latérales. L’extérieure donne un pic net.",
+   "voix": "La bague intérieure tourne avec l’arbre : son pic porte des bandes latérales. L’extérieure donne un pic net."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u63_roulement_5",
+   "texte": "Un écart de cinq pour cent entre le calcul et le relevé est normal : les coefficients sont approchés.",
+   "voix": "Un écart de cinq pour cent entre le calcul et le relevé est normal : les coefficients sont approchés."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u63_roulement_6",
+   "texte": "À retenir : on calcule, on compare, on vérifie le rang. À toi d’identifier ton pic.",
+   "voix": "À retenir : on calcule, on compare, on vérifie le rang. À toi d’identifier ton pic."
+  }
+ ]
+}

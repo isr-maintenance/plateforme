@@ -1,0 +1,168 @@
+{
+ "id": "u66-desserrage",
+ "titre": "Montage à chaud et desserrage",
+ "chapitre": "CHAPITRE 6 · USINAGE, ASSEMBLAGE ET THERMIQUE",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u66_desserrage_1": {
+   "k": "intro",
+   "title": "L’assemblage",
+   "sub": "ce que le montage laisse dans la pièce",
+   "chips": [
+    "Chauffe",
+    "Précontrainte",
+    "Desserrage"
+   ],
+   "fit": 600
+  },
+  "v_u66_desserrage_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "ΔT = (serrage + jeu) ÷ (α × D)",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "roulement : 120 °C au maximum",
+     38,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u66_desserrage_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Filet graissé",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "un tiers de précontrainte en plus",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u66_desserrage_4": {
+   "k": "steps",
+   "items": [
+    "Serrage : la précontrainte",
+    "Tassement : les surfaces s’écrasent",
+    "Relaxation : le métal flue",
+    "Desserrage : ça dévisse"
+   ],
+   "dt": 0.6,
+   "title": "Les quatre phases",
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_u66_desserrage_5": {
+   "k": "steps",
+   "items": [
+    "Serrage : la précontrainte",
+    "Tassement : les surfaces s’écrasent",
+    "Relaxation : le métal flue",
+    "Desserrage : ça dévisse"
+   ],
+   "dt": 1.5,
+   "title": "Les quatre phases",
+   "g": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u66_desserrage_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "« Vis resserrée »",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "ne règle rien",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u66_desserrage_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "120 °C|au maximum",
+     "#ff6b5f"
+    ],
+    [
+     "Graissé|couple réduit",
+     "#f5b82e"
+    ],
+    [
+     "Desserrage|un symptôme",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : chauffe et précontrainte",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u66_desserrage_1",
+   "texte": "Dans cette capsule, tu vas recalculer une chauffe et une précontrainte, et analyser un desserrage.",
+   "voix": "Dans cette capsule, tu vas recalculer une chauffe et une précontrainte, et analyser un desserrage."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u66_desserrage_2",
+   "texte": "L’élévation de température vaut le serrage plus le jeu, divisé par alpha fois le diamètre. Jamais plus de cent vingt degrés.",
+   "voix": "L’élévation de température vaut le serrage plus le jeu, divisé par alpha fois le diamètre. Jamais plus de cent vingt degrés."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u66_desserrage_3",
+   "texte": "Un filet graissé au couple prévu à sec donne un tiers de précontrainte en plus : la vis peut casser.",
+   "voix": "Un filet graissé au couple prévu à sec donne un tiers de précontrainte en plus : la vis peut casser."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u66_desserrage_4",
+   "texte": "D’abord le serrage, puis le tassement des premières heures, d’où le resserrage prévu.",
+   "voix": "D’abord le serrage, puis le tassement des premières heures, d’où le resserrage prévu."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u66_desserrage_5",
+   "texte": "Ensuite la relaxation, surtout à chaud, puis le desserrage sous vibrations.",
+   "voix": "Ensuite la relaxation, surtout à chaud, puis le desserrage sous vibrations."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u66_desserrage_6",
+   "texte": "Un assemblage bien précontraint ne se desserre pas. Resserrer sans chercher la cause, c’est attendre la casse.",
+   "voix": "Un assemblage bien précontraint ne se desserre pas. Resserrer sans chercher la cause, c’est attendre la casse."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u66_desserrage_7",
+   "texte": "À retenir : on nomme la cause du desserrage. À toi de calculer ta chauffe et ta précontrainte.",
+   "voix": "À retenir : on nomme la cause du desserrage. À toi de calculer ta chauffe et ta précontrainte."
+  }
+ ]
+}

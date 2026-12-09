@@ -1,0 +1,169 @@
+{
+ "id": "u62-defaillance",
+ "titre": "Lire une pièce déposée",
+ "chapitre": "CHAPITRE 2 · MÉCANISMES DE DÉFAILLANCE",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u62_defaillance_1": {
+   "k": "intro",
+   "title": "La pièce déposée",
+   "sub": "raconte ce qui lui est arrivé",
+   "chips": [
+    "Usure",
+    "Cavitation",
+    "Charge"
+   ],
+   "fit": 600
+  },
+  "v_u62_defaillance_2": {
+   "k": "pair",
+   "l": [
+    "Abrasion",
+    [
+     "rayures parallèles",
+     "→ lubrifiant sale",
+     "filtration, joints"
+    ],
+    "#f5b82e"
+   ],
+   "r": [
+    "Adhésion",
+    [
+     "arrachements, bleui",
+     "→ film rompu",
+     "lubrification"
+    ],
+    "#ff6b5f"
+   ]
+  },
+  "v_u62_defaillance_3": {
+   "k": "cards",
+   "items": [
+    [
+     "Fatigue de contact",
+     "écaillage|vérifier la charge",
+     "#5b9bf5"
+    ],
+    [
+     "Fretting",
+     "poudre rouge-brun|vibrations à l’arrêt",
+     "#d68a4c"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u62_defaillance_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Pompe qui cavite",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "la cause est à l’aspiration",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u62_defaillance_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "L₁₀ = (C ÷ P)³",
+     58,
+     "#f5b82e"
+    ],
+    [
+     "+ 25 % de charge → durée ÷ 2",
+     40,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u62_defaillance_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une courroie trop tendue",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "coûte la moitié du roulement",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u62_defaillance_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Abrasion|filtration",
+     "#f5b82e"
+    ],
+    [
+     "Adhésion|lubrification",
+     "#ff6b5f"
+    ],
+    [
+     "Écaillage|charge",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : l’action utile",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u62_defaillance_1",
+   "texte": "Dans cette capsule, tu vas lire une pièce déposée pour remonter à la cause, et non à la pièce à changer.",
+   "voix": "Dans cette capsule, tu vas lire une pièce déposée pour remonter à la cause, et non à la pièce à changer."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u62_defaillance_2",
+   "texte": "Rayures parallèles : le lubrifiant est sale. Arrachements et coloration : le film s’est rompu.",
+   "voix": "Rayures parallèles : le lubrifiant est sale. Arrachements et coloration : le film s’est rompu."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u62_defaillance_3",
+   "texte": "L’écaillage renvoie à la charge réelle. La poudre rouge-brun, aux vibrations machine à l’arrêt.",
+   "voix": "L’écaillage renvoie à la charge réelle. La poudre rouge-brun, aux vibrations machine à l’arrêt."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u62_defaillance_4",
+   "texte": "Une pompe qui cavite n’est pas la cause : c’est la victime. On traite l’aspiration.",
+   "voix": "Une pompe qui cavite n’est pas la cause : c’est la victime. On traite l’aspiration."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u62_defaillance_5",
+   "texte": "Avec le cube, vingt-cinq pour cent de charge en plus divisent la durée de vie par deux.",
+   "voix": "Avec le cube, vingt-cinq pour cent de charge en plus divisent la durée de vie par deux."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u62_defaillance_6",
+   "texte": "Une courroie tendue « pour être sûr » coûte la moitié de la vie du roulement. On la règle au tensiomètre.",
+   "voix": "Une courroie tendue « pour être sûr » coûte la moitié de la vie du roulement. On la règle au tensiomètre."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u62_defaillance_7",
+   "texte": "À retenir : on nomme la cause, pas la pièce. À toi de choisir l’action qui empêche la récidive.",
+   "voix": "À retenir : on nomme la cause, pas la pièce. À toi de choisir l’action qui empêche la récidive."
+  }
+ ]
+}
