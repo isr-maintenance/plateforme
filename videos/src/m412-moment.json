@@ -1,0 +1,197 @@
+{
+ "id": "m412-moment",
+ "titre": "Le moment d’une force et le couple",
+ "chapitre": "CHAPITRE 12 · LE MOMENT D’UNE FORCE",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m412_moment_1": {
+   "k": "intro",
+   "title": "Le moment d’une force",
+   "sub": "l’effet de rotation",
+   "chips": [
+    "M = F · d",
+    "N·m",
+    "Couple"
+   ],
+   "fit": 600
+  },
+  "v_m412_moment_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "L’effet de rotation",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "dépend de la force ET de la distance",
+     42,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m412_moment_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "M = F · d",
+     84,
+     "#f5b82e"
+    ],
+    [
+     "M en N·m · F en N · d en m",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m412_moment_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "d : la distance perpendiculaire",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "entre le point O et la force",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m412_moment_5": {
+   "k": "pair",
+   "l": [
+    "Sens horlogique",
+    [
+     "moment positif (+)"
+    ],
+    "#45c47e"
+   ],
+   "r": [
+    "Sens anti-horlogique",
+    [
+     "moment négatif (−)"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_m412_moment_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le couple",
+     64,
+     "#f5b82e"
+    ],
+    [
+     "deux forces égales, parallèles, de sens contraires",
+     36,
+     "#e9edf3"
+    ],
+    [
+     "pas de résultante : il fait tourner",
+     40,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m412_moment_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une rallonge sur la clé",
+     50,
+     "#ff6b5f"
+    ],
+    [
+     "d augmente, le moment aussi",
+     42,
+     "#e9edf3"
+    ],
+    [
+     "le filetage peut s’arracher",
+     40,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_m412_moment_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "M = F · d",
+     "#f5b82e"
+    ],
+    [
+     "En N·m",
+     "#5b9bf5"
+    ],
+    [
+     "d|perpendiculaire",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les trois exercices",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m412_moment_1",
+   "texte": "Dans cette capsule, tu vas calculer le moment d’une force et reconnaître un couple.",
+   "voix": "Dans cette capsule, tu vas calculer le moment d’une force et reconnaître un couple."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m412_moment_2",
+   "texte": "Sur une poutre encastrée, l’effet de rotation dépend à la fois de la force et de sa distance à l’encastrement.",
+   "voix": "Sur une poutre encastrée, l’effet de rotation dépend à la fois de la force et de sa distance à l’encastrement."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m412_moment_3",
+   "texte": "Leur produit s’appelle le moment : M = F · d, en N·m.",
+   "voix": "Leur produit s’appelle le moment : èm égale èf fois dé, en niouton-mètres."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m412_moment_4",
+   "texte": "Attention : d est la distance perpendiculaire entre le point de rotation et la force.",
+   "voix": "Attention : dé est la distance perpendiculaire entre le point de rotation et la force."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m412_moment_5",
+   "texte": "Par convention, le moment est positif dans le sens horlogique, et négatif dans le sens anti-horlogique.",
+   "voix": "Par convention, le moment est positif dans le sens horlogique, et négatif dans le sens anti-horlogique."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m412_moment_6",
+   "texte": "Un couple, ce sont deux forces égales, parallèles et de sens contraires. Il n’a pas de résultante : il fait tourner.",
+   "voix": "Un couple, ce sont deux forces égales, parallèles et de sens contraires. Il n’a pas de résultante : il fait tourner."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m412_moment_7",
+   "texte": "Une rallonge sur la clé augmente d, donc le moment, pour la même force : tu risques d’arracher le filetage.",
+   "voix": "Une rallonge sur la clé augmente la distance, donc le moment, pour la même force : tu risques d’arracher le filetage."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m412_moment_8",
+   "texte": "À retenir : M = F · d, avec la distance perpendiculaire. À toi de faire les trois exercices.",
+   "voix": "À retenir : èm égale èf fois dé, avec la distance perpendiculaire. À toi de faire les trois exercices."
+  }
+ ]
+}

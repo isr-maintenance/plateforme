@@ -1,0 +1,194 @@
+{
+ "id": "m43-mru",
+ "titre": "Le mouvement rectiligne uniforme",
+ "chapitre": "CHAPITRE 3 · LE MOUVEMENT RECTILIGNE UNIFORME",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m43_mru_1": {
+   "k": "intro",
+   "title": "Le MRU",
+   "sub": "en ligne droite, à vitesse constante",
+   "chips": [
+    "Rectiligne",
+    "Uniforme",
+    "e = v · t"
+   ],
+   "fit": 600
+  },
+  "v_m43_mru_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Rectiligne",
+     "en ligne droite",
+     "#5b9bf5"
+    ],
+    [
+     "Uniforme",
+     "à vitesse constante",
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m43_mru_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "20 m en 5 s",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "puis encore 20 m en 5 s…",
+     40,
+     "#e9edf3"
+    ],
+    [
+     "des espaces égaux en des temps égaux",
+     36,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m43_mru_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "e = v · t",
+     80,
+     "#f5b82e"
+    ],
+    [
+     "e en m · v en m/s · t en s",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m43_mru_5": {
+   "k": "cards",
+   "items": [
+    [
+     "v = e / t",
+     "pour la vitesse",
+     "#f5b82e"
+    ],
+    [
+     "t = e / v",
+     "pour le temps",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m43_mru_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "v = 20 m / 5 s",
+     56,
+     "#e9edf3"
+    ],
+    [
+     "v = 4 m/s",
+     70,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m43_mru_7": {
+   "k": "cards",
+   "items": [
+    [
+     "e",
+     "en mètres · m",
+     "#5b9bf5"
+    ],
+    [
+     "v",
+     "en mètres par seconde · m/s",
+     "#f5b82e"
+    ],
+    [
+     "t",
+     "en secondes · s",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m43_mru_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "e = v · t",
+     "#f5b82e"
+    ],
+    [
+     "Espaces égaux|temps égaux",
+     "#45c47e"
+    ],
+    [
+     "Unités SI|m · m/s · s",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : réponds aux questions",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m43_mru_1",
+   "texte": "Dans cette capsule, tu vas reconnaître un mouvement rectiligne uniforme et utiliser sa formule.",
+   "voix": "Dans cette capsule, tu vas reconnaître un mouvement rectiligne uniforme et utiliser sa formule."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m43_mru_2",
+   "texte": "Rectiligne veut dire en ligne droite. Uniforme veut dire que la vitesse reste constante.",
+   "voix": "Rectiligne veut dire en ligne droite. Uniforme veut dire que la vitesse reste constante."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m43_mru_3",
+   "texte": "Le mobile parcourt des espaces égaux en des temps égaux : 20 m toutes les 5 s.",
+   "voix": "Le mobile parcourt des espaces égaux en des temps égaux : vingt mètres toutes les cinq secondes."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m43_mru_4",
+   "texte": "L’espace parcouru est égal à la vitesse multipliée par le temps.",
+   "voix": "L’espace parcouru est égal à la vitesse multipliée par le temps."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m43_mru_5",
+   "texte": "Pour trouver la vitesse, divise l’espace par le temps. Pour trouver le temps, divise l’espace par la vitesse.",
+   "voix": "Pour trouver la vitesse, divise l’espace par le temps. Pour trouver le temps, divise l’espace par la vitesse."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m43_mru_6",
+   "texte": "Dans l’exemple : 20 m divisés par 5 s, la vitesse vaut 4 m/s.",
+   "voix": "Dans l’exemple : vingt mètres divisés par cinq secondes, la vitesse vaut quatre mètres par seconde."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m43_mru_7",
+   "texte": "Calcule toujours en unités SI : l’espace en mètres, la vitesse en mètres par seconde, le temps en secondes.",
+   "voix": "Calcule toujours en unités èss i : l’espace en mètres, la vitesse en mètres par seconde, le temps en secondes."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m43_mru_8",
+   "texte": "À retenir : e = v · t, en unités SI. À toi de répondre aux questions, puis de faire les exercices sur le MRU.",
+   "voix": "À retenir : l’espace égale la vitesse fois le temps, en unités èss i. À toi de répondre aux questions, puis de faire les exercices du èm èr u."
+  }
+ ]
+}

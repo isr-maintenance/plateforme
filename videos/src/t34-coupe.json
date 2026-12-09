@@ -1,0 +1,207 @@
+{
+ "id": "t34-coupe",
+ "titre": "La vitesse de coupe",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34_coupe_1": {
+   "k": "intro",
+   "title": "La vitesse de coupe",
+   "sub": "régler la perceuse",
+   "chips": [
+    "Vc",
+    "Le tableau",
+    "n"
+   ],
+   "fit": 600
+  },
+  "v_t34_coupe_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un foret qui bleuit",
+     58,
+     "#ff6b5f"
+    ],
+    [
+     "il a tourné trop vite",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t34_coupe_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Vc = π × D × n",
+     70,
+     "#f5b82e"
+    ],
+    [
+     "la vitesse du bord, en m/min",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34_coupe_4": {
+   "k": "table",
+   "head": [
+    "Matière usinée",
+    "Vc (outil HSS)"
+   ],
+   "rows": [
+    [
+     "Acier doux",
+     "25 à 30 m/min"
+    ],
+    [
+     "Acier inoxydable",
+     "10 à 15 m/min"
+    ],
+    [
+     "Aluminium",
+     "60 à 100 m/min"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    460,
+    460
+   ]
+  },
+  "v_t34_coupe_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "n = Vc ÷ (π × D)",
+     66,
+     "#f5b82e"
+    ],
+    [
+     "D en mètres · n en tr/min",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34_coupe_6": {
+   "k": "steps",
+   "items": [
+    "D = 10 mm = 0,01 m · acier doux : Vc = 25 m/min",
+    "n = 25 ÷ (3,14 × 0,01) = 796 tr/min",
+    "Le cran juste en dessous : 750 tr/min"
+   ],
+   "dt": 0.6,
+   "title": "Percer de l’acier doux",
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_t34_coupe_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "÷ 1 000 avec D en mm",
+     50,
+     "#5b9bf5"
+    ],
+    [
+     "c’est le même calcul",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34_coupe_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Vc|dans le tableau",
+     "#5b9bf5"
+    ],
+    [
+     "n|= Vc ÷ (π × D)",
+     "#f5b82e"
+    ],
+    [
+     "Le cran|juste en dessous",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : calcule tes réglages",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34_coupe_1",
+   "texte": "Dans cette capsule, tu vas trouver la vitesse de rotation à régler sur une perceuse.",
+   "voix": "Dans cette capsule, tu vas trouver la vitesse de rotation à régler sur une perceuse."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34_coupe_2",
+   "texte": "Trop vite, le foret chauffe, bleuit et s’abîme. Trop lentement, on perd du temps.",
+   "voix": "Trop vite, le foret chauffe, bleuit et s’abîme. Trop lentement, on perd du temps."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34_coupe_3",
+   "texte": "La vitesse de coupe, c’est la vitesse du bord de l’outil, en mètres par minute. Sur une perceuse, D est le diamètre du foret.",
+   "voix": "La vitesse de coupe, c’est la vitesse du bord de l’outil, en mètres par minute. Sur une perceuse, dé est le diamètre du foret."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34_coupe_4",
+   "texte": "On ne calcule pas la vitesse de coupe : on la lit dans un tableau, selon la matière usinée et la matière de l’outil.",
+   "voix": "On ne calcule pas la vitesse de coupe : on la lit dans un tableau, selon la matière usinée et la matière de l’outil."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34_coupe_5",
+   "texte": "Puis on calcule les tours à régler : n = Vc ÷ (π × D), avec D en mètres.",
+   "voix": "Puis on calcule les tours à régler : enne égale vé cé, divisé par pi fois dé, avec dé en mètres."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34_coupe_6",
+   "texte": "Exemple : un foret de 10 mm dans de l’acier doux. On convertit : 0,01 m, et on lit 25 m/min.",
+   "voix": "Exemple : un foret de dix millimètres dans de l’acier doux. On convertit : zéro virgule zéro un mètre, et on lit vingt-cinq mètres par minute."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34_coupe_6",
+   "texte": "On calcule : 25 divisé par 3,14 fois 0,01, cela donne 796 tr/min.",
+   "voix": "On calcule : vingt-cinq, divisé par trois virgule quatorze fois zéro virgule zéro un, cela donne sept cent nonante-six tours par minute."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34_coupe_6",
+   "texte": "Sur la machine, on choisit le cran juste en dessous : 750 tr/min.",
+   "voix": "Sur la machine, on choisit le cran juste en dessous : sept cent cinquante tours par minute."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34_coupe_7",
+   "texte": "Dans d’autres documents, tu verras divisé par 1 000, avec D en millimètres : c’est le même calcul.",
+   "voix": "Dans d’autres documents, tu verras divisé par mille, avec dé en millimètres : c’est le même calcul."
+  },
+  {
+   "cle": "s10",
+   "scene": "v_t34_coupe_8",
+   "texte": "À retenir : on lit Vc, on calcule n, on prend le cran juste en dessous. À toi de calculer tes réglages.",
+   "voix": "À retenir : on lit vé cé, on calcule enne, on prend le cran juste en dessous. À toi de calculer tes réglages."
+  }
+ ]
+}

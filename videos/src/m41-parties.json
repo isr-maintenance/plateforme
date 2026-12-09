@@ -1,0 +1,182 @@
+{
+ "id": "m41-parties",
+ "titre": "Les trois parties de la mécanique",
+ "chapitre": "CHAPITRE 1 · INTRODUCTION À LA MÉCANIQUE",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m41_parties_1": {
+   "k": "intro",
+   "title": "La mécanique",
+   "sub": "trois parties, trois questions",
+   "chips": [
+    "Cinématique",
+    "Dynamique",
+    "Statique"
+   ],
+   "fit": 600
+  },
+  "v_m41_parties_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le levier et la roue",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "≈ 150 000 ans",
+     44,
+     "#e9edf3"
+    ],
+    [
+     "la plus ancienne des sciences techniques",
+     34,
+     "#98a2b3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m41_parties_3": {
+   "k": "cards",
+   "items": [
+    [
+     "Cinématique",
+     "les mouvements|sans les forces",
+     "#5b9bf5"
+    ],
+    [
+     "Dynamique",
+     "les mouvements|avec les forces",
+     "#f5b82e"
+    ],
+    [
+     "Statique",
+     "le repos|l’équilibre",
+     "#45c47e"
+    ]
+   ],
+   "dt": 0.6,
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_m41_parties_4": {
+   "k": "table",
+   "head": [
+    "Partie",
+    "Dans ce cours"
+   ],
+   "rows": [
+    [
+     "Cinématique",
+     "mouvements, MRU, vitesse de coupe, transmissions"
+    ],
+    [
+     "Dynamique",
+     "leviers, poulies, palans, treuils, crics, plans inclinés"
+    ],
+    [
+     "Statique",
+     "forces, poutres, moments, centre de gravité"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    260,
+    760
+   ]
+  },
+  "v_m41_parties_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Ça bouge,",
+     "sans parler de forces|→ cinématique",
+     "#5b9bf5"
+    ],
+    [
+     "Ça bouge,",
+     "à cause des forces|→ dynamique",
+     "#f5b82e"
+    ],
+    [
+     "Ça ne bouge pas",
+     "l’équilibre|→ statique",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m41_parties_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "Cinématique|les mouvements",
+     "#5b9bf5"
+    ],
+    [
+     "Dynamique|+ les forces",
+     "#f5b82e"
+    ],
+    [
+     "Statique|l’équilibre",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : classe les questions",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m41_parties_1",
+   "texte": "Dans cette capsule, tu vas distinguer les trois parties de la mécanique.",
+   "voix": "Dans cette capsule, tu vas distinguer les trois parties de la mécanique."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m41_parties_2",
+   "texte": "La mécanique est la plus ancienne des sciences techniques : le levier et la roue remontent à environ 150 000 ans.",
+   "voix": "La mécanique est la plus ancienne des sciences techniques : le levier et la roue remontent à environ cent cinquante mille ans."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m41_parties_3",
+   "texte": "La cinématique étudie les mouvements des corps, sans s’occuper des forces qui les provoquent.",
+   "voix": "La cinématique étudie les mouvements des corps, sans s’occuper des forces qui les provoquent."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m41_parties_3",
+   "texte": "La dynamique étudie aussi les mouvements, mais en tenant compte cette fois des forces qui les provoquent.",
+   "voix": "La dynamique étudie aussi les mouvements, mais en tenant compte cette fois des forces qui les provoquent."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m41_parties_3",
+   "texte": "La statique étudie les conditions pour qu’un corps reste au repos, ou en mouvement uniforme.",
+   "voix": "La statique étudie les conditions pour qu’un corps reste au repos, ou en mouvement uniforme."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m41_parties_4",
+   "texte": "Dans ce cours : les mouvements et les transmissions, puis les machines simples, puis les forces et l’équilibre.",
+   "voix": "Dans ce cours : les mouvements et les transmissions, puis les machines simples, puis les forces et l’équilibre."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m41_parties_5",
+   "texte": "Pour classer une question, demande-toi si ça bouge, et si on s’occupe des forces qui font bouger.",
+   "voix": "Pour classer une question, demande-toi si ça bouge, et si on s’occupe des forces qui font bouger."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m41_parties_6",
+   "texte": "À retenir : cinématique, dynamique, statique. À toi de dire à quelle partie appartient chaque question.",
+   "voix": "À retenir : cinématique, dynamique, statique. À toi de dire à quelle partie appartient chaque question."
+  }
+ ]
+}

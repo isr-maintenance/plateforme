@@ -71,7 +71,7 @@ defMC(1, {
       ${exbox('m1hist','Remets les étapes dans l’ordre','Du plus ancien au plus récent.')}`,
      mount:root=>mountOrderW(root.querySelector('#m1hist'),'M1hist',{items:['Le levier et la roue','Archimède : la loi des leviers','Galilée : la chute des corps','Newton : la gravitation universelle','d’Alembert ramène la dynamique à la statique','Einstein : la relativité'],ok:'Bonne chronologie.',hint:'Archimède vit dans l’Antiquité ; Galilée meurt l’année où naît Newton.'})},
     {id:'M1b', sec:'1.2', t:'Les trois parties de la mécanique', quiz:['M1bq1','M1bq2'], ex:{keys:['M1part'], lbl:'Le classement'},
-     body:()=>`${tbl(['Partie','Ce qu’elle étudie'],[['La cinématique','Les mouvements des corps, <b>sans s’occuper des forces</b> qui les provoquent'],['La statique','Les conditions pour qu’un corps reste au <b>repos</b> (ou en mouvement uniforme)'],['La dynamique','Les mouvements, en tenant compte cette fois <b>des forces qui les provoquent</b>']])}
+     body:()=>`${window.capVideo('videos/m41-parties/capsule.mp4','Les trois parties de la mécanique (0 min 48)',1)}${tbl(['Partie','Ce qu’elle étudie'],[['La cinématique','Les mouvements des corps, <b>sans s’occuper des forces</b> qui les provoquent'],['La statique','Les conditions pour qu’un corps reste au <b>repos</b> (ou en mouvement uniforme)'],['La dynamique','Les mouvements, en tenant compte cette fois <b>des forces qui les provoquent</b>']])}
       <p>Dans ce cours, tu verras la cinématique (les mouvements, le MRU, la vitesse de coupe, les transmissions), la dynamique (les machines simples : leviers, poulies, palans, treuils, crics, plans inclinés, vis et coins) et la statique (les forces, l’équilibre des poutres, les moments, le centre de gravité).</p>
       ${exbox('m1part','À quelle partie de la mécanique appartient chaque question ?','')}`,
      mount:root=>mountSortW(root.querySelector('#m1part'),'M1part',{cats:[['c','Cinématique'],['s','Statique'],['d','Dynamique']],items:[
@@ -111,7 +111,7 @@ defMC(2, {
       <ul><li>le point <b>O</b> est l’<b>origine</b> (le point de départ) ;</li><li><b>e₁</b>, <b>e₂</b>… sont les <b>espaces parcourus</b> par le mobile.</li></ul>
       ${terrain('Sur une ligne de production, le colis posé sur le convoyeur est immobile par rapport au tapis, mais en mouvement par rapport au sol. Quand tu règles un capteur, tu raisonnes toujours par rapport au bâti fixe de la machine.')}`},
     {id:'M2b', sec:'2.3', t:'Les éléments qui déterminent un mouvement', quiz:['M2bq1','M2bq2'], ex:{keys:['M2traj'], lbl:'Les trajectoires'},
-     body:()=>`<p class="lead">Un mouvement est déterminé par quatre éléments : l’origine, la trajectoire, le sens et la vitesse.</p>
+     body:()=>`${window.capVideo('videos/m42-mouvement/capsule.mp4','Décrire un mouvement (0 min 47)',1)}<p class="lead">Un mouvement est déterminé par quatre éléments : l’origine, la trajectoire, le sens et la vitesse.</p>
       <p><b>1. L’origine</b> : le point de départ.</p>
       <p><b>2. La trajectoire</b> : la ligne qui joint, d’une manière continue, les différentes positions prises par le mobile au cours de son déplacement.</p>
       ${tbl(['Trajectoire','Exemples'],[['Rectiligne','la mâchoire mobile d’un étau, un tiroir'],['Circulaire','une poulie, un mandrin'],['Parabolique','un jet d’eau'],['Curviligne','une courbe quelconque'],['Hélicoïdale','le vissage d’un écrou'],['Quelconque','la chute d’une feuille']])}
@@ -142,7 +142,7 @@ defMC(3, {
   },
   caps:[
     {id:'M3a', sec:'3.1 — 3.3', t:'Le MRU : définition et formule', quiz:['M3aq1','M3aq2'],
-     body:()=>`<p class="lead">Le mobile se déplace par rapport à un point fixe : la <b>trajectoire</b> est une ligne droite (rectiligne) et la <b>vitesse</b> est constante (uniforme).</p>
+     body:()=>`${window.capVideo('videos/m43-mru/capsule.mp4','Le mouvement rectiligne uniforme (0 min 51)',1)}<p class="lead">Le mobile se déplace par rapport à un point fixe : la <b>trajectoire</b> est une ligne droite (rectiligne) et la <b>vitesse</b> est constante (uniforme).</p>
       ${mcFig(mruSVG(),'Espaces égaux (20 m) en des temps égaux (5 s) : la vitesse est régulière.')}
       ${mcDef('Définition','Un mobile est animé d’un M.R.U. lorsqu’il parcourt <b>en ligne droite</b> et <b>toujours dans le même sens</b> des <b>espaces égaux en des temps égaux</b>.')}
       <div class="tri-row">${fbox('e = v . t','e : espace parcouru (m) — v : vitesse (m/s) — t : temps (s)')}${triangle('e','v','t')}</div>
@@ -181,7 +181,7 @@ defMC(4, {
   },
   caps:[
     {id:'M4a', sec:'4.1 — 4.4', t:'Vitesse de coupe et vitesse de rotation', quiz:['M4aq1','M4aq2','M4aq3'],
-     body:()=>`${mcDef('La vitesse de coupe (Vc)','Le chemin parcouru en <b>1 minute</b> par un point du tranchant de l’outil, s’il est en mouvement ; ou le chemin parcouru en 1 minute par un point de la surface travaillée, si l’outil est fixe et que la pièce est en mouvement. Elle s’exprime en <b>mètres par minute</b>.')}
+     body:()=>`${window.capVideo('videos/m44-coupe/capsule.mp4','Vitesse de coupe et vitesse de rotation (1 min 05)',1)}${mcDef('La vitesse de coupe (Vc)','Le chemin parcouru en <b>1 minute</b> par un point du tranchant de l’outil, s’il est en mouvement ; ou le chemin parcouru en 1 minute par un point de la surface travaillée, si l’outil est fixe et que la pièce est en mouvement. Elle s’exprime en <b>mètres par minute</b>.')}
       ${mcDef('La vitesse de rotation (n)','Le nombre de tours effectués par la pièce (ou par l’outil) en <b>1 minute</b>, en tr/min.')}
       ${mcFig(vcSVG(),'Un point A d’une pièce montée sur le tour, qui tourne à n tr/min.')}
       <p>En 1 tour, le point A parcourt la circonférence : π . d. En n tours, il parcourt π . d . n. D’où la formule théorique ${fm('Vc = π . d . n')} (ou ${fm('Vc = 2 . π . r . n')}).</p>

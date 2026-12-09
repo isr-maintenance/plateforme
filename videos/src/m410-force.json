@@ -1,0 +1,148 @@
+{
+ "id": "m410-force",
+ "titre": "Représenter une force",
+ "chapitre": "CHAPITRE 10 · LES FORCES",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m410_force_1": {
+   "k": "intro",
+   "title": "Une force",
+   "sub": "se dessine par un vecteur",
+   "chips": [
+    "Point",
+    "Direction",
+    "Sens",
+    "Intensité"
+   ],
+   "fit": 600
+  },
+  "v_m410_force_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une force",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "se dessine par une flèche : le vecteur",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m410_force_3": {
+   "k": "steps",
+   "items": [
+    "Le point d’application : où elle agit",
+    "La direction : la droite sur laquelle elle agit",
+    "Le sens : vers où pointe la flèche",
+    "L’intensité : la longueur, selon l’échelle"
+   ],
+   "dt": 0.8,
+   "title": "Les quatre caractéristiques",
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_m410_force_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Échelle : 1 cm = 100 N",
+     52,
+     "#5b9bf5"
+    ],
+    [
+     "500 N → une flèche de 5 cm",
+     56,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m410_force_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Longueur",
+     "= force ÷ échelle",
+     "#f5b82e"
+    ],
+    [
+     "Force",
+     "= longueur × échelle",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m410_force_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "Point|direction",
+     "#5b9bf5"
+    ],
+    [
+     "Sens|intensité",
+     "#f5b82e"
+    ],
+    [
+     "Échelle|cm pour N",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : dessine à l’échelle",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m410_force_1",
+   "texte": "Dans cette capsule, tu vas représenter une force par un vecteur, à l’échelle.",
+   "voix": "Dans cette capsule, tu vas représenter une force par un vecteur, à l’échelle."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m410_force_2",
+   "texte": "Une force se représente par une flèche : on l’appelle un vecteur.",
+   "voix": "Une force se représente par une flèche : on l’appelle un vecteur."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m410_force_3",
+   "texte": "Un vecteur a un point d’application, comme le crochet d’une grue, et une direction : horizontale, verticale ou oblique.",
+   "voix": "Un vecteur a un point d’application, comme le crochet d’une grue, et une direction : horizontale, verticale ou oblique."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m410_force_3",
+   "texte": "Il a aussi un sens, donné par la pointe de la flèche, et une intensité, donnée par sa longueur.",
+   "voix": "Il a aussi un sens, donné par la pointe de la flèche, et une intensité, donnée par sa longueur."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m410_force_4",
+   "texte": "À l’échelle de 1 cm pour 100 N, une force de 500 N se dessine par une flèche de 5 cm.",
+   "voix": "À l’échelle d’un centimètre pour cent nioutons, une force de cinq cents nioutons se dessine par une flèche de cinq centimètres."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m410_force_5",
+   "texte": "Pour trouver la longueur, divise la force par l’échelle. Pour retrouver la force, multiplie la longueur par l’échelle.",
+   "voix": "Pour trouver la longueur, divise la force par l’échelle. Pour retrouver la force, multiplie la longueur par l’échelle."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m410_force_6",
+   "texte": "À retenir : quatre caractéristiques et une échelle. À toi de dessiner les vecteurs à l’échelle.",
+   "voix": "À retenir : quatre caractéristiques et une échelle. À toi de dessiner les vecteurs à l’échelle."
+  }
+ ]
+}

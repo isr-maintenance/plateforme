@@ -1,0 +1,189 @@
+{
+ "id": "m46-poulies",
+ "titre": "Poulies, courroies et roues de friction",
+ "chapitre": "CHAPITRE 6 · LES RAPPORTS DE TRANSMISSION",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m46_poulies_1": {
+   "k": "intro",
+   "title": "Poulies et courroies",
+   "sub": "la vitesse de la poulie menée",
+   "chips": [
+    "d · N = d’ · N’",
+    "Glissement",
+    "Sens"
+   ],
+   "fit": 600
+  },
+  "v_m46_poulies_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "d · N = d’ · N’",
+     80,
+     "#f5b82e"
+    ],
+    [
+     "diamètre × vitesse : le même des deux côtés",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m46_poulies_3": {
+   "k": "cards",
+   "items": [
+    [
+     "d · N",
+     "diamètre et vitesse|de la poulie menante",
+     "#f5b82e"
+    ],
+    [
+     "d’ · N’",
+     "diamètre et vitesse|de la poulie menée",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m46_poulies_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "N’ = N · d / d’",
+     70,
+     "#f5b82e"
+    ],
+    [
+     "la vitesse de la poulie menée",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m46_poulies_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "La petite poulie",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "tourne plus vite que la grande",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m46_poulies_6": {
+   "k": "bars",
+   "items": [
+    [
+     "Courroie",
+     5,
+     "#f5b82e",
+     "3 à 5 %"
+    ],
+    [
+     "Roues de friction",
+     15,
+     "#ff6b5f",
+     "10 à 15 %"
+    ]
+   ],
+   "max": 20
+  },
+  "v_m46_poulies_7": {
+   "k": "pair",
+   "l": [
+    "Courroie ouverte",
+    [
+     "les deux poulies",
+     "tournent dans le même sens"
+    ],
+    "#45c47e"
+   ],
+   "r": [
+    "Courroie croisée",
+    [
+     "elle inverse",
+     "le sens de rotation"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_m46_poulies_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "d · N = d’ · N’",
+     "#f5b82e"
+    ],
+    [
+     "Petite poulie|plus vite",
+     "#5b9bf5"
+    ],
+    [
+     "Glissement|3 à 5 %",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : les deux exercices",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m46_poulies_1",
+   "texte": "Dans cette capsule, tu vas calculer la vitesse d’une poulie menée.",
+   "voix": "Dans cette capsule, tu vas calculer la vitesse d’une poulie menée."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m46_poulies_2",
+   "texte": "Pour deux poulies reliées par une courroie, le diamètre multiplié par la vitesse est le même des deux côtés.",
+   "voix": "Pour deux poulies reliées par une courroie, le diamètre multiplié par la vitesse est le même des deux côtés."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m46_poulies_3",
+   "texte": "d et N : la poulie menante. d’ et N’ : la poulie menée. Les vitesses sont en tours par minute.",
+   "voix": "Dé et enne, c’est la poulie menante. Dé prime et enne prime, c’est la poulie menée. Les vitesses sont en tours par minute."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m46_poulies_4",
+   "texte": "On en tire la vitesse de la poulie menée : N’ = N · d / d’.",
+   "voix": "On en tire la vitesse de la poulie menée : enne prime égale enne fois dé, divisé par dé prime."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m46_poulies_5",
+   "texte": "La petite poulie tourne toujours plus vite que la grande. C’est la même chose pour les roues de friction.",
+   "voix": "La petite poulie tourne toujours plus vite que la grande. C’est la même chose pour les roues de friction."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m46_poulies_6",
+   "texte": "Attention au glissement : 3 à 5 % avec une courroie, 10 à 15 % avec des roues de friction.",
+   "voix": "Attention au glissement : trois à cinq pour cent avec une courroie, dix à quinze pour cent avec des roues de friction."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m46_poulies_7",
+   "texte": "Avec une courroie ouverte, les poulies tournent dans le même sens. Une courroie croisée inverse le sens.",
+   "voix": "Avec une courroie ouverte, les poulies tournent dans le même sens. Une courroie croisée inverse le sens."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m46_poulies_8",
+   "texte": "À retenir : d · N = d’ · N’. À toi de faire les deux exercices.",
+   "voix": "À retenir : dé fois enne égale dé prime fois enne prime. À toi de faire les deux exercices."
+  }
+ ]
+}

@@ -65,7 +65,7 @@ defMC(7, {
      mount:root=>{ mountLeverLab(root,'m7lab'); mountSortW(root.querySelector('#m7type'),'M7type',{cats:[['ia','Inter-appui'],['im','Inter-moteur'],['ir','Inter-résistant']],items:[
        ['Un pied de biche qui soulève une plaque','ia',''],['Une paire de ciseaux','ia','L’axe est entre la main et le papier.'],['Une brouette','ir',''],['La flèche d’une grue actionnée par un vérin près de son pivot','im','Le vérin pousse entre le pivot et la charge.'],['Une benne basculante de camion','ir',''],['Une pince multiprise','ia','']],ok:'Les trois genres sont maîtrisés.'}); }},
     {id:'M7b', sec:'7.2', t:'La loi des leviers', quiz:['M7bq1'], ex:{keys:['M7x1','M7x2','M7x3'], lbl:'Les trois exercices'},
-     body:()=>`<p class="lead">Pour les trois genres, la loi est la même : à l’équilibre, la force multipliée par son bras de levier est égale à la charge multipliée par le sien.</p>
+     body:()=>`${window.capVideo('videos/m47-levier/capsule.mp4','La loi des leviers (0 min 48)',1)}<p class="lead">Pour les trois genres, la loi est la même : à l’équilibre, la force multipliée par son bras de levier est égale à la charge multipliée par le sien.</p>
       <div class="tri-row">${fbox('F . L = Q . l','F : force motrice — L : bras de levier de F (distance de l’appui à F) — Q : charge — l : bras de levier de Q')}</div>
       <p>D’où ${fm('F = Q . l / L')} et ${fm('Q = F . L / l')}. Les deux bras s’expriment dans la même unité.</p>
       ${mcRem('Dans tous les cas, il faut considérer la force <b>perpendiculaire</b> au bras de levier. Et mesure toujours les bras <b>à partir de l’appui</b>.')}
@@ -87,7 +87,7 @@ defMC(8, {
   },
   caps:[
     {id:'M8a', sec:'8.1 — 8.2', t:'Poulies et palans', quiz:['M8aq1','M8aq2','M8aq3'], ex:{keys:['M8x1','M8x2'], lbl:'Les deux exercices'},
-     body:()=>`<p class="lead">La règle d’or des machines simples : <b>ce qu’on gagne en force, on le perd en chemin parcouru</b>.</p>
+     body:()=>`${window.capVideo('videos/m48-palan/capsule.mp4','Poulies et palans (0 min 51)',1)}<p class="lead">La règle d’or des machines simples : <b>ce qu’on gagne en force, on le perd en chemin parcouru</b>.</p>
       ${tbl(['Machine','Remarque','Formule'],[['Poulie fixe','une succession ininterrompue de leviers inter-appui à bras égaux : elle ne fait que changer la direction de l’effort ; la chape qui la tient supporte 2 F',fm('F = Q')],['Poulie mobile','une succession de leviers dont l’appui est d’un côté de la poulie : on gagne en force, on perd en chemin parcouru (câble deux fois plus long) ; l’attache supporte Q / 2',fm('F = Q / 2')],['Palan à corde','des moufles (groupes de poulies) : l’effort est réparti sur les brins qui portent la charge',fm('F = Q / n')],['Palan différentiel','deux poulies fixes de rayons R et r, solidaires, et une poulie mobile reliée à la charge',fm('F = Q . (R − r) / (2 . R)')]])}
       ${mcDef('Le palan','Appareil permettant de soulever et de déplacer de très lourdes charges au bout d’un câble ou d’une chaîne.')}
       <div class="figure" id="m8palan" style="max-width:460px;margin:10px auto"></div>
@@ -119,7 +119,7 @@ defMC(9, {
   },
   caps:[
     {id:'M9a', sec:'9.1', t:'Le plan incliné', quiz:['M9aq1','M9aq2'], ex:{keys:['M9x1','M9x2'], lbl:'Les deux exercices'},
-     body:()=>`<p class="lead">C’est la deuxième machine simple (le levier étant la première) : un plan rigide, supposé sans frottement, incliné d’un angle α.</p>
+     body:()=>`${window.capVideo('videos/m49-plan/capsule.mp4','Le plan incliné (0 min 50)',1)}<p class="lead">C’est la deuxième machine simple (le levier étant la première) : un plan rigide, supposé sans frottement, incliné d’un angle α.</p>
       <div class="grid g3" style="gap:10px">${[1,2,3].map(c=>`<div class="figure" style="margin:0">${inclineSVG(c)}<div class="tiny muted" style="text-align:center">${['1er cas : effort parallèle au plan','2e cas : effort horizontal','3e cas : effort quelconque'][c-1]}</div></div>`).join('')}</div>
       ${tbl(['Cas','Effort moteur','Formule'],[['1er cas','tangent (parallèle) au plan incliné',fm('F = Q . sin α')],['2e cas','horizontal, parallèle au sol',fm('H = Q . tg α')],['3e cas','quelconque, faisant un angle β avec le plan',fm('F = Q . sin α / cos β')]])}
       <p class="small">Utilise ta calculatrice en mode <b>degrés</b> (DEG) pour sin, cos et tg.</p>

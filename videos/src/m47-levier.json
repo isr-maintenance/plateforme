@@ -1,0 +1,201 @@
+{
+ "id": "m47-levier",
+ "titre": "La loi des leviers",
+ "chapitre": "CHAPITRE 7 · LES LEVIERS",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m47_levier_1": {
+   "k": "intro",
+   "title": "La loi des leviers",
+   "sub": "une seule loi pour les trois genres",
+   "chips": [
+    "Force",
+    "Charge",
+    "Appui"
+   ],
+   "fit": 600
+  },
+  "v_m47_levier_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un levier",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "une barre rigide qui pivote autour d’un appui",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m47_levier_3": {
+   "k": "table",
+   "head": [
+    "Genre",
+    "Au milieu",
+    "Exemple"
+   ],
+   "rows": [
+    [
+     "Inter-appui",
+     "l’appui",
+     "pied de biche"
+    ],
+    [
+     "Inter-résistant",
+     "la charge",
+     "brouette"
+    ],
+    [
+     "Inter-moteur",
+     "la force",
+     "grue de levage"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    340,
+    280,
+    380
+   ]
+  },
+  "v_m47_levier_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "F · L = Q · l",
+     84,
+     "#f5b82e"
+    ],
+    [
+     "la force × son bras = la charge × son bras",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m47_levier_5": {
+   "k": "cards",
+   "items": [
+    [
+     "L",
+     "le bras de la force|de l’appui jusqu’à F",
+     "#f5b82e"
+    ],
+    [
+     "l",
+     "le bras de la charge|de l’appui jusqu’à Q",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m47_levier_6": {
+   "k": "cards",
+   "items": [
+    [
+     "F = Q · l / L",
+     "pour la force",
+     "#f5b82e"
+    ],
+    [
+     "Q = F · L / l",
+     "pour la charge",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m47_levier_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "La force perpendiculaire",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "au bras de levier",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_m47_levier_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "F · L = Q · l",
+     "#f5b82e"
+    ],
+    [
+     "Les bras|depuis l’appui",
+     "#5b9bf5"
+    ],
+    [
+     "Même unité",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les trois exercices",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m47_levier_1",
+   "texte": "Dans cette capsule, tu vas appliquer la loi des leviers pour trouver une force ou une charge.",
+   "voix": "Dans cette capsule, tu vas appliquer la loi des leviers pour trouver une force ou une charge."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m47_levier_2",
+   "texte": "Un levier est une barre rigide qui pivote autour d’un appui.",
+   "voix": "Un levier est une barre rigide qui pivote autour d’un appui."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m47_levier_3",
+   "texte": "Selon ce qui est au milieu, le levier est inter-appui comme un pied de biche, inter-résistant comme une brouette, ou inter-moteur.",
+   "voix": "Selon ce qui est au milieu, le levier est inter-appui comme un pied de biche, inter-résistant comme une brouette, ou inter-moteur."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m47_levier_4",
+   "texte": "Pour les trois genres, la loi est la même : la force fois son bras de levier égale la charge fois le sien.",
+   "voix": "Pour les trois genres, la loi est la même : la force fois son bras de levier égale la charge fois le sien."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m47_levier_5",
+   "texte": "Les bras de levier se mesurent toujours à partir de l’appui, et dans la même unité.",
+   "voix": "Les bras de levier se mesurent toujours à partir de l’appui, et dans la même unité."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m47_levier_6",
+   "texte": "Pour trouver la force, multiplie la charge par son bras, puis divise par le bras de la force.",
+   "voix": "Pour trouver la force, multiplie la charge par son bras, puis divise par le bras de la force."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m47_levier_7",
+   "texte": "Attention : il faut toujours considérer la force perpendiculaire au bras de levier.",
+   "voix": "Attention : il faut toujours considérer la force perpendiculaire au bras de levier."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m47_levier_8",
+   "texte": "À retenir : F · L = Q · l, avec les bras mesurés depuis l’appui. À toi de faire les trois exercices.",
+   "voix": "À retenir : èf fois grand èl égale ku fois petit èl, avec les bras mesurés depuis l’appui. À toi de faire les trois exercices."
+  }
+ ]
+}

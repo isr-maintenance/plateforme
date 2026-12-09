@@ -99,7 +99,7 @@ defTT(4, {
 
  /* ---------------- Étape 4 ---------------- */
  {id:'T4d', sec:'Étape 4', t:'La vitesse de coupe', quiz:['T4dq1','T4dq2'], ex:{keys:['T4x12','T4x13','T4x14','T4x15'], lbl:'Vitesse de coupe et réglage'},
-  body:()=>`${ttGoal('Je sais trouver dans un tableau la vitesse de coupe d’une matière, calculer la vitesse de rotation à régler, et lire un abaque.')}
+  body:()=>`${window.capVideo('videos/t34-coupe/capsule.mp4','La vitesse de coupe (1 min 08)',1)}${ttGoal('Je sais trouver dans un tableau la vitesse de coupe d’une matière, calculer la vitesse de rotation à régler, et lire un abaque.')}
    ${ttSit('Un foret qui bleuit','Quand un foret perce, son arête frotte sur la matière à une certaine vitesse. Trop vite, l’outil chauffe, bleuit et s’abîme. Trop lentement, on perd du temps. Comment choisir le bon réglage de la perceuse ?')}
    <p>Cette vitesse, c’est la vitesse du bord que tu sais déjà calculer. On l’appelle la <b>vitesse de coupe</b>, Vc, et à l’atelier on l’exprime en m/min. Sur une perceuse, D est le diamètre du foret. Sur un tour, D est le diamètre de la pièce.</p>
    ${ttS('dec')}<div class="figure"><div id="T4dw"></div><div class="figcap">Choisis la matière et le foret, puis le cran. Essaie un gros foret avec un cran élevé.</div></div>

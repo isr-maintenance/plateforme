@@ -103,6 +103,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - Identifiants : capsules `M6a`, questions `M6aq1`, exercices `M6x1` (M = Mécanique).
 - Partie 1 (chapitres 1 à 12) en ligne. Parties 2 et 3 (chapitres 13 à 27) : dans le plan, « En préparation ». Un nouveau chapitre se met dans un fichier `js/meca4-5.js`… (à brancher dans `index.html` et `sw.js`).
 - Les charges des machines simples sont en kg (kilogramme-force), comme dans le cours. Vitesse de coupe : π = 3,14, et le résultat avec π = 3 (atelier) est accepté (`alt`).
+- Vidéos : une par chapitre, sur la capsule clé (`videos/m41-…` à `m412-…` et `m420-vernier` ; Mécanique 3TT : `t34-coupe`), scénarios dans `videos/outils/gen_meca4.py`, voix faites dans la session avec `videos/outils/kokoro.py`.
 
 ## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
 

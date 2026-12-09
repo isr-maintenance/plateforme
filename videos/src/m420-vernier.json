@@ -1,0 +1,220 @@
+{
+ "id": "m420-vernier",
+ "titre": "Lire un vernier",
+ "chapitre": "CHAPITRE 20 · L’OUTILLAGE DU MÉCANICIEN",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m420_vernier_1": {
+   "k": "intro",
+   "title": "Lire un vernier",
+   "sub": "en trois temps",
+   "chips": [
+    "Règle",
+    "Vernier",
+    "Addition"
+   ],
+   "fit": 600
+  },
+  "v_m420_vernier_2": {
+   "k": "cards",
+   "items": [
+    [
+     "La règle",
+     "les millimètres entiers",
+     "#5b9bf5"
+    ],
+    [
+     "Le vernier",
+     "la fraction de millimètre",
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m420_vernier_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Sur la règle, le « 5 »",
+     50,
+     "#e9edf3"
+    ],
+    [
+     "= 50 mm",
+     64,
+     "#f5b82e"
+    ],
+    [
+     "les nombres indiquent les cm",
+     36,
+     "#98a2b3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m420_vernier_4": {
+   "k": "table",
+   "head": [
+    "Vernier",
+    "Divisions",
+    "Un trait vaut"
+   ],
+   "rows": [
+    [
+     "1/10",
+     "10",
+     "0,1 mm"
+    ],
+    [
+     "1/20",
+     "20",
+     "0,05 mm"
+    ],
+    [
+     "1/50",
+     "50",
+     "0,02 mm"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    300,
+    300,
+    380
+   ]
+  },
+  "v_m420_vernier_5": {
+   "k": "steps",
+   "items": [
+    "Le zéro du vernier : les mm entiers à sa gauche",
+    "Le trait qui coïncide : son numéro × la précision",
+    "J’additionne les deux"
+   ],
+   "dt": 0.6,
+   "title": "Les trois temps",
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_m420_vernier_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "6 mm + 6 × 0,1 mm",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "= 6,6 mm",
+     70,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m420_vernier_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Becs fermés :",
+     46,
+     "#e9edf3"
+    ],
+    [
+     "le zéro en face du zéro ?",
+     50,
+     "#f5b82e"
+    ],
+    [
+     "sinon, l’instrument est faussé : signale-le",
+     36,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m420_vernier_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Règle|mm entiers",
+     "#5b9bf5"
+    ],
+    [
+     "Vernier|la fraction",
+     "#f5b82e"
+    ],
+    [
+     "J’additionne",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : remets la lecture dans l’ordre",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m420_vernier_1",
+   "texte": "Dans cette capsule, tu vas lire un pied à coulisse au vernier, en trois temps.",
+   "voix": "Dans cette capsule, tu vas lire un pied à coulisse au vernier, en trois temps."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m420_vernier_2",
+   "texte": "La règle donne les millimètres entiers. Le vernier, la petite échelle mobile, donne la fraction de millimètre.",
+   "voix": "La règle donne les millimètres entiers. Le vernier, la petite échelle mobile, donne la fraction de millimètre."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m420_vernier_3",
+   "texte": "Attention : sur la règle, les nombres indiquent les centimètres. Le 5 correspond à 50 mm.",
+   "voix": "Attention : sur la règle, les nombres indiquent les centimètres. Le cinq correspond à cinquante millimètres."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m420_vernier_4",
+   "texte": "Selon le modèle, un trait du vernier vaut 0,1 mm, 0,05 mm ou 0,02 mm. Le 1/50 est le plus courant à l’atelier.",
+   "voix": "Selon le modèle, un trait du vernier vaut zéro virgule un millimètre, zéro virgule zéro cinq ou zéro virgule zéro deux millimètre. Le un cinquantième est le plus courant à l’atelier."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m420_vernier_5",
+   "texte": "Un : repère le zéro du vernier. Le trait de la règle juste à sa gauche donne les millimètres entiers.",
+   "voix": "Un : repère le zéro du vernier. Le trait de la règle juste à sa gauche donne les millimètres entiers."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m420_vernier_5",
+   "texte": "Deux : cherche le trait du vernier qui coïncide avec un trait de la règle, et multiplie son numéro par la précision.",
+   "voix": "Deux : cherche le trait du vernier qui coïncide avec un trait de la règle, et multiplie son numéro par la précision."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m420_vernier_5",
+   "texte": "Trois : additionne les deux.",
+   "voix": "Trois : additionne les deux."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m420_vernier_6",
+   "texte": "Exemple au 1/10 : le zéro est après 6 mm et le 6e trait coïncide. Lecture : 6,6 mm.",
+   "voix": "Exemple au un dixième : le zéro est après six millimètres et le sixième trait coïncide. Lecture : six virgule six millimètres."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_m420_vernier_7",
+   "texte": "Avant de mesurer, ferme les becs : le zéro du vernier doit être en face du zéro de la règle. Sinon, signale-le.",
+   "voix": "Avant de mesurer, ferme les becs : le zéro du vernier doit être en face du zéro de la règle. Sinon, signale-le."
+  },
+  {
+   "cle": "s10",
+   "scene": "v_m420_vernier_8",
+   "texte": "À retenir : les millimètres sur la règle, la fraction sur le vernier, puis on additionne. À toi de remettre la lecture dans l’ordre.",
+   "voix": "À retenir : les millimètres sur la règle, la fraction sur le vernier, puis on additionne. À toi de remettre la lecture dans l’ordre."
+  }
+ ]
+}

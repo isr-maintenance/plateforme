@@ -1,0 +1,202 @@
+{
+ "id": "m49-plan",
+ "titre": "Le plan incliné",
+ "chapitre": "CHAPITRE 9 · PLANS INCLINÉS, VIS ET COINS",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m49_plan_1": {
+   "k": "intro",
+   "title": "Le plan incliné",
+   "sub": "la deuxième machine simple",
+   "chips": [
+    "sin α",
+    "tg α",
+    "Rampe"
+   ],
+   "fit": 600
+  },
+  "v_m49_plan_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un plan rigide incliné",
+     52,
+     "#f5b82e"
+    ],
+    [
+     "d’un angle α, supposé sans frottement",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m49_plan_3": {
+   "k": "table",
+   "head": [
+    "Cas",
+    "L’effort",
+    "Formule"
+   ],
+   "rows": [
+    [
+     "1",
+     "parallèle au plan",
+     "F = Q · sin α"
+    ],
+    [
+     "2",
+     "horizontal",
+     "H = Q · tg α"
+    ],
+    [
+     "3",
+     "à un angle β du plan",
+     "F = Q · sin α / cos β"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    120,
+    420,
+    440
+   ],
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_m49_plan_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Calculatrice en mode DEG",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "pour sin, cos et tg",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m49_plan_5": {
+   "k": "pair",
+   "l": [
+    "Pente douce",
+    [
+     "moins d’effort",
+     "mais une rampe plus longue"
+    ],
+    "#45c47e"
+   ],
+   "r": [
+    "Pente raide",
+    [
+     "plus d’effort",
+     "mais une rampe plus courte"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_m49_plan_6": {
+   "k": "cards",
+   "items": [
+    [
+     "Rampe",
+     "de chargement",
+     "#5b9bf5"
+    ],
+    [
+     "Tapis",
+     "incliné",
+     "#5b9bf5"
+    ],
+    [
+     "Glissière",
+     "de pièces",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m49_plan_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Parallèle|Q · sin α",
+     "#f5b82e"
+    ],
+    [
+     "Horizontal|Q · tg α",
+     "#5b9bf5"
+    ],
+    [
+     "Mode DEG",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les deux exercices",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m49_plan_1",
+   "texte": "Dans cette capsule, tu vas calculer l’effort pour monter une charge sur un plan incliné.",
+   "voix": "Dans cette capsule, tu vas calculer l’effort pour monter une charge sur un plan incliné."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m49_plan_2",
+   "texte": "Le plan incliné est un plan rigide, supposé sans frottement, incliné d’un angle α.",
+   "voix": "Le plan incliné est un plan rigide, supposé sans frottement, incliné d’un angle alpha."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m49_plan_3",
+   "texte": "Premier cas, l’effort est parallèle au plan : F = Q · sin α.",
+   "voix": "Premier cas, l’effort est parallèle au plan : èf égale ku fois sinus alpha."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m49_plan_3",
+   "texte": "Deuxième cas, l’effort est horizontal : H = Q · tg α.",
+   "voix": "Deuxième cas, l’effort est horizontal : ache égale ku fois tangente alpha."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m49_plan_3",
+   "texte": "Troisième cas, l’effort fait un angle β avec le plan : on divise encore par cos β.",
+   "voix": "Troisième cas, l’effort fait un angle bêta avec le plan : on divise encore par cosinus bêta."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m49_plan_4",
+   "texte": "Pour sin, cos et tg, mets ta calculatrice en mode degrés.",
+   "voix": "Pour sinus, cosinus et tangente, mets ta calculatrice en mode degrés."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m49_plan_5",
+   "texte": "Une pente plus douce demande moins d’effort, mais une rampe plus longue.",
+   "voix": "Une pente plus douce demande moins d’effort, mais une rampe plus longue."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m49_plan_6",
+   "texte": "À l’atelier, une rampe de chargement, un tapis incliné ou une glissière de pièces sont des plans inclinés.",
+   "voix": "À l’atelier, une rampe de chargement, un tapis incliné ou une glissière de pièces sont des plans inclinés."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_m49_plan_7",
+   "texte": "À retenir : effort parallèle au plan, F = Q · sin α. À toi de faire les deux exercices.",
+   "voix": "À retenir : effort parallèle au plan, èf égale ku fois sinus alpha. À toi de faire les deux exercices."
+  }
+ ]
+}

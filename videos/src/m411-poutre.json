@@ -1,0 +1,161 @@
+{
+ "id": "m411-poutre",
+ "titre": "L’équilibre des poutres",
+ "chapitre": "CHAPITRE 11 · FORCES PARALLÈLES ET ÉQUILIBRE DES POUTRES",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m411_poutre_1": {
+   "k": "intro",
+   "title": "L’équilibre des poutres",
+   "sub": "ce que supporte chaque appui",
+   "chips": [
+    "RA",
+    "RB",
+    "Moments"
+   ],
+   "fit": 600
+  },
+  "v_m411_poutre_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une poutre sur deux appuis",
+     50,
+     "#e9edf3"
+    ],
+    [
+     "A et B la repoussent : RA et RB",
+     44,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m411_poutre_3": {
+   "k": "steps",
+   "items": [
+    "Les forces : F1 + F2 = RA + RB",
+    "Les moments par rapport à A : leur somme est nulle",
+    "RB par les moments, puis RA par différence"
+   ],
+   "dt": 0.6,
+   "title": "Deux conditions d’équilibre",
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_m411_poutre_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Poutre de 10 m · 14 t de charges",
+     42,
+     "#e9edf3"
+    ],
+    [
+     "10 × 2 + 4 × 7 = 48 = RB × 10",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "RB = 4,8 t · RA = 9,2 t",
+     56,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m411_poutre_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Pont roulant",
+     "le chemin de roulement",
+     "#d68a4c"
+    ],
+    [
+     "Palonnier",
+     "chaque élingue",
+     "#d68a4c"
+    ],
+    [
+     "Passerelle",
+     "chaque appui",
+     "#d68a4c"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m411_poutre_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "Les forces|= RA + RB",
+     "#f5b82e"
+    ],
+    [
+     "Les moments|nuls en A",
+     "#5b9bf5"
+    ],
+    [
+     "RA|par différence",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les deux exercices",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m411_poutre_1",
+   "texte": "Dans cette capsule, tu vas calculer ce que supporte chaque appui d’une poutre.",
+   "voix": "Dans cette capsule, tu vas calculer ce que supporte chaque appui d’une poutre."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m411_poutre_2",
+   "texte": "Une poutre chargée repose sur deux appuis, A et B. Chacun la repousse avec une réaction : RA et RB.",
+   "voix": "Une poutre chargée repose sur deux appuis, a et bé. Chacun la repousse avec une réaction : èr a et èr bé."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m411_poutre_3",
+   "texte": "Première condition : la somme des charges est égale à la somme des réactions.",
+   "voix": "Première condition : la somme des charges est égale à la somme des réactions."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m411_poutre_3",
+   "texte": "Deuxième condition : par rapport à l’appui A, les moments qui font tourner dans un sens égalent ceux qui font tourner dans l’autre.",
+   "voix": "Deuxième condition : par rapport à l’appui a, les moments qui font tourner dans un sens égalent ceux qui font tourner dans l’autre."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m411_poutre_3",
+   "texte": "Tu trouves RB avec les moments, puis RA par différence.",
+   "voix": "Tu trouves èr bé avec les moments, puis èr a par différence."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m411_poutre_4",
+   "texte": "Exemple du cours : une poutre de 10 m et 14 t de charges. Les moments donnent RB = 4,8 t, donc RA = 9,2 t.",
+   "voix": "Exemple du cours : une poutre de dix mètres et quatorze tonnes de charges. Les moments donnent èr bé égale quatre virgule huit tonnes, donc èr a égale neuf virgule deux tonnes."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m411_poutre_5",
+   "texte": "Avant de lever ou de poser une charge, on vérifie ce que supporte chaque appui ou chaque élingue.",
+   "voix": "Avant de lever ou de poser une charge, on vérifie ce que supporte chaque appui ou chaque élingue."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m411_poutre_6",
+   "texte": "À retenir : la somme des forces, puis les moments par rapport à A. À toi de faire les deux exercices.",
+   "voix": "À retenir : la somme des forces, puis les moments par rapport à a. À toi de faire les deux exercices."
+  }
+ ]
+}

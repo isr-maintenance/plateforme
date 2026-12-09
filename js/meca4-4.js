@@ -62,7 +62,7 @@ defMC(10, {
      mount:root=>mountSortW(root.querySelector('#m10typ'),'M10typ',{cats:[['c','De contact'],['d','À distance']],items:[
        ['L’huile sous pression qui pousse le piston d’un vérin','c',''],['Le poids d’une charge suspendue au palan','d','Le poids est dû à la gravitation.'],['L’électroaimant qui attire une tôle','d','Magnétisme.'],['La main qui pousse un chariot','c',''],['La courroie qui entraîne une poulie','c','']],ok:'Bien classé.'})},
     {id:'M10b', sec:'10.5 — 10.7', t:'Caractéristiques et représentation d’une force', quiz:['M10bq1'], ex:{keys:['M10vec'], lbl:'Les vecteurs à l’échelle'},
-     body:()=>`<p class="lead">Une force se représente par un <b>vecteur</b> (une flèche), noté F.</p>
+     body:()=>`${window.capVideo('videos/m410-force/capsule.mp4','Représenter une force (0 min 43)',1)}<p class="lead">Une force se représente par un <b>vecteur</b> (une flèche), noté F.</p>
       ${mcFig(vecSVG(),'Les quatre éléments du vecteur force.')}
       ${tbl(['Caractéristique','Ce qu’elle dit','Exemple'],[['1. Point d’application (origine)','l’endroit précis où se concentre la force','le crochet d’une grue, l’attache d’un treuil'],['2. Direction','la droite sur laquelle elle agit','horizontale, verticale, oblique'],['3. Sens','vers où elle agit, suivant la flèche','gauche ou droite, haut ou bas'],['4. Intensité','combien : la longueur du vecteur, selon l’échelle adoptée','5 cm pour 500 N à l’échelle 1 cm = 100 N']])}
       ${exbox('m10vec','Dessine à l’échelle','Quelle longueur de vecteur, ou quelle force ?')}`,
@@ -110,7 +110,7 @@ defMC(11, {
       <p class="small"><b>Solution graphique</b> : on porte AM = − F’ et BN = + F ; la droite MN coupe le prolongement de AB en X.</p>
       ${(v=>MX(11,'M11x3',3,`Deux forces parallèles de sens contraires : F = ${v.F} N en A (vers le bas) et F’ = ${v.Fp} N en B (vers le haut), AB = ${fr(v.D)} m. Calculer la résultante et la distance AX.`,[{lbl:'R',unit:'N',ans:v.F-v.Fp},{lbl:'AX',unit:'m',ans:v.Fp*v.D/(v.F-v.Fp)}]))(vx('M11x3',{F:[500,600,400,900],Fp:[200,400,100,300],D:[3,2,4,1.5]}))}`},
     {id:'M11c', sec:'11.3', t:'L’équilibre des poutres', quiz:['M11cq1'], ex:{keys:['M11x4','M11x5'], lbl:'Les deux exercices'},
-     body:()=>`<p class="lead">On calcule les réactions des appuis A et B d’une poutre par la méthode des moments, avec deux conditions d’équilibre.</p>
+     body:()=>`${window.capVideo('videos/m411-poutre/capsule.mp4','L’équilibre des poutres (0 min 51)',1)}<p class="lead">On calcule les réactions des appuis A et B d’une poutre par la méthode des moments, avec deux conditions d’équilibre.</p>
       ${tbl(['Condition','Écriture'],[['1re : les forces','F1 + F2 + F3 + … = RA + RB'],['2e : les moments (par rapport à A)','les moments qui font tourner dans un sens égalent ceux qui font tourner dans l’autre : la somme des moments est nulle']])}
       ${mcFig(beamSVG(10,[{x:2,F:10,lbl:'F1 = 10 t'},{x:7,F:4,lbl:'F2 = 4 t'}],'9,2 t','4,8 t','t'),'L’exemple du cours : une poutre de 10 m.')}
       <p><b>Exemple</b> : F1 + F2 = 14 t, donc RA + RB = 14 t. Moments par rapport à A : 10 × 2 + 4 × 7 = 48 = RB × 10, donc <b>RB = 4,8 t</b> et <b>RA = 14 − 4,8 = 9,2 t</b>.</p>
@@ -132,7 +132,7 @@ defMC(12, {
   },
   caps:[
     {id:'M12a', sec:'12.1', t:'Le moment d’une force et le couple', quiz:['M12aq1','M12aq2','M12aq3'], ex:{keys:['M12x1','M12x2','M12x3'], lbl:'Les trois exercices'},
-     body:()=>`<p class="lead">Une poutre encastrée chargée par une force F à une distance l de l’encastrement : l’effet de rotation dépend à la fois de F et de l. Leur produit s’appelle le <b>moment</b>.</p>
+     body:()=>`${window.capVideo('videos/m412-moment/capsule.mp4','Le moment d’une force et le couple (0 min 51)',1)}<p class="lead">Une poutre encastrée chargée par une force F à une distance l de l’encastrement : l’effet de rotation dépend à la fois de F et de l. Leur produit s’appelle le <b>moment</b>.</p>
       <div class="tri-row">${fbox('M = F . d','M : moment (N·m) — F : force (N) — d : distance perpendiculaire du point O à la force (m)')}${triangle('M','F','d')}</div>
       ${mcDef('Le couple','Un système de deux forces égales, parallèles, de sens contraires, appliquées à un même corps solide. Son moment vaut M = F . d, avec d le bras de levier perpendiculaire entre les deux forces.')}
       ${mcRem('Un couple <b>n’a pas de résultante</b>. Il produit, ou tend à produire, une rotation ou une déformation. Il est déterminé par son sens.')}

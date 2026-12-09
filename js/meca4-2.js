@@ -25,7 +25,7 @@ defMC(5, {
   },
   caps:[
     {id:'M5a', sec:'5.1 — 5.3', t:'Transmettre ou transformer un mouvement', quiz:['M5aq1','M5aq2'], ex:{keys:['M5tt'], lbl:'Le classement'},
-     body:()=>`<p class="lead">La <b>transmission</b> communique le même type de mouvement d’un composant à un autre ; la <b>transformation</b> change la nature du mouvement.</p>
+     body:()=>`${window.capVideo('videos/m45-transmission/capsule.mp4','Transmettre ou transformer un mouvement (0 min 50)',1)}<p class="lead">La <b>transmission</b> communique le même type de mouvement d’un composant à un autre ; la <b>transformation</b> change la nature du mouvement.</p>
       ${mcDef('Transmission de mouvement','C’est la communication d’un mouvement d’un organe (l’<b>organe menant</b>) à un autre (l’<b>organe mené</b>) <b>sans en changer la nature</b> : rotation à rotation, ou translation à translation.')}
       <p>Exemples : des <b>roues dentées</b> (une roue entraîne l’autre par le contact de leurs dents), des <b>poulies et une courroie</b>, des <b>chaînes et pignons</b>.</p>
       ${mcDef('Transformation de mouvement','C’est une action mécanique qui <b>change la nature du mouvement</b> : rotation en translation, ou translation en rotation. L’organe menant et l’organe mené font des mouvements différents.')}
@@ -74,7 +74,7 @@ defMC(6, {
   },
   caps:[
     {id:'M6a', sec:'6.1', t:'Poulies, courroies et roues de friction', quiz:['M6aq1','M6aq2'], ex:{keys:['M6x1','M6x2'], lbl:'Les deux exercices'},
-     body:()=>`<p class="lead">Dans une transmission par lien flexible (courroie) ou par friction, le produit du diamètre par la vitesse est le même pour les deux poulies.</p>
+     body:()=>`${window.capVideo('videos/m46-poulies/capsule.mp4','Poulies, courroies et roues de friction (0 min 49)',1)}<p class="lead">Dans une transmission par lien flexible (courroie) ou par friction, le produit du diamètre par la vitesse est le même pour les deux poulies.</p>
       <div class="figure" id="m6belt" style="max-width:480px;margin:10px auto"></div>
       <div class="tri-row">${fbox('d . N = d’ . N’','d : diamètre de la poulie menante — d’ : de la poulie menée — N, N’ : leurs vitesses (tr/min)')}</div>
       <p>Le <b>rapport de transmission</b> : ${fm('R = N’ / N')}. On en tire ${fm('N’ = N . d / d’')}.</p>

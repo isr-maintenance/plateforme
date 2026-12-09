@@ -1,0 +1,203 @@
+{
+ "id": "m44-coupe",
+ "titre": "Vitesse de coupe et vitesse de rotation",
+ "chapitre": "CHAPITRE 4 · VITESSE DE COUPE ET VITESSE DE ROTATION",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m44_coupe_1": {
+   "k": "intro",
+   "title": "Vitesse de coupe",
+   "sub": "et vitesse de rotation",
+   "chips": [
+    "Vc · m/min",
+    "n · tr/min"
+   ],
+   "fit": 600
+  },
+  "v_m44_coupe_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Vitesse de coupe · Vc",
+     "le chemin du tranchant|en 1 minute · m/min",
+     "#f5b82e"
+    ],
+    [
+     "Vitesse de rotation · n",
+     "le nombre de tours|en 1 minute · tr/min",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6,
+   "g": [
+    0,
+    1
+   ]
+  },
+  "v_m44_coupe_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "1 tour = π · d",
+     64,
+     "#f5b82e"
+    ],
+    [
+     "n tours = π · d · n",
+     50,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m44_coupe_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Vc = π · d · n / 1000",
+     62,
+     "#f5b82e"
+    ],
+    [
+     "d en mm · n en tr/min · Vc en m/min",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m44_coupe_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "n = 1000 · Vc / (π · d)",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "la vitesse à régler sur la machine",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m44_coupe_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Foret de 3 mm · Vc = 30 m/min",
+     42,
+     "#e9edf3"
+    ],
+    [
+     "n = 1000 × 30 / (3 × 3)",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "≈ 3 333 tr/min",
+     60,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m44_coupe_7": {
+   "k": "cards",
+   "items": [
+    [
+     "Le fabricant",
+     "donne Vc|selon la matière",
+     "#5b9bf5"
+    ],
+    [
+     "Toi",
+     "tu calcules n",
+     "#f5b82e"
+    ],
+    [
+     "La machine",
+     "tu prends la vitesse|la plus proche",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m44_coupe_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Vc|en m/min",
+     "#f5b82e"
+    ],
+    [
+     "n|en tr/min",
+     "#5b9bf5"
+    ],
+    [
+     "d|en mm",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : réponds aux questions",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m44_coupe_1",
+   "texte": "Dans cette capsule, tu vas relier la vitesse de coupe et la vitesse de rotation d’une machine.",
+   "voix": "Dans cette capsule, tu vas relier la vitesse de coupe et la vitesse de rotation d’une machine."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m44_coupe_2",
+   "texte": "La vitesse de coupe, c’est le chemin parcouru en 1 minute par un point du tranchant de l’outil, en mètres par minute.",
+   "voix": "La vitesse de coupe, c’est le chemin parcouru en une minute par un point du tranchant de l’outil, en mètres par minute."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m44_coupe_2",
+   "texte": "La vitesse de rotation, c’est le nombre de tours faits en 1 minute, en tours par minute.",
+   "voix": "La vitesse de rotation, c’est le nombre de tours faits en une minute, en tours par minute."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m44_coupe_3",
+   "texte": "En 1 tour, un point de la pièce parcourt la circonférence : π · d. En n tours, π · d · n.",
+   "voix": "En un tour, un point de la pièce parcourt la circonférence : pi fois dé. En enne tours, pi fois dé fois enne."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m44_coupe_4",
+   "texte": "À l’atelier, le diamètre est en millimètres : on divise par 1 000 pour obtenir des mètres par minute.",
+   "voix": "À l’atelier, le diamètre est en millimètres : on divise par mille pour obtenir des mètres par minute."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m44_coupe_5",
+   "texte": "Pour régler la machine, on retourne la formule : n = 1000 · Vc / (π · d).",
+   "voix": "Pour régler la machine, on retourne la formule : enne égale mille fois vé cé, divisé par pi fois dé."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m44_coupe_6",
+   "texte": "Exemple du cours, avec π arrondi à 3 : un foret de 3 mm, à 30 m/min, doit tourner à environ 3 333 tr/min.",
+   "voix": "Exemple du cours, avec pi arrondi à trois : un foret de trois millimètres, à trente mètres par minute, doit tourner à environ trois mille trois cent trente-trois tours par minute."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m44_coupe_7",
+   "texte": "Le fabricant de l’outil donne la vitesse de coupe. Toi, tu calcules n et tu choisis la vitesse la plus proche sur la machine.",
+   "voix": "Le fabricant de l’outil donne la vitesse de coupe. Toi, tu calcules enne et tu choisis la vitesse la plus proche sur la machine."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_m44_coupe_8",
+   "texte": "À retenir : Vc = π · d · n / 1000. À toi de répondre aux questions, puis de faire les exercices.",
+   "voix": "À retenir : vé cé égale pi fois dé fois enne, divisé par mille. À toi de répondre aux questions, puis de faire les exercices."
+  }
+ ]
+}

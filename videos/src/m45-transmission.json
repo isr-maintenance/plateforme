@@ -1,0 +1,213 @@
+{
+ "id": "m45-transmission",
+ "titre": "Transmettre ou transformer un mouvement",
+ "chapitre": "CHAPITRE 5 · TRANSMISSION ET TRANSFORMATION",
+ "cours": "Mécanique 4e",
+ "specs": {
+  "v_m45_transmission_1": {
+   "k": "intro",
+   "title": "Transmettre ou transformer",
+   "sub": "un mouvement",
+   "chips": [
+    "Transmission",
+    "Transformation"
+   ],
+   "fit": 600
+  },
+  "v_m45_transmission_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Organe menant",
+     "celui qui entraîne",
+     "#f5b82e"
+    ],
+    [
+     "Organe mené",
+     "celui qui est entraîné",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m45_transmission_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Transmission",
+     64,
+     "#5b9bf5"
+    ],
+    [
+     "le même mouvement passe de l’un à l’autre",
+     36,
+     "#e9edf3"
+    ],
+    [
+     "rotation → rotation",
+     46,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m45_transmission_4": {
+   "k": "cards",
+   "items": [
+    [
+     "Roues dentées",
+     "les dents se poussent",
+     "#5b9bf5"
+    ],
+    [
+     "Poulies",
+     "par une courroie",
+     "#5b9bf5"
+    ],
+    [
+     "Pignons",
+     "par une chaîne",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_m45_transmission_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Transformation",
+     64,
+     "#d68a4c"
+    ],
+    [
+     "le mouvement change de nature",
+     36,
+     "#e9edf3"
+    ],
+    [
+     "rotation → translation",
+     46,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m45_transmission_6": {
+   "k": "table",
+   "head": [
+    "Mécanisme",
+    "Ce qui se passe"
+   ],
+   "rows": [
+    [
+     "Vis et écrou",
+     "la vis tourne, l’écrou avance"
+    ],
+    [
+     "Bielle-manivelle",
+     "la rotation devient un va-et-vient"
+    ],
+    [
+     "Pignon et crémaillère",
+     "la crémaillère avance en ligne droite"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    380,
+    620
+   ]
+  },
+  "v_m45_transmission_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le menant et le mené font-ils",
+     40,
+     "#e9edf3"
+    ],
+    [
+     "le même mouvement ?",
+     40,
+     "#e9edf3"
+    ],
+    [
+     "oui → transmission · non → transformation",
+     38,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_m45_transmission_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Transmission|même mouvement",
+     "#5b9bf5"
+    ],
+    [
+     "Transformation|change de nature",
+     "#d68a4c"
+    ],
+    [
+     "Menant|puis mené",
+     "#f5b82e"
+    ]
+   ],
+   "btn": "À toi : classe les mécanismes",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_m45_transmission_1",
+   "texte": "Dans cette capsule, tu vas distinguer une transmission d’une transformation de mouvement.",
+   "voix": "Dans cette capsule, tu vas distinguer une transmission d’une transformation de mouvement."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_m45_transmission_2",
+   "texte": "Il y a toujours un organe menant, qui entraîne, et un organe mené, qui est entraîné.",
+   "voix": "Il y a toujours un organe menant, qui entraîne, et un organe mené, qui est entraîné."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_m45_transmission_3",
+   "texte": "Une transmission communique le mouvement sans en changer la nature : une rotation donne une rotation.",
+   "voix": "Une transmission communique le mouvement sans en changer la nature : une rotation donne une rotation."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_m45_transmission_4",
+   "texte": "Exemples de transmission : des roues dentées, des poulies avec une courroie, une chaîne et ses pignons.",
+   "voix": "Exemples de transmission : des roues dentées, des poulies avec une courroie, une chaîne et ses pignons."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_m45_transmission_5",
+   "texte": "Une transformation change la nature du mouvement : une rotation devient une translation, ou l’inverse.",
+   "voix": "Une transformation change la nature du mouvement : une rotation devient une translation, ou l’inverse."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_m45_transmission_6",
+   "texte": "La vis tourne et l’écrou avance. La rotation de la manivelle devient un va-et-vient. Le pignon fait avancer la crémaillère.",
+   "voix": "La vis tourne et l’écrou avance. La rotation de la manivelle devient un va-et-vient. Le pignon fait avancer la crémaillère."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_m45_transmission_7",
+   "texte": "Pour trancher, compare le menant et le mené : s’ils font le même mouvement, c’est une transmission.",
+   "voix": "Pour trancher, compare le menant et le mené : s’ils font le même mouvement, c’est une transmission."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_m45_transmission_8",
+   "texte": "À retenir : la transmission garde le mouvement, la transformation le change. À toi de classer les mécanismes.",
+   "voix": "À retenir : la transmission garde le mouvement, la transformation le change. À toi de classer les mécanismes."
+  }
+ ]
+}
