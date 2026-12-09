@@ -38,7 +38,9 @@ const COURS = [
   { id:'4eqmm-tpem', titre:'TP électromécanique', type:'tp', per:4, pour:[['eqmm',4]], statut:'attente' },
   // --- 5e et 6e
   ...[5,6].flatMap(a => ['eqem','eqmm'].flatMap(f => [
-    { id:a+f+'-tpt', titre:'Traitement de problème technique', type:f==='eqem'?'elec':'meca', per:8, pour:[[f,a]], statut:'attente', src:'cours 4-5-6 du collègue' },
+    f==='eqem'   // électricien : chapitres en ligne (js/tpt.js), cours de P. Dachelet UAA1 à UAA6
+      ? { id:a+f+'-tpt', titre:'Traitement de problème technique', sous:a===5?'fin UAA2 et UAA3 · début UAA4 et UAA5':'fin UAA5 · UAA6 diagnostic · fin UAA4', type:'elec', per:8, pour:[[f,a]], statut:'demo', chip:a===5?'6 chapitres en ligne':'5 chapitres en ligne' }
+      : { id:a+f+'-tpt', titre:'Traitement de problème technique', type:'meca', per:8, pour:[[f,a]], statut:'attente', src:'cours 4-5-6 du collègue' },
     { id:a+f+'-tp',  titre:'Travaux pratiques', type:'tp', per:8, pour:[[f,a]], statut:'attente', src:'cours 4-5-6 du collègue' },
   ])),
 ];

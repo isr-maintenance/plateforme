@@ -103,6 +103,16 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - Partie 1 (chapitres 1 à 12) en ligne. Parties 2 et 3 (chapitres 13 à 27) : dans le plan, « En préparation ». Un nouveau chapitre se met dans un fichier `js/meca4-5.js`… (à brancher dans `index.html` et `sw.js`).
 - Les charges des machines simples sont en kg (kilogramme-force), comme dans le cours. Vitesse de coupe : π = 3,14, et le résultat avec π = 3 (atelier) est accepté (`alt`).
 
+## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
+
+- Source : « Électricien de maintenance industrielle — structure et notes de cours UAA1 à UAA6 » de P. Dachelet (Word, novembre 2026).
+- Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) reste « en attente ».
+- Fichiers : `js/tpt.js` (plans `TPT5_PLAN` / `TPT6_PLAN`, formulaire de l’annexe B, petits outils `tpGoal`, `tpVig`, `tpEx`…), `js/tpt-5.js` (chapitres 1 à 6 de 5e), `js/tpt-6.js` (chapitres 1 à 5 de 6e).
+- `defTPT(année, n, {Q, caps, prereq})` : clé `50.n` en 5e, `60.n` en 6e (affichée `n`), `noEval:true`, synthèse « Ce que tu sais faire maintenant ».
+- Identifiants : capsules `P51a` (P, année, chapitre, lettre), questions `P51aq1`, exercices `P51a_xxx`. Le `sec` d’une capsule renvoie à la section du cours Word (« 3.5 »).
+- Les exercices du cours Word et leurs corrigés ne sont pas recopiés : les exercices de la plateforme sont nouveaux, avec des valeurs propres à chaque élève (`vx`).
+- Deux capsules du même cours complètent le chapitre 2.8 d’Électricité 4e (commun EQEM et EQMM) : `h6` (voyants, boutons, couleurs IEC 60204-1) et `h7` (éclairage, câbles selon l’environnement).
+
 ## Les bilans en ligne (évaluations verrouillées)
 
 - **Le contenu d'un bilan n'est jamais dans le dépôt** : énoncés, valeurs et réponses sont sur le serveur (`bilan:<id>` dans le Google Sheet), comme les évaluations formatives. Le code public ne contient que l'affichage (`js/bilan.js`) et les dessins (`js/schemas.js`).
@@ -190,7 +200,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 ## Limites actuelles (à savoir avant de promettre quelque chose)
 
-- **Trois cours interactifs** : Électricité 4e, Électricité 3QEM et Mécanique 4e. Ajouter un autre cours (TP, 5e-6e…) suit « Les cours interactifs » ; demande d'abord l'accord d'Olivier.
+- **Cours interactifs** : Électricité 4e, Électricité 3QEM, Mécanique 4e, Mécanique 3TT et Traitement de problème technique 5e-6e EQEM. Ajouter un autre cours (TP, 5e-6e mécaniciens…) suit « Les cours interactifs » ; demande d'abord l'accord d'Olivier.
 - **Taille de la progression** : tout ce qu'un élève fait est enregistré dans un seul document, limité à 45 000 caractères par le serveur. Les cases du tableau en quatre colonnes sont limitées à 250 caractères pour cette raison.
 - **Les PDF des cours** sont sur Google Drive (liens dans `js/config.js` ou réglés dans Bibliothèque) ; ils ne vont pas dans le dépôt.
 - **Classes ajoutées** (ex. Temps T) : le coordinateur les crée dans Accès (`classesPersoCard`, action `setClassesPerso`, document `classesPerso` = `[{id:'x-…', nom, modele}]`). Avec un `modele`, la classe reprend les cours de cette classe ; sans, elle reçoit le cours générique `outils-apps` (« Outils et apps », `statut:'outils'`, ouvre l'onglet Outils) : on peut alors lui attribuer un prof, la suivre et tenir son carnet avec les notes des apps. Bouton « Inscrire ses élèves du Banc et du Labo » : action `inscrireEleves` (élèves que les apps rangent déjà sous ce nom de classe). Le client les ajoute à `CLASSES` au démarrage (`appliquerClassesPerso`) ; le serveur les accepte partout où une classe est vérifiée (`classesEleve()`), et l'annuaire les envoie aux apps.

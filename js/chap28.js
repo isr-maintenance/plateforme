@@ -14,6 +14,11 @@ const Q28 = {
   h4q2:{q:"Le thermostat de remplacement a un contact « chaud » au lieu de « froid ». Conséquence ?",o:["Aucune","Le fonctionnement de la machine s'inverse","Il chauffe plus"],g:1,e:"Contact froid : se ferme au refroidissement. Chaud : se ferme à l'échauffement.",r:'h4'},
   h4q3:{q:"On monte un débitmètre à l'envers de la flèche gravée. Résultat ?",o:["Il fonctionne quand même","Lecture fausse ou nulle","Il mesure la pression"],g:1,e:"Il se monte en ligne, dans le sens indiqué par la flèche.",r:'h4'},
   h5q1:{q:"Qu'est-ce qui est évalué à l'épreuve dans le choix d'un équivalent ?",o:["La marque choisie","La justification écrite, caractéristique par caractéristique","Le prix"],g:1,e:"On distingue les caractéristiques critiques des secondaires, et on vérifie aussi l'encombrement.",r:'h5'},
+  /* h6 et h7 : compléments repris du cours de P. Dachelet (UAA3, 4.2 Composants électriques simples hors tableau) */
+  h6q1:{q:"Quelle couleur pour un bouton de réarmement ?",o:["Rouge","Bleu","Jaune"],g:1,e:"Bleu : action obligatoire de l'opérateur. Rouge : arrêt d'urgence, arrêt. Jaune : intervention pour supprimer une anomalie.",r:'h6'},
+  h6q2:{q:"On remplace la bobine d'un distributeur. Que vérifies-tu en plus de la tension ?",o:["Seulement la couleur","Nature (AC ou DC), puissance, connecteur (DIN 43650 A/B/C, M12), diamètre du tube","Rien d'autre"],g:1,e:"Une bobine 24 V DC sur un 24 V AC, ou un tube de mauvais diamètre, et le distributeur ne fonctionne pas.",r:'h6'},
+  h7q1:{q:"Un câble passe dans une chaîne porte-câbles en mouvement continu. Lequel choisir ?",o:["Un câble rigide d'installation","Un câble « haute flexibilité » à âme classe 6","N'importe quel câble souple"],g:1,e:"Un câble ordinaire casse à la longue sous les flexions répétées.",r:'h7'},
+  h7q2:{q:"Avant de démonter une lampe, une bobine ou un corps de vanne, tu vérifies…",o:["sa couleur","sa température","son prix"],g:1,e:"Les grilles de l'UAA3 le demandent explicitement : une lampe ou une bobine peut brûler.",r:'h7'},
 };
 defChapter({
   num:'2.8', titre:'Les composants hors tableau et leur remplacement', tp:'É09',
@@ -68,6 +73,26 @@ ${tbl(['Composant','Ce qu’il faut savoir'],[['Thermostat','Une plage de régla
        mountSortW(root.querySelector('#h5c'),'h5crit',{cats:[['oui','Convient'],['non','Ne convient pas']],items:[['Contacts : 1 NF simple (sans ouverture forcée) + 1 NO','non','Organe de sécurité : l’ouverture forcée est critique.'],['Tension et courant : 240 V – 6 A','oui','Supérieur : convient.'],['Fixation : entraxe 40 mm','non','Ne rentre pas sur le support existant.'],['Indice : IP 67','oui'],['Corps jaune au lieu de gris','oui','Caractéristique sans importance.'],['Tête : poussoir au lieu de levier à galet','non','L’organe d’attaque doit correspondre à la came.']],ok:'Juste : on justifie caractéristique par caractéristique.'});
        mountSortW(root.querySelector('#h5v'),'h5voc',{cats:[['f','Contact à fermeture'],['o','Contact à ouverture'],['h','Mise hors tension'],['t','Mise à la terre']],items:[['normally closed','o'],['Schließer','f'],['spanningsloos maken','h'],['Erdung','t'],['maakcontact','f'],['Öffner','o']],ok:'Juste.'});
      }},
+    {id:'h6', sec:'Complément UAA3', t:'Voyants, boutons et couleurs normalisées', quiz:['h6q1','h6q2'], ex:{keys:['h6coul','h6equiv'], lbl:'Couleurs et équivalents'},
+     body:()=>`<p>Sur une machine, la couleur d’un voyant ou d’un bouton n’est pas un choix de goût : elle est normalisée (IEC 60204-1). L’opérateur doit comprendre d’un coup d’œil, et le mécanicien comme l’électricien remplacent à l’identique.</p>
+      ${tbl(['Couleur','Voyant','Bouton'],[['Rouge','urgence, défaut dangereux','arrêt d’urgence, arrêt'],['Jaune','anomalie, attention','intervention pour supprimer une anomalie'],['Vert','fonctionnement normal','marche (de préférence blanc, gris, noir ou vert)'],['Bleu','action obligatoire de l’opérateur','réarmement'],['Blanc','information neutre','fonctions générales']])}
+      ${tbl(['Composant','Points de choix d’un équivalent','Contrôle'],[['Voyant','diamètre de perçage (22 mm), tension (24 V DC ou 230 V AC), couleur','allumage avec la commande'],['Bouton poussoir','diamètre 22 mm, couleur, contact NO/NC, tête (affleurante, coup-de-poing), IP','continuité contact ouvert / fermé'],['Bobine de distributeur','tension et nature, puissance, connecteur (DIN 43650 forme A/B/C, M12), diamètre du tube','résistance de la bobine, LED du connecteur'],['Socle de prise industrielle','calibre, pôles, IP (CEE 17 : bleu 230 V, rouge 400 V)','ordre des phases']])}
+      ${terrain('Un voyant « marche » remplacé par un rouge, et l’opérateur croit à un défaut. Un bouton de réarmement noir à la place du bleu, et plus personne ne le trouve. Remplacer à l’identique, c’est aussi la couleur.')}
+      ${exbox('h6c','Quelle couleur ?','Voyant ou bouton : classe chaque fonction.')}
+      ${exbox('h6e','Voyant d’origine : Ø 22 mm · 24 V DC · vert. Chaque proposition convient-elle ?','')}`,
+     mount:root=>{
+       mountSortW(root.querySelector('#h6c'),'h6coul',{cats:[['r','Rouge'],['j','Jaune'],['v','Vert'],['b','Bleu'],['w','Blanc']],items:[['Bouton d’arrêt d’urgence','r'],['Voyant « défaut dangereux »','r'],['Voyant « niveau d’huile bas, attention »','j'],['Voyant « machine en fonctionnement normal »','v'],['Bouton de réarmement','b'],['Voyant d’information neutre','w']],ok:'Juste.'});
+       mountSortW(root.querySelector('#h6e'),'h6equiv',{cats:[['oui','Convient'],['non','Ne convient pas']],items:[['Ø 22 mm · 24 V DC · vert · autre marque','oui'],['Ø 22 mm · 230 V AC · vert','non','Tension et nature différentes : il ne s’allume pas, ou il grille.'],['Ø 30 mm · 24 V DC · vert','non','Le perçage ne correspond pas.'],['Ø 22 mm · 24 V DC · rouge','non','La couleur a un sens : elle est critique.']],ok:'Juste : diamètre, tension, nature et couleur sont critiques.'});
+     }},
+    {id:'h7', sec:'Complément UAA3', t:'Éclairage et câbles selon l’environnement', quiz:['h7q1','h7q2'], ex:{keys:['h7cable'], lbl:'Quel câble ?'},
+     body:()=>`<p>Un composant simple hors tableau se remplace souvent sans réglage, mais pas sans réfléchir : l’<b>environnement</b> décide du bon modèle.</p>
+      ${tbl(['Technologie','Avantages','Au remplacement'],[['LED (armatures, projecteurs)','faible consommation, longue durée, allumage instantané','driver : vérifier la tension (230 V AC ou 24 V DC), l’IP, le flux (lm) et la température de couleur (4 000 K usuel en atelier)'],['Tube fluorescent','ancien standard','remplacement par un tube LED seulement avec le kit adapté (pontage du ballast) et marquage de l’armature modifiée'],['Lampe à décharge (halles hautes)','forte puissance','temps de réallumage à chaud ; remplacer par un projecteur LED équivalent']])}
+      ${tbl(['Contrainte','Câble adapté'],[['Huiles, liquides de coupe','gaine PUR ou PVC résistant aux huiles'],['Mouvements continus (chaîne porte-câbles)','câble « haute flexibilité » à âme classe 6'],['Extérieur, UV','gaine noire anti-UV, H07RN-F'],['Incendie, évacuation','câble sans halogène (LSZH) ou résistant au feu (FE180)'],['Lavage haute pression, agroalimentaire','gaine résistante aux détergents, presse-étoupes inox, IP69K']])}
+      <div class="note warn"><b>Attention</b>Vérifie la température d’un composant avant de le démonter : lampe, bobine, moteur, corps de vanne.</div>
+      ${exbox('h7k','Quel câble pour quel endroit ?','')}`,
+     mount:root=>{
+       mountSortW(root.querySelector('#h7k'),'h7cable',{cats:[['pur','PUR / résistant aux huiles'],['flex','Haute flexibilité classe 6'],['uv','H07RN-F anti-UV'],['lszh','Sans halogène / FE180'],['inox','IP69K, presse-étoupes inox']],items:[['Capteur sur un tour, arrosé de liquide de coupe','pur'],['Robot de palettisation, câble dans une chaîne porte-câbles','flex'],['Projecteur sur la façade extérieure','uv'],['Éclairage d’un couloir d’évacuation','lszh'],['Ligne d’embouteillage lavée au jet tous les soirs','inox']],ok:'Juste.'});
+     }},
   ],
   prereq:[
     {t:'Citer les familles de capteurs et dire ce que chacune détecte.', cap:'h1'},
@@ -76,6 +101,8 @@ ${tbl(['Composant','Ce qu’il faut savoir'],[['Thermostat','Une plage de régla
     {t:'Régler un interrupteur de position et vérifier sa course.', cap:'h3'},
     {t:'Décoder un indice IP et un indice IK.', cap:'h4'},
     {t:'Choisir un composant équivalent et justifier son choix ; rédiger un bon de commande.', cap:'h5'},
+    {t:'Reconnaître les couleurs normalisées des voyants et boutons ; remplacer à l’identique.', cap:'h6'},
+    {t:'Choisir un éclairage et un câble adaptés à l’environnement.', cap:'h7'},
   ],
   controle:[
     ['Citer sept familles de capteurs et ce que chacune détecte.','h1'],
