@@ -1,0 +1,165 @@
+{
+ "id": "u55-verin",
+ "titre": "Force et vitesse d’un vérin",
+ "chapitre": "CHAPITRE 5 · STATIQUE ET DYNAMIQUE DES FLUIDES",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u55_verin_1": {
+   "k": "intro",
+   "title": "Le vérin",
+   "sub": "la pression fait la force, le débit la vitesse",
+   "chips": [
+    "Pression",
+    "Débit",
+    "Section"
+   ],
+   "fit": 600
+  },
+  "v_u55_verin_2": {
+   "k": "pair",
+   "l": [
+    "Pression",
+    [
+     "fait la force",
+     "F = p × S"
+    ],
+    "#f5b82e"
+   ],
+   "r": [
+    "Débit",
+    [
+     "fait la vitesse",
+     "v = Q ÷ S"
+    ],
+    "#5b9bf5"
+   ]
+  },
+  "v_u55_verin_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "6 bar = 0,6 N/mm²",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "bar ÷ 10 → N/mm²",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u55_verin_4": {
+   "k": "cards",
+   "items": [
+    [
+     "Sortie",
+     "π D² ÷ 4|toute la section",
+     "#45c47e"
+    ],
+    [
+     "Rentrée",
+     "π (D² − d²) ÷ 4|moins la tige",
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u55_verin_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Rentrée : moins forte",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "mais plus rapide",
+     46,
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u55_verin_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Pression relative",
+     46,
+     "#e9edf3"
+    ],
+    [
+     "+ 1,013 bar = pression absolue",
+     40,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u55_verin_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "F|p × S",
+     "#f5b82e"
+    ],
+    [
+     "v|Q ÷ S",
+     "#5b9bf5"
+    ],
+    [
+     "Rentrée|moins forte",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : ton vérin",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u55_verin_1",
+   "texte": "Dans cette capsule, tu vas calculer la force et la vitesse d’un vérin dans les deux sens.",
+   "voix": "Dans cette capsule, tu vas calculer la force et la vitesse d’un vérin dans les deux sens."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u55_verin_2",
+   "texte": "La pression fait la force, le débit fait la vitesse. Ce ne sont pas les mêmes pannes.",
+   "voix": "La pression fait la force, le débit fait la vitesse. Ce ne sont pas les mêmes pannes."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u55_verin_3",
+   "texte": "Astuce : la pression en bar divisée par dix donne des newtons par millimètre carré.",
+   "voix": "Astuce : la pression en bars divisée par dix donne des newtons par millimètre carré."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u55_verin_4",
+   "texte": "En sortie, toute la section pousse. En rentrée, la tige en occupe une partie.",
+   "voix": "En sortie, toute la section pousse. En rentrée, la tige en occupe une partie."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u55_verin_5",
+   "texte": "À débit égal, le vérin rentre plus vite qu’il ne sort, et tire moins fort qu’il ne pousse.",
+   "voix": "À débit égal, le vérin rentre plus vite qu’il ne sort, et tire moins fort qu’il ne pousse."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u55_verin_6",
+   "texte": "Le manomètre lit une pression relative. Pour la consommation d’air, on ajoute la pression atmosphérique.",
+   "voix": "Le manomètre lit une pression relative. Pour la consommation d’air, on ajoute la pression atmosphérique."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u55_verin_7",
+   "texte": "À retenir : force par la pression, vitesse par le débit. À toi de calculer ton vérin.",
+   "voix": "À retenir : force par la pression, vitesse par le débit. À toi de calculer ton vérin."
+  }
+ ]
+}

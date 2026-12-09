@@ -1,0 +1,143 @@
+{
+ "id": "u58-instrument",
+ "titre": "Choisir et utiliser l’instrument",
+ "chapitre": "CHAPITRE 8 · MÉTROLOGIE ET TOLÉRANCES",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u58_instrument_1": {
+   "k": "intro",
+   "title": "La métrologie",
+   "sub": "le prouver avec le bon instrument",
+   "chips": [
+    "IT",
+    "Micromètre",
+    "Comparateur"
+   ],
+   "fit": 600
+  },
+  "v_u58_instrument_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Résolution n’est pas précision",
+     50,
+     "#ff6b5f"
+    ],
+    [
+     "afficher au 0,01 ≠ être juste au 0,01",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u58_instrument_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "0,05 mm au pied à coulisse ?",
+     50,
+     "#ff6b5f"
+    ],
+    [
+     "faute éliminatoire à l’épreuve",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u58_instrument_4": {
+   "k": "steps",
+   "items": [
+    "Limiteur d’effort pour finir la fermeture",
+    "Mise à zéro vérifiée avant la série",
+    "Tenu par l’isolant, pas par l’étrier"
+   ],
+   "dt": 0.8,
+   "title": "Le micromètre",
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u58_instrument_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Faux-rond",
+     "écart total sur un tour",
+     "#f5b82e"
+    ],
+    [
+     "Excentricité",
+     "la moitié du faux-rond",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u58_instrument_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "IT ÷ 10|résolution",
+     "#f5b82e"
+    ],
+    [
+     "Micromètre|au limiteur",
+     "#5b9bf5"
+    ],
+    [
+     "Faux-rond|écart total",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : ton relevé au comparateur",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u58_instrument_1",
+   "texte": "Dans cette capsule, tu vas choisir l’instrument par la tolérance et éviter les erreurs de lecture.",
+   "voix": "Dans cette capsule, tu vas choisir l’instrument par la tolérance et éviter les erreurs de lecture."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u58_instrument_2",
+   "texte": "Un pied à coulisse qui affiche le centième n’est pas juste au centième. Résolution n’est pas précision.",
+   "voix": "Un pied à coulisse qui affiche le centième n’est pas juste au centième. Résolution n’est pas précision."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u58_instrument_3",
+   "texte": "On ne contrôle jamais une tolérance de 0,05 mm au pied à coulisse : c’est la faute la plus courante.",
+   "voix": "On ne contrôle jamais une tolérance de zéro virgule zéro cinq millimètre au pied à coulisse : c’est la faute la plus courante."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u58_instrument_4",
+   "texte": "Au micromètre : finir au limiteur d’effort, vérifier le zéro, et le tenir par son isolant.",
+   "voix": "Au micromètre : finir au limiteur d’effort, vérifier le zéro, et le tenir par son isolant."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u58_instrument_5",
+   "texte": "Au comparateur, le faux-rond est l’écart total sur un tour. L’excentricité en vaut la moitié.",
+   "voix": "Au comparateur, le faux-rond est l’écart total sur un tour. L’excentricité en vaut la moitié."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u58_instrument_6",
+   "texte": "À retenir : l’instrument se justifie par la tolérance. À toi d’exploiter ton relevé au comparateur.",
+   "voix": "À retenir : l’instrument se justifie par la tolérance. À toi d’exploiter ton relevé au comparateur."
+  }
+ ]
+}

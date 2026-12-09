@@ -1,0 +1,173 @@
+{
+ "id": "u53-transmission",
+ "titre": "Rapport, vitesse et couple",
+ "chapitre": "CHAPITRE 3 · TRANSMISSIONS",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u53_transmission_1": {
+   "k": "intro",
+   "title": "Une transmission",
+   "sub": "échange de la vitesse contre du couple",
+   "chips": [
+    "Rapport",
+    "Vitesse",
+    "Couple"
+   ],
+   "fit": 600
+  },
+  "v_u53_transmission_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "i = Z menée ÷ Z menant",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "deux étages : i = i₁ × i₂",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u53_transmission_3": {
+   "k": "table",
+   "head": [
+    "Ce qui traverse",
+    "Se conserve ?"
+   ],
+   "rows": [
+    [
+     "la puissance",
+     "oui, aux pertes près"
+    ],
+    [
+     "la vitesse",
+     "non : divisée par i"
+    ],
+    [
+     "le couple",
+     "non : multiplié par i × η"
+    ]
+   ],
+   "dt": 0.3,
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_u53_transmission_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "C sortie = C × i × η",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "n sortie = n ÷ i",
+     46,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u53_transmission_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "4 kW à 2 900 tr/min → 13,2 N·m",
+     40,
+     "#e9edf3"
+    ],
+    [
+     "3 kW à 700 tr/min → 40,9 N·m",
+     40,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u53_transmission_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Deux chemins, un résultat",
+     48,
+     "#45c47e"
+    ],
+    [
+     "C₁ × i × η  =  9 550 × P₂ ÷ n₂",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u53_transmission_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "i|se multiplient",
+     "#f5b82e"
+    ],
+    [
+     "Vitesse|÷ i",
+     "#5b9bf5"
+    ],
+    [
+     "Couple|× i × η",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : ton réducteur à deux étages",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u53_transmission_1",
+   "texte": "Dans cette capsule, tu vas calculer la vitesse et le couple à la sortie d’un réducteur.",
+   "voix": "Dans cette capsule, tu vas calculer la vitesse et le couple à la sortie d’un réducteur."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u53_transmission_2",
+   "texte": "Le rapport se calcule par les dents. Sur deux étages, les rapports se multiplient, ils ne s’additionnent jamais.",
+   "voix": "Le rapport se calcule par les dents. Sur deux étages, les rapports se multiplient, ils ne s’additionnent jamais."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u53_transmission_3",
+   "texte": "La puissance se conserve aux pertes près. La vitesse est divisée par le rapport, le couple multiplié.",
+   "voix": "La puissance se conserve aux pertes près. La vitesse est divisée par le rapport, le couple multiplié."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u53_transmission_4",
+   "texte": "Couple de sortie : couple moteur fois rapport fois rendement. La vitesse, elle, est divisée par le rapport.",
+   "voix": "Couple de sortie : couple moteur fois rapport fois rendement. La vitesse, elle, est divisée par le rapport."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u53_transmission_5",
+   "texte": "Plus de puissance ne veut pas dire plus de couple : tout dépend de la vitesse.",
+   "voix": "Plus de puissance ne veut pas dire plus de couple : quatre kilowatts à deux mille neuf cents tours par minute donnent treize newtons-mètres, trois kilowatts à sept cents tours en donnent quarante et un."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u53_transmission_6",
+   "texte": "Vérifie toujours par deux chemins : les deux couples de sortie doivent concorder.",
+   "voix": "Vérifie toujours par deux chemins : les deux couples de sortie doivent concorder."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u53_transmission_7",
+   "texte": "À retenir : le rendement agit sur le couple, jamais sur la vitesse. À toi de calculer ton réducteur.",
+   "voix": "À retenir : le rendement agit sur le couple, jamais sur la vitesse. À toi de calculer ton réducteur."
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "u59-taraudage",
+ "titre": "Vitesse de coupe et taraudage",
+ "chapitre": "CHAPITRE 9 · USINAGE ET SOUDAGE",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u59_taraudage_1": {
+   "k": "intro",
+   "title": "Les réglages",
+   "sub": "quatre chiffres justes",
+   "chips": [
+    "Vc",
+    "n",
+    "Perçage",
+    "Temps"
+   ],
+   "fit": 600
+  },
+  "v_u59_taraudage_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "n = 1 000 × Vc ÷ (π × D)",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "Vc en m/min · D en mm",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u59_taraudage_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le diamètre change ?",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "→ on recalcule n",
+     44,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u59_taraudage_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "⌀ perçage = ⌀ nominal − pas",
+     52,
+     "#f5b82e"
+    ],
+    [
+     "M10 → 8,5 mm",
+     44,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u59_taraudage_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Trou trop petit",
+     "couple doublé",
+     "#ff6b5f"
+    ],
+    [
+     "Copeaux qui bourrent",
+     "débourrer",
+     "#ff6b5f"
+    ],
+    [
+     "Pas de lubrifiant",
+     "casse programmée",
+     "#ff6b5f"
+    ],
+    [
+     "Taraud de travers",
+     "casse au 3e tour",
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.6,
+   "cols": 2
+  },
+  "v_u59_taraudage_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "t = L ÷ (f × n)",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "le temps d’une passe, en minutes",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u59_taraudage_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "n|1 000 Vc ÷ πD",
+     "#f5b82e"
+    ],
+    [
+     "Taraudage|nominal − pas",
+     "#45c47e"
+    ],
+    [
+     "t|L ÷ f n",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : tes réglages",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u59_taraudage_1",
+   "texte": "Dans cette capsule, tu vas calculer une vitesse de rotation, un temps d’usinage et un perçage avant taraudage.",
+   "voix": "Dans cette capsule, tu vas calculer une vitesse de rotation, un temps d’usinage et un perçage avant taraudage."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u59_taraudage_2",
+   "texte": "La vitesse de rotation vaut mille fois la vitesse de coupe, divisée par pi fois le diamètre.",
+   "voix": "La vitesse de rotation vaut mille fois la vitesse de coupe, divisée par pi fois le diamètre."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u59_taraudage_3",
+   "texte": "À chaque changement de diamètre, on recalcule la rotation. En dressage, elle doit monter vers le centre.",
+   "voix": "À chaque changement de diamètre, on recalcule la rotation. En dressage, elle doit monter vers le centre."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u59_taraudage_4",
+   "texte": "Avant de tarauder : diamètre nominal moins le pas. Un M10 se perce à 8,5 mm.",
+   "voix": "Avant de tarauder : diamètre nominal moins le pas. Un èm dix se perce à huit virgule cinq millimètres."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u59_taraudage_5",
+   "texte": "Un taraud casse quand le trou est trop petit, quand les copeaux bourrent, sans lubrifiant ou de travers.",
+   "voix": "Un taraud casse quand le trou est trop petit, quand les copeaux bourrent, sans lubrifiant ou de travers."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u59_taraudage_6",
+   "texte": "Le temps d’une passe vaut la longueur divisée par l’avance fois la rotation.",
+   "voix": "Le temps d’une passe vaut la longueur divisée par l’avance fois la rotation."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u59_taraudage_7",
+   "texte": "À retenir : on recalcule et on écrit les réglages sur la fiche. À toi de calculer les tiens.",
+   "voix": "À retenir : on recalcule et on écrit les réglages sur la fiche. À toi de calculer les tiens."
+  }
+ ]
+}

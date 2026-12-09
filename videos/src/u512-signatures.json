@@ -1,0 +1,205 @@
+{
+ "id": "u512-signatures",
+ "titre": "Signatures de défaut et ISO 10816",
+ "chapitre": "CHAPITRE 12 · VIBRATIONS",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u512_signatures_1": {
+   "k": "intro",
+   "title": "Les vibrations",
+   "sub": "nommer le défaut, décider",
+   "chips": [
+    "Signature",
+    "Zone",
+    "Tendance"
+   ],
+   "fit": 600
+  },
+  "v_u512_signatures_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "fr = n ÷ 60",
+     58,
+     "#f5b82e"
+    ],
+    [
+     "puis lire en multiples : 1×, 2×, 3×",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u512_signatures_3": {
+   "k": "table",
+   "head": [
+    "Défaut",
+    "Signature"
+   ],
+   "rows": [
+    [
+     "Balourd",
+     "1×, radial"
+    ],
+    [
+     "Désalignement",
+     "2×, axial marqué"
+    ],
+    [
+     "Jeu",
+     "1×, 2×, 3×, 4×…"
+    ],
+    [
+     "Roulement",
+     "non entier"
+    ]
+   ],
+   "dt": 0.4,
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_u512_signatures_4": {
+   "k": "table",
+   "head": [
+    "Défaut",
+    "Signature"
+   ],
+   "rows": [
+    [
+     "Balourd",
+     "1×, radial"
+    ],
+    [
+     "Désalignement",
+     "2×, axial marqué"
+    ],
+    [
+     "Jeu",
+     "1×, 2×, 3×, 4×…"
+    ],
+    [
+     "Roulement",
+     "non entier"
+    ]
+   ],
+   "dt": 1.5,
+   "g": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u512_signatures_5": {
+   "k": "table",
+   "head": [
+    "Zone",
+    "Décision"
+   ],
+   "rows": [
+    [
+     "A, B",
+     "surveiller"
+    ],
+    [
+     "C",
+     "planifier"
+    ],
+    [
+     "D",
+     "arrêter et transmettre"
+    ]
+   ],
+   "dt": 1.5,
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u512_signatures_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le voyant coloré",
+     50,
+     "#f5b82e"
+    ],
+    [
+     "n’est pas un diagnostic",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u512_signatures_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "1×|balourd",
+     "#5b9bf5"
+    ],
+    [
+     "2× axial|désalignement",
+     "#f5b82e"
+    ],
+    [
+     "Zone C|planifier",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : nomme le défaut",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u512_signatures_1",
+   "texte": "Dans cette capsule, tu vas nommer un défaut par sa signature vibratoire et décider avec la norme.",
+   "voix": "Dans cette capsule, tu vas nommer un défaut par sa signature vibratoire et décider avec la norme."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u512_signatures_2",
+   "texte": "Premier geste : la fréquence de rotation, puis on lit le spectre en multiples.",
+   "voix": "Premier geste : la fréquence de rotation, puis on lit le spectre en multiples."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u512_signatures_3",
+   "texte": "Le balourd est à une fois, radial. Le désalignement à deux fois, avec une forte composante axiale.",
+   "voix": "Le balourd est à une fois, radial. Le désalignement à deux fois, avec une forte composante axiale."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u512_signatures_4",
+   "texte": "Le jeu donne une longue série d’harmoniques. Le roulement tombe sur une fréquence non entière.",
+   "voix": "Le jeu donne une longue série d’harmoniques. Le roulement tombe sur une fréquence non entière."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u512_signatures_5",
+   "texte": "En zone C, on planifie et on rapproche les relevés. En zone D, on arrête et on transmet.",
+   "voix": "En zone C, on planifie et on rapproche les relevés. En zone D, on arrête et on transmet."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u512_signatures_6",
+   "texte": "Le voyant vert, orange, rouge n’est pas un diagnostic : on note toujours la valeur chiffrée.",
+   "voix": "Le voyant vert, orange, rouge n’est pas un diagnostic : on note toujours la valeur chiffrée."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u512_signatures_7",
+   "texte": "À retenir : la forme du spectre nomme le défaut, la valeur dit la gravité. À toi de jouer.",
+   "voix": "À retenir : la forme du spectre nomme le défaut, la valeur dit la gravité. À toi de jouer."
+  }
+ ]
+}

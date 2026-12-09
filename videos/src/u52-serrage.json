@@ -1,0 +1,197 @@
+{
+ "id": "u52-serrage",
+ "titre": "D’où vient un couple de serrage",
+ "chapitre": "CHAPITRE 2 · EFFORTS, COUPLES ET SERRAGE",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u52_serrage_1": {
+   "k": "intro",
+   "title": "Le couple de serrage",
+   "sub": "on serre pour tendre la vis",
+   "chips": [
+    "Précontrainte",
+    "Frottement",
+    "Classe"
+   ],
+   "fit": 600
+  },
+  "v_u52_serrage_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Serrer, ce n’est pas bloquer",
+     52,
+     "#f5b82e"
+    ],
+    [
+     "c’est tendre la vis comme un ressort",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u52_serrage_3": {
+   "k": "bars",
+   "items": [
+    [
+     "tension de la vis",
+     10,
+     "#45c47e",
+     "10 %"
+    ],
+    [
+     "frottement",
+     90,
+     "#ff6b5f",
+     "90 %"
+    ]
+   ],
+   "max": 100
+  },
+  "v_u52_serrage_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "F₀ = 0,7 × Re × As",
+     52,
+     "#f5b82e"
+    ],
+    [
+     "C = K × d × F₀",
+     52,
+     "#f5b82e"
+    ],
+    [
+     "K ≈ 0,20 à sec · 0,14 lubrifié",
+     34,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u52_serrage_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Vis graissée, couple « à sec »",
+     46,
+     "#ff6b5f"
+    ],
+    [
+     "→ beaucoup trop tendue",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u52_serrage_6": {
+   "k": "pair",
+   "l": [
+    "Sous-serrage",
+    [
+     "se desserre seule",
+     "oxyde rouge au joint",
+     "casse en fatigue"
+    ],
+    "#f5b82e"
+   ],
+   "r": [
+    "Sur-serrage",
+    [
+     "filet arraché",
+     "vis allongée",
+     "ne se réutilise jamais"
+    ],
+    "#ff6b5f"
+   ]
+  },
+  "v_u52_serrage_7": {
+   "k": "steps",
+   "items": [
+    "Serrer en croix, en deux ou trois passes",
+    "Noter la valeur dans le rapport",
+    "Ramener la clé au minimum après usage"
+   ],
+   "dt": 0.8,
+   "title": "Trois réflexes",
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u52_serrage_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Précontrainte|tendre la vis",
+     "#f5b82e"
+    ],
+    [
+     "À sec|ou lubrifié",
+     "#5b9bf5"
+    ],
+    [
+     "Jamais|une classe inférieure",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : calcule ton serrage",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u52_serrage_1",
+   "texte": "Dans cette capsule, tu vas comprendre d’où vient le couple prescrit et ce que coûte un mauvais serrage.",
+   "voix": "Dans cette capsule, tu vas comprendre d’où vient le couple prescrit et ce que coûte un mauvais serrage."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u52_serrage_2",
+   "texte": "Serrer, c’est allonger la vis pour qu’elle plaque les pièces comme un ressort tendu : c’est la précontrainte.",
+   "voix": "Serrer, c’est allonger la vis pour qu’elle plaque les pièces comme un ressort tendu : c’est la précontrainte."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u52_serrage_3",
+   "texte": "Sur tout le couple appliqué, environ 10 % seulement tendent la vis. Le reste est mangé par le frottement.",
+   "voix": "Sur tout le couple appliqué, environ dix pour cent seulement tendent la vis. Le reste est mangé par le frottement."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u52_serrage_4",
+   "texte": "On vise 70 % de la limite élastique. Puis le couple vaut K fois d fois la précontrainte.",
+   "voix": "On vise septante pour cent de la limite élastique. Puis le couple vaut ka, fois dé, fois la précontrainte."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u52_serrage_5",
+   "texte": "Une vis graissée serrée au couple prévu à sec est beaucoup trop tendue : elle peut dépasser sa limite.",
+   "voix": "Une vis graissée serrée au couple prévu à sec est beaucoup trop tendue : elle peut dépasser sa limite."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u52_serrage_6",
+   "texte": "Trop peu, ça se desserre et ça casse en fatigue. Trop, la vis s’allonge et ne se réutilise jamais.",
+   "voix": "Trop peu, ça se desserre et ça casse en fatigue. Trop, la vis s’allonge et ne se réutilise jamais."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u52_serrage_7",
+   "texte": "Trois réflexes : serrer en croix en plusieurs passes, noter la valeur, et ramener la clé au minimum.",
+   "voix": "Trois réflexes : serrer en croix en plusieurs passes, noter la valeur, et ramener la clé au minimum."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_u52_serrage_8",
+   "texte": "À retenir : un couple se donne toujours à sec ou lubrifié. À toi de calculer le serrage de ta vis.",
+   "voix": "À retenir : un couple se donne toujours à sec ou lubrifié. À toi de calculer le serrage de ta vis."
+  }
+ ]
+}

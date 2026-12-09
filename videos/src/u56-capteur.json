@@ -1,0 +1,162 @@
+{
+ "id": "u56-capteur",
+ "titre": "Le signal d’un capteur",
+ "chapitre": "CHAPITRE 6 · GRANDEURS ÉLECTRIQUES",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u56_capteur_1": {
+   "k": "intro",
+   "title": "Le capteur",
+   "sub": "remplacer par un vrai équivalent",
+   "chips": [
+    "4-20 mA",
+    "PNP",
+    "IP"
+   ],
+   "fit": 600
+  },
+  "v_u56_capteur_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Hors tension",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "installation consignée",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u56_capteur_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "valeur = (I − 4) ÷ 16 × étendue",
+     48,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u56_capteur_4": {
+   "k": "pair",
+   "l": [
+    "4 – 20 mA",
+    [
+     "zéro vivant à 4 mA",
+     "0 mA = rupture de fil"
+    ],
+    "#45c47e"
+   ],
+   "r": [
+    "0 – 10 V",
+    [
+     "0 V : vrai zéro",
+     "ou capteur mort ?"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_u56_capteur_5": {
+   "k": "cards",
+   "items": [
+    [
+     "PNP",
+     "sort du + 24 V|standard européen",
+     "#5b9bf5"
+    ],
+    [
+     "NPN",
+     "tire vers 0 V|non interchangeable",
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u56_capteur_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "IP : au moins égal",
+     50,
+     "#f5b82e"
+    ],
+    [
+     "sur les deux chiffres",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u56_capteur_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Contact|NO ou NF",
+     "#5b9bf5"
+    ],
+    [
+     "Sortie|PNP ou NPN",
+     "#f5b82e"
+    ],
+    [
+     "IP|au moins égal",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : choisis le remplaçant",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u56_capteur_1",
+   "texte": "Dans cette capsule, tu vas convertir un signal 4-20 mA et refuser un capteur qui n’est pas équivalent.",
+   "voix": "Dans cette capsule, tu vas convertir un signal quatre, vingt milliampères, et refuser un capteur qui n’est pas équivalent."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u56_capteur_2",
+   "texte": "D’abord : tout se mesure et se remplace hors tension, installation consignée.",
+   "voix": "D’abord : tout se mesure et se remplace hors tension, installation consignée."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u56_capteur_3",
+   "texte": "La valeur vaut le courant moins quatre, divisé par seize, fois l’étendue de mesure.",
+   "voix": "La valeur vaut le courant moins quatre, divisé par seize, fois l’étendue de mesure."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u56_capteur_4",
+   "texte": "Avec le quatre, vingt milliampères, zéro milliampère signale une rupture. Avec le zéro, dix volts, on ne sait pas.",
+   "voix": "Avec le quatre, vingt milliampères, zéro milliampère signale une rupture de fil. Avec le zéro, dix volts, on ne sait pas."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u56_capteur_5",
+   "texte": "Un capteur PNP et un capteur NPN ne s’échangent pas : l’entrée ne verrait jamais le signal.",
+   "voix": "Un capteur pé enn pé et un capteur enn pé enn ne s’échangent pas : l’entrée ne verrait jamais le signal."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u56_capteur_6",
+   "texte": "L’indice de protection du remplaçant doit être au moins égal, sur les deux chiffres.",
+   "voix": "L’indice de protection du remplaçant doit être au moins égal, sur les deux chiffres."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u56_capteur_7",
+   "texte": "À retenir : on compare caractéristique par caractéristique. À toi de choisir le bon remplaçant.",
+   "voix": "À retenir : on compare caractéristique par caractéristique. À toi de choisir le bon remplaçant."
+  }
+ ]
+}
