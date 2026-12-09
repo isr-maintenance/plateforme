@@ -393,11 +393,12 @@ function profDonnees_(u) {
   const classes = listeClasses_(), A = annuaire_(), moiPf = A && A.profs.get(u.email);
   const mes = new Set(classes.filter(c => c.prof === u.email).map(c => c.classe));
   if (moiPf) {
-    if (moiPf.coord) classes.filter(c => c.plateforme).forEach(c => mes.add(c.classe));
     const cl = new Set(moiPf.classes || []);
     cl.forEach(id => mes.add(A.nom(id)));
     A.eleves.forEach(e => { if (e.ct && cl.has(e.ct) && e.classe) mes.add(A.nom(e.classe)); });   // groupe de CT : les classes de ses élèves
   }
+  const mesClassesProf = [...mes];   // les classes où il donne cours : vue « Mes élèves » par défaut
+  if (moiPf && moiPf.coord) classes.filter(c => c.plateforme).forEach(c => mes.add(c.classe));
   const mesClasses = [...mes];
   const aut = lignes_('autorises').filter(r => String(r[0]).trim()).map(r => ({ adresse: adr_(r[0]), nom: nomOu_(r[1], adr_(r[0])), classe: String(r[2] || ''), par: adr_(r[3]), le: dateMs_(r[4]) }));
   const dem = lignes_('demandes').filter(r => String(r[0]).trim() && !/accept/i.test(String(r[5])))
@@ -410,7 +411,7 @@ function profDonnees_(u) {
     const deja = new Set(aut.map(a => a.adresse));
     A.eleves.forEach((e, m) => { if (!deja.has(m) && !A.bloques.has(m)) aut.push({ adresse: m, nom: nomAdresse_(m).complet, classe: A.nom(e.classe), par: 'plateforme', le: 0, plateforme: true }); });
   }
-  const out = { plateforme: !!A, moi: u.email, admin: u.role === 'admin', classes: classes.map(c => c.classe), mesClasses, autorises: aut, demandes: dem, resultats: res };
+  const out = { plateforme: !!A, moi: u.email, admin: u.role === 'admin', classes: classes.map(c => c.classe), mesClasses, mesClassesProf, autorises: aut, demandes: dem, resultats: res };
   out.profs = listeProfsAdmin_();
   out.classesDet = classes.filter(c => !c.plateforme);   // seules les classes extérieures se modifient ici
   if (u.role !== 'admin') { out.demandes = []; }

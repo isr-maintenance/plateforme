@@ -506,6 +506,15 @@ button{cursor:pointer}
 .el tr.stu{cursor:pointer}.el tr.stu:hover{background:var(--accent-soft)}
 .el .tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted);margin-left:4px}
 .el .det{background:var(--paper)}.el .det ul{margin:4px 0 8px;padding-left:18px}.el .det li{margin:2px 0}
+.el .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.el .chips button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer}
+.el .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.el .chips button em{font-style:normal;opacity:.75;margin-left:3px}
+.el .scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.el tr.clh td{background:var(--chrome-2,var(--paper));font-weight:700;font-size:13px;padding:5px 8px}
+.el .det .fil{margin:6px 0 2px;font-size:15px;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.el .det details{margin:4px 0 4px 4px}.el .det summary{cursor:pointer;padding:3px 0}
+.el .det .vide{color:var(--muted);font-size:13px;margin:2px 0 6px 4px}
 .el .ok{color:#2e8b57;font-weight:600}
 .el .scroll{overflow-x:auto}
 .el .mut{color:var(--muted);font-size:13px}
@@ -5165,7 +5174,7 @@ exBody.addEventListener('click', e => {
 
 /* ---------- persistence & sharing ---------- */
 const STORE = 'banc-cablage-v1';
-const APP_VERSION = '9.48';
+const APP_VERSION = '9.49';
 function save(){ wsSet(STORE, JSON.stringify({S, consigne, v: APP_VERSION})); }
 function restore(){ try{ const d = JSON.parse(wsGet(STORE) || 'null'); if(d && d.S && Array.isArray(d.S.comps) && d.S.comps.length){ S = d.S; consigne = d.consigne || null;
       if(consigne && consigne.kind === 'ex' && EDITION !== 'prof'){ S = {comps:[], wires:[], next:d.S.next || 1}; consigne = null; return false; }
@@ -5207,6 +5216,7 @@ $('#btnClear').onclick = () => {
 $('#btnEx').onclick = () => { renderExList(); $('#mEx').hidden = false; };
 $('#btnHelp').onclick = () => { $('#mHelp').hidden = false; };
 const HIST = [
+  {v:'9.49', d:'9 décembre 2026', t:'Mes élèves, rangés par classe', l:['À l’ouverture, la page ne montre que tes élèves (les classes où tu donnes cours) ; « Tous » affiche les autres.', 'Un clic sur une classe filtre la liste ; avec « Toutes les classes », les élèves sont groupés par classe.', 'Un clic sur un élève montre ses exercices rangés comme dans le Banc : Bâtiment puis Électrotechnique, et chaque catégorie avec ses défis réussis et ses points.']},
   {v:'9.48', d:'3 décembre 2026', t:'Proposer un exercice', l:['Professeurs : « Proposer un exercice » (dans Défis) fonctionne maintenant avec les folios : dessine l’exercice sur un ou plusieurs folios, les appareils reçoivent des noms (S1, KM1…) et le schéma est envoyé pour validation. Si l’envoi automatique est impossible ou trop volumineux, un fichier est téléchargé à envoyer à Olivier Lesenfants.', 'Prépa 4Q : les retours au neutre et au 0 V des solutions passent par un rail extérieur au lieu de traverser le schéma.']},
   {v:'9.47', d:'3 décembre 2026', t:'Prépa 4Q', l:['Nouvelle catégorie « Prépa 4Q » dans les défis d’électrotechnique : neuf défis progressifs pour les élèves de 4e qui débutent en câblage. On part du démarrage direct (un seul sens de rotation), on ajoute la chaîne de sécurité, la commande en 24 V, le fin de course, puis l’inversion du sens, pour arriver à câbler seul la bande transporteuse.', 'Les défis 1, 2, 7 et 8 sont à moitié câblés : l’élève ne câble que la puissance ou que la commande.']},
   {v:'9.46', d:'3 décembre 2026', t:'Points pour le bulletin', l:['Page « Mes élèves » : points et note par élève. Chaque défi pèse selon sa complexité (nombre de liaisons à câbler) et son niveau ; un QCM de fiche vaut 1 point ; une recherche de pannes 4 points × sa note sur 20.', 'Réglages : points pour avoir le maximum, note sur…', 'Bouton « Copier le tableau pour le bulletin » (à coller dans un tableur).']},
@@ -6063,7 +6073,7 @@ function accWelcome(){
 }
 
 /* page « Gestion » (administrateur) et « Mes élèves » (professeurs) */
-var EL = null, ELF = {cl:'', q:'', open:''}, ELIMP = null;
+var EL = null, ELF = {cl:'', q:'', open:'', tous:null}, ELIMP = null;
 function openEl(){ $('#elTitle').textContent = ACC && ACC.role === 'admin' ? 'Gestion des comptes' : 'Mes élèves'; $('#mEl').hidden = false; elLoad(); }
 async function elLoad(act, q){
   const B = $('#elBody');
@@ -6072,7 +6082,7 @@ async function elLoad(act, q){
   if(act){ elMsg('⏳ Enregistrement en cours…'); B.style.pointerEvents = 'none'; B.style.opacity = '.6'; }
   try{
     EL = await accApi(act || 'profDonnees', q);
-    if(!act && ELF.cl === '' && EL.mesClasses && EL.mesClasses.length && !EL.admin) ELF.cl = 'mes';
+    if(ELF.tous === null) ELF.tous = !elMiennes(EL).size;   // à l’ouverture : seulement mes élèves, s’il y en a
     elRender();
     if(act === 'adminImporter'){ ELIMP = null; elRender(); elMsg('Liste importée : ces élèves sont autorisés.'); }
     else if(act === 'profClasse') elMsg(q.classe ? `Classe enregistrée : ${q.classe}.` : 'Classe retirée.');
@@ -6121,6 +6131,52 @@ function bancPts(res){   // un défi compte une fois, au meilleur niveau réussi
 function elBareme(){ let b = null; try{ b = JSON.parse(lsGet(ELB_KEY) || 'null'); }catch(e){}
   return {obj: b && +b.obj > 0 ? +b.obj : 100, sur: b && +b.sur > 0 ? +b.sur : 20}; }
 const elNote = (p, B) => bFmt(Math.min(B.sur, Math.round(p / B.obj * B.sur * 2) / 2));
+/* mes classes : celles où je donne cours (mesClassesProf), pas toutes celles que le coordinateur peut voir */
+const elMiennes = D => new Set(D.mesClassesProf || D.mesClasses || []);
+/* détail d’un élève : ses exercices rangés comme dans le Banc, Bâtiment puis Électrotechnique, puis par catégorie */
+function elDetail(res){
+  if(!res.length) return '<p class="mut">Aucun exercice enregistré pour l’instant.</p>';
+  const ord = new Map(Object.keys(EX).map((k, i) => [k, i]));
+  const catOf = r => {
+    const key = String(r.k).split(':')[0];
+    if(key === 'panne') return EXCATS.find(c => c.dep);
+    const ex = EX[key]; if(!ex) return {id:'autre', fil:'autre', n:'Autres exercices'};
+    return EXCATS.find(c => c.grps && c.grps.includes(ex.grp)) || {id:'g:' + ex.grp, fil:exFil(ex), n:ex.grp || 'Autres exercices', grps:[ex.grp]};
+  };
+  const pts = r => r.reussi || r.type === 'panne' ? (r.type === 'panne' ? (r.note != null ? r.note / 20 * PANNE_PTS : 0) : bancPoids(r.k, r.type)) : 0;
+  const ligne = r => `<li><b>${esc(r.titre)}</b> <span class="mut">(${esc(r.type)})</span> : ` +
+    (r.type === 'panne' ? `${r.essais} panne${r.essais > 1 ? 's' : ''} trouvée${r.essais > 1 ? 's' : ''}${r.note != null ? `, meilleure note <b>${String(r.note).replace('.', ',')}/20</b>` : ''}`
+      : r.reussi ? `<span class="ok">réussi</span> au ${nth(r.n)} essai (${elDate(r.reussiLe)})${r.essais > r.n ? `, ${r.essais} essais en tout` : ''}` : `${r.essais} essai${r.essais > 1 ? 's' : ''}, pas encore réussi`) +
+    ` <span class="mut">· ${elDate(r.dernier)} · ${bFmt(pts(r))} pt</span></li>`;
+  const cats = new Map();
+  res.forEach(r => { const c = catOf(r); if(!cats.has(c.id)) cats.set(c.id, {c, rs:[]}); cats.get(c.id).rs.push(r); });
+  const FN = {bat:FILS.bat.s, elec:FILS.elec.s, autre:'Autres'};
+  const catOrd = c => { const i = EXCATS.findIndex(x => x.id === c.id); return i < 0 ? 99 : i; };
+  let h = '';
+  ['bat', 'elec', 'autre'].forEach(f => {
+    const mes = [...cats.values()].filter(x => x.c.fil === f).sort((a, b) => catOrd(a.c) - catOrd(b.c));
+    if(!mes.length) return;
+    const tot = bancPts(mes.flatMap(x => x.rs));
+    h += `<h4 class="fil">${esc(FN[f])} <span class="mut">· ${bFmt(tot)} pt</span></h4>`;
+    mes.forEach(({c, rs}) => {
+      rs.sort((a, b) => { const [ka, la] = String(a.k).split(':'), [kb, lb] = String(b.k).split(':');
+        return ((ord.get(ka) ?? 1e4) - (ord.get(kb) ?? 1e4)) || String(a.k).localeCompare(String(b.k)) || ((+la || 0) - (+lb || 0)); });
+      let bil;
+      if(c.dep){ const n = new Set(rs.map(r => r.k)).size; bil = `${n} machine${n > 1 ? 's' : ''} sur ${Object.keys(DEP).length}`; }
+      else {
+        const tous = c.grps ? Object.entries(EX).filter(([, ex]) => !ex.hide && c.grps.includes(ex.grp)).length : 0;
+        const ok = new Set(rs.filter(r => r.reussi).map(r => String(r.k).split(':')[0])).size;
+        bil = `${ok} réussi${ok > 1 ? 's' : ''}${tous ? ` sur ${tous} défi${tous > 1 ? 's' : ''}` : ''}`;
+      }
+      h += `<details open><summary><b>${esc(c.n)}</b> <span class="mut">· ${bil} · ${bFmt(bancPts(rs))} pt</span></summary><ul>${rs.map(ligne).join('')}</ul></details>`;
+    });
+    if(f !== 'autre'){
+      const pas = EXCATS.filter(c => c.fil === f && (c.grps || c.dep) && !cats.has(c.id)).map(c => c.n);
+      if(pas.length) h += `<p class="vide">Pas encore commencé : ${esc(pas.join(', '))}.</p>`;
+    }
+  });
+  return h;
+}
 function elRender(){
   const D = EL, B = $('#elBody'), cls = D.classes || [], adm = !!D.admin;
   const opt = (sel, none) => `<option value="">${none}</option>` + cls.map(c => `<option${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
@@ -6132,12 +6188,17 @@ function elRender(){
   (D.profs || []).forEach(p => { if(!stu.has(p.adresse)) stu.set(p.adresse, {adresse:p.adresse, nom:p.nom, classe:'', res:[]}); });
   D.resultats.forEach(r => { if(!stu.has(r.adresse)) stu.set(r.adresse, {adresse:r.adresse, nom:r.nom, classe:r.classe, res:[], dom:true}); const s = stu.get(r.adresse); s.res.push(r); if(!s.nom) s.nom = r.nom; if(!s.classe) s.classe = r.classe; });
   stu.forEach(s => { const p = profs.get(s.adresse); s.prof = !!p; s.admin = !!(p && p.admin); s.pf = s.pf || !!(p && p.plateforme); });   // pf : compte tenu par la plateforme
-  const mine = new Set(D.mesClasses || []);
-  let list = [...stu.values()].filter(s => ELF.cl === 'mes' ? mine.has(s.classe) : ELF.cl === 'profs' ? s.prof : ELF.cl === 'sans' ? !s.classe && !s.prof : ELF.cl ? s.classe === ELF.cl : true);
-  const sans = [...stu.values()].filter(s => !s.classe && !s.prof).length;
-  if(!adm) list = list.filter(s => !s.prof);
+  const mine = elMiennes(D), tous = ELF.tous || !mine.size;
+  // périmètre : mes élèves (mes classes) ou toute l’école ; puis le filtre par classe
+  const base = [...stu.values()].filter(s => tous ? (adm || !s.prof) : !s.prof && mine.has(s.classe));
+  const nbMes = [...stu.values()].filter(s => !s.prof && mine.has(s.classe)).length, nbTous = [...stu.values()].filter(s => adm || !s.prof).length;
+  const parCl = new Map(); base.forEach(s => { if(!s.prof && s.classe) parCl.set(s.classe, (parCl.get(s.classe) || 0) + 1); });
+  const clVis = [...new Set((tous ? cls : cls.filter(c => mine.has(c))).filter(c => parCl.has(c)).concat([...parCl.keys()]))].sort((a, b) => a.localeCompare(b, 'fr', {numeric:true}));
+  const sans = base.filter(s => !s.classe && !s.prof).length, nbProfs = base.filter(s => s.prof).length;
+  if(ELF.cl && !(ELF.cl === 'sans' && sans) && !(ELF.cl === 'profs' && nbProfs) && !clVis.includes(ELF.cl)) ELF.cl = '';
+  let list = base.filter(s => ELF.cl === 'profs' ? s.prof : ELF.cl === 'sans' ? !s.classe && !s.prof : ELF.cl ? s.classe === ELF.cl : true);
   const q = ELF.q.trim().toLowerCase(); if(q) list = list.filter(s => (s.nom + ' ' + s.adresse).toLowerCase().includes(q));
-  list.sort((a, b) => (b.admin - a.admin) || (b.prof - a.prof) || (a.classe || '~').localeCompare(b.classe || '~') || (a.nom || a.adresse).localeCompare(b.nom || b.adresse));
+  list.sort((a, b) => (b.admin - a.admin) || (b.prof - a.prof) || (!a.classe - !b.classe) || (a.classe || '').localeCompare(b.classe || '', 'fr', {numeric:true}) || (a.nom || a.adresse).localeCompare(b.nom || b.adresse));
   const doms = D.autorises.filter(a => a.adresse[0] === '@');
   let h = `<div id="elMsg"></div>`;
   if(D.plateforme) h += `<p class="mut" style="margin:0 0 10px">Les comptes de l’école (professeurs, élèves, classes, accès bloqués) se gèrent dans la <b>plateforme</b> (Accès et Suivi). Ici, tu ne gères plus que les personnes extérieures à l’école.</p>`;
@@ -6169,21 +6230,22 @@ function elRender(){
       <label>Note sur <input type="number" min="1" step="1" id="elBs" value="${BAR.sur}" style="width:4.5em"></label>
       <button class="btn" id="elBcopy">Copier le tableau pour le bulletin</button></div>
     <p class="mut">Ces deux réglages sont gardés sur cet appareil.</p></details></section>`;
-  h += `<section><h3>${adm ? 'Comptes' : 'Élèves'} (${list.length})</h3><div class="row" style="margin:6px 0"><select id="elFcl"><option value="">${adm ? 'Tous les comptes' : 'Toutes les classes'}</option>${adm ? `<option value="profs"${ELF.cl === 'profs' ? ' selected' : ''}>Professeurs</option>` : ''}${mine.size ? `<option value="mes"${ELF.cl === 'mes' ? ' selected' : ''}>Mes classes</option>` : ''}${sans || ELF.cl === 'sans' ? `<option value="sans"${ELF.cl === 'sans' ? ' selected' : ''}>Sans classe (${sans})</option>` : ''}${cls.map(c => `<option${c === ELF.cl ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select><input id="elQ" placeholder="Rechercher" value="${esc(ELF.q)}" style="flex:1;min-width:10em"></div>`;
-  h += list.length ? `<div class="scroll"><table><tr><th>Compte</th><th>Classe</th>${adm ? '<th title="Coché : le compte est professeur et voit les solutions">Solutions</th>' : ''}<th>Réussis</th><th>Points</th><th>Note /${BAR.sur}</th><th class="hide-s">Essais</th><th class="hide-s">Pannes</th><th class="hide-s">Dernière activité</th></tr>` + list.map(s => {
+  const chip = (v, t, n) => `<button type="button" data-fcl="${esc(v)}" aria-pressed="${ELF.cl === v}">${esc(t)}${n != null ? `<em>${n}</em>` : ''}</button>`;
+  h += `<section><div class="scope"><h3>${tous ? (adm ? 'Tous les comptes' : 'Tous les élèves') : 'Mes élèves'} (${list.length})</h3>${mine.size ? `<span class="seg" style="margin-left:auto"><button type="button" data-tous="0" aria-pressed="${!tous}" style="font-size:13px;padding:5px 12px">Mes élèves · ${nbMes}</button><button type="button" data-tous="1" aria-pressed="${tous}" style="font-size:13px;padding:5px 12px">Tous · ${nbTous}</button></span>` : ''}</div>
+    <div class="chips" role="group" aria-label="Classe">${chip('', 'Toutes les classes')}${clVis.map(c => chip(c, c, parCl.get(c))).join('')}${sans ? chip('sans', 'Sans classe', sans) : ''}${adm && nbProfs ? chip('profs', 'Professeurs', nbProfs) : ''}</div>
+    <div class="row" style="margin:0 0 6px"><input id="elQ" placeholder="Rechercher un nom ou une adresse" value="${esc(ELF.q)}" style="flex:1;min-width:10em"></div>`;
+  h += list.length ? `<div class="scroll"><table><tr><th>Compte</th><th>Classe</th>${adm ? '<th title="Coché : le compte est professeur et voit les solutions">Solutions</th>' : ''}<th>Réussis</th><th>Points</th><th>Note /${BAR.sur}</th><th class="hide-s">Essais</th><th class="hide-s">Pannes</th><th class="hide-s">Dernière activité</th></tr>` + list.map((s, i) => {
       const ex = s.res.filter(r => r.type !== 'panne'), pn = s.res.filter(r => r.type === 'panne');
       const ok = ex.filter(r => r.reussi).length, ess = ex.reduce((a, r) => a + r.essais, 0), last = Math.max(0, ...s.res.map(r => r.dernier));
       const notes = pn.filter(r => r.note != null).map(r => r.note), moy = notes.length ? Math.round(notes.reduce((a, b) => a + b, 0) / notes.length * 2) / 2 : null;
       const op = ELF.open === s.adresse, cols = adm ? 9 : 8, bpts = bancPts(s.res);
-      let row = `<tr class="stu" data-s="${esc(s.adresse)}" data-a="${esc(s.adresse)}"><td><b>${esc(s.nom || s.adresse)}</b>${s.admin ? '<span class="tag">administrateur</span>' : s.prof ? '<span class="tag">professeur</span>' : ''}${s.dom ? '<span class="tag" title="Autorisé par son domaine">domaine</span>' : ''}<br><span class="mut">${esc(s.adresse)}</span></td><td>${s.prof ? '—' : `<select class="elStCl" aria-label="Classe"${s.pf ? ' disabled title="Classe tenue par la plateforme (Suivi)"' : ''}${s.classe ? '' : ' style="border-color:var(--warn,#c80)"'}>${opt(s.classe, 'Choisir…')}</select>`}</td>
+      const clh = !ELF.cl && clVis.length > 1 && !s.prof && (i === 0 || list[i - 1].prof || list[i - 1].classe !== s.classe)
+        ? `<tr class="clh"><td colspan="${cols}">${s.classe ? esc(s.classe) : 'Sans classe'} <span class="mut">· ${s.classe ? parCl.get(s.classe) || 0 : sans} élève${(s.classe ? parCl.get(s.classe) || 0 : sans) > 1 ? 's' : ''}</span></td></tr>` : '';
+      let row = clh + `<tr class="stu" data-s="${esc(s.adresse)}" data-a="${esc(s.adresse)}"><td><b>${esc(s.nom || s.adresse)}</b>${s.admin ? '<span class="tag">administrateur</span>' : s.prof ? '<span class="tag">professeur</span>' : ''}${s.dom ? '<span class="tag" title="Autorisé par son domaine">domaine</span>' : ''}<br><span class="mut">${esc(s.adresse)}</span></td><td>${s.prof ? '—' : `<select class="elStCl" aria-label="Classe"${s.pf ? ' disabled title="Classe tenue par la plateforme (Suivi)"' : ''}${s.classe ? '' : ' style="border-color:var(--warn,#c80)"'}>${opt(s.classe, 'Choisir…')}</select>`}</td>
         ${adm ? `<td><input type="checkbox" class="elSol"${s.prof ? ' checked' : ''}${s.admin || s.dom || (s.pf && s.prof) ? ' disabled' : ''} aria-label="Voit les solutions" style="width:20px;height:20px"></td>` : ''}
         <td>${ok} / ${ex.length}</td><td>${bFmt(bpts)}</td><td><b>${elNote(bpts, BAR)}</b></td><td class="hide-s">${ess}</td><td class="hide-s">${pn.length ? pn.reduce((a, r) => a + r.essais, 0) + (moy != null ? ` · moy. ${String(moy).replace('.', ',')}/20` : '') : '—'}</td><td class="hide-s">${elDate(last) || '—'}</td></tr>`;
       if(op){
-        const rs = s.res.slice().sort((a, b) => b.dernier - a.dernier);
-        row += `<tr class="det" data-a="${esc(s.adresse)}"><td colspan="${cols}">${rs.length ? `<ul>${rs.map(r => `<li><b>${esc(r.titre)}</b> <span class="mut">(${esc(r.type)})</span> : ` +
-            (r.type === 'panne' ? `${r.essais} panne${r.essais > 1 ? 's' : ''} trouvée${r.essais > 1 ? 's' : ''}${r.note != null ? `, meilleure note <b>${String(r.note).replace('.', ',')}/20</b>` : ''}`
-              : r.reussi ? `<span class="ok">réussi</span> au ${nth(r.n)} essai (${elDate(r.reussiLe)})${r.essais > r.n ? `, ${r.essais} essais en tout` : ''}` : `${r.essais} essai${r.essais > 1 ? 's' : ''}, pas encore réussi`) +
-            ` <span class="mut">· ${elDate(r.dernier)}${r.reussi || r.type === 'panne' ? ' · ' + bFmt(r.type === 'panne' ? (r.note != null ? r.note / 20 * PANNE_PTS : 0) : bancPoids(r.k, r.type)) + ' pt' : ' · 0 pt'}</span></li>`).join('')}</ul>` : '<p class="mut">Aucun exercice enregistré pour l’instant.</p>'}
+        row += `<tr class="det" data-a="${esc(s.adresse)}"><td colspan="${cols}">${elDetail(s.res)}
           ${adm && !s.dom && !s.admin && !s.pf ? `<div class=\"row\"><button class="btn ghost" data-del="1">Retirer l’accès</button></div>` : ''}</td></tr>`;
       }
       return row;
@@ -6194,7 +6256,8 @@ function elRender(){
     ${doms.length ? `<p class="mut" style="margin:8px 0 2px">Domaines autorisés (élèves) :</p><table>${doms.map(a => `<tr data-a="${esc(a.adresse)}"><td><b>${esc(a.adresse)}</b> ${a.classe ? '· ' + esc(a.classe) : ''}</td><td><button class="btn ghost" data-del="1">Retirer</button></td></tr>`).join('')}</table>` : ''}</section>`;
   h += `<p class="mut">Tout est aussi dans le Google Sheet « Banc de câblage – données » (onglets Autorisés, Profs, Résultats et Journal).</p>`;
   B.innerHTML = h;
-  $('#elFcl').onchange = e => { ELF.cl = e.target.value; elRender(); };
+  B.querySelectorAll('[data-fcl]').forEach(b => b.onclick = () => { ELF.cl = b.dataset.fcl; elRender(); });
+  B.querySelectorAll('[data-tous]').forEach(b => b.onclick = () => { ELF.tous = b.dataset.tous === '1'; ELF.cl = ''; elRender(); });
   $('#elBD').ontoggle = e => { ELF.bOpen = e.target.open; };
   const barSave = () => { lsSet(ELB_KEY, JSON.stringify({obj: Math.max(1, Number($('#elBo').value) || 100), sur: Math.max(1, Number($('#elBs').value) || 20)})); ELF.bOpen = true; elRender(); };
   $('#elBo').onchange = barSave; $('#elBs').onchange = barSave;
