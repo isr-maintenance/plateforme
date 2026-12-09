@@ -1,0 +1,62 @@
+{
+ "id": "p52-mnmx",
+ "titre": "Les bobines MN et MX",
+ "chapitre": "CHAPITRE 2 · TEMPORISÉS, MN ET MX, PARAFOUDRES",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_mnmx_1",
+   "texte": "Dans cette capsule, tu vas distinguer la bobine MN de la bobine MX, et comprendre la sécurité positive.",
+   "voix": "Dans cette capsule, tu vas distinguer la bobine èm-ène de la bobine èm-ikse, et comprendre la sécurité positive."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_mnmx_2",
+   "texte": "La MN maintient le disjoncteur fermé tant qu’elle est alimentée. La MX, elle, déclenche quand on l’alimente.",
+   "voix": "La bobine èm-ène maintient le disjoncteur fermé tant qu’elle est alimentée. La bobine èm-ikse, elle, déclenche quand on l’alimente."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_mnmx_3",
+   "texte": "La MN déclenche si la tension disparaît ou chute, vers 35 à 70 % de la tension nominale.",
+   "voix": "La bobine èm-ène déclenche si la tension disparaît ou chute, vers trente-cinq à septante pour cent de la tension nominale."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_mnmx_4",
+   "texte": "Après une coupure du réseau, la MN empêche le redémarrage intempestif : la machine ne repart pas toute seule.",
+   "voix": "Après une coupure du réseau, la bobine èm-ène empêche le redémarrage intempestif : la machine ne repart pas toute seule."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_mnmx_5",
+   "texte": "Dans une boucle d’arrêt d’urgence, un fil coupé coupe la MN : le disjoncteur déclenche, la panne se voit tout de suite.",
+   "voix": "Dans une boucle d’arrêt d’urgence, un fil coupé coupe la bobine èm-ène : le disjoncteur déclenche, la panne se voit tout de suite."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_mnmx_6",
+   "texte": "Avec une MX, un fil coupé l’empêche d’agir, et personne ne s’en aperçoit : elle n’est pas en sécurité positive.",
+   "voix": "Avec une bobine èm-ikse, un fil coupé l’empêche d’agir, et personne ne s’en aperçoit : elle n’est pas en sécurité positive."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_mnmx_7",
+   "texte": "La MX sert donc à l’arrêt à distance, par exemple pour la coupure pompier.",
+   "voix": "La bobine èm-ikse sert donc à l’arrêt à distance, par exemple pour la coupure pompier."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_mnmx_8",
+   "texte": "À retenir : la MN déclenche quand on lui retire la tension, la MX quand on l’alimente.",
+   "voix": "À retenir : la bobine èm-ène déclenche quand on lui retire la tension, la bobine èm-ikse quand on l’alimente."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_mnmx_8",
+   "texte": "À toi de classer six situations.",
+   "voix": "À toi de classer six situations."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "p55-chute",
+ "titre": "Le courant et la chute de tension",
+ "chapitre": "CHAPITRE 5 · PRÉPARER UNE MODIFICATION",
+ "cours": "Problème technique 5e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p5_chute_1",
+   "texte": "Dans cette capsule, tu vas calculer le courant d’un moteur, et vérifier la chute de tension dans son câble.",
+   "voix": "Dans cette capsule, tu vas calculer le courant d’un moteur, et vérifier la chute de tension dans son câble."
+  },
+  {
+   "cle": "s02",
+   "scene": "p5_chute_2",
+   "texte": "Courant d’emploi en triphasé : I = P ÷ (√3 × U × cos φ × η).",
+   "voix": "Le courant d’emploi, en triphasé : i égale pé, divisé par racine de trois, fois u, fois cosinus phi, fois le rendement."
+  },
+  {
+   "cle": "s03",
+   "scene": "p5_chute_3",
+   "texte": "Chute de tension en triphasé : ΔU = √3 × ρ × L × I ÷ S, avec ρ ≈ 0,0225 Ω.mm²/m.",
+   "voix": "La chute de tension, en triphasé : racine de trois, fois rho, fois la longueur, fois le courant, divisé par la section. Rho vaut environ zéro virgule zéro deux deux cinq."
+  },
+  {
+   "cle": "s04",
+   "scene": "p5_chute_4",
+   "texte": "Les limites : 3 % pour l’éclairage, 5 % pour les autres usages, comme un moteur.",
+   "voix": "Les limites : trois pour cent pour l’éclairage, cinq pour cent pour les autres usages, comme un moteur."
+  },
+  {
+   "cle": "s05",
+   "scene": "p5_chute_5",
+   "texte": "Exemple : un moteur de 7,5 kW, 15 A sous 400 V, à 60 m de l’armoire.",
+   "voix": "Exemple : un moteur de sept virgule cinq kilowatts, quinze ampères sous quatre cents volts, à soixante mètres de l’armoire."
+  },
+  {
+   "cle": "s06",
+   "scene": "p5_chute_5",
+   "texte": "En 2,5 mm² : ΔU = 1,732 × 0,0225 × 60 × 15 ÷ 2,5 = 14 V, soit 3,5 % : acceptable.",
+   "voix": "En deux virgule cinq millimètres carrés, la chute vaut quatorze volts, soit trois virgule cinq pour cent : c’est acceptable."
+  },
+  {
+   "cle": "s07",
+   "scene": "p5_chute_5",
+   "texte": "En 1,5 mm² : 23,4 V, soit 5,8 %. Plus de 5 % : cette section est refusée.",
+   "voix": "En un virgule cinq millimètre carré : vingt-trois virgule quatre volts, soit cinq virgule huit pour cent. Plus de cinq pour cent : cette section est refusée."
+  },
+  {
+   "cle": "s08",
+   "scene": "p5_chute_6",
+   "texte": "La méthode : courant d’emploi, protection, section dans les tables du RGIE, puis chute de tension, pouvoir de coupure et type de câble.",
+   "voix": "La méthode : courant d’emploi, protection, section dans les tables du règlement général, puis chute de tension, pouvoir de coupure, et type de câble."
+  },
+  {
+   "cle": "s09",
+   "scene": "p5_chute_7",
+   "texte": "À retenir : le câble doit porter le courant sans trop faire chuter la tension.",
+   "voix": "À retenir : le câble doit porter le courant sans trop faire chuter la tension."
+  },
+  {
+   "cle": "s10",
+   "scene": "p5_chute_7",
+   "texte": "À toi de dimensionner le départ de ton moteur.",
+   "voix": "À toi de dimensionner le départ de ton moteur."
+  }
+ ]
+}
