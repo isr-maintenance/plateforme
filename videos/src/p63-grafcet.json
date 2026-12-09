@@ -1,0 +1,68 @@
+{
+ "id": "p63-grafcet",
+ "titre": "Grafcet et automate : où est la panne ?",
+ "chapitre": "CHAPITRE 3 · GRAFCET, API ET DISTRIBUTION",
+ "cours": "Problème technique 6e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p6_grafce_1",
+   "texte": "Dans cette capsule, tu vas trouver l’étape bloquée d’un Grafcet, puis lire les LED de l’automate pour localiser la panne.",
+   "voix": "Dans cette capsule, tu vas trouver l’étape bloquée d’un grafcet, puis lire les lèdes de l’automate pour localiser la panne."
+  },
+  {
+   "cle": "s02",
+   "scene": "p6_graf",
+   "texte": "Un Grafcet, ce sont des étapes, qui portent des actions, et des transitions, franchies quand la réceptivité devient vraie.",
+   "voix": "Un grafcet, ce sont des étapes, qui portent des actions, et des transitions, franchies quand la réceptivité devient vraie."
+  },
+  {
+   "cle": "s03",
+   "scene": "p6_graf",
+   "texte": "Machine bloquée : repère d’abord l’étape active, sur l’IHM ou sur la console.",
+   "voix": "Machine bloquée : repère d’abord l’étape active, sur l’écran de la machine ou sur la console."
+  },
+  {
+   "cle": "s04",
+   "scene": "p6_graf",
+   "texte": "Soit l’action n’est pas réalisée, côté sortie ; soit la réceptivité ne devient jamais vraie, côté entrée.",
+   "voix": "Soit l’action n’est pas réalisée, côté sortie ; soit la réceptivité ne devient jamais vraie, côté entrée."
+  },
+  {
+   "cle": "s05",
+   "scene": "p6_grafce_2",
+   "texte": "À chaque cycle de quelques millisecondes, l’automate lit ses entrées, exécute le programme, puis commande ses sorties.",
+   "voix": "À chaque cycle de quelques millisecondes, l’automate lit ses entrées, exécute le programme, puis commande ses sorties."
+  },
+  {
+   "cle": "s06",
+   "scene": "p6_grafce_3",
+   "texte": "Le repérage dépend du fabricant : %I0.3, I0.3 ou X3 pour une entrée ; %Q0.5, Q0.5 ou Y5 pour une sortie.",
+   "voix": "Le repérage dépend du fabricant : la lettre i, ou x, pour une entrée ; la lettre ku, ou i grec, pour une sortie."
+  },
+  {
+   "cle": "s07",
+   "scene": "p6_grafce_4",
+   "texte": "Regarde d’abord les LED des cartes, puis la console ou le logiciel en ligne, et compare chaque état à l’état attendu.",
+   "voix": "Regarde d’abord les lèdes des cartes, puis la console ou le logiciel en ligne, et compare chaque état à l’état attendu."
+  },
+  {
+   "cle": "s08",
+   "scene": "p6_grafce_5",
+   "texte": "Tu visualises, tu ne forces pas : forcer une sortie peut provoquer un mouvement dangereux.",
+   "voix": "Tu visualises, tu ne forces pas : forcer une sortie peut provoquer un mouvement dangereux."
+  },
+  {
+   "cle": "s09",
+   "scene": "p6_grafce_6",
+   "texte": "À retenir : l’étape active, puis la chaîne d’entrée ou de sortie, puis les LED.",
+   "voix": "À retenir : l’étape active, puis la chaîne d’entrée ou de sortie, puis les lèdes."
+  },
+  {
+   "cle": "s10",
+   "scene": "p6_grafce_6",
+   "texte": "À toi de conclure à partir de quatre observations.",
+   "voix": "À toi de conclure à partir de quatre observations."
+  }
+ ]
+}

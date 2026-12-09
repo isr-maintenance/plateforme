@@ -1,0 +1,68 @@
+{
+ "id": "p61-secours",
+ "titre": "Batteries, UPS et groupe électrogène",
+ "chapitre": "CHAPITRE 1 · SOURCES DE SECOURS ET RAPPORT",
+ "cours": "Problème technique 6e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p6_secour_1",
+   "texte": "Dans cette capsule, tu vas contrôler les sources de secours, et calculer l’autonomie d’une batterie.",
+   "voix": "Dans cette capsule, tu vas contrôler les sources de secours, et calculer l’autonomie d’une batterie."
+  },
+  {
+   "cle": "s02",
+   "scene": "p6_secour_2",
+   "texte": "L’autonomie vaut à peu près la capacité, en ampères-heures, divisée par le courant consommé.",
+   "voix": "L’autonomie vaut à peu près la capacité, en ampères-heures, divisée par le courant consommé."
+  },
+  {
+   "cle": "s03",
+   "scene": "p6_secour_3",
+   "texte": "Exemple : une batterie 24 V – 7 Ah alimente un automate de 1,5 A : environ 4,7 heures, en théorie.",
+   "voix": "Exemple : une batterie de vingt-quatre volts, sept ampères-heures, alimente un automate d’un virgule cinq ampère : environ quatre virgule sept heures, en théorie."
+  },
+  {
+   "cle": "s04",
+   "scene": "p6_secour_3",
+   "texte": "En pratique, c’est moins : le vieillissement, la température et la tension de fin de décharge réduisent l’autonomie.",
+   "voix": "En pratique, c’est moins : le vieillissement, la température et la tension de fin de décharge réduisent l’autonomie."
+  },
+  {
+   "cle": "s05",
+   "scene": "p6_secour_4",
+   "texte": "En série, les tensions s’additionnent ; en parallèle, ce sont les capacités qui s’additionnent.",
+   "voix": "En série, les tensions s’additionnent ; en parallèle, ce sont les capacités qui s’additionnent."
+  },
+  {
+   "cle": "s06",
+   "scene": "p6_secour_5",
+   "texte": "Une batterie se manipule avec gants et lunettes, sans court-circuiter ses bornes, dans un local ventilé.",
+   "voix": "Une batterie se manipule avec gants et lunettes, sans court-circuiter ses bornes, dans un local ventilé."
+  },
+  {
+   "cle": "s07",
+   "scene": "p6_secour_6",
+   "texte": "Dans un UPS, le courant passe par le redresseur, la batterie, puis l’onduleur, qui alimente la charge sans coupure.",
+   "voix": "Dans un u-pé-èss, le courant passe par le redresseur, la batterie, puis l’onduleur, qui alimente la charge sans coupure."
+  },
+  {
+   "cle": "s08",
+   "scene": "p6_secour_7",
+   "texte": "Le groupe électrogène s’essaie en charge, pas seulement à vide : on vérifie la tenue de la charge, la régulation et l’inverseur.",
+   "voix": "Le groupe électrogène s’essaie en charge, pas seulement à vide : on vérifie la tenue de la charge, la régulation et l’inverseur."
+  },
+  {
+   "cle": "s09",
+   "scene": "p6_secour_8",
+   "texte": "À retenir : l’autonomie, c’est la capacité divisée par le courant, et un groupe s’essaie en charge.",
+   "voix": "À retenir : l’autonomie, c’est la capacité divisée par le courant, et un groupe s’essaie en charge."
+  },
+  {
+   "cle": "s10",
+   "scene": "p6_secour_8",
+   "texte": "À toi de calculer ta batterie.",
+   "voix": "À toi de calculer ta batterie."
+  }
+ ]
+}

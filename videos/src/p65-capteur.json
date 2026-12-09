@@ -1,0 +1,68 @@
+{
+ "id": "p65-capteur",
+ "titre": "Le capteur 4-20 mA",
+ "chapitre": "CHAPITRE 5 · CAPTEUR, VARIATEUR, GROUPE",
+ "cours": "Problème technique 6e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p6_capteu_1",
+   "texte": "Dans cette capsule, tu vas comprendre le signal 4-20 mA, et passer d’un courant à une mesure.",
+   "voix": "Dans cette capsule, tu vas comprendre le signal quatre à vingt milliampères, et passer d’un courant à une mesure."
+  },
+  {
+   "cle": "s02",
+   "scene": "p6_capteu_2",
+   "texte": "Un capteur donne un signal tout ou rien, un courant de 4 à 20 mA, une tension de 0 à 10 V, ou un signal IO-Link.",
+   "voix": "Un capteur donne un signal tout ou rien, un courant de quatre à vingt milliampères, une tension de zéro à dix volts, ou un signal aï-o linque."
+  },
+  {
+   "cle": "s03",
+   "scene": "p6_echelle",
+   "texte": "4 mA, c’est le début de l’échelle, 20 mA la fin : entre les deux, le courant suit la mesure.",
+   "voix": "Quatre milliampères, c’est le début de l’échelle ; vingt milliampères, la fin. Entre les deux, le courant suit la mesure."
+  },
+  {
+   "cle": "s04",
+   "scene": "p6_echelle",
+   "texte": "Et 0 mA ? Ce n’est pas zéro : c’est un fil coupé, ou un capteur non alimenté.",
+   "voix": "Et zéro milliampère ? Ce n’est pas zéro : c’est un fil coupé, ou un capteur non alimenté."
+  },
+  {
+   "cle": "s05",
+   "scene": "p6_capteu_3",
+   "texte": "De la mesure au courant : I = 4 + 16 × mesure ÷ étendue. Et dans l’autre sens : mesure = (I − 4) ÷ 16 × étendue.",
+   "voix": "De la mesure au courant : i égale quatre, plus seize fois la mesure divisée par l’étendue. Et dans l’autre sens : i moins quatre, divisé par seize, fois l’étendue."
+  },
+  {
+   "cle": "s06",
+   "scene": "p6_capteu_4",
+   "texte": "Exemple : un capteur de pression de 0 à 10 bar, qui mesure 5 bar.",
+   "voix": "Exemple : un capteur de pression de zéro à dix bars, qui mesure cinq bars."
+  },
+  {
+   "cle": "s07",
+   "scene": "p6_capteu_4",
+   "texte": "Le courant vaut 4 + 16 × 5 ÷ 10 = 12 mA : le milieu de l’échelle.",
+   "voix": "Le courant vaut quatre, plus seize fois cinq divisé par dix : douze milliampères, le milieu de l’échelle."
+  },
+  {
+   "cle": "s08",
+   "scene": "p6_capteu_4",
+   "texte": "Dans l’autre sens, l’automate lit 8 mA : (8 − 4) ÷ 16 × 10 = 2,5 bar.",
+   "voix": "Dans l’autre sens, l’automate lit huit milliampères : huit moins quatre, divisé par seize, fois dix, égale deux virgule cinq bars."
+  },
+  {
+   "cle": "s09",
+   "scene": "p6_capteu_5",
+   "texte": "À retenir : 4 mA au début, 20 mA à la fin, 0 mA pour un fil coupé.",
+   "voix": "À retenir : quatre milliampères au début, vingt à la fin, zéro pour un fil coupé."
+  },
+  {
+   "cle": "s10",
+   "scene": "p6_capteu_5",
+   "texte": "À toi de calculer le courant et la mesure de ton capteur.",
+   "voix": "À toi de calculer le courant et la mesure de ton capteur."
+  }
+ ]
+}
