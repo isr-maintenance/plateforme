@@ -1,0 +1,192 @@
+{
+ "id": "t34f-transmission",
+ "titre": "Les transmissions",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34f_transmission_1": {
+   "k": "intro",
+   "title": "Les transmissions",
+   "sub": "réduire ou multiplier la vitesse",
+   "chips": [
+    "n1 × D1 = n2 × D2",
+    "Z",
+    "i"
+   ],
+   "fit": 600
+  },
+  "v_t34f_transmission_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Arbre menant · n1",
+     "reçoit le mouvement|du moteur",
+     "#f5b82e"
+    ],
+    [
+     "Arbre mené · n2",
+     "il est entraîné",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_t34f_transmission_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Au point de contact,",
+     48,
+     "#e9edf3"
+    ],
+    [
+     "la vitesse est la même des deux côtés",
+     44,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34f_transmission_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "n1 × D1 = n2 × D2",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "ce qui est grand tourne lentement",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34f_transmission_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "n1 × Z1 = n2 × Z2",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "engrenages et chaînes : on compte les dents",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34f_transmission_6": {
+   "k": "cards",
+   "items": [
+    [
+     "i < 1",
+     "réducteur",
+     "#45c47e"
+    ],
+    [
+     "i = 1",
+     "rien ne change",
+     "#5b9bf5"
+    ],
+    [
+     "i > 1",
+     "multiplicateur",
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_t34f_transmission_7": {
+   "k": "steps",
+   "items": [
+    "n2 = 1 440 × 100 ÷ 300 = 480 tr/min",
+    "i = 480 ÷ 1 440 = 0,33 → réducteur"
+   ],
+   "dt": 0.6,
+   "title": "Moteur à 1 440 tr/min · poulies 100 et 300 mm",
+   "g": [
+    0,
+    1
+   ]
+  },
+  "v_t34f_transmission_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "n1 × D1|= n2 × D2",
+     "#f5b82e"
+    ],
+    [
+     "n1 × Z1|= n2 × Z2",
+     "#5b9bf5"
+    ],
+    [
+     "i = n2 ÷ n1",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : poulies, engrenages, rapport",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34f_transmission_1",
+   "texte": "Dans cette capsule, tu vas calculer la vitesse de sortie d’une transmission.",
+   "voix": "Dans cette capsule, tu vas calculer la vitesse de sortie d’une transmission."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34f_transmission_2",
+   "texte": "L’arbre menant reçoit le mouvement du moteur, à la vitesse n1. L’arbre mené est entraîné, à la vitesse n2.",
+   "voix": "L’arbre menant reçoit le mouvement du moteur, à la vitesse enne un. L’arbre mené est entraîné, à la vitesse enne deux."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34f_transmission_3",
+   "texte": "Courroie, chaîne ou engrenages : au point de contact, la vitesse est la même des deux côtés.",
+   "voix": "Courroie, chaîne ou engrenages : au point de contact, la vitesse est la même des deux côtés."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34f_transmission_4",
+   "texte": "Pour des poulies : n1 × D1 = n2 × D2. Ce qui est grand tourne lentement.",
+   "voix": "Pour des poulies : enne un fois dé un égale enne deux fois dé deux. Ce qui est grand tourne lentement."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34f_transmission_5",
+   "texte": "Pour les engrenages et les chaînes, on compte les dents : n1 × Z1 = n2 × Z2.",
+   "voix": "Pour les engrenages et les chaînes, on compte les dents : enne un fois zède un égale enne deux fois zède deux."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34f_transmission_6",
+   "texte": "Le rapport i = n2 ÷ n1. Plus petit que 1, c’est un réducteur ; plus grand que 1, un multiplicateur.",
+   "voix": "Le rapport i égale enne deux divisé par enne un. Plus petit que un, c’est un réducteur ; plus grand que un, un multiplicateur."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34f_transmission_7",
+   "texte": "Exemple : un moteur à 1 440 tr/min, une poulie de 100 mm qui entraîne une poulie de 300 mm. On trouve 480 tr/min.",
+   "voix": "Exemple : un moteur à mille quatre cent quarante tours par minute, une poulie de cent millimètres qui entraîne une poulie de trois cents millimètres. On trouve quatre cent quatre-vingts tours par minute."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34f_transmission_7",
+   "texte": "Le rapport vaut 480 divisé par 1 440, soit 0,33 : c’est un réducteur.",
+   "voix": "Le rapport vaut quatre cent quatre-vingts divisé par mille quatre cent quarante, soit zéro virgule trente-trois : c’est un réducteur."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34f_transmission_8",
+   "texte": "À retenir : ce qui est grand tourne lentement. À toi de calculer les transmissions.",
+   "voix": "À retenir : ce qui est grand tourne lentement. À toi de calculer les transmissions."
+  }
+ ]
+}

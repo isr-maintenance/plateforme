@@ -1,0 +1,213 @@
+{
+ "id": "t34g-unites",
+ "titre": "Une rotation, quatre unités",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34g_unites_1": {
+   "k": "intro",
+   "title": "Une rotation",
+   "sub": "quatre unités",
+   "chips": [
+    "n",
+    "ω",
+    "Vc",
+    "v"
+   ],
+   "fit": 600
+  },
+  "v_t34g_unites_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Meule de 200 mm à 2 850 tr/min",
+     46,
+     "#e9edf3"
+    ],
+    [
+     "2 850 · 298 · 1 790 · 29,8",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "qui a raison ?",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34g_unites_3": {
+   "k": "table",
+   "head": [
+    "Grandeur",
+    "Unité",
+    "Ce qu’elle dit"
+   ],
+   "rows": [
+    [
+     "n",
+     "tr/min",
+     "les tours par minute"
+    ],
+    [
+     "ω",
+     "rad/s",
+     "l’angle balayé par seconde"
+    ],
+    [
+     "Vc",
+     "m/min",
+     "la vitesse du bord, à l’atelier"
+    ],
+    [
+     "v",
+     "m/s",
+     "la vitesse du bord, en unités de base"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    220,
+    220,
+    580
+   ],
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_t34g_unites_4": {
+   "k": "steps",
+   "items": [
+    "D = 200 mm = 0,2 m",
+    "ω = 2 850 ÷ 60 × 6,28 = 298,3 rad/s",
+    "Vc = 3,14 × 0,2 × 2 850 = 1 789,8 m/min",
+    "v = 1 789,8 ÷ 60 = 29,8 m/s"
+   ],
+   "dt": 0.6,
+   "title": "La meule de 200 mm à 2 850 tr/min",
+   "g": [
+    0,
+    0,
+    1,
+    2
+   ]
+  },
+  "v_t34g_unites_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Tous ont raison",
+     62,
+     "#45c47e"
+    ],
+    [
+     "quatre façons de dire la même rotation",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34g_unites_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Écris toujours l’unité",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "c’est elle qui dit de quoi tu parles",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34g_unites_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "n|tr/min",
+     "#f5b82e"
+    ],
+    [
+     "ω|rad/s",
+     "#5b9bf5"
+    ],
+    [
+     "Vc · v|m/min · m/s",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : n, ω, Vc et v",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34g_unites_1",
+   "texte": "Dans cette capsule, tu vas décrire une même rotation dans les quatre unités du chapitre.",
+   "voix": "Dans cette capsule, tu vas décrire une même rotation dans les quatre unités du chapitre."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34g_unites_2",
+   "texte": "Une meule de 200 mm tourne à 2 850 tr/min. Le moteur dit 2 850, la formule 298, le tableau 1 790, la sécurité 29,8. Qui a raison ?",
+   "voix": "Une meule de deux cents millimètres tourne à deux mille huit cent cinquante tours par minute. Le moteur dit deux mille huit cent cinquante, la formule deux cent nonante-huit, le tableau mille sept cent nonante, la sécurité vingt-neuf virgule huit. Qui a raison ?"
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34g_unites_3",
+   "texte": "n compte les tours par minute ; ω, l’angle balayé chaque seconde.",
+   "voix": "Enne compte les tours par minute ; oméga, l’angle balayé chaque seconde."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34g_unites_3",
+   "texte": "Vc et v disent la vitesse du bord : en mètres par minute à l’atelier, en mètres par seconde en unités de base.",
+   "voix": "Vé cé et vé disent la vitesse du bord : en mètres par minute à l’atelier, en mètres par seconde en unités de base."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34g_unites_4",
+   "texte": "On convertit le diamètre : 0,2 m. Puis ω = 2 850 ÷ 60 × 6,28 = 298,3 rad/s.",
+   "voix": "On convertit le diamètre : zéro virgule deux mètre. Puis oméga égale deux mille huit cent cinquante divisé par soixante, fois six virgule vingt-huit : deux cent nonante-huit virgule trois radians par seconde."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34g_unites_4",
+   "texte": "La vitesse de coupe : 3,14 fois 0,2 fois 2 850, cela fait 1 789,8 m/min.",
+   "voix": "La vitesse de coupe : trois virgule quatorze fois zéro virgule deux fois deux mille huit cent cinquante, cela fait mille sept cent quatre-vingt-neuf virgule huit mètres par minute."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34g_unites_4",
+   "texte": "Divisée par 60, la vitesse du bord vaut 29,8 m/s.",
+   "voix": "Divisée par soixante, la vitesse du bord vaut vingt-neuf virgule huit mètres par seconde."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34g_unites_5",
+   "texte": "Tous ont raison : ce sont quatre descriptions de la même rotation.",
+   "voix": "Tous ont raison : ce sont quatre descriptions de la même rotation."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34g_unites_6",
+   "texte": "Écris toujours l’unité : c’est elle qui dit de quoi tu parles.",
+   "voix": "Écris toujours l’unité : c’est elle qui dit de quoi tu parles."
+  },
+  {
+   "cle": "s10",
+   "scene": "v_t34g_unites_7",
+   "texte": "À retenir : une rotation, quatre unités. À toi de décrire la rotation dans les quatre.",
+   "voix": "À retenir : une rotation, quatre unités. À toi de décrire la rotation dans les quatre."
+  }
+ ]
+}

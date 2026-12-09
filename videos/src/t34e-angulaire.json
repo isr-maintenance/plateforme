@@ -1,0 +1,217 @@
+{
+ "id": "t34e-angulaire",
+ "titre": "Les angles et la vitesse angulaire",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34e_angulaire_1": {
+   "k": "intro",
+   "title": "Les angles",
+   "sub": "et la vitesse angulaire",
+   "chips": [
+    "Tour",
+    "Degré",
+    "Radian",
+    "ω"
+   ],
+   "fit": 600
+  },
+  "v_t34e_angulaire_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "1 radian",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "l’angle découpé par une ficelle",
+     40,
+     "#e9edf3"
+    ],
+    [
+     "aussi longue que le rayon",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34e_angulaire_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "1 tour = 360° = 6,28 rad",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "2 × π = 6,28",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34e_angulaire_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "90° = ¼ de tour",
+     56,
+     "#e9edf3"
+    ],
+    [
+     "6,28 ÷ 4 = 1,57 rad",
+     58,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34e_angulaire_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "ω = n ÷ 60 × 6,28",
+     64,
+     "#f5b82e"
+    ],
+    [
+     "n en tr/min · ω en rad/s",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34e_angulaire_6": {
+   "k": "steps",
+   "items": [
+    "1 500 ÷ 60 = 25 tours par seconde",
+    "25 × 6,28 = 157 rad/s"
+   ],
+   "dt": 0.6,
+   "title": "Un moteur à 1 500 tr/min",
+   "g": [
+    0,
+    1
+   ]
+  },
+  "v_t34e_angulaire_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "1 500 tr/min = 157 rad/s",
+     54,
+     "#ff6b5f"
+    ],
+    [
+     "n et ω ne sont pas les mêmes nombres",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t34e_angulaire_8": {
+   "k": "banner",
+   "lines": [
+    [
+     "v = ω × r",
+     76,
+     "#f5b82e"
+    ],
+    [
+     "une autre façon de trouver la vitesse du bord",
+     34,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34e_angulaire_9": {
+   "k": "recap",
+   "cards": [
+    [
+     "1 tour|= 6,28 rad",
+     "#5b9bf5"
+    ],
+    [
+     "ω|= n ÷ 60 × 6,28",
+     "#f5b82e"
+    ],
+    [
+     "n ≠ ω",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : radians et ω",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34e_angulaire_1",
+   "texte": "Dans cette capsule, tu vas passer des tours aux degrés et aux radians, et calculer une vitesse angulaire.",
+   "voix": "Dans cette capsule, tu vas passer des tours aux degrés et aux radians, et calculer une vitesse angulaire."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34e_angulaire_2",
+   "texte": "Pose une ficelle aussi longue que le rayon sur le bord d’un cercle : l’angle qu’elle découpe vaut un radian.",
+   "voix": "Pose une ficelle aussi longue que le rayon sur le bord d’un cercle : l’angle qu’elle découpe vaut un radian."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34e_angulaire_3",
+   "texte": "Dans un tour, on place un peu plus de six rayons : un tour vaut 360 degrés, ou 6,28 radians.",
+   "voix": "Dans un tour, on place un peu plus de six rayons : un tour vaut trois cent soixante degrés, ou six virgule vingt-huit radians."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34e_angulaire_4",
+   "texte": "Pour convertir, passe toujours par le tour : 90 degrés, c’est un quart de tour, donc 1,57 rad.",
+   "voix": "Pour convertir, passe toujours par le tour : nonante degrés, c’est un quart de tour, donc un virgule cinquante-sept radian."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34e_angulaire_5",
+   "texte": "La vitesse angulaire ω, c’est l’angle balayé en une seconde : les tours par seconde, fois 6,28.",
+   "voix": "La vitesse angulaire, oméga, c’est l’angle balayé en une seconde : les tours par seconde, fois six virgule vingt-huit."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34e_angulaire_6",
+   "texte": "Exemple : un moteur à 1 500 tr/min fait 25 tours par seconde.",
+   "voix": "Exemple : un moteur à mille cinq cents tours par minute fait vingt-cinq tours par seconde."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34e_angulaire_6",
+   "texte": "25 fois 6,28 : ω = 157 rad/s.",
+   "voix": "Vingt-cinq fois six virgule vingt-huit : oméga égale cent cinquante-sept radians par seconde."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34e_angulaire_7",
+   "texte": "Attention : n et ω ne sont pas les mêmes nombres. 1 500 tr/min, c’est 157 rad/s, pas 1 500.",
+   "voix": "Attention : enne et oméga ne sont pas les mêmes nombres. Mille cinq cents tours par minute, c’est cent cinquante-sept radians par seconde, pas mille cinq cents."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34e_angulaire_8",
+   "texte": "Un point à r mètres de l’axe va à ω fois r mètres par seconde : une autre façon de trouver la vitesse du bord.",
+   "voix": "Un point à èr mètres de l’axe va à oméga fois èr mètres par seconde : une autre façon de trouver la vitesse du bord."
+  },
+  {
+   "cle": "s10",
+   "scene": "v_t34e_angulaire_9",
+   "texte": "À retenir : un tour vaut 6,28 radians, et ω part des tours par seconde. À toi de calculer.",
+   "voix": "À retenir : un tour vaut six virgule vingt-huit radians, et oméga part des tours par seconde. À toi de calculer."
+  }
+ ]
+}

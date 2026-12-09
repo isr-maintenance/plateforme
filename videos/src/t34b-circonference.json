@@ -1,0 +1,190 @@
+{
+ "id": "t34b-circonference",
+ "titre": "La circonférence",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34b_circonference_1": {
+   "k": "intro",
+   "title": "La circonférence",
+   "sub": "la longueur d’un tour",
+   "chips": [
+    "π",
+    "C = π × D"
+   ],
+   "fit": 600
+  },
+  "v_t34b_circonference_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un tour de roue",
+     58,
+     "#e9edf3"
+    ],
+    [
+     "la trace au sol = la circonférence C",
+     42,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34b_circonference_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "trace ÷ D",
+     66,
+     "#f5b82e"
+    ],
+    [
+     "toujours un peu plus de 3",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34b_circonference_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "π ≈ 3,14",
+     80,
+     "#f5b82e"
+    ],
+    [
+     "3,14159… arrondi à 3,14",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34b_circonference_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "C = π × D",
+     84,
+     "#f5b82e"
+    ],
+    [
+     "C et D dans la même unité",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34b_circonference_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Si on te donne le rayon :",
+     46,
+     "#e9edf3"
+    ],
+    [
+     "D = 2 × r",
+     68,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t34b_circonference_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Roue de 0,70 m",
+     50,
+     "#e9edf3"
+    ],
+    [
+     "3,14 × 0,70 = 2,198",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "C ≈ 2,20 m",
+     66,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34b_circonference_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "C = π × D",
+     "#f5b82e"
+    ],
+    [
+     "π ≈ 3,14",
+     "#5b9bf5"
+    ],
+    [
+     "D = 2 × r",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : calcule la circonférence",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34b_circonference_1",
+   "texte": "Dans cette capsule, tu vas calculer la longueur d’un tour : la circonférence.",
+   "voix": "Dans cette capsule, tu vas calculer la longueur d’un tour : la circonférence."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34b_circonference_2",
+   "texte": "Une roue fait un tour complet. La longueur de sa trace au sol, c’est la circonférence.",
+   "voix": "Une roue fait un tour complet. La longueur de sa trace au sol, c’est la circonférence."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34b_circonference_3",
+   "texte": "Quel que soit le diamètre, la trace divisée par le diamètre donne toujours un peu plus de 3.",
+   "voix": "Quel que soit le diamètre, la trace divisée par le diamètre donne toujours un peu plus de trois."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34b_circonference_4",
+   "texte": "Ce nombre s’appelle π. Il ne tombe jamais juste : on l’arrondit à 3,14.",
+   "voix": "Ce nombre s’appelle pi. Il ne tombe jamais juste : on l’arrondit à trois virgule quatorze."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34b_circonference_5",
+   "texte": "La circonférence, c’est π fois le diamètre, les deux dans la même unité.",
+   "voix": "La circonférence, c’est pi fois le diamètre, les deux dans la même unité."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34b_circonference_6",
+   "texte": "Attention : si on te donne le rayon, le diamètre vaut le double.",
+   "voix": "Attention : si on te donne le rayon, le diamètre vaut le double."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34b_circonference_7",
+   "texte": "Exemple : une roue de vélo de 0,70 m. 3,14 fois 0,70, cela fait 2,20 m : à chaque tour, la roue avance de 2,20 m.",
+   "voix": "Exemple : une roue de vélo de zéro virgule septante mètre. Trois virgule quatorze fois zéro virgule septante, cela fait deux virgule vingt mètres : à chaque tour, la roue avance de deux virgule vingt mètres."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34b_circonference_8",
+   "texte": "À retenir : la circonférence, c’est π fois le diamètre. À toi de calculer les circonférences.",
+   "voix": "À retenir : la circonférence, c’est pi fois le diamètre. À toi de calculer les circonférences."
+  }
+ ]
+}

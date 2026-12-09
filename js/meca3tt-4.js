@@ -47,7 +47,7 @@ defTT(4, {
 
  /* ---------------- Étape 1 ---------------- */
  {id:'T4a', sec:'Étape 1', t:'Compter les tours', quiz:['T4aq1','T4aq2'], ex:{keys:['T4x1','T4x2','T4x3','T4x4'], lbl:'Vitesse de rotation'},
-  body:()=>`<p class="lead">Une meule, une poulie, une roue de vélo, un foret : tout ce qui tourne obéit aux mêmes règles. Ce chapitre les construit une par une, en sept étapes. Le mouvement est <b>circulaire uniforme</b> quand la pièce tourne exactement du même angle à chaque seconde : un moteur, une meule, une broche <b>en régime établi</b>. Au démarrage et à l’arrêt, la vitesse change : le mouvement est varié, et les calculs de ce chapitre ne s’y appliquent pas.</p>
+  body:()=>`${window.capVideo('videos/t34a-tours/capsule.mp4','Compter les tours (0 min 57)',1)}<p class="lead">Une meule, une poulie, une roue de vélo, un foret : tout ce qui tourne obéit aux mêmes règles. Ce chapitre les construit une par une, en sept étapes. Le mouvement est <b>circulaire uniforme</b> quand la pièce tourne exactement du même angle à chaque seconde : un moteur, une meule, une broche <b>en régime établi</b>. Au démarrage et à l’arrêt, la vitesse change : le mouvement est varié, et les calculs de ce chapitre ne s’y appliquent pas.</p>
    ${fil}${quatre}
    ${ttGoal('Je sais ce qu’est une vitesse de rotation et je sais la calculer.')}
    ${ttSit('Une roue de vélo à l’envers','Retourne un vélo et fais tourner la roue avant. Combien de tours fait-elle en une minute ? Ce nombre, c’est sa vitesse de rotation. Sur toutes les plaques de moteurs de l’atelier, tu le liras suivi de « tr/min ».')}
@@ -66,7 +66,7 @@ defTT(4, {
 
  /* ---------------- Étape 2 ---------------- */
  {id:'T4b', sec:'Étape 2', t:'La circonférence', quiz:['T4bq1','T4bq2'], ex:{keys:['T4x5','T4x6','T4x7'], lbl:'Circonférence'},
-  body:()=>`${ttGoal('Je sais calculer la circonférence d’une pièce, c’est-à-dire la longueur d’un tour.')}
+  body:()=>`${window.capVideo('videos/t34b-circonference/capsule.mp4','La circonférence (0 min 51)',1)}${ttGoal('Je sais calculer la circonférence d’une pièce, c’est-à-dire la longueur d’un tour.')}
    ${ttSit('Combien de fois le diamètre ?','Une roue fait un tour complet. La longueur de sa trace au sol, c’est la circonférence C. Combien de fois le diamètre tient-il dans cette trace ?')}
    ${ttS('dec')}<div class="figure"><div id="T4bw"></div><div class="figcap">Change le diamètre et refais un tour : trace ÷ D donne toujours le même nombre.</div></div>
    <p>Quel que soit le diamètre, la trace divisée par D donne toujours un peu plus de 3. Ce nombre a un nom : <b>π</b>. Il ne tombe jamais juste (3,14159…) ; on l’arrondit à 3,14.</p>
@@ -82,7 +82,7 @@ defTT(4, {
 
  /* ---------------- Étape 3 ---------------- */
  {id:'T4c', sec:'Étape 3', t:'La vitesse du bord', quiz:['T4cq1','T4cq2'], ex:{keys:['T4x8','T4x9','T4x10','T4x11'], lbl:'Vitesse circonférentielle'},
-  body:()=>`${ttGoal('Je sais calculer la vitesse d’un point du bord d’une pièce qui tourne, en m/min et en m/s.')}
+  body:()=>`${window.capVideo('videos/t34c-bord/capsule.mp4','La vitesse du bord (1 min 04)',1)}${ttGoal('Je sais calculer la vitesse d’un point du bord d’une pièce qui tourne, en m/min et en m/s.')}
    ${ttSit('De tête','Ta roue de vélo avance de 2,20 m à chaque tour (étape 2). Elle fait 200 tours par minute. De combien avance-t-elle en une minute ? Réponds de tête avant de continuer.')}
    <p>Tu viens de multiplier la circonférence par le nombre de tours par minute : tu obtiens des mètres par minute. C’est la vitesse du bord, la <b>vitesse circonférentielle</b> v. C’est la vitesse qu’aurait un point du bord s’il se détachait : sur un touret, les étincelles partent tout droit, à cette vitesse.</p>
    ${ttS('dec')}<div class="figure"><div id="T4cw"></div><div class="figcap">Déplace le point bleu vers l’axe : il fait le même nombre de tours, mais il va moins vite.</div></div>
@@ -122,7 +122,7 @@ defTT(4, {
 
  /* ---------------- Étape 5 ---------------- */
  {id:'T4e', sec:'Étape 5', t:'Les angles et la vitesse angulaire', quiz:['T4eq1','T4eq2'], ex:{keys:['T4e_ang','T4x16','T4x17','T4x18'], lbl:'Radians et ω'},
-  body:()=>`${ttGoal('Je sais passer des tours aux degrés et aux radians, et calculer une vitesse angulaire.')}
+  body:()=>`${window.capVideo('videos/t34e-angulaire/capsule.mp4','Les angles et la vitesse angulaire (1 min 11)',1)}${ttGoal('Je sais passer des tours aux degrés et aux radians, et calculer une vitesse angulaire.')}
    ${ttSit('Une troisième façon de mesurer un angle','Tu connais le tour et le degré (un tour = 360°). Les formules des machines en utilisent une troisième : le radian. Pose un morceau de ficelle aussi long que le rayon le long du bord d’un cercle : l’angle qu’il découpe vaut 1 radian. Combien en faut-il pour faire le tour ?')}
    ${ttS('dec')}<div class="figure"><div id="T4ew"></div><div class="figcap">Fais tourner l’angle : dans un tour, on place un peu plus de six rayons, 2 × π = 6,28.</div></div>
    ${ttS('ret')}${ttRet('Un tour, trois façons de le dire.','1 tour = 360° = 6,28 rad')}
@@ -143,7 +143,7 @@ defTT(4, {
 
  /* ---------------- Étape 6 ---------------- */
  {id:'T4f', sec:'Étape 6', t:'Les transmissions', quiz:['T4fq1','T4fq2'], ex:{keys:['T4x19','T4x20','T4x21','T4f_i','T4x22'], lbl:'Poulies, engrenages, rapport'},
-  body:()=>`${ttGoal('Je sais calculer la vitesse de sortie d’une transmission par courroie, par chaîne ou par engrenages, et dire si elle réduit ou multiplie.')}
+  body:()=>`${window.capVideo('videos/t34f-transmission/capsule.mp4','Les transmissions (1 min 02)',1)}${ttGoal('Je sais calculer la vitesse de sortie d’une transmission par courroie, par chaîne ou par engrenages, et dire si elle réduit ou multiplie.')}
    ${ttSit('Petite et grande poulie','Une courroie relie une petite poulie et une grande. La courroie ne s’étire pas et ne glisse pas : elle avance à la même vitesse sur les deux. Laquelle des deux poulies doit tourner le plus vite pour la suivre ?')}
    <p>Une transmission relie deux arbres. L’arbre <b>menant</b> reçoit le mouvement du moteur : sa vitesse est n1. L’arbre <b>mené</b> est entraîné : sa vitesse est n2. Courroie, chaîne ou engrenages, le principe est le même : au point de contact, la vitesse est la même des deux côtés.</p>
    ${ttS('dec')}<div class="figure"><div id="T4fw"></div><div class="figcap">Change les diamètres (ou les dents) : la petite tourne vite, la grande lentement.</div></div>
@@ -165,7 +165,7 @@ defTT(4, {
 
  /* ---------------- Étape 7 ---------------- */
  {id:'T4g', sec:'Étape 7', t:'Une rotation, quatre unités', quiz:['T4gq1'], ex:{keys:['T4x23','T4x24'], lbl:'n, ω, Vc, v'},
-  body:()=>`${ttGoal('Je sais décrire une même rotation dans les quatre unités du chapitre.')}
+  body:()=>`${window.capVideo('videos/t34g-unites/capsule.mp4','Une rotation, quatre unités (1 min 15)',1)}${ttGoal('Je sais décrire une même rotation dans les quatre unités du chapitre.')}
    ${ttSit('La même meule, quatre nombres','Une meule de 200 mm tourne à 2 850 tr/min. Le moteur dit 2 850, la formule dit 298, le tableau de coupe dit 1 790, la sécurité dit 29,8. Qui a raison ?')}
    ${ttS('dec')}<div class="figure"><div id="T4gw"></div><div class="figcap">Une seule rotation, quatre façons de la dire : elles changent toutes ensemble.</div></div>
    ${ttS('ret')}

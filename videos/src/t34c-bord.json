@@ -1,0 +1,203 @@
+{
+ "id": "t34c-bord",
+ "titre": "La vitesse du bord",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34c_bord_1": {
+   "k": "intro",
+   "title": "La vitesse du bord",
+   "sub": "la vitesse circonférentielle",
+   "chips": [
+    "v = π × D × n",
+    "m/min",
+    "m/s"
+   ],
+   "fit": 600
+  },
+  "v_t34c_bord_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "2,20 m par tour × 200 tr/min",
+     48,
+     "#e9edf3"
+    ],
+    [
+     "≈ 440 m par minute",
+     58,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34c_bord_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "v = π × D × n",
+     76,
+     "#f5b82e"
+    ],
+    [
+     "D en m · n en tr/min · v en m/min",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34c_bord_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "m/min ÷ 60 = m/s",
+     64,
+     "#5b9bf5"
+    ],
+    [
+     "pour des mètres par seconde",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34c_bord_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Sur un touret à meuler",
+     50,
+     "#e9edf3"
+    ],
+    [
+     "les étincelles partent tout droit",
+     44,
+     "#f5b82e"
+    ],
+    [
+     "à la vitesse du bord",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34c_bord_6": {
+   "k": "pair",
+   "l": [
+    "Loin de l’axe",
+    [
+     "même nombre de tours",
+     "il va plus vite"
+    ],
+    "#f5b82e"
+   ],
+   "r": [
+    "Près de l’axe",
+    [
+     "même nombre de tours",
+     "il va moins vite"
+    ],
+    "#5b9bf5"
+   ]
+  },
+  "v_t34c_bord_7": {
+   "k": "steps",
+   "items": [
+    "D = 0,70 m · n = 200 tr/min",
+    "v = 3,14 × 0,70 × 200 = 439,6 m/min",
+    "439,6 ÷ 60 = 7,33 m/s"
+   ],
+   "dt": 0.6,
+   "title": "Le vélo",
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_t34c_bord_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "v = π × D × n",
+     "#f5b82e"
+    ],
+    [
+     "D|en mètres",
+     "#5b9bf5"
+    ],
+    [
+     "÷ 60|pour des m/s",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : calcule la vitesse du bord",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34c_bord_1",
+   "texte": "Dans cette capsule, tu vas calculer la vitesse d’un point du bord d’une pièce qui tourne.",
+   "voix": "Dans cette capsule, tu vas calculer la vitesse d’un point du bord d’une pièce qui tourne."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34c_bord_2",
+   "texte": "Ta roue de vélo avance de 2,20 m par tour et fait 200 tours par minute : environ 440 m par minute.",
+   "voix": "Ta roue de vélo avance de deux virgule vingt mètres par tour et fait deux cents tours par minute : environ quatre cent quarante mètres par minute."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34c_bord_3",
+   "texte": "La vitesse du bord, c’est la circonférence multipliée par le nombre de tours par minute.",
+   "voix": "La vitesse du bord, c’est la circonférence multipliée par le nombre de tours par minute."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34c_bord_4",
+   "texte": "Le résultat est en mètres par minute. Pour des mètres par seconde, divise par 60.",
+   "voix": "Le résultat est en mètres par minute. Pour des mètres par seconde, divise par soixante."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34c_bord_5",
+   "texte": "Sur un touret, les étincelles partent tout droit, à la vitesse du bord : celle qu’aurait un point qui se détache.",
+   "voix": "Sur un touret, les étincelles partent tout droit, à la vitesse du bord : celle qu’aurait un point qui se détache."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34c_bord_6",
+   "texte": "Tous les points font le même nombre de tours, mais plus un point est loin de l’axe, plus il va vite.",
+   "voix": "Tous les points font le même nombre de tours, mais plus un point est loin de l’axe, plus il va vite."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34c_bord_7",
+   "texte": "Exemple : la roue de vélo de 0,70 m tourne à 200 tr/min.",
+   "voix": "Exemple : la roue de vélo de zéro virgule septante mètre tourne à deux cents tours par minute."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34c_bord_7",
+   "texte": "On calcule 3,14 fois 0,70 fois 200 : 439,6 m/min.",
+   "voix": "On calcule trois virgule quatorze fois zéro virgule septante fois deux cents : quatre cent trente-neuf virgule six mètres par minute."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34c_bord_7",
+   "texte": "On divise par 60 : 7,33 m/s.",
+   "voix": "On divise par soixante : sept virgule trente-trois mètres par seconde."
+  },
+  {
+   "cle": "s10",
+   "scene": "v_t34c_bord_8",
+   "texte": "À retenir : v = π × D × n, avec D en mètres. À toi de calculer la vitesse du bord.",
+   "voix": "À retenir : vé égale pi fois dé fois enne, avec dé en mètres. À toi de calculer la vitesse du bord."
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "t34a-tours",
+ "titre": "Compter les tours",
+ "chapitre": "CHAPITRE 2.4 · LE MOUVEMENT CIRCULAIRE UNIFORME",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t34a_tours_1": {
+   "k": "intro",
+   "title": "Compter les tours",
+   "sub": "la vitesse de rotation",
+   "chips": [
+    "n",
+    "tr/min"
+   ],
+   "fit": 600
+  },
+  "v_t34a_tours_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une roue de vélo à l’envers",
+     50,
+     "#e9edf3"
+    ],
+    [
+     "combien de tours en une minute ?",
+     46,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34a_tours_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "n = tours ÷ minutes",
+     68,
+     "#f5b82e"
+    ],
+    [
+     "n en tr/min",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34a_tours_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le bord comme le milieu",
+     52,
+     "#e9edf3"
+    ],
+    [
+     "font le même nombre de tours",
+     46,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t34a_tours_5": {
+   "k": "table",
+   "head": [
+    "Ce qui tourne",
+    "Vitesse courante"
+   ],
+   "rows": [
+    [
+     "Moteur asynchrone 4 pôles",
+     "≈ 1 450 tr/min"
+    ],
+    [
+     "Moteur asynchrone 2 pôles",
+     "≈ 2 850 tr/min"
+    ],
+    [
+     "Touret à meuler",
+     "2 850 tr/min"
+    ],
+    [
+     "Tour parallèle, broche",
+     "40 à 2 000 tr/min"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    560,
+    420
+   ]
+  },
+  "v_t34a_tours_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "30 s = 0,5 min",
+     64,
+     "#ff6b5f"
+    ],
+    [
+     "les secondes d’abord en minutes",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t34a_tours_7": {
+   "k": "steps",
+   "items": [
+    "Je convertis : 2 min, déjà en minutes",
+    "J’écris : n = tours ÷ durée",
+    "Je calcule : 1 200 ÷ 2 = 600",
+    "Je réponds : n = 600 tr/min"
+   ],
+   "dt": 0.6,
+   "title": "Les quatre cases · 1 200 tours en 2 min",
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_t34a_tours_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "n|en tr/min",
+     "#f5b82e"
+    ],
+    [
+     "Tours|÷ minutes",
+     "#5b9bf5"
+    ],
+    [
+     "Secondes|→ minutes",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : calcule n",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t34a_tours_1",
+   "texte": "Dans cette capsule, tu vas calculer une vitesse de rotation.",
+   "voix": "Dans cette capsule, tu vas calculer une vitesse de rotation."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t34a_tours_2",
+   "texte": "Retourne un vélo et fais tourner la roue avant : combien de tours fait-elle en une minute ?",
+   "voix": "Retourne un vélo et fais tourner la roue avant : combien de tours fait-elle en une minute ?"
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t34a_tours_3",
+   "texte": "Ce nombre, c’est la vitesse de rotation n : le nombre de tours divisé par la durée en minutes.",
+   "voix": "Ce nombre, c’est la vitesse de rotation, enne : le nombre de tours divisé par la durée en minutes."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t34a_tours_4",
+   "texte": "Tous les points d’une pièce qui tourne font le même nombre de tours : le bord comme le milieu.",
+   "voix": "Tous les points d’une pièce qui tourne font le même nombre de tours : le bord comme le milieu."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t34a_tours_5",
+   "texte": "Sur les plaques des moteurs de l’atelier, tu lis environ 1 450 ou 2 850 tr/min.",
+   "voix": "Sur les plaques des moteurs de l’atelier, tu lis environ mille quatre cent cinquante ou deux mille huit cent cinquante tours par minute."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t34a_tours_6",
+   "texte": "Attention : si la durée est en secondes, mets-la d’abord en minutes. 30 s, c’est 0,5 min.",
+   "voix": "Attention : si la durée est en secondes, mets-la d’abord en minutes. Trente secondes, c’est zéro virgule cinq minute."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t34a_tours_7",
+   "texte": "Exemple : une perceuse fait 1 200 tours en 2 minutes. La durée est déjà en minutes, et n égale les tours divisés par la durée.",
+   "voix": "Exemple : une perceuse fait mille deux cents tours en deux minutes. La durée est déjà en minutes, et enne égale les tours divisés par la durée."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t34a_tours_7",
+   "texte": "On calcule 1 200 divisé par 2 : n = 600 tr/min.",
+   "voix": "On calcule mille deux cents divisé par deux : enne égale six cents tours par minute."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_t34a_tours_8",
+   "texte": "À retenir : la vitesse de rotation, ce sont des tours par minute. À toi de calculer les vitesses de rotation.",
+   "voix": "À retenir : la vitesse de rotation, ce sont des tours par minute. À toi de calculer les vitesses de rotation."
+  }
+ ]
+}
