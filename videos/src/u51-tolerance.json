@@ -1,0 +1,207 @@
+{
+ "id": "u51-tolerance",
+ "titre": "Précision, incertitude, tolérance",
+ "chapitre": "CHAPITRE 1 · REPRISE ET GRANDEURS",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u51_tolerance_1": {
+   "k": "intro",
+   "title": "Trois mots",
+   "sub": "qui ne parlent pas du même objet",
+   "chips": [
+    "Précision",
+    "Incertitude",
+    "Tolérance"
+   ],
+   "fit": 600
+  },
+  "v_u51_tolerance_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Précision",
+     "l’instrument|le fabricant la fixe",
+     "#5b9bf5"
+    ],
+    [
+     "Incertitude",
+     "la mesure|l’opérateur, les conditions",
+     "#f5b82e"
+    ],
+    [
+     "Tolérance",
+     "la pièce|le plan la fixe",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u51_tolerance_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "⌀ 40 −0,00 / −0,05",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "bonne entre 39,95 et 40,00 mm",
+     38,
+     "#e9edf3"
+    ],
+    [
+     "IT = 0,05 mm",
+     44,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u51_tolerance_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Résolution ≈ IT ÷ 10",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "la règle du dixième",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u51_tolerance_5": {
+   "k": "table",
+   "head": [
+    "Tolérance",
+    "Instrument"
+   ],
+   "rows": [
+    [
+     "IT = 0,5 mm",
+     "pied à coulisse au 1/50"
+    ],
+    [
+     "IT = 0,05 mm",
+     "vis micrométrique"
+    ],
+    [
+     "IT ≤ 0,02 mm",
+     "comparateur au millième"
+    ]
+   ],
+   "dt": 1.5
+  },
+  "v_u51_tolerance_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "« Au 0,05 mm »",
+     56,
+     "#ff6b5f"
+    ],
+    [
+     "ne veut pas dire « mesurer au 0,05 »",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u51_tolerance_7": {
+   "k": "pair",
+   "l": [
+    "Fidèle mais faux",
+    [
+     "cinq fois la même valeur",
+     "décalée de la vraie",
+     "→ remise à zéro"
+    ],
+    "#f5b82e"
+   ],
+   "r": [
+    "Infidèle",
+    [
+     "des valeurs dispersées",
+     "à chaque mesure",
+     "→ on l’écarte"
+    ],
+    "#ff6b5f"
+   ]
+  },
+  "v_u51_tolerance_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Précision|l’instrument",
+     "#5b9bf5"
+    ],
+    [
+     "Tolérance|la pièce",
+     "#45c47e"
+    ],
+    [
+     "IT ÷ 10|la résolution",
+     "#f5b82e"
+    ]
+   ],
+   "btn": "À toi : choisis l’instrument",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u51_tolerance_1",
+   "texte": "Dans cette capsule, tu vas distinguer précision, incertitude et tolérance, et choisir le bon instrument.",
+   "voix": "Dans cette capsule, tu vas distinguer précision, incertitude et tolérance, et choisir le bon instrument."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u51_tolerance_2",
+   "texte": "La précision parle de l’instrument, l’incertitude de la mesure, la tolérance de la pièce.",
+   "voix": "La précision parle de l’instrument, l’incertitude de la mesure, la tolérance de la pièce."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u51_tolerance_3",
+   "texte": "Sur un diamètre 40 moins 0,05, la pièce est bonne entre 39,95 et 40 mm : l’intervalle de tolérance vaut 0,05 mm.",
+   "voix": "Sur un diamètre quarante, moins zéro virgule zéro cinq, la pièce est bonne entre trente-neuf virgule nonante-cinq et quarante millimètres : l’intervalle de tolérance vaut zéro virgule zéro cinq millimètre."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u51_tolerance_4",
+   "texte": "La règle du dixième : l’instrument doit être dix fois plus fin que la tolérance à contrôler.",
+   "voix": "La règle du dixième : l’instrument doit être dix fois plus fin que la tolérance à contrôler."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u51_tolerance_5",
+   "texte": "Pour 0,5 mm, le pied à coulisse suffit. Pour 0,05 mm, il faut la vis micrométrique.",
+   "voix": "Pour zéro virgule cinq millimètre, le pied à coulisse suffit. Pour zéro virgule zéro cinq millimètre, il faut la vis micrométrique."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u51_tolerance_6",
+   "texte": "Au 0,05 mm sur une fiche, c’est une bande de 0,05 mm à tenir : on mesure donc au 0,005 mm.",
+   "voix": "Au zéro virgule zéro cinq millimètre sur une fiche, c’est une bande de zéro virgule zéro cinq millimètre à tenir : on mesure donc au zéro virgule zéro zéro cinq millimètre."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u51_tolerance_7",
+   "texte": "Un instrument fidèle mais faux se rattrape par une remise à zéro. Un instrument infidèle s’écarte.",
+   "voix": "Un instrument fidèle mais faux se rattrape par une remise à zéro. Un instrument infidèle s’écarte."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_u51_tolerance_8",
+   "texte": "À retenir : on justifie l’instrument par la tolérance. À toi de classer les trois mots et de calculer ta cote.",
+   "voix": "À retenir : on justifie l’instrument par la tolérance. À toi de classer les trois mots et de calculer ta cote."
+  }
+ ]
+}

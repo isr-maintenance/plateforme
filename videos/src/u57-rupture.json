@@ -1,0 +1,176 @@
+{
+ "id": "u57-rupture",
+ "titre": "Pourquoi une pièce casse",
+ "chapitre": "CHAPITRE 7 · RÉSISTANCE DES MATÉRIAUX",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u57_rupture_1": {
+   "k": "intro",
+   "title": "La rupture",
+   "sub": "lire la cassure, décider la reprise",
+   "chips": [
+    "Faciès",
+    "Entaille",
+    "Reprise"
+   ],
+   "fit": 600
+  },
+  "v_u57_rupture_2": {
+   "k": "table",
+   "head": [
+    "Cause",
+    "Faciès"
+   ],
+   "rows": [
+    [
+     "Surcharge",
+     "fibreux, mat, striction"
+    ],
+    [
+     "Fragilité",
+     "cristallin, brillant"
+    ],
+    [
+     "Fatigue",
+     "stries, puis zone grenue"
+    ]
+   ],
+   "dt": 1.5,
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u57_rupture_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "La rupture désigne l’endroit,",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "pas la cause",
+     48,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u57_rupture_4": {
+   "k": "pair",
+   "l": [
+    "Angle vif",
+    [
+     "Kt de 2,5 à 3,5",
+     "casse en fatigue"
+    ],
+    "#ff6b5f"
+   ],
+   "r": [
+    "Congé",
+    [
+     "Kt vers 1,5",
+     "trente secondes d’usinage"
+    ],
+    "#45c47e"
+   ]
+  },
+  "v_u57_rupture_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "σ nouvelle ÷ σ ancienne",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "= (d ancien ÷ d nouveau)³",
+     46,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u57_rupture_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "⌀ 40 → ⌀ 38",
+     52,
+     "#e9edf3"
+    ],
+    [
+     "− 5 % de diamètre · + 17 % de contrainte",
+     38,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u57_rupture_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Faciès|la cause",
+     "#5b9bf5"
+    ],
+    [
+     "Congé|toujours",
+     "#45c47e"
+    ],
+    [
+     "Cube|du diamètre",
+     "#f5b82e"
+    ]
+   ],
+   "btn": "À toi : valide ta reprise",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u57_rupture_1",
+   "texte": "Dans cette capsule, tu vas lire un faciès de rupture et décider si une reprise d’axe est acceptable.",
+   "voix": "Dans cette capsule, tu vas lire un faciès de rupture et décider si une reprise d’axe est acceptable."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u57_rupture_2",
+   "texte": "Surcharge : fibreux et mat. Fragilité : brillant et cristallin. Fatigue : des stries, puis une zone grenue.",
+   "voix": "Surcharge : fibreux et mat. Fragilité : brillant et cristallin. Fatigue : des stries, puis une zone grenue."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u57_rupture_3",
+   "texte": "La rupture désigne l’endroit, pas la cause. On remonte de l’endroit vers la cause.",
+   "voix": "La rupture désigne l’endroit, pas la cause. On remonte de l’endroit vers la cause."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u57_rupture_4",
+   "texte": "Un angle vif au pied d’un épaulement multiplie la contrainte. Un congé la ramène, pour trente secondes d’usinage.",
+   "voix": "Un angle vif au pied d’un épaulement multiplie la contrainte. Un congé la ramène, pour trente secondes d’usinage."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u57_rupture_5",
+   "texte": "En torsion et en flexion, la contrainte varie comme le cube du rapport des diamètres.",
+   "voix": "En torsion et en flexion, la contrainte varie comme le cube du rapport des diamètres."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u57_rupture_6",
+   "texte": "Reprendre un axe de 40 à 38 retire 5 % de diamètre, mais fait monter la contrainte de 17 %.",
+   "voix": "Reprendre un axe de quarante à trente-huit retire cinq pour cent de diamètre, mais fait monter la contrainte de dix-sept pour cent."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u57_rupture_7",
+   "texte": "À retenir : on écrit les deux coefficients de sécurité au rapport. À toi de valider ta reprise d’axe.",
+   "voix": "À retenir : on écrit les deux coefficients de sécurité au rapport. À toi de valider ta reprise d’axe."
+  }
+ ]
+}

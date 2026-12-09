@@ -32,7 +32,7 @@ defTPM(5, 1, {
        tmSort(root,'U51ag','U51a_gr',[['N','N'],['Nm','N·m'],['bar','bar'],['kg','kg']],[['L’effort sur un palier','N'],['Le serrage d’une vis','Nm'],['Le réseau d’air de l’atelier','bar'],['La charge d’un palan (sa masse)','kg'],['La sortie d’un réducteur','Nm'],['La force d’un vérin','N']]);
      }},
     {id:'U51b', sec:'2.1.3', t:'Précision, incertitude et tolérance', quiz:['U51bq1','U51bq2'], ex:{keys:['U51b_mot','U51b_it'], lbl:'Trois mots et une cote'},
-     body:()=>`${tpGoal('Je distingue précision, incertitude et tolérance, et je choisis l’instrument par la règle du dixième.')}
+     body:()=>`${window.capVideo('videos/u51-tolerance/capsule.mp4','Précision, incertitude, tolérance (1 min 05)',1)}${tpGoal('Je distingue précision, incertitude et tolérance, et je choisis l’instrument par la règle du dixième.')}
       ${tbl(['Notion','Se rapporte à…','Qui la fixe'],[['Précision','l’instrument','le fabricant : pied à coulisse au 1/50 = 0,02 mm'],['Incertitude','la mesure','l’opérateur et les conditions : pièce chaude, serrage variable'],['Tolérance','la pièce','le bureau d’études, sur le plan : ⌀ 40 −0,00/−0,05']])}
       <p>Sur ⌀ 40 −0,00/−0,05, la pièce est bonne entre 39,95 et 40,00 mm : l’intervalle de tolérance vaut <b>IT = 0,05 mm</b>.</p>
       ${tmF('Résolution nécessaire ≈ IT ÷ 10','IT = 0,5 mm → pied à coulisse · IT = 0,05 mm → vis micrométrique (on accepte 1/5 en soignant les conditions)')}
@@ -74,7 +74,7 @@ defTPM(5, 2, {
        tmDrill(root,'U52ab','U52a_arb',[{q:'Réaction R_B',unit:'N',ans:w.F*w.a/w.L,hint:'R_B × L = F × a.'},{q:'Réaction R_A',unit:'N',ans:w.F-w.F*w.a/w.L}],'Juste : le palier A, plus proche de la charge, est le plus chargé.');
      }},
     {id:'U52b', sec:'2.2.2 – 2.2.3', t:'Frottement et couple de serrage', quiz:['U52bq1','U52bq2'], ex:{keys:['U52b_ser','U52b_fen'], lbl:'Calcul du serrage, fenêtre'},
-     body:()=>`${tpGoal('J’explique d’où vient un couple prescrit et ce que coûtent un sous-serrage et un sur-serrage.')}
+     body:()=>`${window.capVideo('videos/u52-serrage/capsule.mp4','D’où vient un couple de serrage (0 min 50)',1)}${tpGoal('J’explique d’où vient un couple prescrit et ce que coûtent un sous-serrage et un sur-serrage.')}
       ${tmF('F = µ × N','µ statique (décollement) > µ dynamique (glissement) · acier/acier : 0,15 à 0,25 sec, 0,10 à 0,12 lubrifié')}
       <p>Serrer, ce n’est pas bloquer : c’est <b>allonger la vis</b> pour qu’elle plaque les pièces comme un ressort tendu. Cet effort permanent est la <b>précontrainte</b>. Sur 100 % du couple appliqué, environ 10 % seulement tendent la vis : le reste est mangé par le frottement.</p>
       ${tbl(['Classe','Rm (MPa)','Re (MPa)'],[['8.8','800','640'],['10.9','1 000','900'],['12.9','1 200','1 080']])}
@@ -102,7 +102,7 @@ defTPM(5, 3, {
   },
   caps:[
     {id:'U53a', sec:'2.3.1 – 2.3.2', t:'Rapport, vitesse et couple de sortie', quiz:['U53aq1','U53aq2'], ex:{keys:['U53a_tr','U53a_cons'], lbl:'Réducteur à deux étages'},
-     body:()=>`${tpGoal('Je calcule le rapport, la vitesse et le couple en sortie d’un réducteur, et je vérifie par deux chemins.')}
+     body:()=>`${window.capVideo('videos/u53-transmission/capsule.mp4','Rapport, vitesse et couple (0 min 49)',1)}${tpGoal('Je calcule le rapport, la vitesse et le couple en sortie d’un réducteur, et je vérifie par deux chemins.')}
       ${tmF('i = Z menée ÷ Z menant · n sortie = n entrée ÷ i · C sortie = C entrée × i × η','i global = i₁ × i₂ · η global = η₁ × η₂')}
       ${tbl(['Ce qui traverse la transmission','Se conserve ?'],[['La puissance','oui, aux pertes près (rendement)'],['La vitesse','non : divisée par le rapport'],['Le couple','non : multiplié par le rapport, au rendement près'],['Le sens','non : chaque engrènement extérieur l’inverse']])}
       ${tpRet('Toujours vérifier le couple de sortie par les deux chemins : C₁ × i × η, et 9 550 × P₂ ÷ n₂. S’ils ne concordent pas, une erreur de rapport ou de rendement s’est glissée.')}
@@ -152,7 +152,7 @@ defTPM(5, 4, {
        tmSort(root,'U54am','U54a_moy',[['ok','Acceptable'],['non','Interdit']],[['Chauffage par induction','ok'],['Bain d’huile thermostaté','ok'],['Chalumeau','non'],['Presse appuyée sur la bague extérieure pour monter sur l’arbre','non'],['Marteau sur la bague intérieure','non'],['Plaque chauffante','ok']]);
      }},
     {id:'U54b', sec:'2.4.2 – 2.4.3', t:'Jeux, précharge et alignement', quiz:['U54bq1','U54bq2'], ex:{keys:['U54b_al','U54b_l10','U54b_cau'], lbl:'Corrections, durée de vie, échauffement'},
-     body:()=>`${tpGoal('Je contrôle un relevé d’alignement, je calcule les corrections et je chiffre ce que coûte un désalignement.')}
+     body:()=>`${window.capVideo('videos/u54-alignement/capsule.mp4','Aligner au comparateur (0 min 46)',1)}${tpGoal('Je contrôle un relevé d’alignement, je calcule les corrections et je chiffre ce que coûte un désalignement.')}
       <p>Le jeu du catalogue (C2, CN, C3, C4) n’est jamais le jeu de fonctionnement : le serrage au montage puis l’écart de température en service le réduisent. Le jeu de fonctionnement doit rester légèrement positif ou nul.</p>
       ${tmF('H + B = G + D · corr. verticale = (H − B) ÷ 2 · corr. horizontale = (G − D) ÷ 2','une valeur négative en bas : la machine mobile est trop basse, on ajoute des cales')}
       ${tmF('L₁₀ = (C ÷ P)³ millions de tours','× 2 sur la charge → ÷ 8 sur la durée de vie')}
@@ -181,7 +181,7 @@ defTPM(5, 5, {
   },
   caps:[
     {id:'U55a', sec:'2.5.1 – 2.5.2', t:'Pression, débit et vérin', quiz:['U55aq1','U55aq2'], ex:{keys:['U55a_v','U55a_ab'], lbl:'Force et vitesse d’un vérin'},
-     body:()=>`${tpGoal('Je calcule la force et la vitesse d’un vérin dans les deux sens, et je distingue pression relative et absolue.')}
+     body:()=>`${window.capVideo('videos/u55-verin/capsule.mp4','Force et vitesse d’un vérin (0 min 40)',1)}${tpGoal('Je calcule la force et la vitesse d’un vérin dans les deux sens, et je distingue pression relative et absolue.')}
       ${tmF('F = p × S · v = Q ÷ S','p en N/mm² (= bar ÷ 10), S en mm² → F en newtons directement')}
       ${tmF('S sortie = π D² ÷ 4 · S rentrée = π (D² − d²) ÷ 4','D : alésage, d : tige')}
       <p>À débit égal, le vérin <b>rentre plus vite</b> qu’il ne sort, et <b>tire moins fort</b> qu’il ne pousse : la section est plus petite. C’est pourquoi chaque sens a son régulateur de débit, monté à l’échappement.</p>
@@ -233,7 +233,7 @@ defTPM(5, 6, {
        tmSort(root,'U56ac','U56a_ct',[['ok','Saine'],['cou','Coupée'],['cc','Court-circuit interne']],[['97 Ω','ok'],['OL (infini)','cou'],['1,2 Ω','cc'],['93 Ω','ok']]);
      }},
     {id:'U56b', sec:'2.6.3 – 2.6.4', t:'Signal d’un capteur et indice IP', quiz:['U56bq1','U56bq2'], ex:{keys:['U56b_ma','U56b_eq'], lbl:'4-20 mA et équivalent'},
-     body:()=>`${tpGoal('Je convertis un signal 4-20 mA et je refuse un capteur qui n’est pas équivalent.')}
+     body:()=>`${window.capVideo('videos/u56-capteur/capsule.mp4','Le signal d’un capteur (0 min 44)',1)}${tpGoal('Je convertis un signal 4-20 mA et je refuse un capteur qui n’est pas équivalent.')}
       ${tmF('valeur = (I − 4) ÷ 16 × étendue · I = 4 + 16 × valeur ÷ étendue','I en mA — 0-10 V : valeur = U ÷ 10 × étendue')}
       ${tbl(['','4 – 20 mA','0 – 10 V'],[['Rupture de fil détectée','oui : 0 mA est impossible','non : 0 V peut être un vrai zéro'],['Perturbations','peu sensible','sensible'],['Longueur de câble','centaines de mètres','quelques dizaines de mètres']])}
       <p><b>PNP</b> : la sortie donne + 24 V, standard européen. <b>NPN</b> : elle tire vers 0 V. Ils ne sont pas interchangeables. <b>IP</b> : premier chiffre = solides, second = eau ; un remplaçant a un indice <b>au moins égal sur les deux chiffres</b>.</p>
@@ -271,7 +271,7 @@ defTPM(5, 7, {
        tmSort(root,'U57as','U57a_sou',[['oui','Oui'],['non','Non']],[['S235JR','oui'],['S355J2','oui'],['C45','non'],['42CrMo4','non'],['EN-GJL-250','non']]);
      }},
     {id:'U57b', sec:'2.7.4', t:'Pourquoi une pièce casse, et la reprise d’axe', quiz:['U57bq1','U57bq2'], ex:{keys:['U57b_ax','U57b_fac'], lbl:'Reprise et faciès'},
-     body:()=>`${tpGoal('Je lis un faciès de rupture et je décide si une reprise d’axe est acceptable, chiffres à l’appui.')}
+     body:()=>`${window.capVideo('videos/u57-rupture/capsule.mp4','Pourquoi une pièce casse (0 min 46)',1)}${tpGoal('Je lis un faciès de rupture et je décide si une reprise d’axe est acceptable, chiffres à l’appui.')}
       ${tbl(['Cause','Faciès'],[['Surcharge','striction, fibreux et mat'],['Fragilité','cristallin et brillant, les morceaux se rajustent'],['Fatigue','zone lisse à stries concentriques, puis zone grenue']])}
       ${tpRet('La rupture désigne l’endroit, pas la cause. On remonte de l’endroit à la cause : quel effort, d’où, pourquoi cette section, y avait-il une entaille ?')}
       ${tmF('τ = Mt ÷ (π d³ ÷ 16) · τ adm ≈ 0,6 × Re','reprise : σ nouvelle ÷ σ ancienne = (d ancien ÷ d nouveau)³')}
@@ -298,7 +298,7 @@ defTPM(5, 8, {
   },
   caps:[
     {id:'U58a', sec:'2.8.1 – 2.8.2', t:'Choisir et utiliser l’instrument', quiz:['U58aq1','U58aq2'], ex:{keys:['U58a_fr','U58a_ins'], lbl:'Faux-rond et choix d’instrument'},
-     body:()=>`${tpGoal('Je choisis l’instrument par l’IT, j’évite les erreurs de lecture et j’exploite un relevé au comparateur.')}
+     body:()=>`${window.capVideo('videos/u58-instrument/capsule.mp4','Choisir et utiliser l’instrument (0 min 40)',1)}${tpGoal('Je choisis l’instrument par l’IT, j’évite les erreurs de lecture et j’exploite un relevé au comparateur.')}
       ${tbl(['Tolérance','Instrument'],[['IT ≥ 1 mm','réglet, mètre'],['IT = 0,2 à 0,5 mm','pied à coulisse au 1/50'],['IT = 0,05 à 0,1 mm','vis micrométrique — le cas de l’épreuve UAA4'],['IT ≤ 0,02 mm','comparateur au millième, banc de mesure']])}
       <p>Le <b>comparateur</b> mesure un écart, pas une cote. Précontrainte d’un demi-tour, support rigide, palpeur perpendiculaire. Le <b>faux-rond</b> est l’écart total sur un tour ; l’<b>excentricité</b> en vaut la moitié.</p>
       ${tmErr('le pied à coulisse','On ne contrôle pas une tolérance de 0,05 mm au pied à coulisse. C’est la faute la plus courante de l’épreuve, et elle est éliminatoire sur l’indicateur.')}
@@ -337,7 +337,7 @@ defTPM(5, 9, {
   },
   caps:[
     {id:'U59a', sec:'2.9.1 – 2.9.3', t:'Paramètres de coupe, perçage, taraudage', quiz:['U59aq1','U59aq2'], ex:{keys:['U59a_c','U59a_vc'], lbl:'Rotation, taraudage, temps'},
-     body:()=>`${tpGoal('Je calcule une vitesse de rotation, un temps d’usinage et le perçage avant taraudage.')}
+     body:()=>`${window.capVideo('videos/u59-taraudage/capsule.mp4','Vitesse de coupe et taraudage (0 min 43)',1)}${tpGoal('Je calcule une vitesse de rotation, un temps d’usinage et le perçage avant taraudage.')}
       ${tmF('n = 1 000 × Vc ÷ (π × D) · t = L ÷ (f × n)','Vc en m/min, D en mm, f en mm/tr, t en min')}
       ${tbl(['Matériau','Vc carbure (m/min)'],[['Acier doux S235','120 – 200'],['Acier mi-dur C45','100 – 160'],['Inox austénitique','60 – 100'],['Fonte grise (à sec)','80 – 120'],['Aluminium','300 – 600']])}
       ${tmF('⌀ perçage = ⌀ nominal − pas','M6 → 5,0 · M8 → 6,8 · M10 → 8,5 · M12 → 10,2 · M16 → 14,0')}
@@ -375,7 +375,7 @@ defTPM(5, 10, {
   },
   caps:[
     {id:'U510a', sec:'2.10.1 – 2.10.2', t:'Régimes de lubrification et huiles', quiz:['U510aq1','U510aq2'], ex:{keys:['U510a_reg','U510a_vg'], lbl:'Régimes et ISO VG'},
-     body:()=>`${tpGoal('Je nomme le régime de lubrification et je lis une classe ISO VG sans la confondre avec une SAE.')}
+     body:()=>`${window.capVideo('videos/u510-lubrification/capsule.mp4','Régimes de lubrification et huiles (0 min 46)',1)}${tpGoal('Je nomme le régime de lubrification et je lis une classe ISO VG sans la confondre avec une SAE.')}
       ${tbl(['Régime','Film','Ce qui protège'],[['Limite','plus mince que la rugosité','les additifs EP et anti-usure'],['Mixte','≈ rugosité','un peu des deux'],['Hydrodynamique','> 3 × rugosité','le film d’huile seul']])}
       <p>L’épaisseur du film augmente avec la <b>viscosité</b> et la <b>vitesse</b>, diminue quand la <b>charge</b> augmente. Il n’existe pas d’huile universelle.</p>
       ${tmF('ISO VG n = n cSt à 40 °C, à ± 10 %','ISO VG 46 = 41,4 à 50,6 cSt')}
@@ -414,7 +414,7 @@ defTPM(5, 11, {
   },
   caps:[
     {id:'U511a', sec:'2.11.1 – 2.11.2', t:'Température, seuil des 70 °C, échauffement', quiz:['U511aq1','U511aq2'], ex:{keys:['U511a_t','U511a_cau'], lbl:'Chiffrer un échauffement'},
-     body:()=>`${tpGoal('Je chiffre ce qu’un échauffement coûte au lubrifiant et je cherche la cause.')}
+     body:()=>`${window.capVideo('videos/u511-echauffement/capsule.mp4','Le seuil des septante degrés (0 min 41)',1)}${tpGoal('Je chiffre ce qu’un échauffement coûte au lubrifiant et je cherche la cause.')}
       ${tbl(['Organe','Normal','Alerte'],[['Palier à roulement','ambiante + 20 à 40 °C','> 70 °C'],['Carter de réducteur','50 à 80 °C','> 85 °C ou + 15 °C sur l’historique'],['Huile hydraulique','40 à 60 °C','> 70 °C']])}
       ${tmF('durée réelle = durée de référence ÷ 2^(écart au-dessus de la référence ÷ 10)','graisse : ÷ 2 tous les 15 °C au-dessus de 70 °C')}
       ${tpRet('Un échauffement qui n’a aucune cause mécanique existe : carter encrassé, ailettes bouchées, capot ajouté. C’est la première chose à regarder et la moins chère à corriger.')}
@@ -462,7 +462,7 @@ defTPM(5, 12, {
        tmSort(root,'U512ag','U512a_gr',[['dep','Déplacement'],['vit','Vitesse'],['acc','Accélération']],[['Agitateur à 45 tr/min','dep'],['Balourd d’un ventilateur à 1 450 tr/min','vit'],['Défaut de roulement naissant','acc'],['Désalignement d’accouplement','vit'],['Cavitation','acc']]);
      }},
     {id:'U512b', sec:'2.12.3 – 2.12.4', t:'Signatures de défaut et ISO 10816', quiz:['U512bq1','U512bq2'], ex:{keys:['U512b_sig','U512b_iso'], lbl:'Signatures et décision'},
-     body:()=>`${tpGoal('Je nomme un défaut par la forme du spectre et je situe une valeur dans l’ISO 10816 pour décider.')}
+     body:()=>`${window.capVideo('videos/u512-signatures/capsule.mp4','Signatures de défaut et ISO 10816 (0 min 41)',1)}${tpGoal('Je nomme un défaut par la forme du spectre et je situe une valeur dans l’ISO 10816 pour décider.')}
       ${tbl(['Défaut','Fréquence','Direction'],[['Balourd','1×, pic unique','radiale'],['Désalignement','2× dominant','axiale marquée'],['Jeu mécanique','1×, 2×, 3×, 4×…, parfois 0,5×','radiale'],['Roulement','non entière (3,47×…)','radiale, haute fréquence'],['Engrènement','Z × fr, bandes latérales','radiale']])}
       ${tbl(['ISO 10816-3, groupe 2 (15 – 300 kW)','A/B','B/C','C/D'],[['Fondation rigide (massif béton)','1,4','2,8','4,5'],['Fondation souple (châssis, plots)','2,3','4,5','7,1']])}
       ${tpVig('Le voyant vert / orange / rouge d’un vibromètre de poche n’est pas un diagnostic. On note la valeur chiffrée, on la compare à la classe et à l’historique. Et on sait dire : « cela sort de mon champ d’intervention, je transmets au responsable avec le relevé ».')}

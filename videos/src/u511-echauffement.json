@@ -1,0 +1,175 @@
+{
+ "id": "u511-echauffement",
+ "titre": "Le seuil des septante degrés",
+ "chapitre": "CHAPITRE 11 · THERMIQUE ET FLUIDES",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u511_echauffement_1": {
+   "k": "intro",
+   "title": "L’échauffement",
+   "sub": "ce qu’il coûte au lubrifiant",
+   "chips": [
+    "70 °C",
+    "÷ 2",
+    "Cause"
+   ],
+   "fit": 600
+  },
+  "v_u511_echauffement_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Au-delà de 70 °C",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "+ 10 °C → durée de l’huile ÷ 2",
+     40,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u511_echauffement_3": {
+   "k": "bars",
+   "items": [
+    [
+     "60 °C",
+     20000,
+     "#45c47e",
+     "20 000 h"
+    ],
+    [
+     "80 °C",
+     5000,
+     "#f5b82e",
+     "5 000 h"
+    ],
+    [
+     "100 °C",
+     1250,
+     "#ff6b5f",
+     "1 250 h"
+    ]
+   ],
+   "max": 25000
+  },
+  "v_u511_echauffement_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Graisse : ÷ 2 tous les 15 °C",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "au-dessus de 70 °C",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u511_echauffement_5": {
+   "k": "cards",
+   "items": [
+    [
+     "Capot ajouté",
+     "convection coupée",
+     "#f5b82e"
+    ],
+    [
+     "Carter encrassé",
+     "chaleur piégée",
+     "#f5b82e"
+    ],
+    [
+     "Ailettes bouchées",
+     "rien de mécanique",
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u511_echauffement_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "« Vidangez plus souvent » ?",
+     46,
+     "#ff6b5f"
+    ],
+    [
+     "non : cherchez pourquoi ça chauffe",
+     40,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u511_echauffement_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "70 °C|le seuil",
+     "#f5b82e"
+    ],
+    [
+     "+ 10 °C|huile ÷ 2",
+     "#ff6b5f"
+    ],
+    [
+     "Cause|d’abord",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : chiffre l’échauffement",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u511_echauffement_1",
+   "texte": "Dans cette capsule, tu vas chiffrer ce qu’un échauffement coûte au lubrifiant, et en chercher la cause.",
+   "voix": "Dans cette capsule, tu vas chiffrer ce qu’un échauffement coûte au lubrifiant, et en chercher la cause."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u511_echauffement_2",
+   "texte": "Au-delà de septante degrés, chaque dizaine de degrés en plus divise par deux la durée de vie de l’huile.",
+   "voix": "Au-delà de septante degrés, chaque dizaine de degrés en plus divise par deux la durée de vie de l’huile."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u511_echauffement_3",
+   "texte": "Une huile prévue pour vingt mille heures à soixante degrés n’en fera que cinq mille à quatre-vingts.",
+   "voix": "Une huile prévue pour vingt mille heures à soixante degrés n’en fera que cinq mille à quatre-vingts."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u511_echauffement_4",
+   "texte": "Pour une graisse, l’intervalle de regraissage est divisé par deux tous les quinze degrés.",
+   "voix": "Pour une graisse, l’intervalle de regraissage est divisé par deux tous les quinze degrés."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u511_echauffement_5",
+   "texte": "Avant de démonter, regarde autour : un capot, un carter sale, et la température monte sans défaut mécanique.",
+   "voix": "Avant de démonter, regarde autour : un capot, un carter sale, et la température monte sans défaut mécanique."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u511_echauffement_6",
+   "texte": "Le bon message n’est pas « vidangez plus souvent », mais « cherchez pourquoi ça chauffe ».",
+   "voix": "Le bon message n’est pas « vidangez plus souvent », mais « cherchez pourquoi ça chauffe »."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u511_echauffement_7",
+   "texte": "À retenir : un échauffement se chiffre, puis se traite à la cause. À toi de le chiffrer.",
+   "voix": "À retenir : un échauffement se chiffre, puis se traite à la cause. À toi de le chiffrer."
+  }
+ ]
+}

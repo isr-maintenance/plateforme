@@ -1,0 +1,165 @@
+{
+ "id": "u54-alignement",
+ "titre": "Aligner au comparateur",
+ "chapitre": "CHAPITRE 4 · DILATATION, JEUX ET ALIGNEMENT",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u54_alignement_1": {
+   "k": "intro",
+   "title": "L’alignement",
+   "sub": "ce que l’accouplement ne rattrape pas",
+   "chips": [
+    "Comparateur",
+    "Cales",
+    "Durée de vie"
+   ],
+   "fit": 600
+  },
+  "v_u54_alignement_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "« L’accouplement rattrapera »",
+     50,
+     "#ff6b5f"
+    ],
+    [
+     "il encaisse, mais charge les paliers",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u54_alignement_3": {
+   "k": "table",
+   "head": [
+    "Relevé",
+    "Formule"
+   ],
+   "rows": [
+    [
+     "Cohérence",
+     "H + B = G + D"
+    ],
+    [
+     "Vertical",
+     "(H − B) ÷ 2"
+    ],
+    [
+     "Horizontal",
+     "(G − D) ÷ 2"
+    ]
+   ],
+   "dt": 0.3,
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_u54_alignement_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Valeur négative en bas",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "→ machine mobile trop basse : on cale",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u54_alignement_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "L₁₀ = (C ÷ P)³",
+     58,
+     "#f5b82e"
+    ],
+    [
+     "× 2 sur la charge → ÷ 8 sur la durée",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u54_alignement_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "H + B|= G + D",
+     "#5b9bf5"
+    ],
+    [
+     "Cales|(H − B) ÷ 2",
+     "#f5b82e"
+    ],
+    [
+     "Charge × 2|durée ÷ 8",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : ton relevé",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u54_alignement_1",
+   "texte": "Dans cette capsule, tu vas exploiter un relevé d’alignement et chiffrer ce que coûte un désalignement.",
+   "voix": "Dans cette capsule, tu vas exploiter un relevé d’alignement et chiffrer ce que coûte un désalignement."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u54_alignement_2",
+   "texte": "L’accouplement élastique encaisse sans bruit, mais il transmet tout l’effort aux paliers.",
+   "voix": "L’accouplement élastique encaisse sans bruit, mais il transmet tout l’effort aux paliers."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u54_alignement_3",
+   "texte": "D’abord la cohérence : haut plus bas doit égaler gauche plus droite. Sinon, le relevé est faux.",
+   "voix": "D’abord la cohérence : haut plus bas doit égaler gauche plus droite. Sinon, le relevé est faux."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u54_alignement_3",
+   "texte": "La correction verticale vaut haut moins bas, divisé par deux : ce sont les cales.",
+   "voix": "La correction verticale vaut haut moins bas, divisé par deux : ce sont les cales."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u54_alignement_3",
+   "texte": "La correction horizontale vaut gauche moins droite, divisé par deux : c’est le déplacement latéral.",
+   "voix": "La correction horizontale vaut gauche moins droite, divisé par deux : c’est le déplacement latéral."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u54_alignement_4",
+   "texte": "Une valeur négative en bas signifie que la machine mobile est trop basse : on ajoute des cales.",
+   "voix": "Une valeur négative en bas signifie que la machine mobile est trop basse : on ajoute des cales."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u54_alignement_5",
+   "texte": "La durée de vie suit le cube : doubler la charge divise la durée de vie du roulement par huit.",
+   "voix": "La durée de vie suit le cube : doubler la charge divise la durée de vie du roulement par huit."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_u54_alignement_6",
+   "texte": "À retenir : on vérifie la cohérence avant de toucher aux cales. À toi d’exploiter ton relevé.",
+   "voix": "À retenir : on vérifie la cohérence avant de toucher aux cales. À toi d’exploiter ton relevé."
+  }
+ ]
+}

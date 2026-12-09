@@ -1,0 +1,177 @@
+{
+ "id": "u510-lubrification",
+ "titre": "Régimes de lubrification et huiles",
+ "chapitre": "CHAPITRE 10 · TRIBOLOGIE",
+ "cours": "Problème technique 5e",
+ "specs": {
+  "v_u510_lubrification_1": {
+   "k": "intro",
+   "title": "La lubrification",
+   "sub": "la moitié des pannes",
+   "chips": [
+    "Régimes",
+    "ISO VG",
+    "Mélanges"
+   ],
+   "fit": 600
+  },
+  "v_u510_lubrification_2": {
+   "k": "table",
+   "head": [
+    "Régime",
+    "Ce qui protège"
+   ],
+   "rows": [
+    [
+     "Limite",
+     "les additifs"
+    ],
+    [
+     "Mixte",
+     "un peu des deux"
+    ],
+    [
+     "Hydrodynamique",
+     "le film d’huile seul"
+    ]
+   ],
+   "dt": 1.5,
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_u510_lubrification_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Au démarrage",
+     54,
+     "#ff6b5f"
+    ],
+    [
+     "vitesse nulle → régime limite",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u510_lubrification_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "ISO VG 46",
+     60,
+     "#f5b82e"
+    ],
+    [
+     "46 cSt à 40 °C, ± 10 %",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u510_lubrification_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "SAE 90 engrenages ≈ ISO VG 220",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "on ne convertit jamais de tête",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u510_lubrification_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "PAG + minérale",
+     52,
+     "#ff6b5f"
+    ],
+    [
+     "le mélange gélifie",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u510_lubrification_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Démarrage|régime limite",
+     "#ff6b5f"
+    ],
+    [
+     "ISO VG|cSt à 40 °C",
+     "#f5b82e"
+    ],
+    [
+     "Jamais|de mélange",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : nomme le régime",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u510_lubrification_1",
+   "texte": "Dans cette capsule, tu vas nommer le régime de lubrification et lire une huile sans te tromper de classe.",
+   "voix": "Dans cette capsule, tu vas nommer le régime de lubrification et lire une huile sans te tromper de classe."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u510_lubrification_2",
+   "texte": "Trois régimes : limite, mixte, hydrodynamique. Au mieux, le film d’huile sépare complètement les surfaces.",
+   "voix": "Trois régimes : limite, mixte, hydrodynamique. Au mieux, le film d’huile sépare complètement les surfaces."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u510_lubrification_3",
+   "texte": "L’essentiel de l’usure se produit au démarrage : à vitesse nulle, le film n’existe pas encore.",
+   "voix": "L’essentiel de l’usure se produit au démarrage : à vitesse nulle, le film n’existe pas encore."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u510_lubrification_4",
+   "texte": "Une ISO VG 46, c’est 46 centistokes à 40 degrés, à plus ou moins 10 %.",
+   "voix": "Une i so vé gé quarante-six, c’est quarante-six centistokes à quarante degrés, à plus ou moins dix pour cent."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u510_lubrification_5",
+   "texte": "Une SAE 90 engrenages correspond à une ISO VG 220. On cherche la classe sur l’étiquette, jamais de tête.",
+   "voix": "Une èss a e nonante engrenages correspond à une i so vé gé deux cent vingt. On cherche la classe sur l’étiquette, jamais de tête."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u510_lubrification_6",
+   "texte": "Une huile polyglycol ne se mélange jamais avec une minérale : le mélange gélifie.",
+   "voix": "Une huile polyglycol ne se mélange jamais avec une minérale : le mélange gélifie."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u510_lubrification_7",
+   "texte": "À retenir : il n’existe pas d’huile universelle. À toi de nommer chaque régime.",
+   "voix": "À retenir : il n’existe pas d’huile universelle. À toi de nommer chaque régime."
+  }
+ ]
+}
