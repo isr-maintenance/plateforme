@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Philippe Dachelet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cours interactif capteurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,14 +93,6 @@ th{font-weight:600;color:var(--mut)}
 .def div{border-top:3px solid var(--cy);padding-top:8px}
 .def strong{display:block;font:700 20px "Barlow Condensed",sans-serif}
 footer{background:var(--panel);color:#f3d9da;font-size:14px}
-.ph-t{margin-top:30px}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:10px}
-figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-figure img{display:block;width:100%;height:170px;object-fit:contain;padding:10px;background:#fff}
-figure.wide2{grid-column:span 2}
-figure.wide2 img{object-fit:contain}
-@media(max-width:520px){figure.wide2{grid-column:auto}}
-figcaption{flex:1;padding:8px 12px;font-size:14px;line-height:1.35;color:var(--mut);background:var(--bg);border-top:1px solid var(--line)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #8888;margin-right:8px;vertical-align:-2px}
 #rcTab td,#rcTab th{font-size:15px}
 .autob{min-height:36px;padding:5px 12px;font-size:14px;margin:2px 0 8px}
@@ -122,7 +115,7 @@ footer a{color:#fff}
   <div class="top">
    <div>
     <h1>Les capteurs</h1>
-    <p>Cours interactif de la section maintenance industrielle : comprendre, tester et choisir les capteurs d'un système automatisé. Chaque chapitre a son banc d'essai et son quiz.</p>
+    <p>Cours interactif de Philippe Dachelet, section maintenance industrielle : comprendre, tester et choisir les capteurs d'un système automatisé. Chaque chapitre a son banc d'essai et son quiz.</p>
    </div>
    <div class="chips" id="heroChips"></div>
   </div>
@@ -142,21 +135,21 @@ footer a{color:#fff}
  <div class="num">Chapitre 0</div><h2>Généralités</h2>
  <div class="grid">
   <div>
-   <p>Un <strong>capteur</strong> est un dispositif qui, soumis à l'action d'une grandeur physique, fournit un signal pour la partie commande. Ce signal est parfois pneumatique, mais dans la grande majorité des cas il est électrique.</p>
-   <h3>Structure fonctionnelle</h3>
-   <p>Le terme capteur englobe deux éléments :</p>
+   <p>Une machine automatisée doit « savoir » ce qui se passe : une pièce est-elle arrivée ? la cuve est-elle pleine ? le moteur tourne-t-il assez vite ? C'est le rôle du <strong>capteur</strong> : il observe une grandeur physique et la traduit en un signal que l'automate (la <strong>partie commande</strong>) sait lire. Ce signal est presque toujours électrique ; sur certaines machines, il est pneumatique.</p>
+   <h3>Deux étages dans un capteur</h3>
    <ul>
-    <li>le <strong>corps d'épreuve</strong>, qui capte une grandeur physique à mesurer (vitesse, température, débit, pression…) ou détecte un état (présence, niveau haut, niveau bas) ;</li>
-    <li>le <strong>transducteur-adaptateur</strong>, qui transforme cette grandeur en signal de sortie transmis à la partie commande par une liaison physique (câble, fibre optique) ou immatérielle (ondes radio).</li>
+    <li>Le <strong>corps d'épreuve</strong> est la partie qui réagit au phénomène : une membrane qui se déforme sous la pression, une lame qui se courbe à la chaleur, un levier poussé par la pièce.</li>
+    <li>Le <strong>transducteur</strong>, avec son électronique d'adaptation, transforme cette réaction en signal utilisable, puis l'envoie à la partie commande par un câble, une fibre optique ou une liaison sans fil.</li>
    </ul>
-   <h3>Le nom dépend du signal de sortie</h3>
+   <h3>Trois noms selon le signal</h3>
    <div class="def">
-    <div><strong>Détecteur</strong>Signal logique TOR (tout ou rien, 0 ou 1).</div>
-    <div><strong>Codeur</strong>Signal numérique : plusieurs bits en parallèle ou un train d'impulsions en série.</div>
-    <div><strong>Capteur</strong>Signal analogique, variation continue.</div>
+    <div><strong>Détecteur</strong>Il répond oui ou non : signal tout ou rien (TOR), 0 ou 1.</div>
+    <div><strong>Codeur</strong>Il envoie des nombres : des impulsions à compter ou un code binaire.</div>
+    <div><strong>Capteur</strong>Il donne une valeur qui varie en continu : signal analogique.</div>
    </div>
-   <h3>Les familles</h3>
-   <p>La famille la plus fournie est celle des <strong>détecteurs de présence</strong> : par contact ou de proximité. Pour la position ou le déplacement d'un mobile, on utilise surtout des <strong>codeurs optiques</strong>. On trouve aussi des capteurs de vitesse, température, pression, débit, force / couple, vibration / acoustique…</p>
+   <p>Dans le langage courant, on dit souvent « capteur » pour les trois. À l'atelier, la distinction t'aide à savoir sur quelle entrée de l'automate le raccorder : TOR, comptage rapide ou analogique.</p>
+   <h3>Que mesure-t-on ?</h3>
+   <p>Le plus souvent, une <strong>présence</strong> : une pièce sur un convoyeur, une porte fermée, un vérin en fin de course. Mais aussi une position, une vitesse, une température, une pression, un niveau, un débit ou un effort. Les chapitres suivants les passent en revue.</p>
   </div>
   <div class="rig">
    <h3>Chaîne d'acquisition</h3>
@@ -164,7 +157,6 @@ footer a{color:#fff}
    <div class="ctl" id="sigBtns"><button data-s="tor" class="sel">Détecteur (TOR)</button><button data-s="num">Codeur (NUM)</button><button data-s="ana">Capteur (ANA)</button></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/gen0.jpg" alt="Interrupteur de position (contact)" loading="lazy"><figcaption>Interrupteur de position (contact)</figcaption></figure><figure><img src="img/gen1.jpg" alt="Détecteur photoélectrique cylindrique" loading="lazy"><figcaption>Détecteur photoélectrique cylindrique</figcaption></figure><figure><img src="img/gen2.jpg" alt="Codeur rotatif" loading="lazy"><figcaption>Codeur rotatif</figcaption></figure><figure><img src="img/gen3.jpg" alt="Détecteur à fourche" loading="lazy"><figcaption>Détecteur à fourche</figcaption></figure></div>
  <div class="quiz" data-m="gen"></div>
 </div></section>
 
@@ -172,10 +164,15 @@ footer a{color:#fff}
  <div class="num">Chapitre 1</div><h2>Détecteurs de présence par contact</h2>
  <div class="grid">
   <div>
-   <p>Aussi appelés <strong>interrupteurs de position</strong>, ce sont des commutateurs actionnés par le déplacement d'un organe de commande (galet, levier, poussoir, tige).</p>
-   <p>Lorsqu'ils sont actionnés, ils ouvrent ou ferment un ou plusieurs circuits électriques ou pneumatiques. De nombreuses versions existent selon l'encombrement et la nature du mouvement à prendre en compte.</p>
-   <p>Le signal de sortie est <strong>tout ou rien</strong>.</p>
-   <p class="note">Le guide de choix les retient pour un objet solide, de masse supérieure à 500 g, avec une durée de passage supérieure à 1,5 ms et une fréquence de passage inférieure à 1 Hz, quand le contact physique est possible.</p>
+   <p>C'est le détecteur le plus simple : la pièce vient <strong>pousser</strong> un organe mobile (galet, levier, tige, poussoir), qui fait basculer un ou plusieurs contacts électriques. On l'appelle aussi <strong>interrupteur de position</strong> ou « fin de course ».</p>
+   <p>Exemple d'atelier : la table d'une perceuse arrive en bout de course, sa came appuie sur le galet, le contact s'ouvre et le moteur d'avance s'arrête.</p>
+   <h3>À retenir</h3>
+   <ul>
+    <li>Signal <strong>tout ou rien</strong> : le contact est ouvert ou fermé.</li>
+    <li>Il existe en contact <strong>NO</strong> (ouvert au repos) et <strong>NC</strong> (fermé au repos), souvent les deux dans le même boîtier.</li>
+    <li>Pas besoin d'alimentation propre : c'est un contact sec.</li>
+    <li>Il faut toucher l'objet : à éviter pour une pièce fragile, très légère ou qui passe très vite. Les pièces mobiles s'usent avec le nombre de manœuvres.</li>
+   </ul>
   </div>
   <div class="rig">
    <h3>Banc d'essai : interrupteur à galet</h3>
@@ -184,14 +181,13 @@ footer a{color:#fff}
    <div class="read"><span class="out"><span class="led" id="levLed"></span>Contact NO : <b id="levV">0</b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/contact0.jpg" alt="Interrupteur de position à levier et galet" loading="lazy"><figcaption>Interrupteur de position à levier et galet</figcaption></figure><figure><img src="img/contact1.jpg" alt="Interrupteur de position à poussoir" loading="lazy"><figcaption>Interrupteur de position à poussoir</figcaption></figure></div>
  <div class="quiz" data-m="contact"></div>
 </div></section>
 
 <section class="mod band" id="sans-contact"><div class="wrap">
  <div class="num">Chapitre 2</div><h2>La détection sans contact</h2>
- <p>On l'utilise chaque fois qu'il faut détecter la présence d'un élément sans le toucher. Avantages : pas de contact physique, pas d'usure, possibilité de détecter des objets fragiles ou fraîchement peints.</p>
- <p>On distingue <strong>6 familles</strong> de détecteurs de proximité électriques. Pour des usages particuliers, il existe aussi des détecteurs de proximité pneumatiques (capteurs à fuite).</p>
+ <p>Quand on ne peut pas ou ne veut pas toucher l'objet, on utilise un <strong>détecteur de proximité</strong>. Rien ne frotte ni ne s'use : il convient aux pièces fragiles, fraîchement peintes, très rapides ou très légères, et il tient des millions de cycles.</p>
+ <p>Chaque technologie « voit » une propriété différente de l'objet : sa nature métallique, sa présence dans un champ électrique, un aimant, la lumière qu'il coupe ou renvoie, l'écho qu'il produit. Le bon choix dépend donc d'abord de <strong>l'objet</strong>, puis de la <strong>distance</strong> et de <strong>l'ambiance</strong> (poussière, eau, vapeur).</p>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Famille</th><th>Détecte</th><th>Portée</th><th>À retenir</th></tr></thead>
   <tbody id="famT"></tbody>
@@ -203,11 +199,16 @@ footer a{color:#fff}
  <div class="num">Chapitre 3</div><h2>Détecteurs inductifs</h2>
  <div class="grid">
   <div>
-   <p>Ils fonctionnent grâce à la variation d'un champ électromagnétique perturbé par la proximité d'un <strong>objet métallique</strong>.</p>
-   <p>La distance de détection varie de <strong>1 à 60 mm</strong> selon le type de capteur, les conditions d'utilisation et la nature du métal (acier, aluminium, cuivre…). Ils supportent bien les ambiances humides ou poussiéreuses.</p>
-   <h3>Principe</h3>
-   <p>Le détecteur contient un <strong>oscillateur</strong> dont les bobinages forment la face sensible : un champ magnétique alternatif est créé à l'avant, comme un aimant dont la polarité changerait en permanence.</p>
-   <p>Un objet métallique placé dans ce champ développe à sa surface des <strong>courants induits</strong> qui contrarient le champ initial et provoquent l'arrêt des oscillations. Un circuit électronique détecte cette modification et délivre le signal de sortie.</p>
+   <p>Le détecteur inductif ne voit que les <strong>métaux</strong>. C'est le détecteur de proximité le plus courant en machine-outil : robuste, étanche, insensible à l'huile, à l'eau et à la poussière.</p>
+   <h3>Comment il fonctionne</h3>
+   <p>Derrière la face avant se trouve une petite <strong>bobine</strong> alimentée par un <strong>oscillateur</strong>. Elle crée devant elle un champ magnétique qui change de sens des milliers de fois par seconde.</p>
+   <p>Quand une pièce métallique entre dans ce champ, des <strong>courants induits</strong> (courants de Foucault) circulent à sa surface. Ils prennent de l'énergie au champ : l'oscillation faiblit. Dès qu'elle passe sous un seuil, l'électronique fait basculer la sortie.</p>
+   <h3>À retenir</h3>
+   <ul>
+    <li>Portée courte : de l'ordre du millimètre au centimètre, plus grande pour un gros boîtier.</li>
+    <li>La portée annoncée vaut pour l'<strong>acier</strong>. Pour l'inox, le laiton, l'aluminium ou le cuivre, elle est plus faible : on applique un coefficient de réduction donné par le fabricant.</li>
+    <li>Un plastique, du bois ou du carton ne sont pas vus du tout.</li>
+   </ul>
   </div>
   <div class="rig">
    <h3>Banc d'essai : portée selon le métal</h3>
@@ -217,7 +218,6 @@ footer a{color:#fff}
    <p class="note">Détecteur à portée nominale Sn = 10 mm sur acier. Coefficients de réduction typiques des catalogues, à titre indicatif.</p>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/ind0.jpg" alt="Détecteurs inductifs cylindriques filetés" loading="lazy"><figcaption>Détecteurs inductifs cylindriques filetés</figcaption></figure><figure><img src="img/ind1.jpg" alt="Détecteurs inductifs parallélépipédiques" loading="lazy"><figcaption>Détecteurs inductifs parallélépipédiques</figcaption></figure></div>
  <div class="quiz" data-m="ind"></div>
 </div></section>
 
@@ -225,20 +225,25 @@ footer a{color:#fff}
  <div class="num">Chapitre 4</div><h2>Détecteurs capacitifs</h2>
  <div class="grid">
   <div>
-   <p>Ils détectent des matériaux de toute nature : verre, plastique, métaux, liquides, poudres… On les emploie surtout pour les éléments <strong>non conducteurs</strong>, que les inductifs ne voient pas.</p>
-   <p>Ils sont très sensibles aux modifications de l'environnement (saletés, poussières) et leur distance de détection est faible, quelques millimètres. La plupart ont un potentiomètre de réglage de la sensibilité, à l'arrière du boîtier. Délicats à mettre en œuvre, ils ne sont employés que lorsqu'aucune autre technologie ne convient.</p>
-   <h3>Ordres de grandeur des distances</h3>
-   <div class="scroll"><table><thead><tr><th>Matériau</th><th style="text-align:right">Distance</th><th>Matériau</th><th style="text-align:right">Distance</th></tr></thead>
-   <tbody><tr><td>Carton</td><td style="text-align:right">4 mm</td><td>Acier</td><td style="text-align:right">10 mm</td></tr><tr><td>Bois</td><td style="text-align:right">4 mm</td><td>Verre</td><td style="text-align:right">7 mm</td></tr><tr><td>Eau</td><td style="text-align:right">10 mm</td><td>PVC</td><td style="text-align:right">6 mm</td></tr></tbody></table></div>
+   <p>Le détecteur capacitif voit presque <strong>tout</strong> : métal, mais aussi plastique, verre, bois, carton, liquides, granulés. On le choisit surtout pour ce que l'inductif ne voit pas.</p>
+   <h3>Comment il fonctionne</h3>
+   <p>Sa face avant forme une des armatures d'un <strong>condensateur</strong> ; l'air devant elle sert d'isolant. Quand un objet approche, il change la capacité de ce condensateur, et l'électronique le détecte.</p>
+   <p>Plus le matériau influence le champ électrique, plus il est vu de loin : l'eau et les métaux sont détectés plus loin que le bois ou le carton.</p>
+   <h3>Précautions</h3>
+   <ul>
+    <li>Portée courte, de quelques millimètres.</li>
+    <li>Sensible à l'encrassement et à l'humidité sur la face : un dépôt peut être pris pour un objet.</li>
+    <li>Un potentiomètre de <strong>réglage de sensibilité</strong> permet de l'adapter au produit, par exemple pour voir le liquide <strong>à travers</strong> la paroi d'une bouteille en plastique.</li>
+   </ul>
   </div>
   <div class="rig">
    <h3>Banc d'essai : tous matériaux</h3>
    <svg id="cap" viewBox="0 0 600 270"></svg>
    <div class="ctl"><label>Cible <select id="capM"></select></label><label>Distance <input type="range" id="capD" min="0" max="15" step="0.5" value="5"></label></div>
    <div class="read"><span>Distance <b id="capDv"></b></span><span>Portée <b id="capSr"></b></span><span class="out"><span class="led" id="capLed"></span>Sortie <b id="capO"></b></span></div>
+   <p class="note">Détecteur réglé pour voir l'eau à 10 mm. Coefficients de matière donnés en exemple : ils dépendent du modèle et du réglage.</p>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/cap0.jpg" alt="Détecteurs capacitifs cylindriques (face sensible bleue)" loading="lazy"><figcaption>Détecteurs capacitifs cylindriques (face sensible bleue)</figcaption></figure><figure><img src="img/cap1.jpg" alt="Détecteur capacitif M30 à corps plastique" loading="lazy"><figcaption>Détecteur capacitif M30 à corps plastique</figcaption></figure><figure><img src="img/cap2.jpg" alt="Réglage de la sensibilité au tournevis" loading="lazy"><figcaption>Réglage de la sensibilité au tournevis</figcaption></figure></div>
  <div class="quiz" data-m="cap"></div>
 </div></section>
 
@@ -246,11 +251,12 @@ footer a{color:#fff}
  <div class="num">Chapitre 5</div><h2>Détecteurs magnétiques (ILS)</h2>
  <div class="grid">
   <div>
-   <p>Les détecteurs magnétiques, ou <strong>interrupteurs à lame souple (ILS)</strong>, sont fixés directement sur le corps du vérin dont le piston comporte un <strong>aimant</strong> : gain de place et simplicité.</p>
-   <p>Quand l'aimant passe à proximité, le contact se ferme et l'information est donnée à la partie commande. Quand il s'éloigne, le contact s'ouvre et l'information disparaît.</p>
-   <h3>Attention</h3>
-   <p>L'information est acquise au niveau de l'<strong>actionneur</strong> (positions extrêmes), pas de l'effecteur ni de la matière d'œuvre. Si l'outil est brisé, le travail n'est pas réalisé, mais la tige du vérin est quand même sortie : la partie commande l'ignore.</p>
-   <p>On les retrouve aussi dans les alarmes d'ouverture de porte.</p>
+   <p>L'<strong>ILS</strong> (interrupteur à lame souple) contient deux lames métalliques enfermées dans une petite ampoule de verre. Un <strong>aimant</strong> qui passe à côté les attire l'une vers l'autre : le contact se ferme. L'aimant s'éloigne, les lames se séparent.</p>
+   <h3>Sur les vérins</h3>
+   <p>Le piston de nombreux vérins pneumatiques porte un aimant annulaire. On fixe l'ILS dans la rainure du corps du vérin, en face de la position à surveiller : tige rentrée, tige sortie. Pas de came, pas de support : c'est compact et rapide à régler.</p>
+   <h3>Le piège</h3>
+   <p>L'ILS te dit où est le <strong>piston</strong>, pas si le travail est fait. Si le foret est cassé ou si la pince a lâché la pièce, la tige est quand même sortie et l'automate croit que tout va bien. Pour vérifier le travail lui-même, il faut un autre détecteur, placé sur la pièce.</p>
+   <p>Tu en trouves aussi sur les portes et fenêtres des alarmes : un aimant sur l'ouvrant, l'ILS sur le cadre.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : vérin avec deux ILS</h3>
@@ -259,7 +265,6 @@ footer a{color:#fff}
    <div class="read"><span class="out"><span class="led" id="ilsL0"></span>a0 tige rentrée <b id="ilsV0"></b></span><span class="out"><span class="led" id="ilsL1"></span>a1 tige sortie <b id="ilsV1"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/mag0.jpg" alt="Vérin équipé d'un détecteur ILS (entouré)" loading="lazy"><figcaption>Vérin équipé d'un détecteur ILS (entouré)</figcaption></figure><figure><img src="img/mag1.jpg" alt="ILS fixé sur le corps d'un vérin" loading="lazy"><figcaption>ILS fixé sur le corps d'un vérin</figcaption></figure><figure><img src="img/mag2.jpg" alt="Différents modèles de détecteurs magnétiques" loading="lazy"><figcaption>Différents modèles de détecteurs magnétiques</figcaption></figure></div>
  <div class="quiz" data-m="mag"></div>
 </div></section>
 
@@ -267,25 +272,25 @@ footer a{color:#fff}
  <div class="num">Chapitre 6</div><h2>Détecteurs photoélectriques</h2>
  <div class="grid">
   <div>
-   <p>Un émetteur (en général une LED) et un récepteur de lumière (en général un phototransistor). Le détecteur délivre une information chaque fois que le faisceau est interrompu par un objet opaque. Pour être insensible à la lumière ambiante, la lumière est émise à <strong>fréquence fixe</strong> (infrarouge par exemple).</p>
-   <h3>Trois procédés</h3>
+   <p>Un détecteur photoélectrique a deux parties : un <strong>émetteur</strong> de lumière (une LED, souvent infrarouge) et un <strong>récepteur</strong> (un phototransistor). Il réagit quand l'objet <strong>coupe</strong> le faisceau ou le <strong>renvoie</strong>.</p>
+   <p>La lumière est émise en impulsions à une fréquence précise : le récepteur ne tient compte que de cette lumière-là, ce qui le rend insensible à l'éclairage de l'atelier.</p>
+   <h3>Trois montages</h3>
    <ul>
-    <li><strong>Reflex</strong> : émetteur et récepteur dans le même boîtier, faisceau renvoyé par un réflecteur. Portée jusqu'à <strong>10 m</strong>.</li>
-    <li><strong>Barrage</strong> : émetteur et récepteur de part et d'autre de l'objet. Portée jusqu'à <strong>30 m</strong>, adapté aux environnements difficiles.</li>
-    <li><strong>Proximité</strong> : même boîtier, c'est l'objet qui réfléchit le faisceau. Cible réfléchissante, portée de l'ordre de <strong>1,5 m</strong> selon la couleur et le pouvoir réfléchissant.</li>
+    <li><strong>Barrage</strong> : émetteur d'un côté, récepteur en face. L'objet coupe le faisceau. C'est le montage qui porte le plus loin et le plus fiable en ambiance sale, mais il faut câbler deux appareils.</li>
+    <li><strong>Reflex</strong> : émetteur et récepteur dans le même boîtier, face à un <strong>réflecteur</strong>. Un seul appareil à câbler, portée moyenne.</li>
+    <li><strong>Proximité</strong> (ou diffus) : pas de réflecteur, c'est l'<strong>objet</strong> qui renvoie la lumière. Portée la plus courte, qui dépend de la couleur et de l'état de surface : un objet noir et mat est vu de moins loin qu'un objet blanc.</li>
    </ul>
-   <h3>Fibre optique</h3>
-   <p>Émetteur et récepteur déportés : la lumière circule dans des fibres (cœur plastique ou verre, diamètre de l'ordre de 2 mm). Idéal pour de très petites pièces ou une zone peu accessible. Portée réduite : <strong>20 mm</strong> en proximité, <strong>300 mm</strong> en barrage.</p>
+   <h3>Avec fibres optiques</h3>
+   <p>Pour une très petite pièce ou un endroit trop étroit, la lumière est amenée par des fibres souples jusqu'à la zone à surveiller ; l'électronique reste à l'écart. La portée devient plus courte.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : choisir le procédé</h3>
    <div class="ctl" id="phM"><button data-m="reflex" class="sel">Reflex</button><button data-m="barrage">Barrage</button><button data-m="prox">Proximité</button></div>
    <svg id="ph" viewBox="0 0 600 250"></svg>
    <div class="ctl"><label>Objet <input type="range" id="phR" min="0" max="100" value="50"></label><label>Surface <select id="phS"><option value="m">Mate, sombre</option><option value="r">Réfléchissante</option></select></label></div>
-   <div class="read"><span>Portée max <b id="phP"></b></span><span class="out"><span class="led" id="phLed"></span>Objet détecté <b id="phO"></b></span></div>
+   <div class="read"><span>Portée <b id="phP"></b></span><span class="out"><span class="led" id="phLed"></span>Objet détecté <b id="phO"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/ph0.jpg" alt="Détecteurs photoélectriques de différents formats" loading="lazy"><figcaption>Détecteurs photoélectriques de différents formats</figcaption></figure><figure><img src="img/ph1.jpg" alt="Détecteur photoélectrique" loading="lazy"><figcaption>Détecteur photoélectrique</figcaption></figure><figure><img src="img/ph2.jpg" alt="Amplificateur pour fibre optique" loading="lazy"><figcaption>Amplificateur pour fibre optique</figcaption></figure><figure><img src="img/ph3.jpg" alt="Détection de mousses en système barrage" loading="lazy"><figcaption>Détection de mousses en système barrage</figcaption></figure><figure><img src="img/ph4.jpg" alt="Détecteurs montés sur une installation" loading="lazy"><figcaption>Détecteurs montés sur une installation</figcaption></figure></div>
  <div class="quiz" data-m="ph"></div>
 </div></section>
 
@@ -293,12 +298,12 @@ footer a{color:#fff}
  <div class="num">Chapitre 7</div><h2>Capteurs à effet Hall</h2>
  <div class="grid">
   <div>
-   <p>Un capteur à effet Hall détecte la présence d'un <strong>champ magnétique</strong> ou sa variation : présence d'un aimant, ou, équipé d'un aimant permanent, modification du flux lors du déplacement d'un objet métallique. Il est très employé pour la <strong>mesure de vitesse</strong> avec une roue dentée.</p>
+   <p>Le capteur à effet Hall réagit à un <strong>champ magnétique</strong>. Associé à un petit aimant, il voit aussi passer une pièce en acier, qui dévie le champ de l'aimant.</p>
    <h3>L'effet Hall</h3>
-   <p>Découvert en <strong>1879 par Edwin Hall</strong> : une différence de potentiel apparaît sur les bords latéraux d'un conducteur parcouru par un courant et soumis à un champ magnétique.</p>
-   <h3>Capteur à fourche, roue dentée</h3>
-   <p>Le passage d'une dent métallique modifie le champ de l'aimant, donc la tension de Hall. Le capteur met le signal en forme : un <strong>train d'impulsions</strong> dont la fréquence donne la vitesse de rotation.</p>
-   <p>Pour une roue de <em>z</em> dents tournant à <em>N</em> tr/min : <strong>f = z × N / 60</strong> (en Hz).</p>
+   <p>Fais passer un courant dans une fine plaque conductrice, puis approche un aimant : les charges en mouvement sont déviées sur un côté de la plaque, et une petite tension apparaît entre ses bords. C'est l'<strong>effet Hall</strong>, décrit par Edwin Hall en 1879. Cette tension dépend de la force du champ.</p>
+   <h3>Mesurer une vitesse</h3>
+   <p>Exemple classique : le capteur est placé face à une <strong>roue dentée</strong> en acier. Chaque dent qui passe fait varier le champ ; l'électronique en fait une impulsion carrée. On compte les impulsions par seconde.</p>
+   <p>Pour une roue de <em>z</em> dents qui tourne à <em>N</em> tours par minute : <strong>f = z × N / 60</strong> (en Hz). Tu retrouves ce montage dans l'ABS d'une voiture ou sur l'arbre d'un moteur.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : roue de 12 dents</h3>
@@ -307,7 +312,6 @@ footer a{color:#fff}
    <div class="read"><span>N <b id="halN"></b></span><span>f = 12 × N / 60 <b id="halF"></b></span><span class="out"><span class="led" id="halLed"></span>Sortie</span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/hall0.jpg" alt="Capteurs de vitesse à effet Hall" loading="lazy"><figcaption>Capteurs de vitesse à effet Hall</figcaption></figure><figure><img src="img/hall1.jpg" alt="Capteur face à une roue dentée" loading="lazy"><figcaption>Capteur face à une roue dentée</figcaption></figure><figure><img src="img/hall2.jpg" alt="Capteur et aimant face à une roue dentée" loading="lazy"><figcaption>Capteur et aimant face à une roue dentée</figcaption></figure></div>
  <div class="quiz" data-m="hall"></div>
 </div></section>
 
@@ -315,13 +319,14 @@ footer a{color:#fff}
  <div class="num">Chapitre 8</div><h2>Détecteurs à ultrasons</h2>
  <div class="grid">
   <div>
-   <p>Ils détectent sans contact tout objet, quel que soit le <strong>matériau</strong> (métal, plastique, bois, carton), la <strong>nature</strong> (solide, liquide, poudre), la <strong>couleur</strong> ou la <strong>transparence</strong>.</p>
-   <p>Applications : présence de pièces, passage de bouteilles en verre ou d'emballages sur convoyeur, niveau de peinture dans des pots ou de granulés dans une trémie.</p>
-   <h3>Principe</h3>
-   <p>Le transducteur, excité par un générateur haute tension, émet une onde ultrasonore de <strong>200 à 500 kHz</strong> qui se propage dans l'air à la vitesse du son. L'onde réfléchie par l'objet (l'écho) revient au transducteur. Un microcontrôleur mesure le temps écoulé et le compare aux temps prédéfinis pour commander une sortie NO ou NC.</p>
-   <p>Distance : <strong>d = v × t / 2</strong>, avec v ≈ 340 m/s dans l'air.</p>
-   <h3>Avantages</h3>
-   <ul><li>Pas de contact ni d'usure : objets fragiles, peints, chauds.</li><li>Tout matériau et toute couleur à la même portée, sans facteur de correction.</li><li>Pas de pièce mobile : durée de vie indépendante du nombre de cycles.</li><li>Mesure de l'éloignement, de 1 ou 2 cm à plus de 10 m.</li><li>Apprentissage par bouton des portées minimale et maximale.</li></ul>
+   <p>Le détecteur à ultrasons fonctionne comme l'écho en montagne. Il envoie un court « cri » ultrasonore, trop aigu pour l'oreille, puis écoute l'<strong>écho</strong> renvoyé par l'objet.</p>
+   <h3>Comment il mesure</h3>
+   <p>Le son va à environ <strong>340 m/s</strong> dans l'air. En mesurant le temps aller-retour <em>t</em>, le détecteur calcule la distance : <strong>d = 340 × t / 2</strong>. On divise par 2 car le son fait l'aller et le retour.</p>
+   <p>Il peut donner une sortie TOR (objet dans une fenêtre de distance réglée) ou une sortie analogique proportionnelle à la distance.</p>
+   <h3>Ses points forts</h3>
+   <ul><li>La couleur, la transparence et la matière ne comptent pas : il voit une bouteille en verre, un film plastique, un liquide, des granulés.</li><li>Il mesure une <strong>distance</strong>, pas seulement une présence : utile pour un niveau de cuve ou de trémie.</li><li>Aucune pièce mobile, aucun contact.</li></ul>
+   <h3>Ses limites</h3>
+   <ul><li>Une petite zone juste devant le capteur n'est pas mesurable (zone morte).</li><li>La mousse, les surfaces très inclinées et les courants d'air chaud peuvent perturber l'écho.</li></ul>
   </div>
   <div class="rig">
    <h3>Banc d'essai : écho et fenêtre</h3>
@@ -331,23 +336,22 @@ footer a{color:#fff}
    <div class="read"><span>Distance <b id="usDv"></b></span><span>Temps aller-retour <b id="usT"></b></span><span class="out"><span class="led" id="usLed"></span>Sortie <b id="usO"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/us0.jpg" alt="Détecteurs à ultrasons" loading="lazy"><figcaption>Détecteurs à ultrasons</figcaption></figure><figure><img src="img/us1.jpg" alt="Détecteur à ultrasons à boîtier rectangulaire" loading="lazy"><figcaption>Détecteur à ultrasons à boîtier rectangulaire</figcaption></figure><figure><img src="img/us2.jpg" alt="Détecteur à ultrasons à grande face" loading="lazy"><figcaption>Détecteur à ultrasons à grande face</figcaption></figure><figure><img src="img/us3.jpg" alt="Gamme de détecteurs à ultrasons" loading="lazy"><figcaption>Gamme de détecteurs à ultrasons</figcaption></figure></div>
  <div class="quiz" data-m="us"></div>
 </div></section>
 
 <section class="mod band" id="codeurs"><div class="wrap">
  <div class="num">Chapitre 9</div><h2>Codeurs optiques</h2>
- <p>Les détecteurs de fin de course ne donnent qu'une information binaire. Pour connaître à tout instant la position, la vitesse ou le déplacement d'une partie mobile, on utilise des <strong>codeurs</strong>, liés mécaniquement à l'arbre dont on veut suivre la rotation.</p>
- <p>Principe commun : un disque à zones opaques et translucides, des LED d'un côté, des phototransistors de l'autre. Chaque phototransistor délivre un signal quand une ouverture passe devant lui.</p>
+ <p>Un fin de course dit seulement « arrivé » ou « pas arrivé ». Pour suivre en continu l'angle d'un arbre, une vitesse ou un déplacement (axe de machine, convoyeur, table rotative), on accouple un <strong>codeur rotatif</strong> sur l'arbre.</p>
+ <p>À l'intérieur, un disque tourne avec l'arbre. Il porte des zones qui laissent passer la lumière et d'autres qui la bloquent. D'un côté, des LED ; de l'autre, des récepteurs. Chaque fois qu'une zone claire passe devant un récepteur, il envoie un signal.</p>
  <div class="grid">
   <div>
    <h3>Codeur incrémental</h3>
-   <p>Il délivre un <strong>train d'impulsions</strong> : leur nombre donne le déplacement, leur fréquence la vitesse. Pour un tour, la partie commande reçoit autant d'impulsions qu'il y a de fenêtres.</p>
+   <p>Son disque porte une couronne de <strong>fenêtres régulières</strong>. En tournant, il produit des impulsions : leur <strong>nombre</strong> donne l'angle parcouru, leur <strong>fréquence</strong> donne la vitesse.</p>
    <ul>
-    <li><strong>Piste intérieure Z</strong> : une impulsion par tour, pour compter les tours.</li>
-    <li><strong>Deux têtes A et B</strong> sur la piste extérieure, décalées l'une de l'autre. Chacune permet de compter l'angle ; la voie qui change d'état en premier donne le <strong>sens de rotation</strong>.</li>
+    <li><strong>Voies A et B</strong> : deux récepteurs lisent la même couronne, légèrement décalés. Selon que A change avant B ou après, l'automate connaît le <strong>sens de rotation</strong>.</li>
+    <li><strong>Voie Z</strong> : une seule fenêtre sur une autre piste, donc une impulsion par tour. Elle sert de repère zéro.</li>
    </ul>
-   <p>L'information est relative : il faut d'abord définir une origine.</p>
+   <p>Le codeur incrémental ne connaît pas sa position à la mise sous tension : la machine doit d'abord faire une <strong>prise d'origine</strong>.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : 12 fenêtres, voies A, B, Z</h3>
@@ -358,10 +362,11 @@ footer a{color:#fff}
  </div>
  <div class="grid">
   <div>
-   <h3>Codeur absolu (numérique de position)</h3>
-   <p>Plusieurs pistes concentriques, une tête de lecture par piste : la partie commande reçoit directement un <strong>code sur n bits</strong> (n = nombre de pistes), sans traitement. Jusqu'à 24 pistes en industrie. Avec 5 pistes : 2⁵ = <strong>32 positions</strong> par tour. L'information est absolue dans un tour.</p>
-   <p>Les pistes suivent le <strong>code Gray</strong> (binaire réfléchi) : d'une position à la suivante, un seul bit change. Un léger défaut d'alignement des têtes ne produit donc jamais de position aberrante, ce qui arriverait en binaire pur. En contrepartie, la partie commande doit convertir le code si elle doit calculer.</p>
-   <p>Les pistes les plus fines sont à l'extérieur, les grandes zones translucides à l'intérieur.</p>
+   <h3>Codeur absolu</h3>
+   <p>Son disque porte plusieurs <strong>pistes concentriques</strong>, chacune lue par son récepteur. À chaque position correspond un <strong>code binaire unique</strong> : le codeur connaît sa position dès la mise sous tension, sans prise d'origine.</p>
+   <p>Avec <em>n</em> pistes, on distingue 2<sup>n</sup> positions par tour : 5 pistes donnent 32 positions, 10 pistes en donnent 1 024.</p>
+   <h3>Pourquoi le code Gray ?</h3>
+   <p>En binaire naturel, passer de 7 (0111) à 8 (1000) fait changer 4 bits en même temps. Si les récepteurs ne basculent pas exactement ensemble, l'automate peut lire une valeur fausse pendant un instant. Avec le <strong>code Gray</strong>, un seul bit change entre deux positions voisines : cette erreur est impossible. L'automate convertit ensuite le code s'il doit calculer.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : disque Gray 5 pistes</h3>
@@ -369,7 +374,6 @@ footer a{color:#fff}
    <div class="ctl"><button id="grM">Position −1</button><label>Position <input type="range" id="grR" min="0" max="31" value="15"></label><button id="grP">Position +1</button></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/cod0.jpg" alt="Codeur incrémental" loading="lazy"><figcaption>Codeur incrémental</figcaption></figure><figure><img src="img/cod1.jpg" alt="Vue intérieure d'un codeur" loading="lazy"><figcaption>Vue intérieure d'un codeur</figcaption></figure><figure><img src="img/cod2.jpg" alt="Disque d'un codeur absolu" loading="lazy"><figcaption>Disque d'un codeur absolu</figcaption></figure><figure><img src="img/cod3.jpg" alt="Gamme de codeurs" loading="lazy"><figcaption>Gamme de codeurs</figcaption></figure></div>
  <div class="quiz" data-m="cod"></div>
 </div></section>
 
@@ -377,11 +381,13 @@ footer a{color:#fff}
  <div class="num">Chapitre 10</div><h2>Pressostats et vacuostats</h2>
  <div class="grid">
   <div>
-   <p>Le <strong>pressostat</strong> (manocontact) délivre une information lorsque la pression appliquée dépasse un <strong>seuil</strong>, souvent réglable.</p>
-   <p>La pression agit sur une membrane ou un piston qui ferme le contact électrique ; quand elle disparaît, un ressort ramène le contact au repos. La pression minimale d'action dépend de l'<strong>effort du ressort</strong>, parfois réglable.</p>
-   <p>Il en existe pour de nombreux usages : présence d'une pression, seuil atteint, pression entre deux seuils, comparaison avec une référence ou avec la pression atmosphérique. Chaque modèle a sa plage (0–2 bar, 0–10 bar…). Les versions électroniques ont une fonction d'apprentissage qui mémorise la pression de seuil.</p>
+   <p>Le <strong>pressostat</strong> surveille la pression d'un circuit d'air, d'huile ou d'eau. Il fait basculer un contact quand la pression franchit un <strong>seuil</strong> que tu règles.</p>
+   <h3>Comment il fonctionne</h3>
+   <p>La pression pousse sur une <strong>membrane</strong> (ou un petit piston). En face, un <strong>ressort</strong> résiste. Quand la force de la pression devient plus grande que celle du ressort, la membrane se déplace et actionne le contact. En serrant la vis de réglage, tu comprimes le ressort : le seuil monte.</p>
+   <p>Exemple d'atelier : le compresseur s'arrête quand la cuve atteint sa pression haute et redémarre quand elle redescend. Autre usage : interdire le démarrage d'une machine tant que l'air comprimé n'est pas là.</p>
+   <p>Les versions électroniques affichent la pression, ont une sortie TOR réglable sur l'afficheur et souvent une sortie analogique.</p>
    <h3>Vacuostat</h3>
-   <p>Il détecte une <strong>dépression</strong>, de manière différentielle : il réagit quand l'écart entre la pression appliquée et une référence (souvent la pression atmosphérique) dépasse le seuil réglé. Plage courante : <strong>−0,2 à −1 bar</strong>.</p>
+   <p>C'est la même idée pour le <strong>vide</strong> : il réagit quand la pression descend sous la pression atmosphérique d'un écart réglé. On l'utilise par exemple pour vérifier qu'une ventouse tient bien la pièce avant de la déplacer.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai</h3>
@@ -391,7 +397,6 @@ footer a{color:#fff}
    <div class="read"><span>Pression <b id="prPv"></b></span><span>Seuil <b id="prSv"></b></span><span class="out"><span class="led" id="prLed"></span>Contact <b id="prO"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/pr0.jpg" alt="Pressostat électronique" loading="lazy"><figcaption>Pressostat électronique</figcaption></figure><figure><img src="img/pr1.jpg" alt="Pressostats électromécaniques" loading="lazy"><figcaption>Pressostats électromécaniques</figcaption></figure><figure><img src="img/pr2.jpg" alt="Pressostat miniature" loading="lazy"><figcaption>Pressostat miniature</figcaption></figure><figure><img src="img/pr3.jpg" alt="Pressostat avec connecteur" loading="lazy"><figcaption>Pressostat avec connecteur</figcaption></figure></div>
  <div class="quiz" data-m="pr"></div>
 </div></section>
 
@@ -399,13 +404,15 @@ footer a{color:#fff}
  <div class="num">Chapitre 11</div><h2>Câblage PNP ou NPN</h2>
  <div class="grid">
   <div>
-   <p>Les détecteurs de proximité électroniques ont une sortie à <strong>transistor</strong> qui agit comme un contact. Ils ont en principe 3 fils :</p>
-   <ul><li><strong>Brun</strong> (ou rouge) : alimentation + 24 V CC</li><li><strong>Bleu</strong> : 0 V</li><li><strong>Noir</strong> : sortie, reliée à l'entrée de l'automate</li></ul>
-   <h3>PNP</h3>
-   <p>Le transistor de sortie fonctionne en <strong>commutation</strong> : <strong>bloqué</strong>, il se comporte comme un contact ouvert ; <strong>passant</strong> (saturé), comme un contact fermé. C'est le courant de base, envoyé par l'électronique de détection, qui le rend passant.</p>
-   <p>PNP : en détection, le transistor devient passant et la sortie passe à <strong>+24 V</strong>. L'entrée de l'automate passe à 1 sur un potentiel positif : pour les automates en <strong>logique positive</strong>.</p>
-   <h3>NPN</h3>
-   <p>En détection, le transistor devient passant et la sortie passe à <strong>0 V</strong>. L'entrée passe à 1 sur un potentiel nul : pour les automates en <strong>logique négative</strong>.</p>
+   <p>Les détecteurs électroniques (inductifs, capacitifs, photoélectriques…) n'ont pas de contact mécanique : leur sortie est un <strong>transistor</strong> qui joue le rôle d'interrupteur. Le modèle le plus courant a <strong>3 fils</strong> :</p>
+   <ul><li><strong>Brun</strong> : + 24 V CC</li><li><strong>Bleu</strong> : 0 V</li><li><strong>Noir</strong> : la sortie, vers l'entrée de l'automate</li></ul>
+   <h3>Le transistor, un interrupteur électronique</h3>
+   <p><strong>Bloqué</strong>, il ne laisse pas passer de courant : c'est un contact ouvert. <strong>Passant</strong>, il laisse passer le courant : c'est un contact fermé. L'électronique de détection le fait passer d'un état à l'autre en envoyant, ou non, un petit courant sur sa <strong>base</strong>.</p>
+   <h3>PNP : la sortie passe au +</h3>
+   <p>Le transistor est placé entre le + 24 V et la sortie. En détection, il relie la sortie au + : le fil noir passe à <strong>+ 24 V</strong>. L'entrée de l'automate doit avoir son commun au 0 V : c'est la <strong>logique positive</strong>, la plus répandue en Europe.</p>
+   <h3>NPN : la sortie passe au 0 V</h3>
+   <p>Le transistor est placé entre la sortie et le 0 V. En détection, le fil noir passe à <strong>0 V</strong>. L'entrée de l'automate doit avoir son commun au + 24 V : c'est la <strong>logique négative</strong>.</p>
+   <p>Se tromper de type ne casse rien, en général, mais l'entrée reste à 0 ou à 1 en permanence : vérifie toujours la référence du détecteur et le câblage du commun de l'automate.</p>
   </div>
   <div class="rig">
    <h3>Banc d'essai : câblage vers l'automate</h3>
@@ -414,13 +421,11 @@ footer a{color:#fff}
    <div class="read"><span>Transistor <b id="pnTr"></b></span><span>Tension sortie S <b id="pnV"></b></span><span class="out"><span class="led" id="pnLed"></span>Entrée automate <b id="pnI"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/pnp0.jpg" alt="Détecteur 3 fils : brun, bleu, noir" loading="lazy"><figcaption>Détecteur 3 fils : brun, bleu, noir</figcaption></figure><figure><img src="img/pnp3.jpg" alt="Détecteur de proximité 3 fils, corps fileté" loading="lazy"><figcaption>Détecteur de proximité 3 fils, corps fileté</figcaption></figure><figure class="wide2"><img src="img/pnp1.jpg" alt="Raccordement 3 fils : NPN et PNP pilotant un relais en 24 V CC" loading="lazy"><figcaption>Raccordement 3 fils : NPN et PNP pilotant un relais en 24 V CC</figcaption></figure><figure class="wide2"><img src="img/pnp2.jpg" alt="NPN : la charge est entre +V et la sortie. PNP : la charge est entre la sortie et 0 V" loading="lazy"><figcaption>NPN : la charge est entre +V et la sortie. PNP : la charge est entre la sortie et 0 V</figcaption></figure></div>
  <div class="quiz" data-m="pnp"></div>
 </div></section>
 
 <section class="mod band" id="temperature"><div class="wrap">
- <p class="note">Les chapitres 12 à 19 complètent les fiches du cours avec d'autres capteurs courants en maintenance industrielle.</p>
- <div class="num">Chapitre 12</div><h2>Capteurs de température</h2>
+  <div class="num">Chapitre 12</div><h2>Capteurs de température</h2>
  <p>Trois capteurs analogiques dominent en industrie (Pt100, thermocouple, thermistance CTN). On rencontre aussi des capteurs TOR (CTP de protection, bilame) et la mesure sans contact par pyromètre. Choisis un onglet, puis fais varier la température.</p>
  <div class="ctl tabs" id="tpT" role="tablist"></div>
  <div class="grid">
@@ -434,7 +439,6 @@ footer a{color:#fff}
    <p class="note" id="tpN"></p>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/tmp0.jpg" alt="Sonde de température (à gauche) et capteur de pression (à droite)" loading="lazy"><figcaption>Sonde de température (à gauche) et capteur de pression (à droite)</figcaption></figure></div>
  <div class="quiz" data-m="tmp"></div>
 </div></section>
 
@@ -456,7 +460,6 @@ footer a{color:#fff}
    <div class="read"><span>Pression <b id="maP"></b></span><span>Courant <b id="maI"></b></span><span>Lu par l'automate <b id="maL"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/ma0.jpg" alt="Transmetteur de pression à connecteur M12" loading="lazy"><figcaption>Transmetteur de pression à connecteur M12</figcaption></figure><figure><img src="img/ma1.jpg" alt="Transmetteurs de pression avec afficheur" loading="lazy"><figcaption>Transmetteurs de pression avec afficheur</figcaption></figure><figure><img src="img/ma2.jpg" alt="Capteur de pression avec afficheur et touches de réglage" loading="lazy"><figcaption>Capteur de pression avec afficheur et touches de réglage</figcaption></figure></div>
  <div class="quiz" data-m="ma"></div>
 </div></section>
 
@@ -477,7 +480,6 @@ footer a{color:#fff}
    <div class="read"><span>Masse <b id="frcM"></b></span><span>Force <b id="frcF"></b></span><span>Sortie du pont <b id="frcU"></b></span></div>
   </div>
  </div>
- <h3 class="ph-t">En vrai</h3><div class="photos"><figure><img src="img/frc0.jpg" alt="Capteurs de force (cellules de charge)" loading="lazy"><figcaption>Capteurs de force (cellules de charge)</figcaption></figure><figure><img src="img/frc1.jpg" alt="Jauges de contrainte" loading="lazy"><figcaption>Jauges de contrainte</figcaption></figure></div>
  <div class="quiz" data-m="frc"></div>
 </div></section>
 
@@ -628,7 +630,7 @@ footer a{color:#fff}
 
 <section class="mod band" id="guide"><div class="wrap">
  <div class="num">Synthèse</div><h2>Guide de choix : que doit-on détecter ?</h2>
- <p>L'organigramme du cours, question par question. Réponds et le guide te mène au détecteur adapté.</p>
+ <p>Réponds aux questions une par une : le guide te mène vers la technologie la plus adaptée. C'est un premier tri, à confirmer ensuite avec la documentation du fabricant.</p>
  <div class="wiz">
   <div class="card" id="wizQ"></div>
   <div><h3 style="margin-top:0">Ton parcours</h3><ol class="path" id="wizP"></ol></div>
@@ -637,7 +639,8 @@ footer a{color:#fff}
 </main>
 
 <footer class="band"><div class="wrap">
- <p>Contenu tiré des fiches « Les capteurs » du pôle MEI, Lycée professionnel P&amp;M Curie, Aulnoye-Aymeries (L. Cuvelier). Les photos proviennent de ces fiches (crédits constructeurs indiqués sur certaines images). Les chapitres 12 à 19 ont été ajoutés pour compléter ces fiches. Les bancs d'essai sont des simulations simplifiées à but pédagogique.</p>
+ <p>Cours libre écrit par <strong>Philippe Dachelet</strong>, section maintenance industrielle. Textes, schémas, simulations et code sont publiés sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative Commons BY-SA 4.0</a> : tu peux les copier, les adapter et les partager, à condition de citer la source et de garder la même licence.</p>
+ <p>Les bancs d'essai sont des simulations simplifiées, à but pédagogique. Les valeurs marquées « exemple » servent à illustrer un principe : pour une installation réelle, suis toujours la notice du fabricant.</p>
 </div></footer>
 
 <script>
@@ -738,7 +741,7 @@ function lev(){
 $('levR').addEventListener('input',lev);lev();
 
 /* ---------- families table ---------- */
-const fam=[['<a href="#inductif">Inductif</a>','Objets métalliques','1 à 60 mm','Supporte humidité et poussière'],['<a href="#capacitif">Capacitif</a>','Tous matériaux, liquides, poudres','Quelques mm','Pour les non conducteurs ; sensible à la saleté'],['<a href="#magnetique">Magnétique (ILS)</a>','Un aimant (piston de vérin)','Au passage','Fixé sur le vérin, informe sur l\'actionneur'],['<a href="#photo">Photoélectrique</a>','Objet coupant ou renvoyant un faisceau','1,5 m à 30 m','Grande portée ; fibres pour petites pièces'],['<a href="#hall">Effet Hall</a>','Champ magnétique, dents d\'une roue','Faible','Mesure de vitesse de rotation'],['<a href="#ultrasons">Ultrasons</a>','Tout objet, toute couleur, transparent','1 cm à plus de 10 m','Mesure aussi la distance']];
+const fam=[['<a href="#inductif">Inductif</a>','Les métaux','Courte (mm à cm)','Le plus robuste en machine-outil'],['<a href="#capacitif">Capacitif</a>','Presque tout : plastique, verre, liquides, poudres','Courte (quelques mm)','Réglage de sensibilité, craint l\'encrassement'],['<a href="#magnetique">Magnétique (ILS)</a>','Un aimant (piston de vérin)','Au passage de l\'aimant','Se fixe sur le vérin, informe sur le piston'],['<a href="#photo">Photoélectrique</a>','Un objet qui coupe ou renvoie la lumière','De quelques cm à plusieurs mètres','Barrage, reflex ou proximité'],['<a href="#hall">Effet Hall</a>','Un champ magnétique, les dents d\'une roue','Courte','Mesure de vitesse de rotation'],['<a href="#ultrasons">Ultrasons</a>','Tout objet, même transparent','De quelques cm à plusieurs mètres','Mesure aussi la distance']];
 $('famT').innerHTML=fam.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Famille','Détecte','Portée','À retenir'][i]}">${i===0?'<strong>'+c+'</strong>':c}</td>`).join('')}</tr>`).join('');
 
 /* ---------- face sensors (inductive / capacitive) ---------- */
@@ -762,7 +765,7 @@ function faceSim(id,mats,max,sn){
   setLed($(id+'Led'),on);$(id+'O').textContent=on?'1':'0'};
  sel.addEventListener('change',draw);rng.addEventListener('input',draw);draw()}
 faceSim('ind',[['Acier',1,'#8d9ba0'],['Inox',.7,'#b3bfc2'],['Laiton',.5,'#c9a54a'],['Aluminium',.4,'#d5dee0'],['Cuivre',.3,'#c06a3c'],['Plastique',0,'#3f8fd6'],['Bois',0,'#a87445']],20,10);
-faceSim('cap',[['Carton',4,'#c48a4a'],['Bois',4,'#a87445'],['PVC',6,'#5b6f9e'],['Verre',7,'#9fd7df'],['Eau',10,'#3a8fd0'],['Acier',10,'#8d9ba0']],15,0);
+faceSim('cap',[['Carton',.3,'#c48a4a'],['Bois',.4,'#a87445'],['PVC',.5,'#5b6f9e'],['Verre',.6,'#9fd7df'],['Eau',1,'#3a8fd0'],['Acier',1,'#8d9ba0']],15,10);
 
 /* ---------- ILS cylinder ---------- */
 let ilsBroken=false,ilsAuto=false,ilsDir=-1;
@@ -798,7 +801,7 @@ function ph(){
  s+=`<rect x="300" y="${y}" width="80" height="50" rx="4" fill="${refl?'#e4ecee':'#3a4448'}" stroke="var(--ink)" stroke-width="1.5"/>`;
  if(refl)s+=`<rect x="306" y="${y+6}" width="68" height="8" fill="#fff"/>`;
  s+=`<line x1="340" y1="10" x2="340" y2="240" class="sl" stroke-dasharray="3 5"/><text x="390" y="${Math.max(30,y)}" style="font-size:13px">objet</text>`;
- $('ph').innerHTML=s;$('phP').textContent={reflex:'10 m',barrage:'30 m',prox:'1,5 m'}[phMode];setLed($('phLed'),on);$('phO').textContent=on?'oui':'non'}
+ $('ph').innerHTML=s;$('phP').textContent={reflex:'moyenne',barrage:'la plus longue',prox:'la plus courte'}[phMode];setLed($('phLed'),on);$('phO').textContent=on?'oui':'non'}
 seg('phM',m=>{phMode=m;ph()});$('phR').addEventListener('input',ph);$('phS').addEventListener('change',ph);ph();
 
 /* ---------- Hall ---------- */
@@ -1332,15 +1335,21 @@ ex();
 const Q={
  gen:[["Un dispositif qui délivre un signal logique 0 ou 1 s'appelle…",["Un détecteur","Un codeur","Un capteur analogique"],0,"TOR = détecteur ; numérique = codeur ; analogique = capteur."],["Quelle partie transforme la grandeur captée en signal de sortie ?",["Le corps d'épreuve","Le transducteur-adaptateur","La partie commande"],1,"Le corps d'épreuve capte, le transducteur-adaptateur convertit."],["Pour mesurer le déplacement d'un mobile, on utilise surtout…",["Des détecteurs par contact","Des codeurs optiques","Des pressostats"],1,"Les codeurs optiques donnent position et déplacement."]],
  contact:[["Le signal de sortie d'un interrupteur de position est…",["Tout ou rien","Analogique","Un train d'impulsions"],0,"Il ouvre ou ferme un circuit : TOR."],["Un interrupteur de position est actionné par…",["Le déplacement d'un organe de commande","Un champ magnétique","Une onde ultrasonore"],0,"Galet, levier ou poussoir déplacé par l'objet."]],
- sc:[["Combien de familles de détecteurs de proximité électriques distingue le cours ?",["4","6","8"],1,"Inductif, capacitif, magnétique, photoélectrique, effet Hall, ultrasons."],["Quel est le nom du détecteur de proximité pneumatique ?",["Capteur à fuite","Vacuostat","Codeur"],0,"Pour des usages particuliers : le capteur à fuite."]],
- ind:[["Un détecteur inductif détecte…",["Uniquement les objets métalliques","Tous les matériaux","Les liquides"],0,"Il faut un métal pour créer des courants induits."],["Que provoque l'objet métallique dans le champ ?",["Des courants induits qui arrêtent les oscillations","Une réflexion de lumière","Une hausse de pression"],0,"Les courants induits contrarient le champ : l'oscillateur décroche."],["Plage de distance de détection des inductifs ?",["0,1 à 1 mm","1 à 60 mm","1 à 10 m"],1,"De 1 à 60 mm selon le modèle et le métal."]],
- cap:[["On choisit surtout un capacitif pour détecter…",["Des objets non conducteurs","Des objets lointains","En ambiance poussiéreuse"],0,"Verre, plastique, liquides : ce que l'inductif ne voit pas."],["Distance de détection typique pour du carton ?",["4 mm","7 mm","10 mm"],0,"Carton et bois : 4 mm."],["Pourquoi sont-ils délicats à mettre en œuvre ?",["Sensibles aux saletés et poussières","Ils ne détectent que l'acier","Leur portée est trop grande"],0,"On ne les emploie que si aucune autre technologie ne convient."]],
+ sc:[["Pourquoi choisir un détecteur sans contact pour une pièce fraîchement peinte ?",["Il ne touche pas la pièce et ne l'abîme pas","Il est toujours moins cher","Il détecte mieux les couleurs"],0,"Aucun contact, donc aucune trace ni usure."],["Quelle est la première question à se poser pour choisir un détecteur de proximité ?",["Quelle est la nature de l'objet à détecter ?","Quelle est la couleur du boîtier ?","Combien de fils a le câble ?"],0,"Chaque technologie voit une propriété différente de l'objet."]],
+
+ ind:[["Un détecteur inductif détecte…",["Uniquement les métaux","Tous les matériaux","Les liquides"],0,"Il faut un métal pour que des courants induits apparaissent."],["Que provoque une pièce métallique devant la face sensible ?",["Des courants induits qui affaiblissent l'oscillation","Une réflexion de lumière","Une hausse de pression"],0,"Les courants de Foucault prennent de l'énergie au champ."],["Un détecteur voit l'acier à 10 mm. L'aluminium sera détecté…",["Moins loin","Plus loin","Pas du tout"],0,"La portée annoncée vaut pour l'acier ; les autres métaux ont un coefficient de réduction."]],
+
+ cap:[["On choisit surtout un capacitif pour détecter…",["Des objets non métalliques (plastique, verre, liquide)","Des objets très éloignés","Un aimant"],0,"Il voit ce que l'inductif ne voit pas."],["Pourquoi l'eau est-elle vue de plus loin que le carton ?",["Elle modifie beaucoup plus le champ électrique","Elle est plus lourde","Elle est plus froide"],0,"Plus le matériau influence le champ, plus la portée est grande."],["Que peut provoquer un dépôt de poussière humide sur la face ?",["Une fausse détection","Une portée plus grande sur l'acier","Rien du tout"],0,"Le dépôt change lui aussi la capacité."]],
+
  mag:[["ILS signifie…",["Interrupteur à lame souple","Indicateur lumineux de sécurité","Inductif linéaire standard"],0,"Une lame souple fermée par l'aimant du piston."],["L'outil est cassé mais la tige est sortie. Que sait la partie commande ?",["Que la tige est sortie","Que l'outil est cassé","Rien du tout"],0,"L'ILS informe sur l'actionneur, pas sur le travail réalisé."]],
- ph:[["Portée maximale du système barrage ?",["1,5 m","10 m","30 m"],2,"Barrage 30 m, reflex 10 m, proximité 1,5 m."],["Dans quel procédé est-ce l'objet qui renvoie le faisceau ?",["Reflex","Barrage","Proximité"],2,"La cible doit être réfléchissante."],["Pourquoi la lumière est-elle émise à fréquence fixe ?",["Pour être insensible à la lumière ambiante","Pour augmenter la portée","Pour reconnaître les couleurs"],0,"Le récepteur ne retient que la lumière modulée."],["Portée d'une fibre optique en proximité ?",["20 mm","300 mm","1,5 m"],0,"20 mm en proximité, 300 mm en barrage."]],
+ ph:[["Quel montage porte le plus loin ?",["Barrage","Reflex","Proximité"],0,"Émetteur et récepteur se font face : toute la lumière arrive au récepteur."],["Dans quel montage est-ce l'objet qui renvoie la lumière ?",["Proximité","Reflex","Barrage"],0,"Pas de réflecteur : la portée dépend de la couleur de l'objet."],["Pourquoi la lumière est-elle émise en impulsions à fréquence fixe ?",["Pour ne pas être gêné par l'éclairage ambiant","Pour porter plus loin","Pour reconnaître les couleurs"],0,"Le récepteur ne retient que la lumière à cette fréquence."],["Quand utiliser des fibres optiques ?",["Pour une très petite pièce ou un endroit étroit","Pour porter plus loin","Pour détecter un aimant"],0,"Les fibres amènent la lumière là où le boîtier ne passe pas."]],
+
  hall:[["En quelle année l'effet Hall a-t-il été découvert ?",["1879","1920","1969"],0,"Par Edwin Hall, en 1879."],["Roue de 12 dents à 300 tr/min : fréquence du signal ?",["25 Hz","60 Hz","3 600 Hz"],1,"f = 12 × 300 / 60 = 60 Hz."],["Un capteur à effet Hall est sensible…",["À un champ magnétique","À la lumière","À la pression"],0,"Présence d'un aimant ou variation de flux."]],
- us:[["Le principe de détection repose sur…",["Le temps entre émission et écho","La variation d'un champ magnétique","La coupure d'un faisceau"],0,"Le microcontrôleur mesure l'intervalle émission–écho."],["Objet à 1,7 m, v = 340 m/s. Temps aller-retour ?",["5 ms","10 ms","20 ms"],1,"t = 2 × 1,7 / 340 = 0,01 s = 10 ms."],["Fréquence des ondes émises ?",["20 à 50 Hz","200 à 500 kHz","2 à 5 GHz"],1,"Ultrasons de 200 à 500 kHz."]],
+ us:[["Le détecteur à ultrasons mesure…",["Le temps entre l'émission et l'écho","La variation d'un champ magnétique","La coupure d'un faisceau"],0,"Le temps aller-retour donne la distance."],["Objet à 1,7 m, son à 340 m/s. Durée de l'aller-retour ?",["5 ms","10 ms","20 ms"],1,"t = 2 × 1,7 / 340 = 0,01 s = 10 ms."],["Pourquoi parle-t-on d'« ultrasons » ?",["La fréquence est trop aiguë pour l'oreille humaine","Le son va plus vite que la lumière","Le son est très fort"],0,"Au-delà d'environ 20 kHz, l'oreille n'entend plus."]],
+
  cod:[["Comment un codeur incrémental donne-t-il le sens de rotation ?",["Grâce à la voie Z","Grâce au décalage entre A et B","Grâce au nombre de pistes"],1,"La voie qui change d'état en premier indique le sens."],["Codeur absolu à 5 pistes : combien de positions ?",["5","10","32"],2,"2⁵ = 32 positions par tour."],["Avantage du code Gray ?",["Un seul bit change entre deux positions","Calculs plus simples","Moins de pistes"],0,"Pas de position aberrante si les têtes sont mal alignées."],["À quoi sert la piste Z ?",["Une impulsion par tour, pour compter les tours","Donner le sens","Mesurer la pression"],0,"Elle sert aussi d'origine."]],
- pr:[["Un pressostat délivre une information quand…",["La pression dépasse un seuil","La pression est nulle","La température monte"],0,"Le seuil est souvent réglable."],["Le seuil d'un pressostat mécanique se règle par…",["L'effort du ressort","La couleur de la membrane","La longueur du câble"],0,"Plus le ressort est comprimé, plus le seuil est haut."],["Plage courante d'un vacuostat ?",["−0,2 à −1 bar","0 à 10 bar","−10 à −20 bar"],0,"Il détecte une dépression par rapport à l'atmosphère."]],
+ pr:[["Un pressostat fait basculer son contact quand…",["La pression franchit le seuil réglé","La pression est nulle","La température monte"],0,"Il compare la pression au seuil."],["Pour monter le seuil d'un pressostat mécanique, on…",["Comprime davantage le ressort","Change la membrane de couleur","Raccourcit le câble"],0,"La pression doit vaincre un ressort plus fort."],["Un vacuostat surveille…",["Un vide, une pression sous l'atmosphère","Une surpression de 10 bar","Une température"],0,"Par exemple pour vérifier qu'une ventouse tient la pièce."]],
+
  pnp:[["Couleur du fil de sortie d'un détecteur 3 fils ?",["Brun","Bleu","Noir"],2,"Brun +24 V, bleu 0 V, noir sortie."],["Détecteur PNP en détection : la sortie est à…",["+24 V","0 V","12 V"],0,"PNP : sortie au +24 V, logique positive."],["Automate en logique négative : quel détecteur ?",["PNP","NPN","Peu importe"],1,"NPN : sortie au 0 V en détection."]]
 };
 
@@ -1367,30 +1376,25 @@ score();
 
 /* ---------- guide de choix ---------- */
 const T={
- solide:["L'objet à détecter est-il solide ?","contact","liquide"],
- contact:["Un contact physique avec l'objet est-il possible ?","masse","metal"],
- masse:["Sa masse est-elle supérieure à 500 g ?","duree","metal"],
- duree:["La durée de passage est-elle supérieure à 1,5 ms ?","freq","metal"],
- freq:["La fréquence de passage est-elle inférieure à 1 Hz ?","R_contact","metal"],
- metal:["L'objet est-il métallique ?","d48","d15"],
- d48:["La distance de détection est-elle inférieure à 48 mm ?","espace","R_photo"],
- espace:["L'espace de montage est-il important ?","R_ind","R_photo"],
- d15:["La distance de détection est-elle supérieure à 15 mm ?","R_photo","R_cap"],
- liquide:["Est-ce un liquide ?","niv","gaz"],
- niv:["Y a-t-il un seul niveau à détecter ?","acc1","acc2"],
- acc1:["Le liquide est-il accessible ?","R_capd","R_flot"],
- acc2:["Le liquide est-il accessible ?","R_flotm","R_us"],
- gaz:["Est-ce un gaz ?","R_pres","R_opa"]};
-const R={R_contact:["Interrupteur de position électromécanique","contact"],R_ind:["Détecteur de proximité inductif","inductif"],R_photo:["Détecteur photoélectrique (direct ou reflex)","photo"],R_cap:["Détecteur de proximité capacitif","capacitif"],R_capd:["Détecteur capacitif direct (niveau)","capacitif"],R_flot:["Flotteur","guide"],R_flotm:["Flotteur multiple","guide"],R_us:["Détecteur à ultrasons","ultrasons"],R_pres:["Pressostat ou vacuostat","pression"],R_opa:["Produit pulvérulent : détection par opacité","photo"]};
+ verin:["Veux-tu savoir si la tige d'un vérin est sortie ou rentrée ?","R_ils","toucher"],
+ toucher:["Peux-tu toucher l'objet ? (solide, robuste, qui passe lentement)","R_contact","valeur"],
+ valeur:["As-tu besoin d'une valeur (angle, vitesse, distance, niveau) et pas seulement de « présent / absent » ?","rot","solide"],
+ rot:["S'agit-il de la rotation d'un arbre (angle ou vitesse) ?","R_codeur","R_dist"],
+ solide:["L'objet est-il un solide ?","metal","cuve"],
+ metal:["Est-il métallique et passe-t-il à quelques millimètres du détecteur ?","R_ind","loin"],
+ loin:["Est-il à plus de quelques centimètres du détecteur ?","transp","R_cap"],
+ transp:["Est-il transparent ou très brillant, ou l'air est-il chargé de poussière ou de vapeur ?","R_us","R_photo"],
+ cuve:["Est-ce un liquide ou un produit en vrac dans une cuve ou une trémie ?","R_niv","R_pres"]};
+const R={R_ils:["Détecteur magnétique (ILS) sur le vérin","magnetique"],R_contact:["Interrupteur de position","contact"],R_codeur:["Codeur (incrémental ou absolu), ou effet Hall sur une roue dentée pour la vitesse","codeurs"],R_dist:["Capteur de distance : ultrasons, laser ou capteur de position","position"],R_ind:["Détecteur inductif","inductif"],R_cap:["Détecteur capacitif","capacitif"],R_us:["Détecteur à ultrasons","ultrasons"],R_photo:["Détecteur photoélectrique (barrage, reflex ou proximité)","photo"],R_niv:["Capteur de niveau (flotteur, lames vibrantes, radar…)","niveau"],R_pres:["Pressostat ou vacuostat (gaz, air comprimé, vide)","pression"]};
 let path=[];
 function wiz(){
- const cur=path.length?path[path.length-1].next:'solide';
+ const cur=path.length?path[path.length-1].next:'verin';
  $('wizP').innerHTML=path.length?path.map(p=>`<li>${T[p.id][0]}<span>${p.a?'Oui':'Non'}</span></li>`).join(''):'<li>Commence par la première question.</li>';
- if(R[cur]){const r=R[cur];$('wizQ').innerHTML=`<div class="res"><div class="note">Solution proposée</div><div class="ask">${r[0]}</div></div>${r[1]!=='guide'?`<p><a href="#${r[1]}">Revoir le chapitre correspondant</a></p>`:'<p class="note">Les flotteurs ne sont pas détaillés dans ce cours.</p>'}<div class="yn"><button id="wB">Question précédente</button><button id="wR" class="sel">Recommencer</button></div>`}
+ if(R[cur]){const r=R[cur];$('wizQ').innerHTML=`<div class="res"><div class="note">Solution proposée</div><div class="ask">${r[0]}</div></div><p><a href="#${r[1]}">Revoir le chapitre correspondant</a></p><div class="yn"><button id="wB">Question précédente</button><button id="wR" class="sel">Recommencer</button></div>`}
  else{$('wizQ').innerHTML=`<div class="note">Question ${path.length+1}</div><div class="ask">${T[cur][0]}</div><div class="yn"><button id="wY">Oui</button><button id="wN">Non</button>${path.length?'<button id="wB">Retour</button>':''}</div>`;
   $('wY').onclick=()=>{path.push({id:cur,a:1,next:T[cur][1]});wiz()};$('wN').onclick=()=>{path.push({id:cur,a:0,next:T[cur][2]});wiz()}}
  if($('wB'))$('wB').onclick=()=>{path.pop();wiz()};if($('wR'))$('wR').onclick=()=>{path=[];wiz()}}
-path=[{id:'solide',a:1,next:'contact'},{id:'contact',a:0,next:'metal'}];wiz();
+path=[];wiz();
 
 
 /* ---------- animation automatique des bancs ---------- */
