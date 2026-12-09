@@ -67,7 +67,8 @@ Les chapitres 2.1 à 2.11 sont des exemples complets. Copie la structure de `js/
 ## Les capsules vidéo
 
 - Vidéos dans `videos/<chapitre>/capsule.mp4`, lecteur `capVideo(src, titre, v)` en haut de la capsule (`js/af3-2.js`) ; `v` change quand la vidéo change (cache). Les `.mp4` ne passent pas par le cache de `sw.js`.
-- Fabrication : `videos/src/` (scénario JSON `chNN.json` avec `texte` affiché et `voix` à lire, `scene.html` pour les dessins, `render.py` pour le montage). Voix de synthèse Kokoro (ff_siwis) : produite dans la conversation « Banc » d'Olivier, un WAV par phrase nommé d'après sa `cle`. Écrire les mots comme ils se prononcent dans `voix` (« coulon », « ku », « té »). Mention de la voix sous le lecteur.
+- **Procédure complète pour faire une vidéo (collègues compris) : `videos/PROCEDURE.md`** ; scripts dans `videos/outils/` (`gabarit.py`, `apercu.py`, `voix.py`, `build.sh`).
+- Fabrication : `videos/src/` (scénario JSON `chNN.json` avec `texte` affiché et `voix` à lire, `scene.html` pour les dessins, `render.py` pour le montage). Voix de synthèse Kokoro (ff_siwis) : produite par une session Claude (réglages dans `videos/PROCEDURE.md`), un WAV par phrase nommé d'après sa `cle`. Écrire les mots comme ils se prononcent dans `voix` (« coulon », « ku », « té »). Mention de la voix sous le lecteur.
 
 ## Les cours interactifs
 
