@@ -1,8 +1,8 @@
 {
  "id": "u512-signatures",
  "titre": "Signatures de défaut et ISO 10816",
- "chapitre": "CHAPITRE 12 · VIBRATIONS",
- "cours": "Problème technique 5e",
+ "chapitre": "CHAPITRE 7 · VIBRATIONS",
+ "cours": "Problème technique 6e",
  "specs": {
   "v_u512_signatures_1": {
    "k": "intro",

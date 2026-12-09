@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Capsules vidéo du cours « Traitement de problème technique » 5e et 6e EQMM (mécanicien de maintenance).
 Une vidéo par chapitre, sur la capsule clé. Contenu repris des capsules de js/tptm-5.js et js/tptm-6.js
-(source : cours de mécanique, théorie 5e et 6e). Moteur : outils/infra.py (gabarit), scènes génériques uniquement.
+(source : cours de mécanique, théorie 5e et 6e).
+5e = UAA2 et UAA3 (u51 à u56) ; 6e = UAA4, UAA5 et UAA6 (u57 à u512, u61 à u67). Moteur : outils/infra.py (gabarit), scènes génériques uniquement.
 Lancer : python3 videos/outils/gen_tptm.py   → écrit src/u5*.json et src/u6*.json
 Segment : (scène, 'texte affiché'[, 'texte lu']). Dès qu'un chiffre, un symbole ou un sigle est affiché, le texte lu est écrit à la main."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -128,7 +129,7 @@ video('u56-capteur','Le signal d’un capteur','CHAPITRE 6 · GRANDEURS ÉLECTRI
   'À retenir : on compare caractéristique par caractéristique. À toi de choisir le bon remplaçant.'),
 ])
 
-video('u57-rupture','Pourquoi une pièce casse','CHAPITRE 7 · RÉSISTANCE DES MATÉRIAUX',C5,[
+video('u57-rupture','Pourquoi une pièce casse','CHAPITRE 1 · RÉSISTANCE DES MATÉRIAUX',C6,[
  (intro('La rupture','lire la cassure, décider la reprise',['Faciès','Entaille','Reprise']),
   'Dans cette capsule, tu vas lire un faciès de rupture et décider si une reprise d’axe est acceptable.'),
  (table(['Cause','Faciès'],[['Surcharge','fibreux, mat, striction'],['Fragilité','cristallin, brillant'],['Fatigue','stries, puis zone grenue']],g=[0,0,0]),
@@ -146,7 +147,7 @@ video('u57-rupture','Pourquoi une pièce casse','CHAPITRE 7 · RÉSISTANCE DES M
   'À retenir : on écrit les deux coefficients de sécurité au rapport. À toi de valider ta reprise d’axe.'),
 ])
 
-video('u58-instrument','Choisir et utiliser l’instrument','CHAPITRE 8 · MÉTROLOGIE ET TOLÉRANCES',C5,[
+video('u58-instrument','Choisir et utiliser l’instrument','CHAPITRE 2 · MÉTROLOGIE ET TOLÉRANCES',C6,[
  (intro('La métrologie','le prouver avec le bon instrument',['IT','Micromètre','Comparateur']),
   'Dans cette capsule, tu vas choisir l’instrument par la tolérance et éviter les erreurs de lecture.'),
  (banner([('Résolution n’est pas précision',50,rd),('afficher au 0,01 ≠ être juste au 0,01',36,ik)],box=rd),
@@ -162,7 +163,7 @@ video('u58-instrument','Choisir et utiliser l’instrument','CHAPITRE 8 · MÉTR
   'À retenir : l’instrument se justifie par la tolérance. À toi d’exploiter ton relevé au comparateur.'),
 ])
 
-video('u59-taraudage','Vitesse de coupe et taraudage','CHAPITRE 9 · USINAGE ET SOUDAGE',C5,[
+video('u59-taraudage','Vitesse de coupe et taraudage','CHAPITRE 3 · USINAGE ET SOUDAGE',C6,[
  (intro('Les réglages','quatre chiffres justes',['Vc','n','Perçage','Temps']),
   'Dans cette capsule, tu vas calculer une vitesse de rotation, un temps d’usinage et un perçage avant taraudage.'),
  (banner([('n = 1 000 × Vc ÷ (π × D)',54,am),('Vc en m/min · D en mm',36,ik)]),
@@ -180,7 +181,7 @@ video('u59-taraudage','Vitesse de coupe et taraudage','CHAPITRE 9 · USINAGE ET 
   'À retenir : on recalcule et on écrit les réglages sur la fiche. À toi de calculer les tiens.'),
 ])
 
-video('u510-lubrification','Régimes de lubrification et huiles','CHAPITRE 10 · TRIBOLOGIE',C5,[
+video('u510-lubrification','Régimes de lubrification et huiles','CHAPITRE 5 · TRIBOLOGIE',C6,[
  (intro('La lubrification','la moitié des pannes',['Régimes','ISO VG','Mélanges']),
   'Dans cette capsule, tu vas nommer le régime de lubrification et lire une huile sans te tromper de classe.'),
  (table(['Régime','Ce qui protège'],[['Limite','les additifs'],['Mixte','un peu des deux'],['Hydrodynamique','le film d’huile seul']],g=[0,0,0]),
@@ -199,7 +200,7 @@ video('u510-lubrification','Régimes de lubrification et huiles','CHAPITRE 10 ·
   'À retenir : il n’existe pas d’huile universelle. À toi de nommer chaque régime.'),
 ])
 
-video('u511-echauffement','Le seuil des septante degrés','CHAPITRE 11 · THERMIQUE ET FLUIDES',C5,[
+video('u511-echauffement','Le seuil des septante degrés','CHAPITRE 6 · THERMIQUE ET FLUIDES',C6,[
  (intro('L’échauffement','ce qu’il coûte au lubrifiant',['70 °C','÷ 2','Cause']),
   'Dans cette capsule, tu vas chiffrer ce qu’un échauffement coûte au lubrifiant, et en chercher la cause.'),
  (banner([('Au-delà de 70 °C',56,am),('+ 10 °C → durée de l’huile ÷ 2',40,rd)]),
@@ -216,7 +217,7 @@ video('u511-echauffement','Le seuil des septante degrés','CHAPITRE 11 · THERMI
   'À retenir : un échauffement se chiffre, puis se traite à la cause. À toi de le chiffrer.'),
 ])
 
-video('u512-signatures','Signatures de défaut et ISO 10816','CHAPITRE 12 · VIBRATIONS',C5,[
+video('u512-signatures','Signatures de défaut et ISO 10816','CHAPITRE 7 · VIBRATIONS',C6,[
  (intro('Les vibrations','nommer le défaut, décider',['Signature','Zone','Tendance']),
   'Dans cette capsule, tu vas nommer un défaut par sa signature vibratoire et décider avec la norme.'),
  (banner([('fr = n ÷ 60',58,am),('puis lire en multiples : 1×, 2×, 3×',38,ik)]),
@@ -233,9 +234,9 @@ video('u512-signatures','Signatures de défaut et ISO 10816','CHAPITRE 12 · VIB
   'À retenir : la forme du spectre nomme le défaut, la valeur dit la gravité. À toi de jouer.'),
 ])
 
-# ============================ 6e ============================
+# ===== 6e (UAA6, et 5.6 en UAA4) — les vidéos u57 à u512 sont aussi en 6e (UAA4 et UAA5) =====
 TR=table(['Niveau','Répond à'],[['La valeur','ai-je le droit de tourner ?'],['L’écart','qu’est-ce qui se distingue ?'],['La tendance','combien de temps me reste-t-il ?']],g=[0,1,2],dt=0.3)
-video('u61-tendance','Valeur, écart, tendance','CHAPITRE 1 · GRANDEURS DU DIAGNOSTIC',C6,[
+video('u61-tendance','Valeur, écart, tendance','CHAPITRE 8 · GRANDEURS DU DIAGNOSTIC',C6,[
  (intro('Lire un relevé','à trois niveaux',['Valeur','Écart','Tendance']),
   'Dans cette capsule, tu vas lire un relevé à trois niveaux et écrire un rapport honnête.'),
  (TR,'La valeur se compare à la plage de référence : elle dit seulement si tu peux faire tourner.'),
@@ -249,7 +250,7 @@ video('u61-tendance','Valeur, écart, tendance','CHAPITRE 1 · GRANDEURS DU DIAG
   'À retenir : trois relevés comparables valent mieux qu’une mesure unique. À toi de chiffrer ta tendance.'),
 ])
 
-video('u62-defaillance','Lire une pièce déposée','CHAPITRE 2 · MÉCANISMES DE DÉFAILLANCE',C6,[
+video('u62-defaillance','Lire une pièce déposée','CHAPITRE 9 · MÉCANISMES DE DÉFAILLANCE',C6,[
  (intro('La pièce déposée','raconte ce qui lui est arrivé',['Usure','Cavitation','Charge']),
   'Dans cette capsule, tu vas lire une pièce déposée pour remonter à la cause, et non à la pièce à changer.'),
  (pair(('Abrasion',['rayures parallèles','→ lubrifiant sale','filtration, joints'],am),('Adhésion',['arrachements, bleui','→ film rompu','lubrification'],rd)),
@@ -266,7 +267,7 @@ video('u62-defaillance','Lire une pièce déposée','CHAPITRE 2 · MÉCANISMES D
   'À retenir : on nomme la cause, pas la pièce. À toi de choisir l’action qui empêche la récidive.'),
 ])
 
-video('u63-roulement','Reconnaître un défaut de roulement','CHAPITRE 3 · VIBRATIONS ET ANALYSE',C6,[
+video('u63-roulement','Reconnaître un défaut de roulement','CHAPITRE 10 · VIBRATIONS ET ANALYSE',C6,[
  (intro('Le roulement','dans le spectre',['fr','Bague ext.','Bague int.']),
   'Dans cette capsule, tu vas calculer les fréquences de défaut d’un roulement et identifier un pic.'),
  (banner([('Bague extérieure ≈ 0,4 × Z × fr',48,am),('Bague intérieure ≈ 0,6 × Z × fr',48,am)]),
@@ -281,7 +282,7 @@ video('u63-roulement','Reconnaître un défaut de roulement','CHAPITRE 3 · VIBR
   'À retenir : on calcule, on compare, on vérifie le rang. À toi d’identifier ton pic.'),
 ])
 
-video('u64-bilan','Le raisonnement par bilan','CHAPITRE 4 · MÉCANIQUE DES FLUIDES APPLIQUÉE',C6,[
+video('u64-bilan','Le raisonnement par bilan','CHAPITRE 11 · MÉCANIQUE DES FLUIDES APPLIQUÉE',C6,[
  (intro('Le bilan','attendu moins relevé',['Attendu','Relevé','Écart']),
   'Dans cette capsule, tu vas opposer l’attendu au relevé, et localiser une perte de charge.'),
  (banner([('attendu − relevé = écart',56,am),('l’écart ferme la liste',38,ik)]),
@@ -298,7 +299,7 @@ video('u64-bilan','Le raisonnement par bilan','CHAPITRE 4 · MÉCANIQUE DES FLUI
   'À retenir : un flexible décollé ne se voit qu’en charge. À toi de localiser la chute anormale.'),
 ])
 
-video('u65-chaine','Calculer une chaîne cinématique','CHAPITRE 5 · TRANSFORMATION ET TRANSMISSION',C6,[
+video('u65-chaine','Calculer une chaîne cinématique','CHAPITRE 12 · TRANSFORMATION ET TRANSMISSION',C6,[
  (intro('La chaîne cinématique','trouver l’étage défaillant',['Calcul','Relevé','Écart']),
   'Dans cette capsule, tu vas calculer une chaîne point par point et lire l’écart au relevé.'),
  (banner([('Rapports × rapports',48,am),('rendements × rendements',48,am)]),
@@ -315,7 +316,7 @@ video('u65-chaine','Calculer une chaîne cinématique','CHAPITRE 5 · TRANSFORMA
   'À retenir : l’étage où l’écart apparaît est l’étage défaillant. À toi de calculer ta chaîne.'),
 ])
 
-video('u66-desserrage','Montage à chaud et desserrage','CHAPITRE 6 · USINAGE, ASSEMBLAGE ET THERMIQUE',C6,[
+video('u66-desserrage','Montage à chaud et desserrage','CHAPITRE 4 · USINAGE, ASSEMBLAGE ET THERMIQUE',C6,[
  (intro('L’assemblage','ce que le montage laisse dans la pièce',['Chauffe','Précontrainte','Desserrage']),
   'Dans cette capsule, tu vas recalculer une chauffe et une précontrainte, et analyser un desserrage.'),
  (banner([('ΔT = (serrage + jeu) ÷ (α × D)',48,am),('roulement : 120 °C au maximum',38,rd)]),
@@ -333,7 +334,7 @@ video('u66-desserrage','Montage à chaud et desserrage','CHAPITRE 6 · USINAGE, 
 ])
 
 ET=steps(['Recueillir','Calculer','Relever','Comparer','Hiérarchiser','Contrôler','Conclure'],'La démarche',g=[0,0,1,1,2,2,2],dt=0.4)
-video('u67-demarche','La démarche en sept étapes','CHAPITRE 7 · SYNTHÈSE ET ÉPREUVE',C6,[
+video('u67-demarche','La démarche en sept étapes','CHAPITRE 13 · SYNTHÈSE ET ÉPREUVE',C6,[
  (intro('Le diagnostic','une méthode, pas une intuition',['7 étapes','3 filtres','Le rapport']),
   'Dans cette capsule, tu vas dérouler la démarche complète sur une machine que tu ne connais pas.'),
  (ET,'Un, recueillir le symptôme et ce qui a changé. Deux, calculer ce que la machine devrait faire.'),

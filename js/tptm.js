@@ -3,7 +3,8 @@
    Contenu original : « Cours de mécanique — théorie » 5e (fascicules UAA2, UAA3, UAA4, UAA5 : chapitres 2.1 à 2.12)
    et 6e (fascicule UAA6 : chapitres 5.1 à 5.7), référentiel SeGEC D/2024/7362/3/09.
    Ici : le plan des deux cours, le formulaire et la déclaration des chapitres. Les petits outils (tpGoal, tpVig…) sont ceux de js/tpt.js.
-   Chapitres : js/tptm-5.js (5e, un chapitre par chapitre du cours 2.1 à 2.12) et js/tptm-6.js (6e, chapitres 5.1 à 5.7).
+   Chapitres : js/tptm-5.js (5e : UAA2 et UAA3, chapitres 2.1 à 2.6 du cours) et js/tptm-6.js (6e : UAA4, UAA5 et UAA6, chapitres 2.7 à 2.12 puis 5.1 à 5.7).
+   Les chapitres 2.7 à 2.12, passés de 5e en 6e, gardent leurs identifiants U57a… (rien ne change dans la progression des élèves).
    Clé interne d'un chapitre : « 51.N » en 5e, « 61.N » en 6e ; il s'affiche « N ».
    Identifiants : capsules « U51a » (U = mécanicien, 5 = 5e, 1 = chapitre), questions « U51aq1 », exercices « U51a_x ».
    Les exercices et corrigés des fascicules ne sont pas recopiés : les exercices sont nouveaux, avec des valeurs propres à chaque élève (vx).
@@ -16,20 +17,20 @@ const TPM5_PLAN = [
   ['Dilatation, jeux et alignement','montage à chaud, jeu interne, précharge, alignement au comparateur','UAA2','2.4'],
   ['Statique et dynamique des fluides','pression, débit, vérin, pertes de charge, cavitation','UAA3','2.5'],
   ['Grandeurs électriques utiles au mécanicien','loi d’Ohm, continuité, isolement, capteurs, IP','UAA3','2.6'],
+];
+const TPM6_PLAN = [
   ['Résistance des matériaux','contrainte, coefficient de sécurité, rupture, reprise d’axe','UAA4','2.7'],
   ['Métrologie et tolérances','règle du dixième, comparateur, ajustements ISO, chaîne de cotes','UAA4','2.8'],
   ['Grandeurs de l’usinage et du soudage','vitesse de coupe, taraudage, puissance de coupe, énergie linéaire','UAA4','2.9'],
+  ['Usinage, assemblage et thermique','état de surface, contraintes résiduelles, montage à chaud, desserrage','UAA4','5.6'],
   ['Tribologie','régimes, ISO VG, graisses NLGI, modes d’usure','UAA5','2.10'],
   ['Thermique et dégradation des fluides','seuil des 70 °C, échauffement, analyse d’huile','UAA5','2.11'],
   ['Vibrations','fréquences, signatures, ISO 10816, tendance','UAA5','2.12'],
-];
-const TPM6_PLAN = [
   ['Reprise et grandeurs du diagnostic','six grandeurs, plages de référence, valeur, écart, tendance','UAA6','5.1'],
   ['Les mécanismes de défaillance','usures, grippage, cavitation, faciès, courbe en baignoire','UAA6','5.2'],
   ['Vibrations et analyse','fréquences de roulement, bandes latérales, pièges, ISO 10816','UAA6','5.3'],
   ['Mécanique des fluides appliquée','bilan, perte de charge, coût d’une fuite, échauffement','UAA6','5.4'],
   ['Transformation et transmission du mouvement','vis-écrou, arc-boutement, chaîne cinématique, freinage','UAA6','5.5'],
-  ['Usinage, assemblage et thermique','état de surface, contraintes résiduelles, montage à chaud, desserrage','UAA4','5.6'],
   ['Synthèse et préparation de l’épreuve','démarche en sept étapes, filtres, situation complète','UAA6','5.7'],
 ];
 const TPM_UAA = {
@@ -42,10 +43,10 @@ const TPM_UAA = {
 const tpmParts = (plan, base) => { const P=[]; plan.forEach(([t,i,u],k)=>{ let p=P.find(x=>x.u===u); if(!p) P.push(p={u, t:TPM_UAA[u], chaps:[]}); p.chaps.push([base+'.'+(k+1), String(k+1), t, i]); }); return P.map(p=>({t:p.t, chaps:p.chaps})); };
 const TPM_NOTE = 'Chaque capsule reprend une partie du cours de théorie et se termine par des exercices corrigés tout de suite. Les calculs ont des valeurs propres à chaque élève : compare ta démarche avec ton voisin, pas ton résultat. Écris l’unité à chaque ligne. Le geste se vérifie à l’atelier.';
 COURSE_PLANS[TPM5] = { court:'Problème technique 5e', titre:'Traitement de problème technique — 5e mécanicien', kicker:'5EQMM · mécanicien de maintenance industrielle · 8 p./sem.',
-  sous:'UAA2 et UAA3 (validées en juin), UAA4 et UAA5 (travaillées en 5e) · contenu original : le cours de mécanique, théorie 5e',
+  sous:'UAA2 et UAA3 · contenu original : le cours de mécanique, théorie 5e (chapitres 2.1 à 2.6)',
   noteT:'Comment travailler.', note:TPM_NOTE, parts:tpmParts(TPM5_PLAN,'51') };
 COURSE_PLANS[TPM6] = { court:'Problème technique 6e', titre:'Traitement de problème technique — 6e mécanicien', kicker:'6EQMM · mécanicien de maintenance industrielle · 8 p./sem.',
-  sous:'UAA6 (diagnostic), fin de l’UAA4 et de l’UAA5 · contenu original : le cours de mécanique, théorie 6e',
+  sous:'UAA4, UAA5 et UAA6 (diagnostic) · contenu original : le cours de mécanique, théorie 5e (2.7 à 2.12) et 6e (5.1 à 5.7)',
   noteT:'Comment travailler.', note:TPM_NOTE, parts:tpmParts(TPM6_PLAN,'61') };
 
 /* déclare un chapitre : y = 5 ou 6, n = numéro dans l'année */

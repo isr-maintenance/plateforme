@@ -107,12 +107,21 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 ## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
 
 - Source : « Électricien de maintenance industrielle — structure et notes de cours UAA1 à UAA6 » de P. Dachelet (Word, novembre 2026).
-- Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) reste « en attente ».
+- Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) est décrit plus bas.
 - Fichiers : `js/tpt.js` (plans `TPT5_PLAN` / `TPT6_PLAN`, formulaire de l’annexe B, petits outils `tpGoal`, `tpVig`, `tpEx`…), `js/tpt-5.js` (chapitres 1 à 6 de 5e), `js/tpt-6.js` (chapitres 1 à 5 de 6e).
 - `defTPT(année, n, {Q, caps, prereq})` : clé `50.n` en 5e, `60.n` en 6e (affichée `n`), `noEval:true`, synthèse « Ce que tu sais faire maintenant ».
 - Identifiants : capsules `P51a` (P, année, chapitre, lettre), questions `P51aq1`, exercices `P51a_xxx`. Le `sec` d’une capsule renvoie à la section du cours Word (« 3.5 »).
 - Les exercices du cours Word et leurs corrigés ne sont pas recopiés : les exercices de la plateforme sont nouveaux, avec des valeurs propres à chaque élève (`vx`).
 - Deux capsules du même cours complètent le chapitre 2.8 d’Électricité 4e (commun EQEM et EQMM) : `h6` (voyants, boutons, couleurs IEC 60204-1) et `h7` (éclairage, câbles selon l’environnement).
+
+## Le cours de Traitement de problème technique 5e et 6e EQMM (mécaniciens)
+
+- Source : « Cours de mécanique — théorie » 5e (fascicules UAA2, UAA3, UAA4, UAA5 : chapitres 2.1 à 2.12) et 6e (fascicule UAA6 : chapitres 5.1 à 5.7), PDF de P. Dachelet.
+- **Répartition par année** : `5eqmm-tpt` = UAA2 et UAA3 (chapitres 2.1 à 2.6 du cours, 6 chapitres) ; `6eqmm-tpt` = UAA4, UAA5 et UAA6 (2.7, 2.8, 2.9, 5.6 · 2.10, 2.11, 2.12 · 5.1 à 5.5, 5.7 : 13 chapitres).
+- Fichiers : `js/tptm.js` (plans `TPM5_PLAN` / `TPM6_PLAN` : `[titre, sous-titre, UAA, chapitre du cours]`, formulaire, `defTPM`, raccourcis `tmDrill`, `tmSort`, `tmOrder`, `tmF`), `js/tptm-5.js`, `js/tptm-6.js`. Les petits outils (`tpGoal`, `tpVig`…) sont ceux de `js/tpt.js`.
+- `defTPM(année, n, {Q, caps, prereq})` : clé `51.n` en 5e, `61.n` en 6e (affichée `n`), `noEval:true`.
+- Identifiants : capsules `U51a`, questions `U51aq1`, exercices `U51a_…`. Les chapitres 2.7 à 2.12, passés en 6e, **gardent leurs identifiants** `U57a` à `U512b` (ne pas les renommer : la progression des élèves y est attachée).
+- Vidéos : une par chapitre, sur la capsule clé (`videos/u51-…` à `u67-…`), scénarios dans `videos/outils/gen_tptm.py`. Le titre de chapitre et l’année sont dessinés dans l’image : si un chapitre change de numéro ou d’année, régénère le scénario, vide `/tmp/videos-build/<id>`, relance `build.sh` avec les mêmes voix et augmente la version dans `capVideo`.
 
 ## Les bilans en ligne (évaluations verrouillées)
 
@@ -201,7 +210,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 ## Limites actuelles (à savoir avant de promettre quelque chose)
 
-- **Cours interactifs** : Électricité 4e, Électricité 3QEM, Mécanique 4e, Mécanique 3TT et Traitement de problème technique 5e-6e EQEM. Ajouter un autre cours (TP, 5e-6e mécaniciens…) suit « Les cours interactifs » ; demande d'abord l'accord d'Olivier.
+- **Cours interactifs** : Électricité 4e, Électricité 3QEM, Mécanique 4e, Mécanique 3TT et Traitement de problème technique 5e-6e EQEM et EQMM. Ajouter un autre cours (TP, 5e-6e mécaniciens…) suit « Les cours interactifs » ; demande d'abord l'accord d'Olivier.
 - **Taille de la progression** : tout ce qu'un élève fait est enregistré dans un seul document, limité à 45 000 caractères par le serveur. Les cases du tableau en quatre colonnes sont limitées à 250 caractères pour cette raison.
 - **Les PDF des cours** sont sur Google Drive (liens dans `js/config.js` ou réglés dans Bibliothèque) ; ils ne vont pas dans le dépôt.
 - **Classes ajoutées** (ex. Temps T) : le coordinateur les crée dans Accès (`classesPersoCard`, action `setClassesPerso`, document `classesPerso` = `[{id:'x-…', nom, modele}]`). Avec un `modele`, la classe reprend les cours de cette classe ; sans, elle reçoit le cours générique `outils-apps` (« Outils et apps », `statut:'outils'`, ouvre l'onglet Outils) : on peut alors lui attribuer un prof, la suivre et tenir son carnet avec les notes des apps. Bouton « Inscrire ses élèves du Banc et du Labo » : action `inscrireEleves` (élèves que les apps rangent déjà sous ce nom de classe). Le client les ajoute à `CLASSES` au démarrage (`appliquerClassesPerso`) ; le serveur les accepte partout où une classe est vérifiée (`classesEleve()`), et l'annuaire les envoie aux apps.
