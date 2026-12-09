@@ -1,0 +1,62 @@
+{
+ "id": "p62-diagnostic",
+ "titre": "Les six étapes du diagnostic",
+ "chapitre": "CHAPITRE 2 · LA MÉTHODE DE DIAGNOSTIC",
+ "cours": "Problème technique 6e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p6_diagno_1",
+   "texte": "Dans cette capsule, tu vas suivre les six étapes du diagnostic, de l’arrivée sur la machine jusqu’au rapport.",
+   "voix": "Dans cette capsule, tu vas suivre les six étapes du diagnostic, de l’arrivée sur la machine jusqu’au rapport."
+  },
+  {
+   "cle": "s02",
+   "scene": "p6_diagno_2",
+   "texte": "D’abord, recueillir les informations sans rien toucher ; puis constater soi-même le symptôme, si c’est sans danger.",
+   "voix": "D’abord, recueillir les informations sans rien toucher ; puis constater soi-même le symptôme, si c’est sans danger."
+  },
+  {
+   "cle": "s03",
+   "scene": "p6_diagno_2",
+   "texte": "Ensuite, formuler des hypothèses à partir de la chaîne fonctionnelle, et les classer : probabilité, rapidité, accessibilité.",
+   "voix": "Ensuite, formuler des hypothèses à partir de la chaîne fonctionnelle, et les classer : probabilité, rapidité, accessibilité."
+  },
+  {
+   "cle": "s04",
+   "scene": "p6_diagno_2",
+   "texte": "Enfin, contrôler les hypothèses une à une par la mesure, puis conclure, intervenir ou passer le relais, et rapporter.",
+   "voix": "Enfin, contrôler les hypothèses une à une par la mesure, puis conclure, intervenir ou passer le relais, et rapporter."
+  },
+  {
+   "cle": "s05",
+   "scene": "p6_diagno_3",
+   "texte": "Tant qu’une hypothèse est éliminée, tu reviens à l’étape cinq, avec l’hypothèse suivante.",
+   "voix": "Tant qu’une hypothèse est éliminée, tu reviens à l’étape cinq, avec l’hypothèse suivante."
+  },
+  {
+   "cle": "s06",
+   "scene": "p6_diagno_4",
+   "texte": "Avec l’opérateur, commence par des questions ouvertes, puis précise : il décrit des effets, toi, tu cherches des causes.",
+   "voix": "Avec l’opérateur, commence par des questions ouvertes, puis précise : il décrit des effets, toi, tu cherches des causes."
+  },
+  {
+   "cle": "s07",
+   "scene": "p6_diagno_5",
+   "texte": "Regarde aussi l’IHM, l’historique de la GMAO et la documentation : une panne qui revient cache une cause non traitée.",
+   "voix": "Regarde aussi l’écran de la machine, l’historique de la gé-èm-a-o, et la documentation : une panne qui revient cache une cause non traitée."
+  },
+  {
+   "cle": "s08",
+   "scene": "p6_diagno_6",
+   "texte": "À retenir : on recueille sans toucher, on prouve par la mesure, on rapporte.",
+   "voix": "À retenir : on recueille sans toucher, on prouve par la mesure, on rapporte."
+  },
+  {
+   "cle": "s09",
+   "scene": "p6_diagno_6",
+   "texte": "À toi de remettre les six étapes dans l’ordre.",
+   "voix": "À toi de remettre les six étapes dans l’ordre."
+  }
+ ]
+}

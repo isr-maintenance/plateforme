@@ -14,7 +14,7 @@ defTPT(6, 1, {
   },
   caps:[
     {id:'P61a', sec:'6.8', t:'Batteries, UPS et groupe électrogène', quiz:['P61aq1','P61aq2'], ex:{keys:['P61a_bat'], lbl:'Autonomie et énergie'},
-     body:()=>`${tpGoal('Je sais contrôler une batterie, un UPS et un groupe électrogène, et calculer une autonomie.')}
+     body:()=>`${window.capVideo('videos/p61-secours/capsule.mp4','Batteries, UPS et groupe électrogène (1 min 05)',1)}${tpGoal('Je sais contrôler une batterie, un UPS et un groupe électrogène, et calculer une autonomie.')}
       ${formula('Autonomie ≈ capacité (Ah) ÷ courant (A) · Énergie (Wh) = U × capacité','En série, les tensions s’additionnent ; en parallèle, les capacités s’additionnent.')}
       ${tpEx('batterie 24 V – 7 Ah pour un automate de 1,5 A.','Autonomie théorique ≈ 4,7 h ; moins en pratique (vieillissement, température, tension de fin de décharge).')}
       ${tpVig('Une batterie se manipule avec gants et lunettes, sans court-circuiter les bornes, dans un local ventilé (hydrogène en charge pour les batteries plomb ouvertes).')}
@@ -53,7 +53,7 @@ defTPT(6, 2, {
   },
   caps:[
     {id:'P62a', sec:'7.2 a, 7.3', t:'Les six étapes et le recueil d’informations', quiz:['P62aq1'], ex:{keys:['P62a_etapes'], lbl:'Les six étapes'},
-     body:()=>`${tpGoal('Je sais suivre une démarche structurée et interroger l’opérateur.')}
+     body:()=>`${window.capVideo('videos/p62-diagnostic/capsule.mp4','Les six étapes du diagnostic (59 s)',1)}${tpGoal('Je sais suivre une démarche structurée et interroger l’opérateur.')}
       <p>On boucle sur l’étape 5 tant que l’hypothèse est éliminée.</p>
       <p><b>L’opérateur</b> : questions ouvertes d’abord (« Qu’est-ce qui s’est passé ? »), puis précises (étape du cycle, bruit, odeur, fuite, ce qu’il a fait, si c’est déjà arrivé). Il décrit des effets ; toi, tu cherches des causes.</p>
       <p><b>L’IHM</b> : messages d’alarme (code, horodatage, premier défaut apparu), états des capteurs, valeurs de process comparées aux consignes. <b>L’historique GMAO</b> : une panne qui revient signale une cause racine non traitée ; une intervention récente est souvent liée. <b>La documentation</b> : schémas, Grafcet, notices, AMDEC (pannes standard).</p>
@@ -99,7 +99,7 @@ defTPT(6, 3, {
   },
   caps:[
     {id:'P63a', sec:'7.4-7.5', t:'Lire un Grafcet et visualiser les E/S d’un API', quiz:['P63aq1','P63aq2'], ex:{keys:['P63a_api'], lbl:'LED et conclusions'},
-     body:()=>`${tpGoal('Je sais trouver l’étape active et la transition bloquée, puis comparer les états des E/S aux états attendus.')}
+     body:()=>`${window.capVideo('videos/p63-grafcet/capsule.mp4','Grafcet et automate : où est la panne ? (1 min 03)',1)}${tpGoal('Je sais trouver l’étape active et la transition bloquée, puis comparer les états des E/S aux états attendus.')}
       ${tbl(['Élément','Représentation','Signification'],[['Étape initiale','carré double','état au démarrage'],['Étape','carré numéroté','situation stable ; actions dans un rectangle à droite'],['Transition','trait horizontal sur la liaison','franchie quand l’étape précédente est active et que la réceptivité est vraie'],['Divergence en OU','trait simple','choix entre deux séquences'],['Divergence en ET','double trait','séquences simultanées']])}
       <p>L’API lit ses entrées, exécute le programme et commande ses sorties, à chaque cycle (quelques ms). Repérage selon le fabricant : %I0.3 / I0.3 / X3 (entrée), %Q0.5 / Q0.5 / Y5 (sortie). On regarde d’abord les LED des cartes, puis la console ou le logiciel en ligne, en lecture seule.</p>
       ${exbox('P63al','Que conclus-tu ?','')}`,
@@ -143,7 +143,7 @@ defTPT(6, 4, {
   },
   caps:[
     {id:'P64a', sec:'7.8', t:'Moteurs, démarrages et transformateurs : diagnostiquer par la mesure', quiz:['P64aq1','P64aq2'], ex:{keys:['P64a_pan','P64a_dem'], lbl:'Pannes et démarrages'},
-     body:()=>`${tpGoal('Je sais mesurer un moteur in situ, vérifier un courant de démarrage et reconnaître les pannes types.')}
+     body:()=>`${window.capVideo('videos/p64-moteur/capsule.mp4','Mesurer un moteur (1 min 00)',1)}${tpGoal('Je sais mesurer un moteur in situ, vérifier un courant de démarrage et reconnaître les pannes types.')}
       ${tbl(['Démarrage','Courant de démarrage','Couple'],[['Direct','5 à 8 × In','1,5 à 2,5 × Cn'],['Étoile-triangle','≈ 1/3 du direct (≈ 2 × In)','1/3 du direct'],['Démarreur progressif','2 à 4 × In, réglable','progressif'],['Variateur de fréquence','≈ In','disponible dès l’arrêt']])}
       ${tbl(['Mesure','Conditions','Valeur saine'],[['Résistance des trois enroulements','hors tension, barrettes retirées','trois valeurs égales (± 5 %)'],['Isolement','hors tension, 500 V, variateur débranché','≥ 1 MΩ, souvent plusieurs centaines'],['Courant à vide et en charge','pince','≤ In, trois courants équilibrés'],['Tension aux bornes','sous tension','400 V équilibrés']])}
       <p><b>Transformateur</b> : secondaire nul avec un primaire correct → protection secondaire ou enroulement coupé ; secondaire faible en charge → surcharge ou mauvaise prise. <b>Alimentation 24 V</b> qui « pompe » → surcharge ou court-circuit en aval.</p>
@@ -192,7 +192,7 @@ defTPT(6, 5, {
   },
   caps:[
     {id:'P65a', sec:'5.7 a-b', t:'Les signaux et le capteur 4-20 mA', quiz:['P65aq1'], ex:{keys:['P65a_sig','P65a_ma'], lbl:'Signaux et 4-20 mA'},
-     body:()=>`${tpGoal('Je sais distinguer les signaux, raccorder et paramétrer un capteur, et calculer un signal 4-20 mA.')}
+     body:()=>`${window.capVideo('videos/p65-capteur/capsule.mp4','Le capteur 4-20 mA (1 min 07)',1)}${tpGoal('Je sais distinguer les signaux, raccorder et paramétrer un capteur, et calculer un signal 4-20 mA.')}
       ${tbl(['Signal','Caractéristique','Câblage'],[['TOR','0 ou 24 V','2 ou 3 fils, non blindé'],['4-20 mA','courant proportionnel ; 4 mA = début d’échelle, 0 mA = fil coupé','2 fils (boucle alimentée) ou 3-4 fils, blindé'],['0-10 V','tension proportionnelle ; sensible aux chutes de tension','3 fils, blindé'],['IO-Link','numérique point à point, mesure + paramètres + diagnostic','câble capteur 3 fils M12, ≤ 20 m'],['Bus de terrain','plusieurs appareils adressés sur un câble','câble spécifique, terminaisons']])}
       ${formula('I = 4 + 16 × mesure ÷ étendue','mesure = (I − 4) ÷ 16 × étendue')}
       <p>Paramètres d’un capteur numérique : unité, échelle (points 4 et 20 mA), seuils SP (enclenchement) et RP (retour), fenêtre ou hystérésis, NO/NC, PNP/NPN, temporisations, verrouillage du clavier. Vérifie dans la notice si l’entrée analogique est active (elle fournit l’alimentation de boucle) ou passive.</p>

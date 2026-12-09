@@ -1,0 +1,62 @@
+{
+ "id": "p64-moteur",
+ "titre": "Mesurer un moteur",
+ "chapitre": "CHAPITRE 4 · MOTEURS, RÉGULATION, FLUIDES",
+ "cours": "Problème technique 6e",
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "p6_moteur_1",
+   "texte": "Dans cette capsule, tu vas mesurer un moteur asynchrone sur place, et vérifier son courant de démarrage.",
+   "voix": "Dans cette capsule, tu vas mesurer un moteur asynchrone sur place, et vérifier son courant de démarrage."
+  },
+  {
+   "cle": "s02",
+   "scene": "p6_moteur_2",
+   "texte": "Les trois enroulements se mesurent hors tension, barrettes retirées : trois valeurs égales, à 5 % près.",
+   "voix": "Les trois enroulements se mesurent hors tension, barrettes retirées : trois valeurs égales, à cinq pour cent près."
+  },
+  {
+   "cle": "s03",
+   "scene": "p6_moteur_2",
+   "texte": "L’isolement se mesure au mégohmmètre sous 500 V, variateur débranché : au moins 1 MΩ, souvent plusieurs centaines.",
+   "voix": "L’isolement se mesure au mégohmmètre sous cinq cents volts, variateur débranché : au moins un mégohm, souvent plusieurs centaines."
+  },
+  {
+   "cle": "s04",
+   "scene": "p6_moteur_2",
+   "texte": "À la pince, à vide et en charge, le courant reste sous In, et les trois courants sont équilibrés.",
+   "voix": "À la pince, à vide et en charge, le courant reste sous i n, et les trois courants sont équilibrés."
+  },
+  {
+   "cle": "s05",
+   "scene": "p6_moteur_2",
+   "texte": "Sous tension, les trois tensions aux bornes font 400 V, équilibrées.",
+   "voix": "Sous tension, les trois tensions aux bornes font quatre cents volts, équilibrées."
+  },
+  {
+   "cle": "s06",
+   "scene": "p6_moteur_3",
+   "texte": "Au démarrage direct, le courant monte à 5 à 8 fois In ; en étoile-triangle, environ un tiers ; avec un variateur, environ In.",
+   "voix": "Au démarrage direct, le courant monte à cinq à huit fois i n ; en étoile-triangle, environ un tiers ; avec un variateur, environ i n."
+  },
+  {
+   "cle": "s07",
+   "scene": "p6_moteur_4",
+   "texte": "Secondaire nul avec un primaire correct : protection ou enroulement coupé. Une alimentation 24 V qui pompe : surcharge en aval.",
+   "voix": "Secondaire nul avec un primaire correct : protection ou enroulement coupé. Une alimentation vingt-quatre volts qui pompe : surcharge en aval."
+  },
+  {
+   "cle": "s08",
+   "scene": "p6_moteur_5",
+   "texte": "À retenir : hors tension, résistances et isolement ; sous tension, courants et tensions équilibrés.",
+   "voix": "À retenir : hors tension, résistances et isolement ; sous tension, courants et tensions équilibrés."
+  },
+  {
+   "cle": "s09",
+   "scene": "p6_moteur_5",
+   "texte": "À toi de trouver les pannes types.",
+   "voix": "À toi de trouver les pannes types."
+  }
+ ]
+}
