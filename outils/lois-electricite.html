@@ -21,6 +21,16 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
 h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
 .sub{color:var(--muted);margin:0 0 22px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;padding:10px 14px;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--ink);border-color:var(--ink)}
+section{display:none} section.on{display:block}
+.mono{font-family:"JetBrains Mono",monospace}
+h2{font-size:1.15rem;margin:0 0 6px}
+.hint{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .plat{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .plat .in{max-width:980px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
 .plat .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none}
@@ -38,10 +48,12 @@ h2{font-size:1.15rem;margin:0 0 6px}
 
 /* flip cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.flip{perspective:1200px;height:340px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip{perspective:1200px;cursor:pointer}
+.fx .fu{font-size:.78rem;opacity:.75;margin-top:2px}
+.lg{font-size:.8rem;color:var(--muted);background:var(--bg);border-radius:8px;padding:6px 8px;margin:0 0 10px}
+.flip .in{position:relative;display:grid;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;overflow:auto}
+.face{grid-area:1/1;min-height:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;overflow:auto}
 .back{transform:rotateY(180deg)}
 .front{align-items:center;justify-content:center;text-align:center}
 .sym{font-size:4.2rem;font-weight:700;line-height:1}
@@ -51,7 +63,7 @@ h2{font-size:1.15rem;margin:0 0 6px}
 .back h3{margin:0 0 8px;font-size:1rem}
 .back ul{margin:0;padding-left:18px;font-size:.9rem}
 .back li{margin:3px 0}
-.fx{font-family:"JetBrains Mono",monospace;font-size:1.05rem;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);border-radius:8px;padding:8px 10px;margin:4px 0 10px;text-align:center}
+.fx{font-family:"JetBrains Mono",monospace;font-size:.98rem;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);border-radius:8px;padding:8px 10px;margin:4px 0 10px;text-align:center}
 
 /* panels */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
@@ -97,7 +109,6 @@ svg.circ{width:100%;max-width:560px;height:auto;display:block;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:500}
-@media (max-width:640px){ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} .wrap{padding:20px 16px 48px} .panel{padding:16px} }
 .tree{margin:16px 0 4px}
 .grp{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:4px 0;display:flex;gap:8px;align-items:flex-start}
 .grp.S{flex-direction:row;flex-wrap:wrap;border-color:color-mix(in srgb,var(--I) 45%,transparent)}
@@ -111,6 +122,7 @@ th{color:var(--muted);font-weight:500}
 .rnode .acts button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:2px 6px;cursor:pointer}
 .rnode .acts button:hover{border-color:var(--ink)}
 .rnode .acts .del{color:var(--bad)}
+@media (max-width:640px){ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} .wrap{padding:20px 16px 48px} .panel{padding:16px} }
 </style>
 </head>
 <body>
@@ -126,8 +138,10 @@ th{color:var(--muted);font-weight:500}
     <button data-t="fiches" class="on">Fiches</button>
     <button data-t="analogie">Analogie hydraulique</button>
     <button data-t="ohm">Loi d'Ohm</button>
+    <button data-t="pouillet">Loi de Pouillet</button>
     <button data-t="puissance">Puissance &amp; énergie</button>
     <button data-t="montages">Série / parallèle</button>
+    <button data-t="moteur">Moteur électrique</button>
     <button data-t="quiz">Quiz</button>
     <button data-t="recap">Récap</button>
   </nav>
@@ -192,6 +206,100 @@ th{color:var(--muted);font-weight:500}
         </div>
       </div>
     </div>
+    <div class="panel">
+      <h2>La roue des 12 formules (U, I, R, P)</h2>
+      <p class="hint">Au centre, la grandeur cherchée ; autour, les 3 façons de la calculer selon ce que tu connais. Clique sur une formule pour l'utiliser.</p>
+      <div class="tri-wrap">
+        <svg id="wheel" viewBox="0 0 400 400" style="width:340px;max-width:100%;height:auto;flex:none"></svg>
+        <div class="tri-side">
+          <div id="wF" class="fx mono" style="font-size:1.4rem"></div>
+          <div class="steps" id="wWhen" style="margin:-4px 0 12px"></div>
+          <div class="row" id="wIn"></div>
+          <div class="result" id="wRes"></div>
+        </div>
+      </div>
+      <table style="margin-top:18px">
+        <thead><tr><th>Je cherche…</th><th>Je connais U et R</th><th>Je connais U et I</th><th>Je connais I et R</th><th>Je connais P et…</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--I);font-weight:700">I (A)</td><td class="mono">I = U / R</td><td>—</td><td>—</td><td class="mono">I = P / U · I = √(P / R)</td></tr>
+          <tr><td style="color:var(--U);font-weight:700">U (V)</td><td>—</td><td>—</td><td class="mono">U = R × I</td><td class="mono">U = P / I · U = √(P × R)</td></tr>
+          <tr><td style="color:var(--R);font-weight:700">R (Ω)</td><td>—</td><td class="mono">R = U / I</td><td>—</td><td class="mono">R = U² / P · R = P / I²</td></tr>
+          <tr><td style="color:var(--P);font-weight:700">P (W)</td><td class="mono">P = U² / R</td><td class="mono">P = U × I</td><td class="mono">P = R × I²</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- POUILLET -->
+  <section id="pouillet">
+    <div class="panel">
+      <h2>La loi de Pouillet : résistance d'un fil</h2>
+      <p class="hint">La résistance d'un conducteur dépend de trois choses : la <b>matière</b> (ρ), la <b>longueur</b> (L) et la <b>section</b> (S, l'épaisseur du fil). Un fil long et fin résiste plus qu'un fil court et épais.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div>
+          <div class="fx" style="--c:var(--R);font-size:1.5rem">R = ρ × L / S<div class="fu">Ω = (Ω·mm²/m) × m / mm²</div></div>
+          <div class="fx" style="--c:var(--E)">ρ = R × S / L<div class="fu">Ω·mm²/m = Ω × mm² / m</div></div>
+        </div>
+        <div>
+          <div class="fx" style="--c:var(--I)">L = R × S / ρ<div class="fu">m = Ω × mm² / (Ω·mm²/m)</div></div>
+          <div class="fx" style="--c:var(--U)">S = ρ × L / R<div class="fu">mm² = (Ω·mm²/m) × m / Ω</div></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:10px">R : résistance (Ω) · ρ (rhô) : résistivité de la matière · L : longueur du fil (m) · S : section du fil (mm²).
+        En électricité pratique, ρ s'exprime en <b>Ω·mm²/m</b> et S en <b>mm²</b>. En unités SI, ρ est en Ω·m et S en m² : 1 Ω·mm²/m = 10⁻⁶ Ω·m et 1 mm² = 10⁻⁶ m².</p>
+      <ul class="hint" style="margin:6px 0 0">
+        <li>L ×2 → R ×2 (R est proportionnelle à la longueur)</li>
+        <li>S ×2 → R ÷2 (R est inversement proportionnelle à la section)</li>
+        <li>Section d'un fil rond : S = π × d² / 4 (d = diamètre)</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Le triangle de Pouillet</h2>
+      <p class="hint"><b>ρ × L en haut</b>, <b>R × S en bas</b> (car R × S = ρ × L). Clique sur la grandeur cherchée : on divise ce qui est de l'autre côté par celle qui reste de son côté.</p>
+      <div class="tri-wrap">
+        <svg class="tri" viewBox="0 0 240 210" id="ptri"></svg>
+        <div class="tri-side">
+          <div id="pFormula" class="fx mono" style="font-size:1.4rem"></div>
+          <div class="row" id="pIn"></div>
+          <div class="row" style="margin-top:10px" id="pMatRow">
+            <label>Matière (remplit ρ)<select id="pMat">
+              <option value="">— choisir —</option>
+              <option value="0.016">Argent (0,016)</option>
+              <option value="0.0175" selected>Cuivre (0,0175)</option>
+              <option value="0.028">Aluminium (0,028)</option>
+              <option value="0.1">Fer (0,1)</option>
+              <option value="0.5">Constantan (0,5)</option>
+              <option value="1.1">Nichrome (1,1)</option>
+            </select></label>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+        <div class="hint" style="margin:0 0 6px"><b>Schéma interactif</b> : la longueur, l'épaisseur et la couleur du fil suivent tes données. Bouge les curseurs ou change la matière.</div>
+        <svg id="pWire" viewBox="0 0 680 160" style="width:100%;display:block"></svg>
+        <div class="row" style="margin-top:6px">
+          <label style="flex:1;min-width:200px"><span>Longueur L : <b id="psLv" style="color:var(--I)"></b></span><input type="range" id="psL" min="1" max="200" step="1" style="width:100%;padding:0"></label>
+          <label style="flex:1;min-width:200px"><span>Section S : <b id="psSv" style="color:var(--U)"></b></span><input type="range" id="psS" min="0.5" max="10" step="0.25" style="width:100%;padding:0"></label>
+        </div>
+      </div>
+      <div class="result" id="pRes"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Résistivités courantes (à 20 °C)</h2>
+      <table>
+        <thead><tr><th>Matière</th><th>ρ (Ω·mm²/m)</th><th>ρ (Ω·m)</th><th>Utilisation</th></tr></thead>
+        <tbody>
+          <tr><td>Argent</td><td class="mono">0,016</td><td class="mono">1,6 × 10⁻⁸</td><td>contacts, meilleur conducteur</td></tr>
+          <tr><td>Cuivre</td><td class="mono">0,0175</td><td class="mono">1,75 × 10⁻⁸</td><td>fils et câbles électriques</td></tr>
+          <tr><td>Aluminium</td><td class="mono">0,028</td><td class="mono">2,8 × 10⁻⁸</td><td>lignes haute tension</td></tr>
+          <tr><td>Fer</td><td class="mono">0,1</td><td class="mono">1 × 10⁻⁷</td><td>—</td></tr>
+          <tr><td>Constantan</td><td class="mono">0,5</td><td class="mono">5 × 10⁻⁷</td><td>résistances de précision</td></tr>
+          <tr><td>Nichrome</td><td class="mono">1,1</td><td class="mono">1,1 × 10⁻⁶</td><td>éléments chauffants (grille-pain, radiateur)</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- PUISSANCE -->
@@ -236,6 +344,64 @@ th{color:var(--muted);font-weight:500}
     </div>
   </section>
 
+  <!-- MOTEUR -->
+  <section id="moteur">
+    <div class="panel">
+      <h2>La loi d'Ohm pour un moteur électrique</h2>
+      <p class="hint">Un moteur n'est pas une simple résistance : quand il tourne, il produit lui-même une tension qui s'oppose au courant, la <b>force contre-électromotrice E'</b> (f.c.é.m.). Plus il tourne vite, plus E' est grande.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))">
+        <div>
+          <div class="fx" style="--c:var(--U);font-size:1.3rem">U = E' + r × I<div class="fu">V = V + Ω × A</div></div>
+          <div class="fx" style="--c:var(--I)">I = (U − E') / r<div class="fu">A = V / Ω</div></div>
+          <div class="fx" style="--c:var(--bad)">Démarrage (E' = 0) : I<sub>d</sub> = U / r<div class="fu">A = V / Ω</div></div>
+        </div>
+        <div>
+          <div class="fx" style="--c:var(--P)">Pa = U × I <span style="font-size:.8rem">(absorbée)</span><div class="fu">W = V × A</div></div>
+          <div class="fx" style="--c:var(--bad)">Pj = r × I² <span style="font-size:.8rem">(pertes Joule)</span><div class="fu">W = Ω × A²</div></div>
+          <div class="fx" style="--c:var(--E)">Pu = E' × I <span style="font-size:.8rem">(utile)</span><div class="fu">W = V × A</div></div>
+          <div class="fx" style="--c:var(--R)">Pa = Pu + Pj · η = Pu / Pa = E' / U<div class="fu">η sans unité (souvent en %)</div></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:10px">U : tension aux bornes du moteur (V) · E' : f.c.é.m. (V), proportionnelle à la vitesse · r : résistance interne des bobinages (Ω) · I : courant (A). Pu = E' × I en négligeant les pertes mécaniques (frottements).</p>
+    </div>
+
+    <div class="panel">
+      <h2>Simulateur de moteur à courant continu</h2>
+      <p class="hint">Fais varier la vitesse du moteur avec le curseur E'. Tout à gauche, le moteur est bloqué ou démarre : le courant est énorme.</p>
+      <div class="tri-wrap">
+        <svg id="motSvg" viewBox="0 0 220 220" style="width:200px;flex:none"></svg>
+        <div class="tri-side">
+          <div class="row">
+            <label>Tension U (V)<input type="number" id="mtU" value="12" step="any"></label>
+            <label>Résistance interne r (Ω)<input type="number" id="mtR" value="2" step="any"></label>
+          </div>
+          <label style="margin-top:12px"><span>f.c.é.m. E' (≈ vitesse) : <b id="mtEv" style="color:var(--E)"></b></span>
+            <input type="range" id="mtE" min="0" max="12" step="0.1" value="10" style="width:100%;padding:0"></label>
+        </div>
+      </div>
+      <div id="mtBar" style="margin-top:14px"></div>
+      <div class="result" id="mtRes"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Moteur alternatif (secteur) : le cos φ</h2>
+      <p class="hint">Sur le réseau alternatif, un moteur décale le courant par rapport à la tension. On multiplie alors par le <b>facteur de puissance cos φ</b> (entre 0 et 1, souvent 0,8 à 0,9 pour un moteur).</p>
+      <div class="row" style="margin-bottom:10px">
+        <div class="fx" style="--c:var(--P);flex:1;min-width:240px">Monophasé : P = U × I × cos φ<div class="fu">W = V × A</div></div>
+        <div class="fx" style="--c:var(--P);flex:1;min-width:240px">Triphasé : P = √3 × U × I × cos φ<div class="fu">W = V × A</div></div>
+      </div>
+      <div class="row">
+        <div class="seg" id="acMode"><button data-m="1" class="on">Monophasé</button><button data-m="3">Triphasé</button></div>
+        <label>Tension U (V)<input type="number" id="acU" value="230" step="any"></label>
+        <label>Courant I (A)<input type="number" id="acI" value="5" step="any"></label>
+        <label>cos φ<input type="number" id="acC" value="0.85" step="0.01" min="0" max="1"></label>
+        <label>Rendement η (%)<input type="number" id="acN" value="80" step="any"></label>
+      </div>
+      <div class="result" id="acRes"></div>
+      <p class="hint" style="margin-top:10px">En Belgique : monophasé 230 V ; triphasé 400 V (ou 230 V entre phases sur les anciens réseaux). La puissance écrite sur la plaque d'un moteur est sa puissance <b>utile</b> (mécanique).</p>
+    </div>
+  </section>
+
   <!-- QUIZ -->
   <section id="quiz">
     <div class="panel">
@@ -256,9 +422,9 @@ th{color:var(--muted);font-weight:500}
       <table>
         <thead><tr><th>Grandeur</th><th>Symbole</th><th>Unité</th><th>Formules</th><th>Mesure</th></tr></thead>
         <tbody>
-          <tr><td>Courant</td><td style="color:var(--I);font-weight:700">I</td><td>ampère (A)</td><td class="mono">I = Q/t · I = U/R · I = P/U</td><td>ampèremètre en série</td></tr>
-          <tr><td>Tension</td><td style="color:var(--U);font-weight:700">U</td><td>volt (V)</td><td class="mono">U = R×I · U = P/I</td><td>voltmètre en dérivation</td></tr>
-          <tr><td>Résistance</td><td style="color:var(--R);font-weight:700">R</td><td>ohm (Ω)</td><td class="mono">R = U/I · R = U²/P</td><td>ohmmètre hors circuit</td></tr>
+          <tr><td>Courant</td><td style="color:var(--I);font-weight:700">I</td><td>ampère (A)</td><td class="mono">I = U/R · I = P/U · I = √(P/R) · I = Q/t</td><td>ampèremètre en série</td></tr>
+          <tr><td>Tension</td><td style="color:var(--U);font-weight:700">U</td><td>volt (V)</td><td class="mono">U = R×I · U = P/I · U = √(P×R)</td><td>voltmètre en dérivation</td></tr>
+          <tr><td>Résistance</td><td style="color:var(--R);font-weight:700">R</td><td>ohm (Ω)</td><td class="mono">R = U/I · R = U²/P · R = P/I²</td><td>ohmmètre hors circuit</td></tr>
           <tr><td>Puissance</td><td style="color:var(--P);font-weight:700">P</td><td>watt (W)</td><td class="mono">P = U×I · P = R×I² · P = U²/R</td><td>wattmètre</td></tr>
           <tr><td>Énergie</td><td style="color:var(--E);font-weight:700">E</td><td>joule (J) ou kWh</td><td class="mono">E = P×t</td><td>compteur électrique</td></tr>
         </tbody>
@@ -272,6 +438,32 @@ th{color:var(--muted);font-weight:500}
           <tr><td>Série</td><td>identique partout</td><td class="mono">U = U₁ + U₂ + …</td><td class="mono">Réq = R₁ + R₂ + …</td></tr>
           <tr><td>Parallèle</td><td class="mono">I = I₁ + I₂ + …</td><td>identique partout</td><td class="mono">1/Réq = 1/R₁ + 1/R₂ + …</td></tr>
           <tr><td>Mixte (R₁ + R₂∥R₃)</td><td>I total dans R₁, puis I = I₂ + I₃</td><td class="mono">U = U₁ + Up</td><td class="mono">Rp = R₂R₃/(R₂+R₃) · Réq = R₁ + Rp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Loi de Pouillet</h2>
+      <table>
+        <thead><tr><th>Je cherche</th><th>Formule</th><th>Unités pratiques</th></tr></thead>
+        <tbody>
+          <tr><td>Résistance R</td><td class="mono">R = ρ × L / S</td><td class="mono">Ω</td></tr>
+          <tr><td>Résistivité ρ</td><td class="mono">ρ = R × S / L</td><td class="mono">Ω·mm²/m</td></tr>
+          <tr><td>Longueur L</td><td class="mono">L = R × S / ρ</td><td class="mono">m</td></tr>
+          <tr><td>Section S</td><td class="mono">S = ρ × L / R</td><td class="mono">mm²</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Moteur électrique</h2>
+      <table>
+        <thead><tr><th>Grandeur</th><th>Formule</th><th>Unités</th></tr></thead>
+        <tbody>
+          <tr><td>Loi d'Ohm du moteur</td><td class="mono">U = E' + r × I</td><td class="mono">V = V + Ω × A</td></tr>
+          <tr><td>Courant</td><td class="mono">I = (U − E') / r</td><td class="mono">A</td></tr>
+          <tr><td>Courant de démarrage</td><td class="mono">Id = U / r</td><td class="mono">A</td></tr>
+          <tr><td>Puissances</td><td class="mono">Pa = U×I · Pj = r×I² · Pu = E'×I</td><td class="mono">W</td></tr>
+          <tr><td>Rendement</td><td class="mono">η = Pu / Pa = E' / U</td><td>sans unité (%)</td></tr>
+          <tr><td>Alternatif</td><td class="mono">P = U×I×cos φ · tri : P = √3×U×I×cos φ</td><td class="mono">W</td></tr>
         </tbody>
       </table>
     </div>
@@ -292,6 +484,8 @@ const fmt = (x, d=3) => {
   if (!isFinite(x)) return "—";
   const a = Math.abs(x);
   let v = a !== 0 && (a < 0.001 || a >= 1e7) ? x.toExponential(2) : (+x.toPrecision(4)).toString();
+  const sup = d => d.replace("+","").split("").map(c => c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("");
+  v = v.replace(/e([+-]?\d+)$/, (_, e) => " × 10" + sup(e));
   return v.replace(".", ",");
 };
 const color = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -312,15 +506,21 @@ window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 /* Flip cards */
 const cards = [
   {s:"I", c:"--I", n:"Le courant", u:"ampère (A)", def:"Déplacement de charges électriques. Quantité de charges qui passe chaque seconde.",
-   f:["I = Q / t"], pts:["Mesure : ampèremètre <b>en série</b>","Série : I identique partout","Parallèle : I = I₁ + I₂ + … (loi des nœuds)","1 mA = 0,001 A"]},
+   f:["I = U / R","I = P / U  ·  I = √(P / R)","I = Q / t"], fu:["A = V / Ω","A = W / V  ·  A = √(W / Ω)","A = C / s"], lg:"I en ampères (A) · U en volts (V) · R en ohms (Ω) · P en watts (W) · Q en coulombs (C) · t en secondes (s)", pts:["Mesure : ampèremètre <b>en série</b>","Série : I identique partout","Parallèle : I = I₁ + I₂ + … (loi des nœuds)","1 mA = 0,001 A"]},
   {s:"U", c:"--U", n:"La tension", u:"volt (V)", def:"Différence de potentiel entre deux points. Elle « pousse » le courant.",
-   f:["U = W / Q"], pts:["Mesure : voltmètre <b>en dérivation</b>","Série : U = U₁ + U₂ + … (loi des mailles)","Parallèle : U identique partout","Pile 1,5 V · prise 230 V"]},
+   f:["U = R × I","U = P / I  ·  U = √(P × R)","U = W / Q"], fu:["V = Ω × A","V = W / A  ·  V = √(W × Ω)","V = J / C"], lg:"U en volts (V) · R en ohms (Ω) · I en ampères (A) · P en watts (W) · W (énergie) en joules (J) · Q en coulombs (C)", pts:["Mesure : voltmètre <b>en dérivation</b>","Série : U = U₁ + U₂ + … (loi des mailles)","Parallèle : U identique partout","Pile 1,5 V · prise 230 V"]},
   {s:"R", c:"--R", n:"La résistance", u:"ohm (Ω)", def:"Opposition d'un dipôle au passage du courant.",
-   f:["U = R × I","R = ρ × L / S"], pts:["Mesure : ohmmètre <b>hors circuit</b>","Série : Réq = R₁ + R₂ + …","Parallèle : 1/Réq = 1/R₁ + 1/R₂ + …","1 kΩ = 1 000 Ω"]},
+   f:["R = U / I","R = U² / P  ·  R = P / I²","R = ρ × L / S"], fu:["Ω = V / A","Ω = V² / W  ·  Ω = W / A²","Ω = Ω·m × m / m²"], lg:"R en ohms (Ω) · U en volts (V) · I en ampères (A) · P en watts (W) · ρ en ohms-mètres (Ω·m) · L en mètres (m) · S en m²", pts:["Mesure : ohmmètre <b>hors circuit</b>","Série : Réq = R₁ + R₂ + …","Parallèle : 1/Réq = 1/R₁ + 1/R₂ + …","1 kΩ = 1 000 Ω"]},
   {s:"P", c:"--P", n:"La puissance", u:"watt (W)", def:"Énergie consommée ou fournie chaque seconde.",
-   f:["P = U × I","P = R × I²  ·  P = U² / R"], pts:["Mesure : wattmètre","LED ≈ 5 W · bouilloire ≈ 2 000 W","1 kW = 1 000 W"]},
+   f:["P = U × I","P = R × I²  ·  P = U² / R"], fu:["W = V × A","W = Ω × A²  ·  W = V² / Ω"], lg:"P en watts (W) · U en volts (V) · I en ampères (A) · R en ohms (Ω)", pts:["Mesure : wattmètre","LED ≈ 5 W · bouilloire ≈ 2 000 W","1 kW = 1 000 W"]},
+  {s:"ρL/S", c:"--R", n:"La loi de Pouillet", u:"résistance d'un fil", def:"La résistance d'un conducteur dépend de sa matière, de sa longueur et de sa section.",
+   f:["R = ρ × L / S","ρ = R × S / L","L = R × S / ρ","S = ρ × L / R"], fu:["Ω = (Ω·mm²/m) × m / mm²","Ω·mm²/m = Ω × mm² / m","m = Ω × mm² / (Ω·mm²/m)","mm² = (Ω·mm²/m) × m / Ω"], lg:"R en ohms (Ω) · ρ en Ω·mm²/m (ou Ω·m) · L en mètres (m) · S en mm² (ou m²)",
+   pts:["Triangle : ρ × L en haut, R × S en bas","L ×2 → R ×2 · S ×2 → R ÷2","Cuivre : ρ = 0,0175 Ω·mm²/m","Fil rond : S = π × d² / 4"]},
+  {s:"M", c:"--E", n:"Le moteur", u:"loi d'Ohm du récepteur", def:"En tournant, le moteur crée une f.c.é.m. E' qui s'oppose au courant.",
+   f:["U = E' + r × I","I = (U − E') / r","Pa = U × I = Pu + Pj","η = Pu / Pa"], fu:["V = V + Ω × A","A = V / Ω","W = W + W","sans unité (%)"], lg:"U, E' en volts (V) · r en ohms (Ω) · I en ampères (A) · Pa, Pu, Pj en watts (W)",
+   pts:["Démarrage : E' = 0 → I = U / r (très grand)","Pj = r × I² (chaleur) · Pu = E' × I","Alternatif : P = U × I × cos φ","Triphasé : P = √3 × U × I × cos φ"]},
   {s:"E", c:"--E", n:"L'énergie", u:"joule (J) ou kWh", def:"Quantité totale d'électricité consommée pendant une durée.",
-   f:["E = P × t"], pts:["W et s → joules","kW et h → kWh (facture)","1 kWh = 3 600 000 J"]},
+   f:["E = P × t"], fu:["J = W × s  ·  kWh = kW × h"], lg:"E en joules (J) ou en kilowattheures (kWh) · P en watts (W) ou kW · t en secondes (s) ou heures (h)", pts:["W et s → joules","kW et h → kWh (facture)","1 kWh = 3 600 000 J"]},
 ];
 $("#cards").innerHTML = cards.map(k => `
   <div class="flip" style="--c:var(${k.c})">
@@ -334,7 +534,8 @@ $("#cards").innerHTML = cards.map(k => `
       <div class="face back">
         <h3 style="color:var(${k.c})">${k.s} — ${k.n}</h3>
         <p style="margin:0 0 8px;font-size:.9rem">${k.def}</p>
-        ${k.f.map(x => `<div class="fx">${x}</div>`).join("")}
+        ${k.f.map((x,i) => `<div class="fx">${x}<div class="fu">${k.fu[i]}</div></div>`).join("")}
+        <div class="lg">${k.lg}</div>
         <ul>${k.pts.map(p => `<li>${p}</li>`).join("")}</ul>
       </div>
     </div>
@@ -446,6 +647,160 @@ function calcOhm(){
   $("#ohmRes").innerHTML = `<b style="color:var(${d.c})">${target} = ${fmt(r)} ${d.unit}</b><div class="steps">${target} = ${d.step(v)} = ${fmt(r)} ${d.unit}</div>`;
 }
 setupOhm();
+
+/* Formula wheel */
+const WF = [
+  {o:"I", e:"U / R",   n:["U","R"], f:v=>v.U/v.R,          s:v=>`${fmt(v.U)} ÷ ${fmt(v.R)}`},
+  {o:"I", e:"P / U",   n:["P","U"], f:v=>v.P/v.U,          s:v=>`${fmt(v.P)} ÷ ${fmt(v.U)}`},
+  {o:"I", e:"√(P / R)",n:["P","R"], f:v=>Math.sqrt(v.P/v.R),s:v=>`√(${fmt(v.P)} ÷ ${fmt(v.R)}) = √${fmt(v.P/v.R)}`},
+  {o:"R", e:"U / I",   n:["U","I"], f:v=>v.U/v.I,          s:v=>`${fmt(v.U)} ÷ ${fmt(v.I)}`},
+  {o:"R", e:"U² / P",  n:["U","P"], f:v=>v.U*v.U/v.P,      s:v=>`${fmt(v.U)}² ÷ ${fmt(v.P)} = ${fmt(v.U*v.U)} ÷ ${fmt(v.P)}`},
+  {o:"R", e:"P / I²",  n:["P","I"], f:v=>v.P/(v.I*v.I),    s:v=>`${fmt(v.P)} ÷ ${fmt(v.I)}² = ${fmt(v.P)} ÷ ${fmt(v.I*v.I)}`},
+  {o:"U", e:"R × I",   n:["R","I"], f:v=>v.R*v.I,          s:v=>`${fmt(v.R)} × ${fmt(v.I)}`},
+  {o:"U", e:"P / I",   n:["P","I"], f:v=>v.P/v.I,          s:v=>`${fmt(v.P)} ÷ ${fmt(v.I)}`},
+  {o:"U", e:"√(P × R)",n:["P","R"], f:v=>Math.sqrt(v.P*v.R),s:v=>`√(${fmt(v.P)} × ${fmt(v.R)}) = √${fmt(v.P*v.R)}`},
+  {o:"P", e:"U × I",   n:["U","I"], f:v=>v.U*v.I,          s:v=>`${fmt(v.U)} × ${fmt(v.I)}`},
+  {o:"P", e:"R × I²",  n:["R","I"], f:v=>v.R*v.I*v.I,      s:v=>`${fmt(v.R)} × ${fmt(v.I)}² = ${fmt(v.R)} × ${fmt(v.I*v.I)}`},
+  {o:"P", e:"U² / R",  n:["U","R"], f:v=>v.U*v.U/v.R,      s:v=>`${fmt(v.U)}² ÷ ${fmt(v.R)} = ${fmt(v.U*v.U)} ÷ ${fmt(v.R)}`},
+];
+const WQ = {I:{c:"--I",a:0,u:"A",l:"Courant I (A)"}, R:{c:"--R",a:90,u:"Ω",l:"Résistance R (Ω)"}, U:{c:"--U",a:180,u:"V",l:"Tension U (V)"}, P:{c:"--P",a:270,u:"W",l:"Puissance P (W)"}};
+const WN = {U:"la tension", I:"le courant", R:"la résistance", P:"la puissance"};
+let wSel = 0;
+const polar = (r, deg) => { const a = (deg-90)*Math.PI/180; return [200 + r*Math.cos(a), 200 + r*Math.sin(a)]; };
+function arcSeg(r0, r1, a0, a1){
+  const [x0,y0]=polar(r1,a0),[x1,y1]=polar(r1,a1),[x2,y2]=polar(r0,a1),[x3,y3]=polar(r0,a0);
+  return `M ${x0} ${y0} A ${r1} ${r1} 0 0 1 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 0 0 ${x3} ${y3} Z`;
+}
+function drawWheel(){
+  let g = "";
+  Object.entries(WQ).forEach(([k,q]) => {
+    const col = color(q.c);
+    g += `<path d="${arcSeg(0.01, 78, q.a, q.a+90)}" fill="${col}" fill-opacity=".9" stroke="var(--card)" stroke-width="3"/>`;
+    const [tx,ty] = polar(46, q.a+45);
+    g += `<text x="${tx}" y="${ty+12}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${k}</text>`;
+  });
+  WF.forEach((w,i) => {
+    const q = WQ[w.o], a0 = q.a + (i%3)*30, col = color(q.c), on = i === wSel;
+    g += `<g class="wseg" data-i="${i}" style="cursor:pointer"><path d="${arcSeg(84, 192, a0, a0+30)}" fill="${col}" fill-opacity="${on ? .45 : .14}" stroke="var(--card)" stroke-width="3"/>`;
+    const [tx,ty] = polar(140, a0+15);
+    g += `<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="14" font-weight="${on?700:600}" fill="${col}" font-family="JetBrains Mono,monospace">${w.e}</text></g>`;
+  });
+  $("#wheel").innerHTML = `<g font-family="Inter,sans-serif">${g}</g>`;
+  $("#wheel").querySelectorAll(".wseg").forEach(s => s.onclick = () => { wSel = +s.dataset.i; setupWheel(); });
+}
+function setupWheel(){
+  drawWheel();
+  const w = WF[wSel], q = WQ[w.o];
+  const fx = $("#wF"); fx.textContent = `${w.o} = ${w.e}`; fx.style.setProperty("--c", `var(${q.c})`);
+  $("#wWhen").textContent = `Pour trouver ${WN[w.o]} quand on connaît ${WN[w.n[0]]} et ${WN[w.n[1]]}.`;
+  $("#wIn").innerHTML = w.n.map(k => `<label>${WQ[k].l}<input type="number" step="any" data-k="${k}"></label>`).join("");
+  $("#wIn").querySelectorAll("input").forEach(i => i.oninput = calcWheel);
+  calcWheel();
+}
+function calcWheel(){
+  const w = WF[wSel], v = {}; let ok = true;
+  $("#wIn").querySelectorAll("input").forEach(i => { const x = num(i); if (x === null) ok = false; v[i.dataset.k] = x; });
+  if (!ok){ $("#wRes").innerHTML = "Entre les deux valeurs pour calculer."; return; }
+  const r = w.f(v), q = WQ[w.o];
+  if (!isFinite(r)){ $("#wRes").innerHTML = "Calcul impossible : vérifie qu'aucune valeur au dénominateur ne vaut 0 et que les valeurs sont positives."; return; }
+  $("#wRes").innerHTML = `<b style="color:var(${q.c})">${w.o} = ${fmt(r)} ${q.u}</b><div class="steps">${w.o} = ${w.s(v)} = ${fmt(r)} ${q.u}</div>`;
+}
+setupWheel();
+
+/* Pouillet : R = rho x L / S */
+let pTarget = "R";
+const pDef = {
+  R:  {f:"R = ρ × L / S", c:"--R", u:"Ω",        ins:["rho","L","S"], calc:v=>v.rho*v.L/v.S, step:v=>`${fmt(v.rho)} × ${fmt(v.L)} ÷ ${fmt(v.S)} = ${fmt(v.rho*v.L)} ÷ ${fmt(v.S)}`},
+  rho:{f:"ρ = R × S / L", c:"--E", u:"Ω·mm²/m",  ins:["R","S","L"],   calc:v=>v.R*v.S/v.L,   step:v=>`${fmt(v.R)} × ${fmt(v.S)} ÷ ${fmt(v.L)} = ${fmt(v.R*v.S)} ÷ ${fmt(v.L)}`},
+  L:  {f:"L = R × S / ρ", c:"--I", u:"m",        ins:["R","S","rho"], calc:v=>v.R*v.S/v.rho, step:v=>`${fmt(v.R)} × ${fmt(v.S)} ÷ ${fmt(v.rho)} = ${fmt(v.R*v.S)} ÷ ${fmt(v.rho)}`},
+  S:  {f:"S = ρ × L / R", c:"--U", u:"mm²",      ins:["rho","L","R"], calc:v=>v.rho*v.L/v.R, step:v=>`${fmt(v.rho)} × ${fmt(v.L)} ÷ ${fmt(v.R)} = ${fmt(v.rho*v.L)} ÷ ${fmt(v.R)}`},
+};
+const pLab = {R:["Résistance R (Ω)",0.35], rho:["Résistivité ρ (Ω·mm²/m)",0.0175], L:["Longueur L (m)",30], S:["Section S (mm²)",1.5]};
+const pSym = {R:"R", rho:"ρ", L:"L", S:"S"};
+let pVals = {R:0.35, rho:0.0175, L:30, S:1.5};
+function drawPTri(){
+  const op = k => pTarget === k ? 1 : .35;
+  const z = (k, pts, x, y, c) => `<g class="zone" data-k="${k}" opacity="${op(k)}" style="cursor:pointer"><polygon points="${pts}" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" font-size="36" font-weight="700" fill="${color(c)}">${pSym[k]}</text></g>`;
+  $("#ptri").innerHTML = `
+    <polygon points="120,8 232,200 8,200" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    <line x1="64" y1="104" x2="176" y2="104" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    <line x1="120" y1="40" x2="120" y2="104" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    <line x1="120" y1="104" x2="120" y2="200" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    ${z("rho","120,14 120,100 70,100","98","90","--E")}
+    ${z("L","120,14 170,100 120,100","142","90","--I")}
+    ${z("R","62,108 118,108 118,196 14,196","84","168","--R")}
+    ${z("S","122,108 178,108 226,196 122,196","156","168","--U")}
+    <text x="120" y="96" text-anchor="middle" font-size="16" fill="currentColor" opacity=".5">×</text>
+    <text x="120" y="160" text-anchor="middle" font-size="16" fill="currentColor" opacity=".5">×</text>`;
+  document.querySelectorAll("#ptri .zone").forEach(g => g.onclick = () => setP(g.dataset.k));
+}
+function setP(k){
+  pTarget = k; drawPTri();
+  const d = pDef[k], fx = $("#pFormula"); fx.textContent = d.f; fx.style.setProperty("--c", `var(${d.c})`);
+  $("#pIn").innerHTML = d.ins.map(key => `<label>${pLab[key][0]}<input type="number" step="any" value="${pVals[key]}" data-k="${key}"></label>`).join("");
+  $("#pIn").querySelectorAll("input").forEach(i => i.oninput = () => { pVals[i.dataset.k] = num(i); if (i.dataset.k === "rho") $("#pMat").value = ""; calcP2(); });
+  $("#pMatRow").style.display = k === "rho" ? "none" : "";
+  calcP2();
+}
+$("#pMat").onchange = () => { const v = $("#pMat").value; if (!v) return; pVals.rho = +v; const i = $('#pIn input[data-k="rho"]'); if (i) i.value = v; calcP2(); };
+const matColor = {"0.016":"#c9ccd3","0.0175":"#d97b3a","0.028":"#a9b4c2","0.1":"#6b6f76","0.5":"#c8a36a","1.1":"#7f8fa6"};
+const matName = {"0.016":"argent","0.0175":"cuivre","0.028":"aluminium","0.1":"fer","0.5":"constantan","1.1":"nichrome"};
+function drawWire(L, S){
+  const rho = pVals.rho, R = pVals.R;
+  const key = Object.keys(matColor).find(k => Math.abs(+k - rho) < 1e-9);
+  const col = key ? matColor[key] : "#b07cc6", mname = key ? matName[key] : "matière ρ = " + fmt(rho);
+  const len = Math.max(30, Math.min(400, 30 + 370 * Math.min(L, 200) / 200));
+  const th = Math.max(3, Math.min(30, Math.sqrt(S) * 9));
+  const x0 = 150, y = 70, x1 = x0 + len;
+  const W = 'stroke="currentColor" stroke-opacity=".55" stroke-width="2" fill="none"';
+  const rCol = color('--R');
+  $("#pWire").innerHTML = `<g font-family="Inter,sans-serif" font-size="12">
+    <rect x="10" y="40" width="96" height="70" rx="10" fill="var(--bg)" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>
+    <rect x="20" y="50" width="76" height="30" rx="4" fill="var(--card)" stroke="${rCol}" stroke-width="1.5"/>
+    <text x="58" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="${rCol}" font-family="JetBrains Mono,monospace">${fmt(R)} Ω</text>
+    <text x="58" y="100" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">ohmmètre</text>
+    <path d="M 106 60 C 130 60, 130 ${y}, ${x0} ${y}" ${W}/>
+    <path d="M 106 92 C 140 92, 140 140, ${(x0+x1)/2} 140 S ${x1+20} 140 ${x1+4} ${y+4}" ${W}/>
+    <rect x="${x0}" y="${y-th/2}" width="${len}" height="${th}" rx="${Math.min(th/2,6)}" fill="${col}"/>
+    <rect x="${x0}" y="${y-th/2}" width="${len}" height="${Math.max(1,th/3)}" rx="${Math.min(th/6,3)}" fill="#fff" opacity=".25"/>
+    <ellipse cx="${x1}" cy="${y}" rx="${Math.max(2,th/4)}" ry="${th/2}" fill="${col}" stroke="currentColor" stroke-opacity=".35"/>
+    <circle cx="${x0}" cy="${y}" r="3" fill="currentColor"/><circle cx="${x1+4}" cy="${y+4}" r="3" fill="currentColor"/>
+    <line x1="${x0}" y1="${y-th/2-12}" x2="${x1}" y2="${y-th/2-12}" stroke="${color('--I')}" stroke-width="1.5"/>
+    <line x1="${x0}" y1="${y-th/2-17}" x2="${x0}" y2="${y-th/2-7}" stroke="${color('--I')}" stroke-width="1.5"/>
+    <line x1="${x1}" y1="${y-th/2-17}" x2="${x1}" y2="${y-th/2-7}" stroke="${color('--I')}" stroke-width="1.5"/>
+    <text x="${(x0+x1)/2}" y="${y-th/2-20}" text-anchor="middle" fill="${color('--I')}" font-weight="700">L = ${fmt(L)} m</text>
+    <text x="${(x0+x1)/2}" y="${y+th/2+16}" text-anchor="middle" fill="currentColor" opacity=".75">fil de ${mname}</text>
+    <g transform="translate(600,70)">
+      <circle r="${th*1.4}" fill="${col}" stroke="currentColor" stroke-opacity=".4"/>
+      <line x1="${-th*1.4}" y1="0" x2="${th*1.4}" y2="0" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="3 2"/>
+      <text y="${-th*1.4-8}" text-anchor="middle" fill="${color('--U')}" font-weight="700">S = ${fmt(S)} mm²</text>
+      <text y="${th*1.4+16}" text-anchor="middle" fill="currentColor" opacity=".7">coupe (d = ${fmt(Math.sqrt(4*S/Math.PI))} mm)</text>
+    </g></g>`;
+  // sync sliders
+  [["L","psL"],["S","psS"]].forEach(([k,id]) => { const el = $("#"+id); if (el && document.activeElement !== el) el.value = pVals[k]; el.disabled = pTarget === k; el.parentElement.style.opacity = pTarget === k ? .5 : 1; });
+  $("#psLv").textContent = fmt(L) + " m"; $("#psSv").textContent = fmt(S) + " mm²";
+}
+function wireSlide(k, v){
+  pVals[k] = v;
+  const i = $(`#pIn input[data-k="${k}"]`); if (i) i.value = v;
+  calcP2();
+}
+function calcP2(){
+  const d = pDef[pTarget], v = {}; let ok = true;
+  d.ins.forEach(k => { if (pVals[k] === null || pVals[k] === undefined || !(pVals[k] > 0)) ok = false; v[k] = pVals[k]; });
+  if (!ok){ $("#pRes").innerHTML = "Entre trois valeurs positives."; return; }
+  const res = d.calc(v); v[pTarget] = res; pVals[pTarget] = +res.toPrecision(4);
+  drawWire(v.L, v.S);
+  const d2 = Math.sqrt(4*v.S/Math.PI);
+  $("#pRes").innerHTML = `<b style="color:var(${d.c})">${pSym[pTarget]} = ${fmt(res)} ${d.u}</b>
+    <div class="steps">${d.f} = ${d.step(v)} = ${fmt(res)} ${d.u}</div>
+    <div class="steps" style="margin-top:6px">En unités SI : ρ = ${fmt(v.rho*1e-6)} Ω·m · S = ${fmt(v.S*1e-6)} m² → R = ${fmt(v.rho*1e-6)} × ${fmt(v.L)} ÷ ${fmt(v.S*1e-6)} = ${fmt(v.R)} Ω (même résultat)</div>
+    <div class="steps">Diamètre du fil : d = √(4 × S / π) = ${fmt(d2)} mm</div>
+    <div class="steps">Avec 2 × L : R = ${fmt(v.R*2)} Ω · avec 2 × S : R = ${fmt(v.R/2)} Ω</div>`;
+}
+$("#psL").oninput = e => wireSlide("L", +e.target.value);
+$("#psS").oninput = e => wireSlide("S", +e.target.value);
+setP("R");
 
 /* Power */
 ["pU","pI","pR"].forEach(id => $("#"+id).oninput = calcP);
@@ -635,6 +990,65 @@ function calcM(){
 }
 renderTree();
 
+/* Motor */
+let motAng = 0, motSpeed = 0, motLast = 0;
+function drawMot(){
+  const col = color('--E');
+  $("#motSvg").innerHTML = `<g font-family="Inter,sans-serif">
+    <rect x="20" y="40" width="150" height="140" rx="16" fill="var(--bg)" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>
+    <circle cx="95" cy="110" r="52" fill="none" stroke="${color('--I')}" stroke-width="10" stroke-dasharray="14 8" opacity=".5"/>
+    <g id="rotor"><circle cx="95" cy="110" r="36" fill="var(--card)" stroke="${col}" stroke-width="3"/>
+      ${[0,120,240].map(a => `<rect x="91" y="76" width="8" height="34" rx="3" fill="${col}" transform="rotate(${a} 95 110)"/>`).join("")}
+      <circle cx="95" cy="110" r="6" fill="currentColor"/></g>
+    <rect x="170" y="104" width="40" height="12" rx="3" fill="currentColor" opacity=".55"/>
+    <text x="95" y="28" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">M</text>
+    <text x="95" y="205" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7" id="motLbl"></text></g>`;
+}
+function calcMot(){
+  const U = num($("#mtU")), r = num($("#mtR"));
+  if (U !== null && U > 0){ const sl = $("#mtE"); if (+sl.max !== U){ const old = +sl.value / (+sl.max || 1); sl.max = U; sl.step = U/120; sl.value = old*U; } }
+  const pct = U ? Math.round(+$("#mtE").value / U * 100) : 0;
+  if (U === null || r === null || r <= 0 || U <= 0){ $("#mtRes").innerHTML = "Entre une tension et une résistance interne positives."; $("#mtBar").innerHTML = ""; return; }
+  const E = Math.min(U, +$("#mtE").value), I = (U - E)/r, Id = U/r, Pa = U*I, Pj = r*I*I, Pu = E*I, eta = Pa > 0 ? Pu/Pa : 0;
+  motSpeed = pct;
+  $("#mtEv").textContent = `${fmt(E)} V (${pct} % de U)`;
+  $("#motLbl").textContent = E === 0 ? "bloqué / démarrage" : pct >= 98 ? "à vide (presque)" : "en charge";
+  const pu = Pa > 0 ? Pu/Pa*100 : 0;
+  $("#mtBar").innerHTML = Pa > 0 ? `<div style="display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:.8rem;font-weight:600;color:#fff">
+      <div style="width:${pu}%;background:var(--E);display:flex;align-items:center;justify-content:center;white-space:nowrap">${pu > 18 ? "Pu " + fmt(Pu) + " W" : ""}</div>
+      <div style="width:${100-pu}%;background:var(--bad);display:flex;align-items:center;justify-content:center;white-space:nowrap">${100-pu > 18 ? "Pj " + fmt(Pj) + " W" : ""}</div></div>
+      <div class="steps" style="margin-top:4px">Barre = puissance absorbée Pa = ${fmt(Pa)} W · vert : utile (mécanique) · rouge : chaleur dans les bobinages</div>` : "";
+  const warn = E === 0 ? `<div style="color:var(--bad);margin-top:8px;font-weight:600">Démarrage : E' = 0, donc le moteur se comporte comme une simple résistance → I = U / r = ${fmt(Id)} A. Toute la puissance part en chaleur ! C'est pourquoi on limite le courant au démarrage (rhéostat, démarreur, variateur).</div>`
+    : I > Id*0.5 ? `<div style="color:var(--bad);margin-top:8px">Moteur très chargé ou lent : courant élevé, il chauffe.</div>` : "";
+  $("#mtRes").innerHTML = `<b style="color:var(--I)">I = (U − E') / r = (${fmt(U)} − ${fmt(E)}) ÷ ${fmt(r)} = ${fmt(I)} A</b>
+    <div class="steps">Pa = U × I = ${fmt(U)} × ${fmt(I)} = ${fmt(Pa)} W</div>
+    <div class="steps">Pj = r × I² = ${fmt(r)} × ${fmt(I)}² = ${fmt(Pj)} W</div>
+    <div class="steps">Pu = E' × I = ${fmt(E)} × ${fmt(I)} = ${fmt(Pu)} W</div>
+    <div class="steps">η = Pu / Pa = ${fmt(Pu)} ÷ ${fmt(Pa)} = ${fmt(eta*100)} %</div>
+    <div class="steps">Courant de démarrage I<sub>d</sub> = U / r = ${fmt(Id)} A, soit ${I > 0 ? fmt(Id/I) + " fois le courant actuel" : "—"}</div>${warn}`;
+}
+function animMot(ts){
+  const dt = motLast ? Math.min(.05,(ts-motLast)/1000) : 0; motLast = ts;
+  if ($("#moteur").classList.contains("on")){ motAng = (motAng + dt*motSpeed*7) % 360; const r = $("#rotor"); if (r) r.setAttribute("transform", `rotate(${motAng} 95 110)`); }
+  requestAnimationFrame(animMot);
+}
+["mtU","mtR","mtE"].forEach(id => $("#"+id).oninput = calcMot);
+drawMot(); calcMot(); requestAnimationFrame(animMot);
+
+let acTri = false;
+document.querySelectorAll("#acMode button").forEach(b => b.onclick = () => { acTri = b.dataset.m === "3"; document.querySelectorAll("#acMode button").forEach(x => x.classList.toggle("on", x === b)); $("#acU").value = acTri ? 400 : 230; calcAC(); });
+["acU","acI","acC","acN"].forEach(id => $("#"+id).oninput = calcAC);
+function calcAC(){
+  const U = num($("#acU")), I = num($("#acI")), c = num($("#acC")), n = num($("#acN"));
+  if ([U,I,c].some(x => x === null)){ $("#acRes").innerHTML = "Remplis U, I et cos φ."; return; }
+  const k = acTri ? Math.sqrt(3) : 1, Pa = k*U*I*c, S = k*U*I;
+  $("#acRes").innerHTML = `<b style="color:var(--P)">Pa = ${fmt(Pa)} W</b>${n !== null ? ` · <b style="color:var(--E)">Pu = ${fmt(Pa*n/100)} W</b>` : ""}
+    <div class="steps">Pa = ${acTri ? "√3 × " : ""}${fmt(U)} × ${fmt(I)} × ${fmt(c)} = ${fmt(Pa)} W</div>
+    ${n !== null ? `<div class="steps">Pu = η × Pa = ${fmt(n/100)} × ${fmt(Pa)} = ${fmt(Pa*n/100)} W (pertes : ${fmt(Pa*(1-n/100))} W)</div>` : ""}
+    <div class="steps">Sans le cos φ, on trouverait ${fmt(S)} « W » : c'est la puissance apparente S = ${fmt(S)} VA, pas la vraie puissance.</div>`;
+}
+calcAC();
+
 /* Quiz */
 let qOk = 0, qN = 0, streak = 0;
 const rnd = a => a[Math.floor(Math.random()*a.length)];
@@ -664,12 +1078,34 @@ const generators = [
     return {t:`Circuit mixte sur <b>${U} V</b> : R₁ = <b>${r1} Ω</b> en série avec R₂ = <b>${a} Ω</b> ∥ R₃ = <b>${b} Ω</b>. Quel est le courant total ?`, a:I, u:"A", why:`Rp = ${fmt(Rp)} Ω, Réq = ${r1} + ${fmt(Rp)} = ${fmt(r1+Rp)} Ω, I = ${U} ÷ ${fmt(r1+Rp)} = ${fmt(I)} A`}; },
   () => { const [r1,a,b,U] = rnd([[10,20,20,20],[5,10,10,20],[20,30,60,40],[8,8,8,24],[6,12,12,24]]); const Rp=a*b/(a+b), I=U/(r1+Rp), Up=I*Rp;
     return {t:`Circuit mixte sur <b>${U} V</b> : R₁ = <b>${r1} Ω</b> en série avec R₂ = <b>${a} Ω</b> ∥ R₃ = <b>${b} Ω</b>. Quelle est la tension aux bornes du groupe parallèle ?`, a:Up, u:"V", why:`Rp = ${fmt(Rp)} Ω, I = ${U} ÷ ${fmt(r1+Rp)} = ${fmt(I)} A, Up = Rp × I = ${fmt(Rp)} × ${fmt(I)} = ${fmt(Up)} V`}; },
+  () => { const [L,S] = rnd([[10,1.5],[20,2.5],[50,1.5],[100,2.5],[30,1],[15,0.75]]); const R=0.0175*L/S;
+    return {t:`Quelle est la résistance d'un fil de <b>cuivre</b> (ρ = 0,0175 Ω·mm²/m) de <b>${L} m</b> et de section <b>${fmt(S)} mm²</b> ?`, a:R, u:"Ω", why:`R = ρ × L / S = 0,0175 × ${L} ÷ ${fmt(S)} = ${fmt(R)} Ω`}; },
+  () => { const [R,S] = rnd([[1.1,1],[2.2,0.5],[11,0.2],[5.5,0.1]]); const L=R*S/1.1;
+    return {t:`On veut une résistance de <b>${fmt(R)} Ω</b> en fil de <b>nichrome</b> (ρ = 1,1 Ω·mm²/m) de section <b>${fmt(S)} mm²</b>. Quelle longueur faut-il ?`, a:L, u:"m", why:`L = R × S / ρ = ${fmt(R)} × ${fmt(S)} ÷ 1,1 = ${fmt(L)} m`}; },
+  () => { const [L,R] = rnd([[70,0.5],[35,0.25],[140,1],[100,0.7]]); const S=0.0175*L/R;
+    return {t:`Un câble en cuivre (ρ = 0,0175 Ω·mm²/m) de <b>${L} m</b> doit avoir une résistance de <b>${fmt(R)} Ω</b>. Quelle section faut-il ?`, a:S, u:"mm²", why:`S = ρ × L / R = 0,0175 × ${L} ÷ ${fmt(R)} = ${fmt(S)} mm²`}; },
+  () => { const [R,S,L] = rnd([[0.28,1,10],[0.56,2,40],[1.12,0.5,20]]); const rho=R*S/L;
+    return {t:`Un fil de <b>${L} m</b> et <b>${fmt(S)} mm²</b> a une résistance de <b>${fmt(R)} Ω</b>. Quelle est la résistivité de sa matière ?`, a:rho, u:"Ω·mm²/m", why:`ρ = R × S / L = ${fmt(R)} × ${fmt(S)} ÷ ${L} = ${fmt(rho)} Ω·mm²/m (c'est de l'aluminium)`}; },
+  () => { const [U,r,E] = rnd([[12,2,10],[24,1,20],[230,5,200],[12,0.5,11],[48,2,40]]); const I=(U-E)/r;
+    return {t:`Un moteur à courant continu est alimenté sous <b>${U} V</b>. Sa f.c.é.m. vaut <b>${E} V</b> et sa résistance interne <b>${fmt(r)} Ω</b>. Quel courant absorbe-t-il ?`, a:I, u:"A", why:`I = (U − E') / r = (${U} − ${E}) ÷ ${fmt(r)} = ${fmt(I)} A`}; },
+  () => { const [U,r] = rnd([[12,2],[24,0.5],[230,5],[48,1.5]]); const I=U/r;
+    return {t:`Moteur de résistance interne <b>${fmt(r)} Ω</b> sous <b>${U} V</b>. Quel est le courant au démarrage ?`, a:I, u:"A", why:`Au démarrage E' = 0 : I = U / r = ${U} ÷ ${fmt(r)} = ${fmt(I)} A`}; },
+  () => { const [U,E] = rnd([[12,9],[24,18],[230,207],[48,36],[12,10.8]]); const eta=E/U*100;
+    return {t:`Un moteur sous <b>${U} V</b> a une f.c.é.m. de <b>${E} V</b>. Quel est son rendement (pertes mécaniques négligées) ?`, a:eta, u:"%", why:`η = E' / U = ${E} ÷ ${U} = ${fmt(eta)} %`}; },
+  () => { const [U,I,c] = rnd([[230,5,0.8],[230,10,0.85],[230,4,0.9],[230,8,0.75]]); const P=U*I*c;
+    return {t:`Un moteur monophasé sous <b>${U} V</b> absorbe <b>${I} A</b> avec un cos φ de <b>${fmt(c)}</b>. Quelle est sa puissance absorbée ?`, a:P, u:"W", why:`P = U × I × cos φ = ${U} × ${I} × ${fmt(c)} = ${fmt(P)} W`}; },
   () => { const U = rnd([9,12,24]), u1 = pick(2, U-2);
     return {t:`Deux lampes sont en <b>série</b> sur un générateur de <b>${U} V</b>. La première a <b>${u1} V</b> à ses bornes. Quelle tension aux bornes de la seconde ?`, a:U-u1, u:"V", why:`Loi des mailles : U₂ = U – U₁ = ${U} – ${u1} = ${U-u1} V`}; },
   () => { const i1 = rnd([0.2,0.5,1,1.5]), i2 = rnd([0.3,0.5,1,2]);
     return {t:`Deux branches en <b>parallèle</b> sont parcourues par <b>${fmt(i1)} A</b> et <b>${fmt(i2)} A</b>. Quel courant dans la branche principale ?`, a:i1+i2, u:"A", why:`Loi des nœuds : I = I₁ + I₂ = ${fmt(i1)} + ${fmt(i2)} = ${fmt(i1+i2)} A`}; },
 ];
 const theory = [
+  {t:"Loi de Pouillet : si on <b>double la longueur</b> d'un fil, sa résistance…", o:["Double","Est divisée par 2","Reste la même","Est multipliée par 4"], a:0, why:"R = ρ × L / S : R est proportionnelle à L."},
+  {t:"Loi de Pouillet : si on <b>double la section</b> d'un fil, sa résistance…", o:["Est divisée par 2","Double","Reste la même","Est multipliée par 4"], a:0, why:"R = ρ × L / S : R est inversement proportionnelle à S."},
+  {t:"Que représente <b>ρ</b> (rhô) dans R = ρ × L / S ?", o:["La résistivité de la matière","La longueur du fil","La section du fil","La puissance"], a:0, why:"ρ est la résistivité : elle dépend uniquement de la matière (et de la température)."},
+  {t:"Pourquoi un moteur consomme-t-il beaucoup de courant au <b>démarrage</b> ?", o:["Sa f.c.é.m. E' est nulle tant qu'il ne tourne pas","Sa résistance interne augmente","La tension du réseau augmente","Son cos φ vaut 1"], a:0, why:"À l'arrêt E' = 0, donc I = U / r : seule la petite résistance interne limite le courant."},
+  {t:"Dans un moteur, la <b>f.c.é.m. E'</b> augmente quand…", o:["La vitesse augmente","Le moteur est bloqué","La résistance interne augmente","Le courant augmente"], a:0, why:"E' est proportionnelle à la vitesse de rotation."},
+  {t:"Les pertes Joule d'un moteur valent…", o:["Pj = r × I²","Pj = E' × I","Pj = U × I","Pj = U / r"], a:0, why:"Les pertes Joule sont la chaleur produite dans les bobinages : Pj = r × I²."},
   {t:"Comment branche-t-on un <b>ampèremètre</b> ?", o:["En série","En dérivation","Hors circuit","Peu importe"], a:0, why:"L'ampèremètre se place en série : le courant doit le traverser."},
   {t:"Comment branche-t-on un <b>voltmètre</b> ?", o:["En dérivation","En série","Hors circuit","Sur le générateur uniquement"], a:0, why:"Le voltmètre se branche en dérivation, aux bornes du dipôle."},
   {t:"Quelle est l'unité de la <b>résistance</b> ?", o:["L'ohm (Ω)","Le volt (V)","Le watt (W)","L'ampère (A)"], a:0, why:"La résistance se mesure en ohms (Ω)."},
