@@ -1,0 +1,152 @@
+{
+ "id": "u61-tendance",
+ "titre": "Valeur, écart, tendance",
+ "chapitre": "CHAPITRE 1 · GRANDEURS DU DIAGNOSTIC",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u61_tendance_1": {
+   "k": "intro",
+   "title": "Lire un relevé",
+   "sub": "à trois niveaux",
+   "chips": [
+    "Valeur",
+    "Écart",
+    "Tendance"
+   ],
+   "fit": 600
+  },
+  "v_u61_tendance_2": {
+   "k": "table",
+   "head": [
+    "Niveau",
+    "Répond à"
+   ],
+   "rows": [
+    [
+     "La valeur",
+     "ai-je le droit de tourner ?"
+    ],
+    [
+     "L’écart",
+     "qu’est-ce qui se distingue ?"
+    ],
+    [
+     "La tendance",
+     "combien de temps me reste-t-il ?"
+    ]
+   ],
+   "dt": 0.3,
+   "g": [
+    0,
+    1,
+    2
+   ]
+  },
+  "v_u61_tendance_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "délai = (seuil − dernière) ÷ pente",
+     46,
+     "#f5b82e"
+    ],
+    [
+     "pente qui accélère → délai optimiste",
+     36,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u61_tendance_4": {
+   "k": "cards",
+   "items": [
+    [
+     "Mesuré",
+     "avec quoi, comment",
+     "#45c47e"
+    ],
+    [
+     "Calculé",
+     "à partir de quoi",
+     "#5b9bf5"
+    ],
+    [
+     "Estimé",
+     "sur quelle base",
+     "#f5b82e"
+    ],
+    [
+     "Non mesuré",
+     "on l’annonce",
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.6,
+   "cols": 4
+  },
+  "v_u61_tendance_5": {
+   "k": "recap",
+   "cards": [
+    [
+     "Valeur|la plage",
+     "#5b9bf5"
+    ],
+    [
+     "Écart|l’historique",
+     "#f5b82e"
+    ],
+    [
+     "Tendance|le délai",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : chiffre ta tendance",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u61_tendance_1",
+   "texte": "Dans cette capsule, tu vas lire un relevé à trois niveaux et écrire un rapport honnête.",
+   "voix": "Dans cette capsule, tu vas lire un relevé à trois niveaux et écrire un rapport honnête."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u61_tendance_2",
+   "texte": "La valeur se compare à la plage de référence : elle dit seulement si tu peux faire tourner.",
+   "voix": "La valeur se compare à la plage de référence : elle dit seulement si tu peux faire tourner."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u61_tendance_2",
+   "texte": "L’écart se compare à l’historique, à une machine jumelle, au point symétrique.",
+   "voix": "L’écart se compare à l’historique, à une machine jumelle, au point symétrique."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u61_tendance_2",
+   "texte": "La tendance se lit sur au moins trois relevés : c’est le seul niveau qui permet de planifier.",
+   "voix": "La tendance se lit sur au moins trois relevés : c’est le seul niveau qui permet de planifier."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u61_tendance_3",
+   "texte": "Le délai vaut l’écart au seuil divisé par la pente. Si la pente accélère, on le dit.",
+   "voix": "Le délai vaut l’écart au seuil divisé par la pente. Si la pente accélère, on le dit."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u61_tendance_4",
+   "texte": "Dans le rapport, on sépare le mesuré, le calculé, l’estimé, et on annonce ce qui n’a pas pu être mesuré.",
+   "voix": "Dans le rapport, on sépare le mesuré, le calculé, l’estimé, et on annonce ce qui n’a pas pu être mesuré."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u61_tendance_5",
+   "texte": "À retenir : trois relevés comparables valent mieux qu’une mesure unique. À toi de chiffrer ta tendance.",
+   "voix": "À retenir : trois relevés comparables valent mieux qu’une mesure unique. À toi de chiffrer ta tendance."
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "id": "u67-demarche",
+ "titre": "La démarche en sept étapes",
+ "chapitre": "CHAPITRE 7 · SYNTHÈSE ET ÉPREUVE",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u67_demarche_1": {
+   "k": "intro",
+   "title": "Le diagnostic",
+   "sub": "une méthode, pas une intuition",
+   "chips": [
+    "7 étapes",
+    "3 filtres",
+    "Le rapport"
+   ],
+   "fit": 600
+  },
+  "v_u67_demarche_2": {
+   "k": "steps",
+   "items": [
+    "Recueillir",
+    "Calculer",
+    "Relever",
+    "Comparer",
+    "Hiérarchiser",
+    "Contrôler",
+    "Conclure"
+   ],
+   "dt": 0.4,
+   "title": "La démarche",
+   "g": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  "v_u67_demarche_3": {
+   "k": "cards",
+   "items": [
+    [
+     "Ordre de grandeur",
+     "3 % pour 30 % d’écart ?",
+     "#f5b82e"
+    ],
+    [
+     "Cohérence",
+     "deux mesures d’accord ?",
+     "#5b9bf5"
+    ],
+    [
+     "Explication partielle",
+     "tous les symptômes ?",
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u67_demarche_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Deux indices concordants",
+     50,
+     "#45c47e"
+    ],
+    [
+     "et aucun qui contredit",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u67_demarche_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Sans valeur attendue,",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "pas d’écart",
+     48,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u67_demarche_6": {
+   "k": "recap",
+   "cards": [
+    [
+     "Calculer|l’attendu",
+     "#f5b82e"
+    ],
+    [
+     "Croiser|deux grandeurs",
+     "#5b9bf5"
+    ],
+    [
+     "Nommer|la cause",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : remets la démarche en ordre",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u67_demarche_1",
+   "texte": "Dans cette capsule, tu vas dérouler la démarche complète sur une machine que tu ne connais pas.",
+   "voix": "Dans cette capsule, tu vas dérouler la démarche complète sur une machine que tu ne connais pas."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u67_demarche_2",
+   "texte": "Un, recueillir le symptôme et ce qui a changé. Deux, calculer ce que la machine devrait faire.",
+   "voix": "Un, recueillir le symptôme et ce qui a changé. Deux, calculer ce que la machine devrait faire."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u67_demarche_2",
+   "texte": "Trois, relever aux points repérés. Quatre, comparer : l’écart désigne la zone.",
+   "voix": "Trois, relever aux points repérés. Quatre, comparer : l’écart désigne la zone."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u67_demarche_2",
+   "texte": "Cinq, classer les hypothèses. Six, un contrôle par hypothèse. Sept, conclure par écrit.",
+   "voix": "Cinq, classer les hypothèses. Six, un contrôle par hypothèse. Sept, conclure par écrit."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u67_demarche_3",
+   "texte": "Trois filtres écartent une hypothèse : l’ordre de grandeur, la cohérence entre mesures, l’explication partielle.",
+   "voix": "Trois filtres écartent une hypothèse : l’ordre de grandeur, la cohérence entre mesures, l’explication partielle."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u67_demarche_4",
+   "texte": "On retient une cause quand deux indices indépendants concordent et qu’aucun ne la contredit.",
+   "voix": "On retient une cause quand deux indices indépendants concordent et qu’aucun ne la contredit."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u67_demarche_5",
+   "texte": "Sans valeur attendue, il n’y a pas d’écart. Sans écart, il ne reste que le remplacement au hasard.",
+   "voix": "Sans valeur attendue, il n’y a pas d’écart. Sans écart, il ne reste que le remplacement au hasard."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_u67_demarche_6",
+   "texte": "À retenir : on nomme la cause, pas la pièce. À toi de remettre la démarche en ordre.",
+   "voix": "À retenir : on nomme la cause, pas la pièce. À toi de remettre la démarche en ordre."
+  }
+ ]
+}

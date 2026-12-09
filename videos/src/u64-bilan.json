@@ -1,0 +1,169 @@
+{
+ "id": "u64-bilan",
+ "titre": "Le raisonnement par bilan",
+ "chapitre": "CHAPITRE 4 · MÉCANIQUE DES FLUIDES APPLIQUÉE",
+ "cours": "Problème technique 6e",
+ "specs": {
+  "v_u64_bilan_1": {
+   "k": "intro",
+   "title": "Le bilan",
+   "sub": "attendu moins relevé",
+   "chips": [
+    "Attendu",
+    "Relevé",
+    "Écart"
+   ],
+   "fit": 600
+  },
+  "v_u64_bilan_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "attendu − relevé = écart",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "l’écart ferme la liste",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u64_bilan_3": {
+   "k": "cards",
+   "items": [
+    [
+     "Pression bonne au vérin",
+     "force qui se perd|dans le vérin",
+     "#f5b82e"
+    ],
+    [
+     "Pression qui n’arrive pas",
+     "perte de charge|dans le circuit",
+     "#5b9bf5"
+    ],
+    [
+     "Pression qui tombe en charge",
+     "la pompe|ne suit pas",
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_u64_bilan_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un manomètre sur la chambre",
+     46,
+     "#45c47e"
+    ],
+    [
+     "divise le problème en deux",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u64_bilan_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Oublier la section côté tige",
+     46,
+     "#ff6b5f"
+    ],
+    [
+     "20 % d’écart « inexpliqué »",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_u64_bilan_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "De proche en proche,",
+     48,
+     "#f5b82e"
+    ],
+    [
+     "en marche, dans le sens du fluide",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_u64_bilan_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Attendu|d’abord",
+     "#f5b82e"
+    ],
+    [
+     "Écart|en %",
+     "#5b9bf5"
+    ],
+    [
+     "En marche|jamais à l’arrêt",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : localise la chute",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_u64_bilan_1",
+   "texte": "Dans cette capsule, tu vas opposer l’attendu au relevé, et localiser une perte de charge.",
+   "voix": "Dans cette capsule, tu vas opposer l’attendu au relevé, et localiser une perte de charge."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_u64_bilan_2",
+   "texte": "Attendu moins relevé égale écart. L’écart ferme la liste des hypothèses au lieu de l’ouvrir.",
+   "voix": "Attendu moins relevé égale écart. L’écart ferme la liste des hypothèses au lieu de l’ouvrir."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_u64_bilan_3",
+   "texte": "Trois familles seulement : la force se perd dans le vérin, la pression se perd en route, ou la pompe ne suit pas.",
+   "voix": "Trois familles seulement : la force se perd dans le vérin, la pression se perd en route, ou la pompe ne suit pas."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_u64_bilan_4",
+   "texte": "Une seule mesure, un manomètre sur la chambre du vérin en charge, divise le problème en deux.",
+   "voix": "Une seule mesure, un manomètre sur la chambre du vérin en charge, divise le problème en deux."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_u64_bilan_5",
+   "texte": "Oublier la section côté tige crée un faux écart : c’est le calcul qui était faux, pas le vérin.",
+   "voix": "Oublier la section côté tige crée un faux écart : c’est le calcul qui était faux, pas le vérin."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_u64_bilan_6",
+   "texte": "On relève la pression de proche en proche, machine en charge. La chute anormale désigne le tronçon.",
+   "voix": "On relève la pression de proche en proche, machine en charge. La chute anormale désigne le tronçon."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_u64_bilan_7",
+   "texte": "À retenir : un flexible décollé ne se voit qu’en charge. À toi de localiser la chute anormale.",
+   "voix": "À retenir : un flexible décollé ne se voit qu’en charge. À toi de localiser la chute anormale."
+  }
+ ]
+}
