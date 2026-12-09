@@ -164,6 +164,7 @@ SC.recap=(p,A,ph)=>{
 
 function wrap(txt,max){const w=txt.split(' ');const L=[''];w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>max&&L[L.length-1])L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim();});return L;}
 window.draw=function(seg,t,data){
+  if(data.specs)for(const k in data.specs)if(!SCL[k])defE(k,data.specs[k]); /* scènes décrites dans le scénario */
   svg.innerHTML='';
   el('rect',{x:0,y:0,width:1280,height:720,fill:C.bg});
   T(svg,60,66,data.chapitre,20,C.muted,{w:600,extra:{'letter-spacing':'2'}});
