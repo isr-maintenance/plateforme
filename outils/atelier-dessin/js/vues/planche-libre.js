@@ -527,7 +527,7 @@ function monterPage(el, remonter) {
               <button class="btn icon" type="button" data-act="fermer-piece" title="Fermer">${icone('croix')}</button>
             </span></div>
           <div class="dao-piece-fig"></div>
-          <p class="muted dao-piece-aide">Molette ou 2 doigts : zoom · glisser : déplacer la pièce · coin en bas à droite : taille de la fenêtre · barre du haut : déplacer la fenêtre.</p>
+          <p class="muted dao-piece-aide">Zoom : molette, boutons − + ou pincer · déplacer la pièce : clic maintenu et glisser, ou 2 doigts sur le pavé tactile · coin en bas à droite : taille de la fenêtre · barre du haut : déplacer la fenêtre.</p>
         </div>
         <div class="dao-cadre-ecran"></div>
         </div>
@@ -736,7 +736,15 @@ function monterPage(el, remonter) {
   {
     const pan = el.querySelector('.dao-piece'), fig = pan.querySelector('.dao-piece-fig'), barre = pan.querySelector('.dao-piece-t');
     const rel = (ev) => { const r = pzSvg().getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height]; };
-    fig.addEventListener('wheel', (ev) => { if (!pzVb) return; ev.preventDefault(); const [a, b] = rel(ev); pzZoom(ev.deltaY > 0 ? 1.15 : 1 / 1.15, a, b); }, { passive: false });
+    /* Molette de souris (crans de 100 ou 120, en lignes sous Firefox) ou pincement (ctrlKey) : zoom.
+       Deux doigts sur un pavé tactile (petites valeurs, souvent avec un deltaX) : la pièce se déplace. */
+    fig.addEventListener('wheel', (ev) => {
+      if (!pzVb) return; ev.preventDefault();
+      const pave = !ev.ctrlKey && ev.deltaMode === 0 && (ev.deltaX !== 0 || !Number.isInteger(ev.deltaY) || Math.abs(ev.deltaY) < 50);
+      if (pave) { const r = pzSvg().getBoundingClientRect(), e = Math.max(pzVb[2] / r.width, pzVb[3] / r.height); pzVb[0] += ev.deltaX * e; pzVb[1] += ev.deltaY * e; pzAppliquer(); return; }
+      const [a, b] = rel(ev); const f = ev.ctrlKey ? Math.exp(Math.max(-0.4, Math.min(0.4, ev.deltaY * 0.01))) : (ev.deltaY > 0 ? 1.15 : 1 / 1.15);
+      pzZoom(f, a, b);
+    }, { passive: false });
     const doigts = new Map(); let dist0 = 0;
     fig.addEventListener('pointerdown', (ev) => { if (!pzVb) return; fig.setPointerCapture(ev.pointerId); doigts.set(ev.pointerId, [ev.clientX, ev.clientY]); if (doigts.size === 2) { const [p1, p2] = [...doigts.values()]; dist0 = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]); } });
     fig.addEventListener('pointermove', (ev) => {
