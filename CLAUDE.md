@@ -148,7 +148,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - Côté prof (`js/dessins.js`) : colonne « Dessin » du carnet (cours de type mécanique : un exercice, une série ou un examen ; `e.dessin`, sur 100 à l'origine), planches dans le parcours de l'élève, « Voir » ouvre une copie dans l'atelier (`#/dessin/voir/<adresse>/<planche>`, `dessinVoir`).
 - Le score vient de la correction automatique de l'atelier, calculée dans le navigateur de l'élève.
 - **Corriger / Reprendre** : après une correction, le bouton devient « ↺ Reprendre » (efface la correction) ; chaque correction compte un essai (`exo.essais`, gardé avec la planche). « Voir la solution » n'est montré qu'aux profs (`estProf()`, `js/plateforme.js` ; attribut `data-prof`).
-- **Retouche de la cotation des perspectives** (profs) : bouton « ✎ Cotes » de la fenêtre Pièce (pièces prismatiques `p3`), éditeur `js/vues/retouche.js`. « Enregistrer pour tous » : action serveur `cotesSet` (`cotes:<id pièce>`, `{objs}` ou `{auto:1}`) ; chaque atelier relit `cotesGet` au démarrage et toutes les 90 s, par-dessus la copie figée `retouches-data.js`.
+- **Retouche de la cotation des perspectives** (profs) : bouton « ✎ Cotes » de la fenêtre Pièce (tous les types de pièces, `brutPerspective`), éditeur `js/vues/retouche.js` ; si le serveur refuse, la retouche reste en brouillon sur l’appareil (`atelier.cotes-brouillon.<id>`) et le message dit pourquoi. « Enregistrer pour tous » : action serveur `cotesSet` (`cotes:<id pièce>`, `{objs}` ou `{auto:1}`) ; chaque atelier relit `cotesGet` au démarrage et toutes les 90 s, par-dessus la copie figée `retouches-data.js`.
 
 ## Les notes des applications dans le carnet (en direct)
 

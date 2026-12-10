@@ -37,8 +37,14 @@ function placerChiffre(o) {
 export function ouvrirRetouche(pc, { surFin } = {}) {
   if (!estProf() || !pc?.id) return;
   const B = brutPerspective(pc);
-  let objs = copie(B.objs), sel = null, mode = 'choisir', debut = null, survol = null, drag = null, modifie = false, confirmeAuto = false;
+  /* brouillon gardé sur l'appareil tant que le serveur n'a pas accepté l'enregistrement */
+  const CLE = 'atelier.cotes-brouillon.' + pc.id;
+  const lireBrouillon = () => { try { return JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) { return null; } };
+  const garderBrouillon = (o) => { try { if (o) localStorage.setItem(CLE, JSON.stringify(o)); else localStorage.removeItem(CLE); } catch (e) { /* stockage plein ou bloqué */ } };
+  const brouillon = lireBrouillon();
+  let objs = Array.isArray(brouillon) ? brouillon : copie(B.objs), sel = null, mode = 'choisir', debut = null, survol = null, drag = null, modifie = Array.isArray(brouillon), confirmeAuto = false;
   const pile = [];
+  let erreur = Array.isArray(brouillon) ? '· brouillon repris (pas encore enregistré pour les élèves)' : '';
   const memo = () => { pile.push(copie(objs)); if (pile.length > 60) pile.shift(); modifie = true; };
   // cadre fixe : la pièce, ses cotes et une marge pour en ajouter
   const pts = [...B.corpsBornes, ...objs.flatMap(bornesObjet), ...B.auto.flatMap(bornesObjet)];
@@ -93,7 +99,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     svg.innerHTML = s;
     fond.querySelectorAll('[data-rt]').forEach((b) => b.classList.toggle('on', b.dataset.rt === mode));
     aide.textContent = typeof AIDES[mode] === 'function' ? AIDES[mode]() : AIDES[mode];
-    fond.querySelector('.rt-etat').textContent = modifie ? '· modifications non enregistrées' : '';
+    const et = fond.querySelector('.rt-etat'); et.textContent = erreur || (modifie ? '· modifications non enregistrées' : ''); et.style.color = erreur ? 'var(--bad, #c0262d)' : ''; et.style.fontWeight = erreur ? '600' : '';
     proprietes();
   }
   function proprietes() {
@@ -197,13 +203,24 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     if (a === 'fermer') { if (modifie && !b.dataset.ok) { b.dataset.ok = '1'; b.textContent = 'Fermer sans enregistrer ?'; setTimeout(() => { delete b.dataset.ok; b.textContent = 'Fermer'; }, 4000); return; } fermer(); return; }
     if (a === 'auto') {
       if (!confirmeAuto) { confirmeAuto = true; b.textContent = 'Confirmer : cotation automatique pour tous'; setTimeout(() => { confirmeAuto = false; b.textContent = 'Revenir à l\'automatique'; }, 4000); return; }
-      const r = await enregistrerCotes(pc.id, null);
-      if (!r.ok) { toast(r.msg || 'Pas enregistré.', 5000); return; }
+      const r = await enregistrerCotes(pc.id, null).catch(() => ({ ok: false, msg: 'Pas de connexion au serveur.' }));
+      if (!r.ok) { erreur = /inconnue/i.test(r.msg || '') ? '⚠ Le serveur ne connaît pas encore cette fonction : Olivier doit redéployer le script Google.' : `⚠ ${r.msg || 'Pas enregistré.'}`; dessiner(); return; }
+      garderBrouillon(null);
       toast('Cotation automatique rétablie pour tous les élèves.'); fermer(); return;
     }
     if (a === 'enregistrer') {
-      b.disabled = true; const r = await enregistrerCotes(pc.id, objs); b.disabled = false;
-      if (!r.ok) { toast(r.msg || 'Pas enregistré.', 5000); return; }
+      b.disabled = true; b.textContent = 'Enregistrement…';
+      let r; try { r = await enregistrerCotes(pc.id, objs); } catch (e) { r = { ok: false, msg: 'Pas de connexion au serveur.' }; }
+      b.disabled = false; b.textContent = 'Enregistrer pour tous';
+      if (!r || !r.ok) {
+        garderBrouillon(objs);
+        const m = r?.msg || 'Pas enregistré.';
+        erreur = /inconnue/i.test(m)
+          ? '⚠ Pas enregistré : le serveur ne connaît pas encore cette fonction. Olivier doit redéployer le script Google (Apps Script › Déployer › Gérer les déploiements › Nouvelle version). Ta retouche est gardée sur cet appareil.'
+          : `⚠ Pas enregistré : ${m} Ta retouche est gardée sur cet appareil.`;
+        dessiner(); toast('Cotation pas enregistrée (voir le message en haut).', 5000); return;
+      }
+      garderBrouillon(null); erreur = '';
       modifie = false; toast('Cotation enregistrée : les élèves la voient à la prochaine ouverture (au plus tard dans 2 minutes).', 4500); dessiner();
     }
   });
