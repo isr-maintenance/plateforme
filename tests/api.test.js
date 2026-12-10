@@ -396,6 +396,7 @@ console.log(`✓ ${n} vérifications réussies`);
   ok(H(e2, 'cotesGet').cotes['cah-3'].objs[0].txt === '20', 'tous les élèves reçoivent la cotation retouchée');
   ok(H(co, 'cotesSet', { id: 'cah-3', auto: true }).ok && H(e1, 'cotesGet').cotes['cah-3'].auto === 1, 'retour à la cotation automatique');
   ok(H(co, 'cotesSet', { id: '../x', objs }).ok === false, 'identifiant de pièce refusé');
+  ok(H(co, 'cotesSet', { id: 'cah-4', objs: [...objs, { t: 'a', c: [0, 0], a1: 0, a2: 45, r: 18, txt: '45°' }, { t: 'v', s: [0, 0], e: [10, 5] }, { t: 'zz' }] }).ok && H(e1, 'cotesGet').cotes['cah-4'].objs.length === 3, 'cote d’angle et flèche VF gardées, objet inconnu écarté');
   ok(H(co, 'boot').data.dessins[e1].pabc1.score === 87, 'le prof reçoit les résumés (carnet)');
   const ex = { v: 1, entites: [], exo: { piece: 'x', mode: 'vues', examen: { fini: true, fin: clock, note: 64, temps: 40, duree: 50 } }, maj: clock };
   H(e1, 'dessinPut', { id: 'pexam', pl: ex }); ok(s12.get('dessinres:' + e1).pexam.ex.note === 64, 'note d’examen dans le résumé');

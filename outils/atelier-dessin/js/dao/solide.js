@@ -643,7 +643,7 @@ function simplifier(b) {   // Douglas-Peucker fermé
 
 /* ---------- utilisation : vues, coupe, perspective ---------- */
 import { SOLIDES } from './cahier-solides.js';
-import { retouche, svgObjets, bornesObjet, coteObj, accroches } from './retouches.js';
+import { retouche, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
 function donnees(pc) { if (!pc._r) pc._r = SOLIDES[pc.id] || calculSolide(pc); return pc._r; }
 export function solide(def) {
   const pc = { ...def, cs: true, creux: def.creux || [] };
@@ -786,10 +786,10 @@ export function svgSolide(pc, { cotes = true, largeur = 420, fleche = null, brut
   }
   const vf = fleche ? fleche(pr([pc.L / 2, -30, pc.H * 0.85]), pr([pc.L / 2, -3, pc.H * 0.85])) : { svg: '', pts: [] };
   const ret = retouche(pc.id);
-  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
   if (!cotes) cot = '';
   else if (ret) { tous.length = nCorps; cot = svgObjets(ret); for (const o of ret) tous.push(...bornesObjet(o)); }
-  cot += vf.svg; tous.push(...vf.pts);
+  if (!(cotes && aVfPerso(ret))) { cot += vf.svg; tous.push(...vf.pts); }
   const m = 10, us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);
   const x0 = Math.min(...us) - m, y0 = Math.min(...vs) - m, w = Math.max(...us) - Math.min(...us) + 2 * m, h = Math.max(...vs) - Math.min(...vs) + 2 * m;
   return `<svg viewBox="${f2(x0)} ${f2(y0)} ${f2(w)} ${f2(h)}" width="${largeur}" role="img" aria-label="Perspective isométrique de la pièce ${String(pc.nom || '').replace(/"/g, '')}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#fff">${corps}${cot}</svg>`;

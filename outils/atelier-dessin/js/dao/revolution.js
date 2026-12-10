@@ -18,7 +18,7 @@ const r3 = (v) => Math.round(v * 1000) / 1000;
 const DEB = 3;   // dépassement des axes (mm)
 const INF = 1e9;
 import { flecheFace } from './perspective.js';
-import { retouche, svgObjets, bornesObjet, coteObj, accroches } from './retouches.js';
+import { retouche, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
 
 const L = (x1, y1, x2, y2, s) => ({ t: 'l', x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2), s });
 
@@ -330,10 +330,10 @@ export function svgRevolution(pc, { cotes = true, largeur = 420, brut = false } 
   }
   const vf = cotes || brut ? flecheFace(pr([W / 2, -R - 34, R * 0.3]), pr([W / 2, -R - 3, R * 0.3])) : { svg: '', pts: [] };
   const ret = retouche(pc.id);
-  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
   if (!cotes) cot = '';
   else if (ret) { tous.length = nCorps; cot = svgObjets(ret); for (const o of ret) tous.push(...bornesObjet(o)); }
-  cot += vf.svg; tous.push(...vf.pts);
+  if (!(cotes && aVfPerso(ret))) { cot += vf.svg; tous.push(...vf.pts); }
   const m = cotes ? 14 : 8;
   const us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);
   const x0 = Math.min(...us) - m, y0 = Math.min(...vs) - m, w = Math.max(...us) - Math.min(...us) + 2 * m, h = Math.max(...vs) - Math.min(...vs) + 2 * m;

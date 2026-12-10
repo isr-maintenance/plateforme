@@ -1220,6 +1220,12 @@ label.cgu-ok input{margin-top:3px}
 .rt-barre .btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-weak)}
 .rt-prop label{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
 .rt-svg{cursor:default}.rt-svg .rt-obj text{cursor:grab}
+.rt-zone{position:relative}.rt-zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.rt-prop .btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-weak)}
+.rt-groupe{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px}
+.rt-aimant{display:inline-flex;align-items:center;gap:4px;font-size:13px;margin-left:6px;cursor:pointer}
+.rt-verif{border:1px solid #f59e0b;background:#fffbeb;color:#78350f;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.rt-verif ul{margin:4px 0 0;padding-left:18px}.rt-verif .lien{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;text-align:left}
 @media (max-width:640px){.rt-fond{padding:0}.rt-boite{border-radius:0;height:100%}.rt-svg{height:60vh}}
 
 /* connexion à la plateforme (js/plateforme.js) */
