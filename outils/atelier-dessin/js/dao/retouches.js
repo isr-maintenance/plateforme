@@ -11,6 +11,10 @@
          renvoi : du point c au coude q, palier de 16 vers la gauche (sg −1)
          ou la droite (sg 1), texte au-dessus du palier.
      { t: 'x', m: [x, y], txt, ang }   texte libre.
+     { t: 'a', c, a1, a2, r, txt, m? }  cote d'angle : arc de centre c, de a1 à a2 (degrés à l'écran), rayon r.
+     { t: 'v', s, e }                   flèche « VF » déplacée (remplace la flèche automatique).
+   Une cote créée dans l'éditeur garde aussi ref = { A, P, ax, ox, k } (points mesurés, sens, côté, écart)
+   pour pouvoir changer de sens ou de côté ; les perspectives l'ignorent.
    L'admin peut redessiner cette cotation (js/vues/retouche.js) ; la liste
    retouchée est enregistrée dans Firestore (content/dessin/retouches-cotes.json,
    { "<id pièce>": { objs: [...] } }) et remplace alors l'automatique partout
@@ -63,12 +67,36 @@ export function svgObjet(o, attrs = '') {
   } else if (o.t === 'r') {
     s += `<path d="M${f2(o.c[0])} ${f2(o.c[1])}L${f2(o.q[0])} ${f2(o.q[1])}h${o.sg * 16}" ${fin} fill="none"/><text x="${f2(o.q[0] + o.sg * 2)}" y="${f2(o.q[1] - 2)}" text-anchor="${o.sg < 0 ? 'end' : 'start'}" ${POLICE} fill="${BLEU}">${esc(o.txt)}</text>`;
   } else if (o.t === 'x') s += texte({ ...o, an: o.an || 'middle' });
+  else if (o.t === 'a') {
+    const { p1, p2, s: sg, mi } = arcAngle(o), d = Math.abs(o.r);
+    s += `<path d="M${f2(p1[0])} ${f2(p1[1])}A${f2(d)} ${f2(d)} 0 0 ${sg > 0 ? 1 : 0} ${f2(p2[0])} ${f2(p2[1])}" ${fin} fill="none"/>`;
+    const T = (th) => [-Math.sin(th), Math.cos(th)], t1 = T(o.a1 * Math.PI / 180), t2 = T(o.a2 * Math.PI / 180);
+    s += fl(p1, [-sg * t1[0], -sg * t1[1]]) + fl(p2, [sg * t2[0], sg * t2[1]]);
+    if (o.txt !== '' && o.txt != null) s += texte({ m: o.m || mi, txt: o.txt, an: 'middle' });
+  } else if (o.t === 'v') s += vfSvg(o.s, o.e);
   return `<g${attrs ? ` ${attrs}` : ''}>${s}</g>`;
 }
 function texte(o) {
   const rot = o.ang ? ` transform="rotate(${f2(o.ang)} ${f2(o.m[0])} ${f2(o.m[1])})"` : '';
   return `<text x="${f2(o.m[0])}" y="${f2(o.m[1])}"${rot} text-anchor="${o.an || 'middle'}" ${POLICE} fill="${BLEU}">${esc(o.txt)}</text>`;
 }
+/** Arc d'une cote d'angle : extrémités, sens (±1) et position du chiffre. */
+export function arcAngle(o) {
+  const r = Math.abs(o.r), a1 = o.a1 * Math.PI / 180;
+  let dl = ((o.a2 - o.a1) % 360 + 540) % 360 - 180; const sg = dl >= 0 ? 1 : -1;
+  const am = a1 + dl * Math.PI / 360, P = (th) => [o.c[0] + r * Math.cos(th), o.c[1] + r * Math.sin(th)];
+  return { p1: P(a1), p2: P(o.a2 * Math.PI / 180), s: sg, mi: [o.c[0] + (r + 7) * Math.cos(am), o.c[1] + (r + 7) * Math.sin(am) + 3] };
+}
+/** Flèche « VF » (même dessin que flecheFace de perspective.js). */
+export function vfSvg(s, e) {
+  const L = Math.hypot(e[0] - s[0], e[1] - s[1]) || 1, u = [(e[0] - s[0]) / L, (e[1] - s[1]) / L], n = [-u[1], u[0]], c = '#c2410c';
+  const b1 = [e[0] - u[0] * 7 + n[0] * 3, e[1] - u[1] * 7 + n[1] * 3], b2 = [e[0] - u[0] * 7 - n[0] * 3, e[1] - u[1] * 7 - n[1] * 3];
+  const up = n[1] < 0 ? n : [-n[0], -n[1]], m = [(s[0] + e[0]) / 2 + up[0] * 6, (s[1] + e[1]) / 2 + up[1] * 6];
+  return `<path d="M${f2(s[0])} ${f2(s[1])}L${f2(e[0] - u[0] * 6)} ${f2(e[1] - u[1] * 6)}" stroke="${c}" stroke-width="1.8" fill="none"/><path d="M${f2(e[0])} ${f2(e[1])}L${f2(b1[0])} ${f2(b1[1])}L${f2(b2[0])} ${f2(b2[1])}Z" fill="${c}"/>`
+    + `<text x="${f2(m[0])}" y="${f2(m[1])}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Segoe UI,Arial,sans-serif" fill="${c}">VF</text>`;
+}
+/** La retouche remplace-t-elle la flèche VF automatique ? */
+export const aVfPerso = (objs) => !!objs && objs.some((o) => o.t === 'v');
 export const svgObjets = (objs) => objs.map((o) => svgObjet(o)).join('');
 
 /** Cote automatique en objet (même placement du chiffre que les perspectives) : base de la retouche. */
@@ -88,6 +116,7 @@ export const accroches = (pts) => { const vu = new Set(), r = []; for (const p o
 /** Boîte [x0, y0, x1, y1] d'un texte d'objet (chiffre de cote ou texte de renvoi). */
 export function boiteTexte(o) {
   if (o.t === 'r') { const w = largeurTexte(o.txt) + 2; return o.sg < 0 ? [o.q[0] - 18 - w, o.q[1] - 11, o.q[0] - 2, o.q[1]] : [o.q[0] + 2, o.q[1] - 11, o.q[0] + 18 + w, o.q[1]]; }
+  if (o.t === 'a') { const m = o.m || arcAngle(o).mi, w = largeurTexte(o.txt); return [m[0] - w / 2, m[1] - 9, m[0] + w / 2, m[1] + 2]; }
   if (!o.m) return null;
   const w = largeurTexte(o.txt), x0 = o.an === 'start' ? o.m[0] : o.an === 'end' ? o.m[0] - w : o.m[0] - w / 2;
   if (o.ang) { const r = Math.max(w / 2, 6); return [o.m[0] - r, o.m[1] - r, o.m[0] + r, o.m[1] + r]; }
@@ -98,7 +127,9 @@ export function boiteTexte(o) {
 export function bornesObjet(o) {
   const pts = [];
   if (o.e1) pts.push(...o.e1); if (o.e2) pts.push(...o.e2); if (o.d) pts.push(...o.d); if (o.rp) pts.push(...o.rp);
-  if (o.c) pts.push(o.c); if (o.q) pts.push(o.q);
+  if (o.t === 'a') { const a = arcAngle(o); pts.push(a.p1, a.p2, o.c); }
+  else { if (o.c) pts.push(o.c); if (o.q) pts.push(o.q); }
+  if (o.t === 'v') pts.push(o.s, o.e);
   const b = boiteTexte(o); if (b) pts.push([b[0], b[1]], [b[2], b[3]]);
   return pts;
 }

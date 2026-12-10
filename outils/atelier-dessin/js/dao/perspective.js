@@ -14,7 +14,7 @@ import { boite, intervallesZ } from './pieces.js';
 import { svgRevolution } from './revolution.js';
 import { svgPrisme } from './prisme.js';
 import { svgSolide, perspSolide } from './solide.js';
-import { retouche, svgObjets, bornesObjet, coteObj, accroches } from './retouches.js';
+import { retouche, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
 
 const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 const f2 = (v) => Math.round(v * 100) / 100;
@@ -139,9 +139,9 @@ export function svgPerspective(piece, { cotes = true, largeur = 420, brut = fals
   const xm = (b.x0 + b.x1) / 2, zf = b.z0 + (b.z1 - b.z0) * 0.85;
   const vf = cotes || brut ? flecheFace(pr([xm, -30, zf]), pr([xm, -3, zf])) : { svg: '', pts: [] };
   const ret = retouche(piece.id), ptsCorps = [...faces.flatMap((f) => f.pts), ...avant.pts];
-  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, sommets: accroches([...faces.filter((f) => f.vue).flatMap((f) => f.pts), ...avant.pts]), corpsBornes: ptsCorps.concat(vf.pts) };
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: accroches([...faces.filter((f) => f.vue).flatMap((f) => f.pts), ...avant.pts]), corpsBornes: ptsCorps.concat(vf.pts) };
   if (ret && cotes) { cot = svgObjets(ret); bornes.length = 0; for (const o of ret) bornes.push(...bornesObjet(o)); }
-  cot += vf.svg; bornes.push(...vf.pts);
+  if (!(cotes && aVfPerso(ret))) { cot += vf.svg; bornes.push(...vf.pts); }
   // cadre de la figure
   const tous = [...faces.flatMap((f) => f.pts), ...avant.pts, ...bornes];
   const us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);

@@ -16,7 +16,7 @@
    Toutes les pièces sont créées pour l'appli (aucune ne vient d'un livre).
    ===================================================================== */
 
-import { retouche, svgObjets, bornesObjet } from './retouches.js';
+import { retouche, svgObjets, bornesObjet, aVfPerso } from './retouches.js';
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const DEB = 3;
 
@@ -459,14 +459,14 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
   const ret = retouche(pc.id);
   if (brut) {
     const xm = pc.L / 2, zf = pc.H * 0.85, vf = fleche ? fleche(pr([xm, -30, zf]), pr([xm, -3, zf])) : { svg: '', pts: [] };
-    return { corps: corps + repere, vf: vf.svg, auto: objs, objs: ret || objs, sommets, aretes: aretesVues, trous: pc.trous.filter((t) => t._c).map((t) => ({ c: t._c, r: t.d / 2, axe: t.axe })), corpsBornes: tous.slice(0, nTous).concat(vf.pts) };
+    return { corps: corps + repere, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets, aretes: aretesVues, trous: pc.trous.filter((t) => t._c).map((t) => ({ c: t._c, r: t.d / 2, axe: t.axe })), corpsBornes: tous.slice(0, nTous).concat(vf.pts) };
   }
   if (cotes) {
     const liste = ret || objs;
     if (ret) tous.length = nTous;
     cot += svgObjets(liste); for (const o of liste) tous.push(...bornesObjet(o));
   }
-  if (fleche) {
+  if (fleche && !(cotes && aVfPerso(ret))) {
     const xm = pc.L / 2, zf = pc.H * 0.85;
     const r = fleche(pr([xm, -30, zf]), pr([xm, -3, zf])); cot += r.svg; tous.push(...r.pts);
   }

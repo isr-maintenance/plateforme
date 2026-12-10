@@ -292,7 +292,7 @@ function makeApi(store, deps) {
       var id = str(p.id, 40); need(/^[A-Za-z0-9_-]{2,40}$/.test(id), 'Pièce invalide.');
       if (p.auto) { put('cotes:' + id, { auto: 1, maj: deps.now() }, me.mail); return { ok: true }; }
       need(Array.isArray(p.objs) && p.objs.length <= 80, 'Cotation invalide.');
-      var objs = p.objs.filter(function(o){ return o && typeof o === 'object' && ['q', 'r', 'x'].indexOf(o.t) >= 0; });
+      var objs = p.objs.filter(function(o){ return o && typeof o === 'object' && ['q', 'r', 'x', 'a', 'v'].indexOf(o.t) >= 0; });
       need(JSON.stringify(objs).length <= 30000, 'Cotation trop grande.');
       put('cotes:' + id, { objs: objs, maj: deps.now() }, me.mail); return { ok: true };
     }
