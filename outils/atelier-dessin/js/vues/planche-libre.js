@@ -488,7 +488,7 @@ function monterPage(el, remonter) {
         </div>` : ''}
         <div class="dao-zone" ${p.exo && mepAFaire(p) ? 'data-bloque' : ''}>
         ${p.exo && mepAFaire(p) ? '<div class="dao-bloque-msg">Calcule d\'abord la mise en page (cases au-dessus) : la feuille se débloque quand elle est juste.</div>' : ''}
-        <div class="dao-guide" aria-live="polite"><span class="dao-guide-t"></span><button class="btn" type="button" data-fin hidden title="Terminer le tracé en cours (comme Échap ou le clic droit)">Terminer</button></div>
+        <div class="dao-guide" aria-live="polite"><span class="dao-guide-t"></span><button class="dao-guide-x" type="button" data-guide-x title="Masquer cette bulle : l'aide reste écrite sous le dessin" aria-label="Masquer la bulle d'aide">×</button><button class="btn" type="button" data-fin hidden title="Terminer le tracé en cours (comme Échap ou le clic droit)">Terminer</button></div>
         <form class="dao-saisie-f" hidden autocomplete="off" title="Tape une valeur puis Entrée (ou ✓). Au clavier, tu peux aussi taper directement sans cliquer ici.">
           <span class="dao-saisie-t"></span>
           <input class="field" name="v" inputmode="decimal" enterkeyhint="done" spellcheck="false" aria-label="Valeur">
@@ -539,6 +539,7 @@ function monterPage(el, remonter) {
           <span class="dao-pas"></span>
         </div>
         <div class="dao-aide muted">
+          <button class="dao-guide-on" type="button" data-guide-on hidden title="Remettre la bulle d'aide sur le dessin">💬 Bulle d'aide</button>
           <span class="dao-aide-t"></span>
           <span class="dao-astuce">Molette ou 2 doigts : zoom · clic du milieu ou Espace + glisser : déplacer · reste 1 s sur une accroche : elle est repérée (prolongations)</span>
         </div>
@@ -561,6 +562,17 @@ function monterPage(el, remonter) {
   const angLab = saisieF.querySelector('.dao-saisie-ang'), angIn = saisieF.querySelector('input[name=ang]');
   let modeAngle = false;   // ligne : 2 cases, longueur et angle (Tab pour passer de l'une à l'autre)
   const guideT = el.querySelector('.dao-guide-t'), guideFin = el.querySelector('[data-fin]');
+  /* Bulle d'aide sur le dessin : masquable (l'aide reste écrite sous le dessin). Masquée d'office sur les petits écrans
+     (Chromebook, téléphone), où elle couvre le bas du dessin ; le choix est retenu sur l'appareil. */
+  {
+    const guide = el.querySelector('.dao-guide'), remettre = el.querySelector('[data-guide-on]');
+    let choix = null; try { choix = localStorage.getItem('atelier.bulle-aide'); } catch (e) { /* stockage bloqué */ }
+    const appliquer = (cache) => { guide.classList.toggle('cache', cache); remettre.hidden = !cache; };
+    appliquer(choix ? choix === 'non' : window.innerHeight < 820 || window.innerWidth < 1100);
+    const retenir = (cache) => { appliquer(cache); try { localStorage.setItem('atelier.bulle-aide', cache ? 'non' : 'oui'); } catch (e) { /* idem */ } };
+    el.querySelector('[data-guide-x]').addEventListener('click', () => retenir(true));
+    remettre.addEventListener('click', () => retenir(false));
+  }
   guideFin.addEventListener('click', () => traceur.terminer());
   const selbar = el.querySelector('.dao-selbar:not(.dao-cotebar):not(.dao-parambar):not(.dao-textebar)'), selN = el.querySelector('.dao-sel-n');
   const textebar = el.querySelector('.dao-textebar');
