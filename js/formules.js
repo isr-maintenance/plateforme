@@ -276,14 +276,38 @@ function mountDIFS(box, key){
 const FORMULAIRES = {};   // cours → { titre, lois:[[loi, formule, [dérivées], unités ou remarque, chapitre, options]], valeurs:[[titre, entêtes, lignes]] }
 /* options d'une loi : {leg:false} pas de légende ; {sens:{t:1}} le 2e sens d'un symbole (t = température au lieu du temps).
    Si le cours a ses GRANDEURS (js/verif-tableau.js), chaque formule reçoit la légende de ses symboles : nom et unité. */
+function fmCardHTML(course, l){ const [loi,f,der,u,ch,o0]=l, o=o0||{}; const leg=o.leg===false||typeof vtLegende!=='function'?'':vtLegende(course,[f].concat(der||[]),o.sens);
+  return { loi, ch, corps:`<div class="fm-main">${fm(f)}</div>${der&&der.length?`<div class="fm-der">${der.map(x=>`<span>${fm(x)}</span>`).join('')}</div>`:''}${leg}${u?`<div class="tiny muted">${u}</div>`:''}` }; }
 function openFormulaire(course){
   const F=FORMULAIRES[course]; if(!F){ toast('Pas de formulaire pour ce cours'); return; }
-  modal('📐 '+esc(F.titre), `<div class="fm-sheet" oncopy="return false">
-    <p class="small muted" style="margin-top:0">${F.intro}</p>
-    <div class="fm-grid">${F.lois.map(([loi,f,der,u,ch,o])=>{ o=o||{}; const leg=o.leg===false||typeof vtLegende!=='function'?'':vtLegende(course,[f].concat(der||[]),o.sens);
-      return `<div class="fm-card"><div class="row between"><b>${loi}</b>${ch?`<span class="tiny muted">chap. ${ch}</span>`:''}</div>
-      <div class="fm-main">${fm(f)}</div>${der&&der.length?`<div class="fm-der">${der.map(x=>`<span>${fm(x)}</span>`).join('')}</div>`:''}${leg}${u?`<div class="tiny muted">${u}</div>`:''}</div>`; }).join('')}</div>
+  const md=modal('📐 '+esc(F.titre), `<div class="fm-sheet" oncopy="return false">
+    <p class="small muted" style="margin-top:0">${F.intro} <b>Clique une formule pour la garder à l’écran</b> pendant l’exercice.</p>
+    <div class="fm-grid">${F.lois.map((l,i)=>{ const c=fmCardHTML(course,l);
+      return `<div class="fm-card fm-pick" data-fmpin="${i}" role="button" tabindex="0" title="Garder cette formule à l’écran"><div class="row between"><b>${c.loi}</b><span class="row" style="gap:6px">${c.ch?`<span class="tiny muted">chap. ${c.ch}</span>`:''}<span class="fm-pin-ic" aria-hidden="true">📌</span></span></div>${c.corps}</div>`; }).join('')}</div>
     ${(F.valeurs||[]).map(([t,h,rows])=>`<h3 style="margin:16px 0 6px">${t}</h3>${tbl(h,rows)}`).join('')}</div>`, {wide:true});
+  (md||document).querySelectorAll('[data-fmpin]').forEach(c=>{ const go=()=>{ closeModal(); pinFormule(course, +c.dataset.fmpin); };
+    c.onclick=go; c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
+}
+/* Une formule choisie dans le formulaire reste à l'écran dans une petite carte, déplaçable, pendant que l'élève fait l'exercice.
+   Trois cartes au plus ; la même loi choisie deux fois ne fait qu'une carte. Elles restent quand on change de capsule. */
+function pinFormule(course, i){
+  const F=FORMULAIRES[course]; if(!F||!F.lois[i]) return;
+  const id=course+'|'+i, deja=[...document.querySelectorAll('.fm-pin')].find(x=>x.dataset.id===id);
+  if(deja){ deja.classList.remove('fm-flash'); void deja.offsetWidth; deja.classList.add('fm-flash'); return; }
+  const tous=[...document.querySelectorAll('.fm-pin')]; if(tous.length>=3) tous[0].remove();
+  const c=fmCardHTML(course, F.lois[i]), w=document.createElement('div');
+  w.className='fm-pin'; w.dataset.id=id; w.setAttribute('oncopy','return false');
+  w.innerHTML=`<div class="fm-pin-h"><b>${c.loi}</b><span class="row" style="gap:2px"><button type="button" class="fm-pin-b" data-fmall title="Ouvrir tout le formulaire">📐</button><button type="button" class="fm-pin-b" data-fmx title="Fermer" aria-label="Fermer">✕</button></span></div><div class="fm-pin-c">${c.corps}</div>`;
+  document.body.appendChild(w);
+  const place=(x,y)=>{ const r=w.getBoundingClientRect(); x=Math.max(4, Math.min(window.innerWidth-r.width-4, x)); y=Math.max(4, Math.min(window.innerHeight-r.height-4, y)); w.style.left=x+'px'; w.style.top=y+'px'; };
+  const n=document.querySelectorAll('.fm-pin').length-1;
+  if(window.innerWidth>600) place(24+n*28, 90+n*28); else place(8, 64+n*24);
+  w.querySelector('[data-fmx]').onclick=()=>w.remove();
+  w.querySelector('[data-fmall]').onclick=()=>openFormulaire(course);
+  const h=w.querySelector('.fm-pin-h');
+  h.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; const r=w.getBoundingClientRect(), dx=e.clientX-r.left, dy=e.clientY-r.top; h.setPointerCapture(e.pointerId);
+    const mv=ev=>place(ev.clientX-dx, ev.clientY-dy), up=()=>{ h.removeEventListener('pointermove',mv); h.removeEventListener('pointerup',up); };
+    h.addEventListener('pointermove',mv); h.addEventListener('pointerup',up); });
 }
 
 /* ---------- 6. Triangle mnémotechnique interactif ----------
