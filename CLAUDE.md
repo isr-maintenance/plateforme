@@ -226,7 +226,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 - **Fichier unique** : `outils/simulateur-plc.html` (HTML, CSS et script dans le même fichier). Il s'ouvre dans le panneau de la plateforme depuis Outils (carte `plc` de `MODULES`, `js/pages.js`). Auteur : Philippe Dachelet.
 - **Ce fichier est la version de référence.** On ne repart jamais d'une ancienne copie (page Claude, fichier local) : on écraserait les changements publiés depuis. Ajoute toujours dans le fichier du dépôt.
-- **Publier** : comme le reste, une branche puis une *pull request* vers `main` (Olivier valide). Une fois fusionné, l'exercice est en ligne pour tout le monde une ou deux minutes plus tard. Rien à changer dans `sw.js` ni dans `apps-script/`.
+- **Publier** : comme le reste, une branche puis une *pull request* vers `main`, que tu fusionnes toi-même une fois les vérifications faites. Une fois fusionné, l'exercice est en ligne pour tout le monde une ou deux minutes plus tard. Rien à changer dans `sw.js` ni dans `apps-script/`.
 
 **Ajouter un exercice** (ce qu'il faut toucher, tout dans `outils/simulateur-plc.html`) :
 1. **Le programme** : une entrée dans `PRESETS`, `clé:['Titre affiché', () => ({ ...io(entrées, sorties, 'scène'), rungs:[…] })]`.
