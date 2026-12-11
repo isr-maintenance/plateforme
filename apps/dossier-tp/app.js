@@ -1158,14 +1158,16 @@ function htmlParties(parties, ouvert, accepter) {
   }).join('');
 }
 function totalGrille(g) {
+  g = grilleNorm(g);
   const vide = k => g[k] == null || g[k] === '';
   const val = k => { const x = parseFloat(String(g[k]).replace(',', '.')); return isNaN(x) ? 0 : x; }; // « 12,5 » des anciennes corrections
   return { tot: GRILLE.reduce((s, [k]) => s + (vide(k) ? 0 : val(k)), 0), max: GRILLE.reduce((s, [k, , m]) => s + (vide(k) ? 0 : m), 0) };
 }
 function htmlGrille(g, editable) {
+  g = grilleNorm(g);
   const { tot, max } = totalGrille(g);
   return `<table class="tbl grille"><thead><tr><th>Critère</th><th class="num">Points</th><th class="num">Sur</th></tr></thead><tbody>
-    ${GRILLE.map(([k, nom, m]) => `<tr><td>${nom}${k === 'produit' ? ' <span class="muted small">(montage, par le professeur)</span>' : ''}</td>
+    ${GRILLE.map(([k, nom, m]) => `<tr><td>${nom}${k === 'realisation' || k === 'controle' ? ' <span class="muted small">(montage, par le professeur)</span>' : ''}</td>
       <td class="num">${editable ? `<input type="text" inputmode="decimal" class="mono g-in" data-g="${k}" value="${g[k] == null ? '' : String(g[k]).replace('.', ',')}" aria-label="${nom}">` : `<span class="mono">${g[k] == null || g[k] === '' ? '—' : num(+g[k])}</span>`}</td><td class="num mono">${m}</td></tr>`).join('')}
     <tr class="g-tot"><td>Total</td><td class="num mono" id="g-tot">${num(tot)}</td><td class="num mono" id="g-max">${max || 215}${max ? ` <span class="muted">· ${Math.round(tot / max * 100)} %</span>` : ''}</td></tr></tbody></table>`;
 }
@@ -1178,9 +1180,10 @@ function correctionSheet(sheet, ex, v, d) {
     // constats acceptés par le professeur (repris de la correction précédente pour la remise suivante)
     if (!PV.acceptes) PV.acceptes = ((saved && saved.acceptes) || (hDer && hDer.correction.acceptes) || []).slice();
     auto = corrigerDossier(ex, v, d, PV.acceptes);
-    const g = Object.assign({}, auto.grille, saved && saved.grille);
+    const g = Object.assign({}, auto.grille, grilleNorm(saved && saved.grille));
     const propPF = propositionProduit(ex, v, PV.essaiProf);
-    if ((g.produit == null || g.produit === '') && propPF) g.produit = propPF.total;
+    if ((g.realisation == null || g.realisation === '') && propPF) g.realisation = propPF.real;
+    if ((g.controle == null || g.controle === '') && propPF) g.controle = Math.round((propPF.essais + propPF.dep) * 2) / 2;
     if (PV.annot === undefined) PV.annot = (saved && saved.annot) || null;
     const hist = histUtile(PV.historique);
     sheet.innerHTML = `${sheetHead('Correction', 'La correction automatique est calculée à partir du dossier de l\'élève. Ajustez les points si besoin, ajoutez un commentaire, puis publiez : l\'élève verra le détail de ses erreurs avec les explications.')}
@@ -1188,7 +1191,7 @@ function correctionSheet(sheet, ex, v, d) {
         <span class="state">${PV.remises ? maj1(nomRemise(PV.remises)) : 'Aucune remise'}</span>
         ${saved ? (PV.publiee ? '<span class="state ok">Correction publiée</span>' : '<span class="state todo">Brouillon enregistré</span>') : ''}</p>
       ${htmlMainsProf(PV.mains)}
-      ${propPF ? `<p class="muted small">Produit fini proposé d'après la feuille Essais : ${num(propPF.total)} / 45 (réalisation ${num(propPF.real)}, essais ${num(propPF.essais)}, dépannage ${num(propPF.dep)}).</p>` : ''}
+      ${propPF ? `<p class="muted small">Produit fini proposé d'après la feuille Essais : ${num(propPF.total)} / 45 (réalisation C4 ${num(propPF.real)} / 15 ; essais ${num(propPF.essais)} et dépannage ${num(propPF.dep)} = C5 ${num(propPF.essais + propPF.dep)} / 30).</p>` : ''}
       ${PV.photoId && ONLINE ? `<div class="mains-corr"><h3>Photo du montage</h3><p class="muted small">Entourez ou fléchez ce qui ne va pas, ajoutez un mot : l'élève verra la photo annotée avec sa correction.</p>
         <div class="row wrapr"><button type="button" class="btn small" id="an-go">${PV.annot && PV.annot.items.length ? `Modifier les annotations (${PV.annot.items.length})` : 'Annoter la photo'}</button></div><div id="an-prev" class="an-prev"></div></div>` : ''}
       ${htmlHistorique(hist, false)}

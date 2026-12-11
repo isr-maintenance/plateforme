@@ -2,7 +2,8 @@
    Dossier TP — correction automatique (V2)
    Chaque partie renvoie des constats : { g: 'ok' | 'remarque' | 'erreur', msg, code?, fiche? }
    Le barème est réparti dans la grille du cours (/215) :
-     Normes /40 · Processus /80 · Communication /50 · Produit fini /45 (prof)
+     Une ligne par compétence du TP : C1 Normes /40 · C2 Processus (schémas) /80 · C3 Communication /50 ·
+     C4 Réalisation /15 · C5 Essais et dépannage /30 (C4 + C5 = produit fini /45, par le professeur)
    ========================================================= */
 const BAREME = {
   principe: 25, unifilaire: 20, cablage: 35,      // Processus /80
@@ -619,8 +620,15 @@ function corrigerDossier(ex, v, d, acceptes) {
     normes: ex.kind === 'planche' ? null : noter(normesF, BAREME.normes, BAREME.retraitNormes),
     processus: ex.kind === 'planche' ? null : somme('processus'),
     communication: somme('communication'),
-    produit: null,
+    realisation: null,
+    controle: null,
   };
   return { parties, grille, date: Date.now() };
 }
-const GRILLE = [['normes', 'Respect des règles, normes et consignes', 40], ['processus', 'Maîtrise technique et processus', 80], ['communication', 'Communication', 50], ['produit', 'Produit fini', 45]];
+const GRILLE = [['normes', 'C1 · Respect des règles, normes et consignes', 40], ['processus', 'C2 · Maîtrise technique et processus (schémas)', 80], ['communication', 'C3 · Communication (bon de commande, outillage)', 50], ['realisation', 'C4 · Réalisation de l\'installation', 15], ['controle', 'C5 · Essais, mise en service et dépannage', 30]];
+/* anciennes corrections : un seul « produit fini » /45, réparti en réalisation /15 et essais + dépannage /30 */
+function grilleNorm(g) {
+  if (!g || g.produit == null || g.produit === '' || (g.realisation != null && g.realisation !== '') || (g.controle != null && g.controle !== '')) return g || {};
+  const p = parseFloat(String(g.produit).replace(',', '.')); if (isNaN(p)) return g;
+  const h = Object.assign({}, g), r = Math.round(p / 3 * 2) / 2; delete h.produit; h.realisation = r; h.controle = Math.round((p - r) * 2) / 2; return h;
+}

@@ -7,8 +7,8 @@
    Rien n'est ajouté côté serveur : e.comp voyage avec la liste des évaluations (action setEvals).
    ========================================================= */
 const COMP_20=[20,20,20,20,20];
-/* TP de 3e : la correction de Dossier TP a 4 critères (règles et normes, processus et schémas, communication : bon de commande et outillage, produit fini) ; C5 (essais, dépannage) n'y est pas corrigé : évaluations cochées à la main */
-const COMP_CRIT=['normes','processus','communication','produit',null];
+/* TP de 3e : la correction de Dossier TP a une ligne par compétence (C1 normes, C2 schémas, C3 bon de commande et outillage, C4 réalisation, C5 essais et dépannage) */
+const COMP_CRIT=['normes','processus','communication','realisation','controle'];
 const COMP_DEF = {
   '3pelec|3pe-tpe': { poids:COMP_20, crit:COMP_CRIT, c:[
     ['C1','Hygiène, sécurité et méthode de travail'],
@@ -62,7 +62,7 @@ function compDossierPct(key,per,c,stud){
   if(!c.crit || typeof AN==='undefined' || !AN.data.dossier) return null;
   const el=(AN.data.dossier.eleves||[]).find(x=>String(x.email).toLowerCase()===stud), P=periodes().find(p=>p.id===per), g=DOSSIER_GRILLE.find(x=>x[0]===c.crit); if(!el||!P||!g) return null;
   const deb=new Date(P.debut+'T00:00:00').getTime(), fin=new Date(P.fin+'T23:59:59').getTime(); let tot=0, max=0, n=0;
-  Object.values(el.ex||{}).forEach(st=>{ if(!st.remis||!st.corrige||!st.grille||!(st.remisLe>=deb&&st.remisLe<=fin)) return; const v=st.grille[c.crit]; if(v==null||v==='') return;
+  Object.values(el.ex||{}).forEach(st=>{ if(!st.remis||!st.corrige||!st.grille||!(st.remisLe>=deb&&st.remisLe<=fin)) return; const v=dossierGrilleNorm(st.grille)[c.crit]; if(v==null||v==='') return;
     const x=parseFloat(String(v).replace(',','.')); tot+=isNaN(x)?0:x; max+=g[1]; n++; });
   return max?{pct:tot/max*100, n}:null;
 }
@@ -95,7 +95,7 @@ function compCard(key,per,studs,D){
   const fmt=r=>r?`<b>${compLettre(r.pct)}</b> <span class="tiny muted">${Math.round(r.pct)} %</span>`:'<span class="muted">—</span>';
   const tot=(g)=>g==null?'—':`<b>${compLettre(g)}</b> <span class="tiny muted">${Math.round(g)} %</span>`;
   return `<div class="card" style="margin-top:16px"><div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>Par compétence — pour Cabanga</h3>
-    <p class="small muted" style="margin:4px 0 0">${avecCaps?'<b>Capsules</b> : moyenne des capsules des chapitres ouverts, toute l’année (pas faite = 0). ':''}${tp?'<b>Notes</b> : la correction publiée de Dossier TP (règles et normes → C1, schémas → C2, bon de commande et outillage → C3, produit fini → C4) et les évaluations de la période ; C5 se note à la main. ':'<b>Formatives</b> : évaluations de la période, '} rangées par compétence dans « Évaluations et barème » (une évaluation peut compter pour plusieurs compétences). ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b> `:''}Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
+    <p class="small muted" style="margin:4px 0 0">${avecCaps?'<b>Capsules</b> : moyenne des capsules des chapitres ouverts, toute l’année (pas faite = 0). ':''}${tp?'<b>Notes</b> : la correction publiée de Dossier TP (règles et normes → C1, schémas → C2, bon de commande et outillage → C3, réalisation → C4, essais et dépannage → C5) et les évaluations de la période. ':'<b>Formatives</b> : évaluations de la période, '} rangées par compétence dans « Évaluations et barème » (une évaluation peut compter pour plusieurs compétences). ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b> `:''}Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
     <div class="row wrap" style="gap:6px"><button class="btn" data-ccab-ev ${eps.length?'':'disabled'}>⬇ Fiches par évaluation</button><button class="btn" data-ccab-comp>⬇ Tableau par compétence</button></div></div>
     <div class="scroll-x"><table class="t"><tr><th rowspan="2">Élève</th>${D.map(c=>`<th colspan="${avecCaps?2:1}" style="text-align:center" title="${esc(c.nom)}">${c.id} · ${c.poids} %</th>`).join('')}<th colspan="${avecCaps?2:1}" style="text-align:center">Total pondéré</th></tr>
     <tr>${D.concat([{}]).map(()=>`${avecCaps?'<th class="tiny" style="text-align:center">Capsules</th>':''}<th class="tiny" style="text-align:center">${tp?'Notes':'Formatives'}</th>`).join('')}</tr>

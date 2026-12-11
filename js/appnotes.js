@@ -17,7 +17,9 @@ const APP_NOTES = {
   arduino: { nom:'Labo Arduino', api:'https://script.google.com/macros/s/AKfycbzaOrKmj7-bws1_D2I72r52MChRJICcvzHMzsCyav3YTSnXiUvltH8yTkNohlVU7vpeig/exec' },
 };
 /* grille de correction de Dossier TP (correction.js de l'app) : clé, critère, points maximum */
-const DOSSIER_GRILLE = [['normes',40],['processus',80],['communication',50],['produit',45]];
+const DOSSIER_GRILLE = [['normes',40],['processus',80],['communication',50],['realisation',15],['controle',30]];
+/* anciennes corrections : un seul « produit » /45 → réalisation /15 et essais + dépannage /30 (même règle que grilleNorm de l'app) */
+function dossierGrilleNorm(g){ if(!g||g.produit==null||g.produit===''||(g.realisation!=null&&g.realisation!=='')||(g.controle!=null&&g.controle!=='')) return g||{}; const p=parseFloat(String(g.produit).replace(',','.')); if(isNaN(p)) return g; const h=Object.assign({},g), r=Math.round(p/3*2)/2; delete h.produit; h.realisation=r; h.controle=Math.round((p-r)*2)/2; return h; }
 const AN = { cle:{}, data:{}, t:{}, err:{}, charge:{}, tps:null, dessinsT:0 };
 const AN_FRAIS = 60000;   // relu au plus toutes les minutes
 
@@ -97,7 +99,7 @@ async function dossierTPs(){
 /* ---------- les notes, en % (la colonne est sur 100 à l'origine, ramenée au total choisi) ---------- */
 function dossierPct(st){
   if(!st || !st.remis || !st.corrige || !st.grille) return null;
-  let tot=0, max=0; DOSSIER_GRILLE.forEach(([k,m])=>{ const v=st.grille[k]; if(v==null || v==='') return; const x=parseFloat(String(v).replace(',','.')); tot+=isNaN(x)?0:x; max+=m; });
+  const G=dossierGrilleNorm(st.grille); let tot=0, max=0; DOSSIER_GRILLE.forEach(([k,m])=>{ const v=G[k]; if(v==null || v==='') return; const x=parseFloat(String(v).replace(',','.')); tot+=isNaN(x)?0:x; max+=m; });
   return max ? { tot, max } : null;
 }
 function appScore(e, stud, key){
