@@ -7,14 +7,16 @@
    Rien n'est ajouté côté serveur : e.comp voyage avec la liste des évaluations (action setEvals).
    ========================================================= */
 const COMP_20=[20,20,20,20,20];
+/* TP de 3e : la correction de Dossier TP a 4 critères (règles et normes, processus et schémas, communication : bon de commande et outillage, produit fini) ; C5 (essais, dépannage) n'y est pas corrigé : évaluations cochées à la main */
+const COMP_CRIT=['normes','processus','communication','produit',null];
 const COMP_DEF = {
-  '3pelec|3pe-tpe': { poids:COMP_20, c:[
+  '3pelec|3pe-tpe': { poids:COMP_20, crit:COMP_CRIT, c:[
     ['C1','Hygiène, sécurité et méthode de travail'],
     ['C2','Lire, modifier et relever les plans et schémas, réaliser le dossier'],
     ['C3','Préparer : outillage, composants, liste de matériel et budget, documentation'],
     ['C4','Réaliser l’installation selon le RGIE : tubes, câblage, tableau, petits automatismes'],
     ['C5','Contrôler et dépanner : isolement, terre, mesures, recherche de défaut'] ] },
-  '3qem|3em-tpe': { poids:COMP_20, c:[
+  '3qem|3em-tpe': { poids:COMP_20, crit:COMP_CRIT, c:[
     ['C1','Appliquer les règles de sécurité, d’hygiène et d’environnement, ranger son poste'],
     ['C2','Lire et établir les schémas : principe, unifilaire, position, câblage'],
     ['C3','Préparer : bon de commande, liste d’outillage, choix du matériel'],
@@ -33,6 +35,7 @@ const COMP_DEF = {
     ['C4','Sécurité, mesures et consignation : appareils de mesure, protection des personnes'],
     ['C5','Préparer les UAA2 et UAA3 : tableau, composants simples, électropneumatique'] ] },
 };
+COMP_DEF['3pelec|3em-elec']=COMP_DEF['3qem|3em-elec'];   // même cours d'Électricité en 3P Élec : mêmes compétences
 /* Compétence(s) de chaque chapitre et de chaque capsule (une capsule peut en aborder plusieurs : « C2,C3 »).
    Une capsule sans entrée prend celle de son chapitre ; une évaluation F2.x prend celle de son chapitre (modifiable dans le carnet). */
 const CH_COMP = {
@@ -50,10 +53,21 @@ const compListe = t => String(t||'').split(',').map(x=>x.trim()).filter(Boolean)
 function capComps(cap,co){ return compListe(CAP_COMP[cap.id] || (CH_COMP[co]||{})[cap.chap]); }
 /* compétences d'une évaluation : celles cochées, sinon celles du chapitre pour une formative F2.x */
 function evComps(key,e){ if(e.comp!==undefined && e.comp!==null) return compListe(e.comp); const m=/^F(\d+\.\d+)$/.exec(e.id||''); return m?compListe(((CH_COMP[key.split('|')[1]]||{})[m[1]])):[]; }
-function compDef(key){ const [cl,co]=key.split('|'); const c=CLASSES.find(x=>x.id===cl); const d=c&&COMP_DEF[c.fil+'|'+co]; return d?d.c.map(([id,nom],i)=>({id,nom,poids:d.poids[i]})):null; }
+function compDef(key){ const [cl,co]=key.split('|'); const c=CLASSES.find(x=>x.id===cl); const d=c&&COMP_DEF[c.fil+'|'+co]; return d?d.c.map(([id,nom],i)=>({id,nom,poids:d.poids[i],crit:d.crit?d.crit[i]:null})):null; }
 /* lettre formative de Cabanga pour un pourcentage */
 function compLettre(p){ if(p==null) return ''; const r=Math.round(p); return r>=90?'E':r>=80?'TB':r>=70?'B':r>=60?'S':r>=50?'F':r>=31?'I':'TI'; }
 /* moyenne pondérée (poids de l’évaluation) des évaluations d’une compétence dans la période, en % */
+/* TP de 3e : points de la correction de Dossier TP pour le critère de cette compétence, sur les TP remis pendant la période */
+function compDossierPct(key,per,c,stud){
+  if(!c.crit || typeof AN==='undefined' || !AN.data.dossier) return null;
+  const el=(AN.data.dossier.eleves||[]).find(x=>String(x.email).toLowerCase()===stud), P=periodes().find(p=>p.id===per), g=DOSSIER_GRILLE.find(x=>x[0]===c.crit); if(!el||!P||!g) return null;
+  const deb=new Date(P.debut+'T00:00:00').getTime(), fin=new Date(P.fin+'T23:59:59').getTime(); let tot=0, max=0, n=0;
+  Object.values(el.ex||{}).forEach(st=>{ if(!st.remis||!st.corrige||!st.grille||!(st.remisLe>=deb&&st.remisLe<=fin)) return; const v=st.grille[c.crit]; if(v==null||v==='') return;
+    const x=parseFloat(String(v).replace(',','.')); tot+=isNaN(x)?0:x; max+=g[1]; n++; });
+  return max?{pct:tot/max*100, n}:null;
+}
+/* une compétence : évaluations du carnet (poids) et, pour un TP de 3e, la correction de Dossier TP ; s'il y a les deux, on fait la moyenne */
+function compNote(key,per,c,stud){ const a=compPct(key,per,c.id,stud), b=compDossierPct(key,per,c,stud); return a&&b?{pct:(a.pct+b.pct)/2,n:a.n+b.n}:(a||b); }
 function compPct(key,per,comp,stud){
   let sw=0, sv=0, n=0;
   epreuves(key,per).filter(e=>evComps(key,e).includes(comp)).forEach(e=>{ let v=effScore(key,per,e.id,stud); const w=+e.poids||0;
@@ -69,22 +83,23 @@ function compCapsPct(key,comp,stud){
   const v=withProg(progOf(stud),()=>caps.map(c=>capDone(c)?(capNote(c)??10):0));
   return {pct:v.reduce((a,b)=>a+b,0)/v.length*10, n:caps.length};
 }
-function compGlobal(key,per,stud,D,kind){ let sw=0, sv=0; D.forEach(c=>{ const r=kind==='caps'?compCapsPct(key,c.id,stud):compPct(key,per,c.id,stud); if(r){ sw+=c.poids; sv+=c.poids*r.pct; } }); return sw>0?sv/sw:null; }
+function compGlobal(key,per,stud,D,kind){ let sw=0, sv=0; D.forEach(c=>{ const r=kind==='caps'?compCapsPct(key,c.id,stud):compNote(key,per,c,stud); if(r){ sw+=c.poids; sv+=c.poids*r.pct; } }); return sw>0?sv/sw:null; }
 /* élèves dans l’ordre de Cabanga : NOM puis prénom (lu dans l’adresse prenom.nom.student@…) */
 function compOrdre(mails){ const k=m=>{ const p=String(m).split('@')[0].split('.'); return (p[1]||p[0]||'').toLowerCase()+' '+(p[0]||'').toLowerCase(); }; return mails.slice().sort((a,b)=>k(a).localeCompare(k(b),'fr')); }
 const compFr=v=>v==null||v===''||v==='wait'?'':String(v).replace('.',',');
 function compChips(i,e,key,D){ const on=evComps(key,e); return `<div class="row" style="gap:6px;flex-wrap:nowrap">${D.map(c=>`<label class="chk tiny" title="${esc(c.nom)}" style="gap:2px"><input type="checkbox" data-ecomp="${i}|${c.id}" ${on.includes(c.id)?'checked':''}>${c.id}</label>`).join('')}</div>`; }
 /* carte « Par compétence » sous le tableau du carnet */
 function compCard(key,per,studs,D){
+  const tp=D.some(c=>c.crit); if(tp && typeof appCharger==='function') appCharger('dossier');
   const eps=epreuves(key,per), sans=eps.filter(e=>!evComps(key,e).length).length, avecCaps=courseHasChaps(key.split('|')[1]);
   const fmt=r=>r?`<b>${compLettre(r.pct)}</b> <span class="tiny muted">${Math.round(r.pct)} %</span>`:'<span class="muted">—</span>';
   const tot=(g)=>g==null?'—':`<b>${compLettre(g)}</b> <span class="tiny muted">${Math.round(g)} %</span>`;
   return `<div class="card" style="margin-top:16px"><div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>Par compétence — pour Cabanga</h3>
-    <p class="small muted" style="margin:4px 0 0">${avecCaps?'<b>Capsules</b> : moyenne des capsules des chapitres ouverts, toute l’année (pas faite = 0). ':''}<b>Formatives</b> : évaluations de la période, rangées par compétence dans « Évaluations et barème » (une évaluation peut compter pour plusieurs compétences). ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b> `:''}Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
+    <p class="small muted" style="margin:4px 0 0">${avecCaps?'<b>Capsules</b> : moyenne des capsules des chapitres ouverts, toute l’année (pas faite = 0). ':''}${tp?'<b>Notes</b> : la correction publiée de Dossier TP (règles et normes → C1, schémas → C2, bon de commande et outillage → C3, produit fini → C4) et les évaluations de la période ; C5 se note à la main. ':'<b>Formatives</b> : évaluations de la période, '} rangées par compétence dans « Évaluations et barème » (une évaluation peut compter pour plusieurs compétences). ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b> `:''}Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
     <div class="row wrap" style="gap:6px"><button class="btn" data-ccab-ev ${eps.length?'':'disabled'}>⬇ Fiches par évaluation</button><button class="btn" data-ccab-comp>⬇ Tableau par compétence</button></div></div>
     <div class="scroll-x"><table class="t"><tr><th rowspan="2">Élève</th>${D.map(c=>`<th colspan="${avecCaps?2:1}" style="text-align:center" title="${esc(c.nom)}">${c.id} · ${c.poids} %</th>`).join('')}<th colspan="${avecCaps?2:1}" style="text-align:center">Total pondéré</th></tr>
-    <tr>${D.concat([{}]).map(()=>`${avecCaps?'<th class="tiny" style="text-align:center">Capsules</th>':''}<th class="tiny" style="text-align:center">Formatives</th>`).join('')}</tr>
-    ${compOrdre(studs).map(s=>`<tr><td>${esc(nomEl(s))}</td>${D.map(c=>`${avecCaps?`<td style="text-align:center">${fmt(compCapsPct(key,c.id,s))}</td>`:''}<td style="text-align:center">${fmt(compPct(key,per,c.id,s))}</td>`).join('')}${avecCaps?`<td style="text-align:center">${tot(compGlobal(key,per,s,D,'caps'))}</td>`:''}<td style="text-align:center">${tot(compGlobal(key,per,s,D))}</td></tr>`).join('')}
+    <tr>${D.concat([{}]).map(()=>`${avecCaps?'<th class="tiny" style="text-align:center">Capsules</th>':''}<th class="tiny" style="text-align:center">${tp?'Notes':'Formatives'}</th>`).join('')}</tr>
+    ${compOrdre(studs).map(s=>`<tr><td>${esc(nomEl(s))}</td>${D.map(c=>`${avecCaps?`<td style="text-align:center">${fmt(compCapsPct(key,c.id,s))}</td>`:''}<td style="text-align:center">${fmt(compNote(key,per,c,s))}</td>`).join('')}${avecCaps?`<td style="text-align:center">${tot(compGlobal(key,per,s,D,'caps'))}</td>`:''}<td style="text-align:center">${tot(compGlobal(key,per,s,D))}</td></tr>`).join('')}
     </table></div>
     <div class="pad"><details><summary class="small"><b>Les compétences de ce cours</b></summary>${D.map(c=>`<p class="small" style="margin:6px 0"><b>${c.id}</b> (${c.poids} %) ${esc(c.nom)}</p>`).join('')}</details></div></div>`;
 }
@@ -108,6 +123,6 @@ function exportCabangaComp(key,per){
   const D=compDef(key)||[], P=periodes().find(p=>p.id===per), studs=compOrdre(carnetEleves(key)), avecCaps=courseHasChaps(key.split('|')[1]);
   const col=(r)=>r?[compFr(Math.round(r.pct)),compLettre(r.pct)]:['',''];
   const L=[['Élève',...D.flatMap(c=>[...(avecCaps?[c.id+' capsules %',c.id+' capsules lettre']:[]),c.id+' formatives %',c.id+' formatives lettre'])]];
-  studs.forEach(s=>L.push([nomEl(s),...D.flatMap(c=>[...(avecCaps?col(compCapsPct(key,c.id,s)):[]),...col(compPct(key,per,c.id,s))])]));
+  studs.forEach(s=>L.push([nomEl(s),...D.flatMap(c=>[...(avecCaps?col(compCapsPct(key,c.id,s)):[]),...col(compNote(key,per,c,s))])]));
   compTelecharger(compNomFichier(key,P,'competences'),L); toast('Tableau par compétence exporté');
 }
