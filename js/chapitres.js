@@ -29,16 +29,18 @@ function chapOf(capId){
 }
 function capById(id){ for(const ch of Object.values(CHAPTERS)){ const c=ch.caps.find(x=>x.id===id); if(c) return c; } return null; }
 /* note formative d'une capsule validée, sur 10 : chaque question et chaque exercice réussi du premier coup = 1,
-   au 2e ou 3e essai = ½, plus tard = ¼ (les exercices sans essai enregistré comptent comme réussis du premier coup) */
+   au 2e ou 3e essai = ½, plus tard = ¼ (les exercices sans essai enregistré comptent comme réussis du premier coup).
+   Tableau en quatre colonnes vérifié (js/verif-tableau.js) : l'exercice vaut au plus la note du tableau au premier essai, sur 4
+   (prog.tq[clé]) : une unité oubliée coûte une partie du point. */
 const essaiPts = n => n<=0 ? 1 : n<=2 ? 0.5 : 0.25;
 function capDetail(cap){
   const p=P(), tr=p.tr||{}, q=(cap.quiz||[]).map(id=>{ const a=p.quiz[id]||{}; return { id, ok:!!a.ok, essais:a.ok?(a.first?0:Math.max(1,(a.tries||2)-1)):null }; });
-  const ex=(cap.ex&&cap.ex.keys?cap.ex.keys:[]).map(k=>({ k, ok:!!p.ex[k], essais:p.ex[k]?(tr[k]||0):(tr[k]||null) }));
+  const tq=p.tq||{}, ex=(cap.ex&&cap.ex.keys?cap.ex.keys:[]).map(k=>({ k, ok:!!p.ex[k], essais:p.ex[k]?(tr[k]||0):(tr[k]||null), tq:tq[k]!=null?tq[k]:null }));
   return { q, ex };
 }
 function capNote(cap){
   if(!capDone(cap)) return null;
-  const d=capDetail(cap), pts=d.q.concat(d.ex).map(x=>essaiPts(x.essais||0));
+  const d=capDetail(cap), pts=d.q.concat(d.ex).map(x=>x.tq!=null?Math.min(essaiPts(x.essais||0), x.tq/4):essaiPts(x.essais||0));
   return pts.length ? Math.round(pts.reduce((a,b)=>a+b,0)/pts.length*20)/2 : null;
 }
 function chapNote(num){ const ch=CHAPTERS[num]; if(!ch) return null; const n=ch.caps.map(capNote).filter(x=>x!=null); return n.length ? Math.round(n.reduce((a,b)=>a+b,0)/n.length*2)/2 : null; }

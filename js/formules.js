@@ -221,10 +221,11 @@ function mountDIFS(box, key){
   const done=()=>!!P().ex[key];
   const draw=()=>{
     const d=difsData(key), ok=done(), auto=(cfg.res||[]).length>0;
-    const cols=difsCols(cfg);
-    const cells=cols.map(([k,l,ph])=>`<div class="difs-col"><div class="difs-h">${l}</div>
+    const cols=difsCols(cfg), vt=!ok&&st.checked&&st.vt?st.vt:null, vc=k=>vt&&vt.cols[k];   // vt : la vérification des quatre colonnes (js/verif-tableau.js)
+    const verif=!ok&&auto&&!cfg.texte&&cfg.verif!==false&&typeof GRANDEURS!=='undefined'&&!!GRANDEURS[cfg.course], tq=(P().tq||{})[key];
+    const cells=cols.map(([k,l,ph])=>`<div class="difs-col ${vc(k)?(vc(k).sc>=0.999?'vt-ok':vc(k).sc>=0.5?'vt-part':'vt-ko'):''}"><div class="difs-h">${l}${vc(k)?` <span class="vt-pt">${vc(k).sc>=0.999?'✓':vtPts(vc(k).sc)+' / 1'}</span>`:''}</div>
         <div class="mcell ${ok?'ro':''}" data-mc="${k}">${ok?'':`<textarea data-mta="${k}" maxlength="${DIFS_MAX}" rows="${cfg.texte?6:4}" placeholder="${esc(ph)}" spellcheck="false" aria-label="${l}">${esc(d[k]||'')}</textarea>`}
-        <div class="mview" data-mv="${k}">${String(d[k]||'').trim()?fmath(d[k]):`<span class="muted tiny">${ok?'—':'Clique pour écrire'}</span>`}</div></div></div>`).join('');
+        <div class="mview" data-mv="${k}">${String(d[k]||'').trim()?fmath(d[k]):`<span class="muted tiny">${ok?'—':'Clique pour écrire'}</span>`}</div></div>${vc(k)&&vc(k).msg.length?`<div class="vt-msg">${vc(k).msg.join('<br>')}</div>`:''}</div>`).join('');
     const res=(cfg.res||[]).map((r,i)=>{ const v=d.r[i]||'', good=ok||okVal(r,v), show=ok||st.checked&&v!=='';
       return `<div class="drow ${show?(good?'good':'wrong'):''}"><span class="dn">${r.lbl?'':i+1}</span><span class="dq">${r.lbl||'Résultat'}${ok||typeof decTxt!=='function'?'':decTxt(r)}</span>
         <span class="din"><input type="text" inputmode="decimal" data-rv="${i}" value="${esc(ok&&!okVal(r,v)?frN(r.ans):v)}" ${ok?'disabled':''} aria-label="${esc(r.lbl||'Résultat '+(i+1))}"><span class="u">${r.unit||''}</span></span>
@@ -234,7 +235,7 @@ function mountDIFS(box, key){
       <div class="difs-en">${cfg.enonce}</div>
       ${ok||cfg.texte?'':fmToolbar()}
       <div class="difs ${cfg.texte?'one':''} ${ok?'done':''}">${cells}</div>
-      ${auto?`<div class="difs-res"><div class="tiny muted" style="margin:2px 0 6px">${ok?'Tes résultats':'Recopie ici ton résultat final : il est vérifié tout de suite.'}${!ok&&cfg.tip?' '+cfg.tip:''}</div><div class="drill">${res}</div></div>`
+      ${auto?`<div class="difs-res"><div class="tiny muted" style="margin:2px 0 6px">${ok?`Tes résultats${tq!=null?` · ton tableau au premier essai : ${vtPts(tq)} / 4`:''}`:verif?'Recopie ici ton résultat final. Ton tableau est corrigé aussi (1 point par colonne) : chaque donnée avec son symbole, sa valeur et son unité, l’inconnue avec « ? » et son unité, la formule qui donne l’inconnue, le résultat avec son unité dans la Solution.':'Recopie ici ton résultat final : il est vérifié tout de suite.'}${!ok&&cfg.tip?' '+cfg.tip:''}</div><div class="drill">${res}</div></div>`
         :`<div class="note warn" style="margin-top:10px"><b>Pas de correction automatique pour ${cfg.texte?'cette question':'cet exercice'}.</b>${cfg.sans||'Ton prof vérifiera ton tableau.'}</div>`}
       ${ok?`<div class="fb good"><b>${auto?'Bravo, c’est juste.':cfg.texte?'Réponse enregistrée.':'Tableau complété.'}</b> ${cfg.ok||''}</div>`
         :`<div class="row" style="margin-top:10px"><button class="btn sm primary" data-dck type="button">${auto?'Vérifier':'J’ai terminé'}</button><span class="small" data-dfb></span></div>`}`;
@@ -245,7 +246,7 @@ function mountDIFS(box, key){
       const cell=ta.closest('.mcell'), view=cell.querySelector('.mview');
       const live=()=>{ d[ta.dataset.mta]=ta.value; view.innerHTML = ta.value.trim()?fmath(ta.value):''; };
       ta.addEventListener('focus',()=>{ st.act=ta.dataset.mta; box.querySelectorAll('.mcell').forEach(c=>c.classList.toggle('edit', c===cell)); live(); });
-      ta.addEventListener('input',()=>{ live(); st.checked=false; save(); });
+      ta.addEventListener('input',()=>{ live(); st.checked=false; const c=ta.closest('.difs-col'); if(c){ c.classList.remove('vt-ok','vt-part','vt-ko'); const m=c.querySelector('.vt-msg'); if(m) m.remove(); const pt=c.querySelector('.vt-pt'); if(pt) pt.remove(); } save(); });
       ta.addEventListener('blur',()=>{ setTimeout(()=>{ if(document.activeElement && document.activeElement.closest && document.activeElement.closest('.fm-tools')) return; if(document.activeElement!==ta){ cell.classList.remove('edit'); view.innerHTML = ta.value.trim()?fmath(ta.value):'<span class="muted tiny">Clique pour écrire</span>'; } },120); });
     });
     box.querySelectorAll('.mcell').forEach(c=>c.addEventListener('click',e=>{ if(e.target.tagName==='TEXTAREA') return; const ta=c.querySelector('textarea'); if(ta){ c.classList.add('edit'); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); } }));
@@ -256,23 +257,32 @@ function mountDIFS(box, key){
       if(miss.length){ fb.innerHTML=`<span style="color:var(--bad)">Complète d'abord : ${miss.join(', ')}.</span> Le tableau entier compte, pas seulement le résultat.`; return; }
       if(!cfg.texte && !/=/.test(d.f)){ const lf=(difsCols(cfg).find(([k])=>k==='f')||[])[1]||'Formule(s)'; fb.innerHTML=`<span style="color:var(--bad)">Dans « ${lf} », écris la relation avec son signe = (par exemple <b>${cfg.cols?'v = π × D × n':'I = P / U'}</b>).</span>`; return; }
       if(!auto){ exSet(key); save(); draw(); return; }
-      const n=cfg.res.filter((r,i)=>okVal(r,d.r[i])).length; save();
-      if(n===cfg.res.length){ exSet(key); draw(); return; }
-      exRate(key); st.checked=true; draw();
-      box.querySelector('[data-dfb]').innerHTML = `<b>${n}/${cfg.res.length}</b> juste${n>1?'s':''}. <span style="color:var(--bad)">Revois ${cfg.res.length-n>1?'les résultats':'le résultat'} en rouge : une unité à convertir ? une formule retournée ?</span> ${cfg.hint||''}`;
+      const n=cfg.res.filter((r,i)=>okVal(r,d.r[i])).length;
+      const vt=typeof verifTableau==='function'?verifTableau(cfg,d):null, p=P();   // le tableau entier est corrigé, pas seulement le résultat
+      if(vt){ if(!p.tq||typeof p.tq!=='object') p.tq={}; if(p.tq[key]==null) p.tq[key]=vt.total; }   // note du tableau au premier essai : elle compte dans la note formative
+      save();
+      if(n===cfg.res.length && (!vt || vt.total>=3.99)){ st.vt=null; exSet(key); draw(); return; }
+      if(n<cfg.res.length) exRate(key);
+      st.checked=true; st.vt=vt; draw();
+      box.querySelector('[data-dfb]').innerHTML = vt
+        ? `<b>Ton tableau : ${vtPts(vt.total)} / 4.</b> ${n===cfg.res.length?'Tes résultats sont justes.':`<b>${n}/${cfg.res.length}</b> résultat${cfg.res.length>1?'s':''} juste${n>1?'s':''}.`} <span style="color:var(--bad)">Corrige les colonnes en orange ou en rouge : chacune te dit ce qui manque.</span> ${n<cfg.res.length&&cfg.hint?cfg.hint:''}`
+        : `<b>${n}/${cfg.res.length}</b> juste${n>1?'s':''}. <span style="color:var(--bad)">Revois ${cfg.res.length-n>1?'les résultats':'le résultat'} en rouge : une unité à convertir ? une formule retournée ?</span> ${cfg.hint||''}`;
     };
   };
   draw();
 }
 
 /* ---------- 5. Le formulaire du cours (lecture seule) ---------- */
-const FORMULAIRES = {};   // cours → { titre, lois:[[loi, formule, [dérivées], unités, chapitre]], valeurs:[[titre, entêtes, lignes]] }
+const FORMULAIRES = {};   // cours → { titre, lois:[[loi, formule, [dérivées], unités ou remarque, chapitre, options]], valeurs:[[titre, entêtes, lignes]] }
+/* options d'une loi : {leg:false} pas de légende ; {sens:{t:1}} le 2e sens d'un symbole (t = température au lieu du temps).
+   Si le cours a ses GRANDEURS (js/verif-tableau.js), chaque formule reçoit la légende de ses symboles : nom et unité. */
 function openFormulaire(course){
   const F=FORMULAIRES[course]; if(!F){ toast('Pas de formulaire pour ce cours'); return; }
   modal('📐 '+esc(F.titre), `<div class="fm-sheet" oncopy="return false">
     <p class="small muted" style="margin-top:0">${F.intro}</p>
-    <div class="fm-grid">${F.lois.map(([loi,f,der,u,ch])=>`<div class="fm-card"><div class="row between"><b>${loi}</b>${ch?`<span class="tiny muted">chap. ${ch}</span>`:''}</div>
-      <div class="fm-main">${fm(f)}</div>${der&&der.length?`<div class="fm-der">${der.map(x=>`<span>${fm(x)}</span>`).join('')}</div>`:''}<div class="tiny muted">${u}</div></div>`).join('')}</div>
+    <div class="fm-grid">${F.lois.map(([loi,f,der,u,ch,o])=>{ o=o||{}; const leg=o.leg===false||typeof vtLegende!=='function'?'':vtLegende(course,[f].concat(der||[]),o.sens);
+      return `<div class="fm-card"><div class="row between"><b>${loi}</b>${ch?`<span class="tiny muted">chap. ${ch}</span>`:''}</div>
+      <div class="fm-main">${fm(f)}</div>${der&&der.length?`<div class="fm-der">${der.map(x=>`<span>${fm(x)}</span>`).join('')}</div>`:''}${leg}${u?`<div class="tiny muted">${u}</div>`:''}</div>`; }).join('')}</div>
     ${(F.valeurs||[]).map(([t,h,rows])=>`<h3 style="margin:16px 0 6px">${t}</h3>${tbl(h,rows)}`).join('')}</div>`, {wide:true});
 }
 
@@ -307,7 +317,9 @@ function voirExercices(mail, course, focus){
   const body=Object.keys(byCh).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})).map(ch=>{
     const rows=byCh[ch].map(k=>{ const cfg=DIFS_REG[k], d=dr[k]||{}, ok=!!p.ex[k], any=difsCols(cfg).some(([c])=>String(d[c]||'').trim());
       if(!any && !ok) return `<div class="small muted" style="padding:4px 0" data-vk="${k}">${cfg.nom||'Exercice'} ${cfg.n} — pas commencé</div>`;
-      return `<details class="vx" data-vk="${k}" ${!ok||k===focus?'open':''}><summary><b>${cfg.nom||'Exercice'} ${cfg.n}</b> ${ok?'<span class="chip ok">✓ réussi</span>':'<span class="chip warn">en cours</span>'}</summary>
+      const tq=(p.tq||{})[k], vt=typeof verifTableau==='function'?verifTableau(cfg,Object.assign({r:[]},d)):null;
+      return `<details class="vx" data-vk="${k}" ${!ok||k===focus?'open':''}><summary><b>${cfg.nom||'Exercice'} ${cfg.n}</b> ${ok?'<span class="chip ok">✓ réussi</span>':'<span class="chip warn">en cours</span>'}${tq!=null?` <span class="chip">tableau au 1<sup>er</sup> essai : ${vtPts(tq)} / 4</span>`:''}</summary>
+        ${vt&&!ok?`<div class="tiny" style="margin:6px 0">Son tableau maintenant : <b>${vtPts(vt.total)} / 4</b> — ${[['d','Données'],['i','Inconnue'],['f','Formule'],['s','Solution']].map(([c,l])=>`${l} ${vtPts(vt.cols[c].sc)}`).join(' · ')}</div>`:''}
         <div class="small muted" style="margin:6px 0">${cfg.enonce}</div>
         <div class="difs done ${cfg.texte?'one':''}">${difsCols(cfg).map(([c,l])=>`<div class="difs-col"><div class="difs-h">${l}</div><div class="mcell ro"><div class="mview">${String(d[c]||'').trim()?fmath(d[c]):'<span class="muted tiny">vide</span>'}</div></div></div>`).join('')}</div>
         ${(cfg.res||[]).length?`<div class="small" style="margin-top:6px">${cfg.res.map((r,i)=>{ const v=(d.r||[])[i]||''; return `${r.lbl||'Résultat'} : <b style="color:${v===''?'var(--muted)':okVal(r,v)?'var(--ok)':'var(--bad)'}">${v===''?'—':esc(v)} ${r.unit||''}</b> <span class="tiny muted">(attendu ${frN(r.ans)} ${r.unit||''})</span>`; }).join(' · ')}</div>`:''}</details>`; }).join('');
