@@ -33,31 +33,58 @@ const COMP_DEF = {
     ['C4','Sécurité, mesures et consignation : appareils de mesure, protection des personnes'],
     ['C5','Préparer les UAA2 et UAA3 : tableau, composants simples, électropneumatique'] ] },
 };
+/* Compétence(s) de chaque chapitre et de chaque capsule (une capsule peut en aborder plusieurs : « C2,C3 »).
+   Une capsule sans entrée prend celle de son chapitre ; une évaluation F2.x prend celle de son chapitre (modifiable dans le carnet). */
+const CH_COMP = {
+  '4-elec': { '2.1':'C4','2.2':'C1','2.3':'C2','2.4':'C2','2.5':'C2','2.6':'C3','2.7':'C4','2.8':'C2','2.9':'C2','2.10':'C4','2.11':'C3,C4',
+    '3.1':'C5','3.2':'C5','3.3':'C5','3.4':'C5','4.1':'C5','4.2':'C5','4.3':'C5','4.4':'C5','4.5':'C5' },
+  '3em-elec': { '0.1':'C5','0.2':'C5','0.3':'C2','0.4':'C2','0.5':'C4','0.6':'C2','0.7':'C3','0.8':'C3','0.9':'C3','0.10':'C3','0.11':'C3',
+    '0.12':'C3','0.13':'C3','0.14':'C3','0.15':'C3','0.16':'C4','0.17':'C2','0.18':'C2','0.19':'C2','0.20':'C2' },
+};
+const CAP_COMP = {
+  a9:'C3', b8:'C1', b10:'C4', c5:'C2,C3', c6:'C2,C3', d2:'C2,C3', d3:'C3', d7:'C3', d8:'C3', d9:'C3', e1:'C2,C4', e6:'C2,C4', e8:'C2,C4', e9:'C3', e10:'C3',
+  h6:'C2,C3', i4:'C4', i5:'C3', i6:'C3', i9:'C5', k3:'C4', k5:'C3',
+  A1a:'C5', A1b:'C1,C5', A1c:'C1', A3c:'C1,C2', A11b:'C1,C3', A14b:'C3,C4', A15a:'C3,C5', A16a:'C3,C4', A16b:'C3,C4', A19b:'C2,C3', A19c:'C2,C3',
+};
+const compListe = t => String(t||'').split(',').map(x=>x.trim()).filter(Boolean);
+function capComps(cap,co){ return compListe(CAP_COMP[cap.id] || (CH_COMP[co]||{})[cap.chap]); }
+/* compétences d'une évaluation : celles cochées, sinon celles du chapitre pour une formative F2.x */
+function evComps(key,e){ if(e.comp!==undefined && e.comp!==null) return compListe(e.comp); const m=/^F(\d+\.\d+)$/.exec(e.id||''); return m?compListe(((CH_COMP[key.split('|')[1]]||{})[m[1]])):[]; }
 function compDef(key){ const [cl,co]=key.split('|'); const c=CLASSES.find(x=>x.id===cl); const d=c&&COMP_DEF[c.fil+'|'+co]; return d?d.c.map(([id,nom],i)=>({id,nom,poids:d.poids[i]})):null; }
 /* lettre formative de Cabanga pour un pourcentage */
 function compLettre(p){ if(p==null) return ''; const r=Math.round(p); return r>=90?'E':r>=80?'TB':r>=70?'B':r>=60?'S':r>=50?'F':r>=31?'I':'TI'; }
 /* moyenne pondérée (poids de l’évaluation) des évaluations d’une compétence dans la période, en % */
 function compPct(key,per,comp,stud){
   let sw=0, sv=0, n=0;
-  epreuves(key,per).filter(e=>e.comp===comp).forEach(e=>{ let v=effScore(key,per,e.id,stud); const w=+e.poids||0;
+  epreuves(key,per).filter(e=>evComps(key,e).includes(comp)).forEach(e=>{ let v=effScore(key,per,e.id,stud); const w=+e.poids||0;
     if(v==null||v===''||v==='wait'||v==='A'||v==='D') return; if(v==='NR') v=0; v=+String(v).replace(',','.'); if(isNaN(v)||!+e.total) return;
     sw+=w; sv+=w*Math.min(v,e.total)/e.total; n++; });
   return sw>0 ? {pct:sv/sw*100, n} : null;
 }
-function compGlobal(key,per,stud,D){ let sw=0, sv=0; D.forEach(c=>{ const r=compPct(key,per,c.id,stud); if(r){ sw+=c.poids; sv+=c.poids*r.pct; } }); return sw>0?sv/sw:null; }
+/* cote capsules d'une compétence : moyenne des notes des capsules (pas validée = 0) des chapitres ouverts à la classe, en % */
+function compCapsPct(key,comp,stud){
+  const [cl,co]=key.split('|'); if(!courseHasChaps(co)) return null;
+  const ouv=chapsOuverts(cl,co), caps=chapNums(co).filter(k=>ouv.includes(k)).flatMap(k=>CHAPTERS[k].caps).filter(c=>capComps(c,co).includes(comp));
+  if(!caps.length) return null;
+  const v=withProg(progOf(stud),()=>caps.map(c=>capDone(c)?(capNote(c)??10):0));
+  return {pct:v.reduce((a,b)=>a+b,0)/v.length*10, n:caps.length};
+}
+function compGlobal(key,per,stud,D,kind){ let sw=0, sv=0; D.forEach(c=>{ const r=kind==='caps'?compCapsPct(key,c.id,stud):compPct(key,per,c.id,stud); if(r){ sw+=c.poids; sv+=c.poids*r.pct; } }); return sw>0?sv/sw:null; }
 /* élèves dans l’ordre de Cabanga : NOM puis prénom (lu dans l’adresse prenom.nom.student@…) */
 function compOrdre(mails){ const k=m=>{ const p=String(m).split('@')[0].split('.'); return (p[1]||p[0]||'').toLowerCase()+' '+(p[0]||'').toLowerCase(); }; return mails.slice().sort((a,b)=>k(a).localeCompare(k(b),'fr')); }
 const compFr=v=>v==null||v===''||v==='wait'?'':String(v).replace('.',',');
-function compSelect(i,e,D){ return `<select data-ev="${i}|comp" style="padding:3px 4px;max-width:90px"><option value="">—</option>${D.map(c=>`<option value="${c.id}" ${e.comp===c.id?'selected':''} title="${esc(c.nom)}">${c.id}</option>`).join('')}</select>`; }
+function compChips(i,e,key,D){ const on=evComps(key,e); return `<div class="row" style="gap:6px;flex-wrap:nowrap">${D.map(c=>`<label class="chk tiny" title="${esc(c.nom)}" style="gap:2px"><input type="checkbox" data-ecomp="${i}|${c.id}" ${on.includes(c.id)?'checked':''}>${c.id}</label>`).join('')}</div>`; }
 /* carte « Par compétence » sous le tableau du carnet */
 function compCard(key,per,studs,D){
-  const eps=epreuves(key,per), sans=eps.filter(e=>!e.comp).length;
-  const cell=(c,s)=>{ const r=compPct(key,per,c.id,s); return `<td style="text-align:center">${r?`<b>${compLettre(r.pct)}</b> <span class="tiny muted">${Math.round(r.pct)} %</span>`:'<span class="muted">—</span>'}</td>`; };
+  const eps=epreuves(key,per), sans=eps.filter(e=>!evComps(key,e).length).length, avecCaps=courseHasChaps(key.split('|')[1]);
+  const fmt=r=>r?`<b>${compLettre(r.pct)}</b> <span class="tiny muted">${Math.round(r.pct)} %</span>`:'<span class="muted">—</span>';
+  const tot=(g)=>g==null?'—':`<b>${compLettre(g)}</b> <span class="tiny muted">${Math.round(g)} %</span>`;
   return `<div class="card" style="margin-top:16px"><div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>Par compétence — pour Cabanga</h3>
-    <p class="small muted" style="margin:4px 0 0">Choisis la compétence de chaque évaluation dans « Évaluations et barème ». ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b>`:'Toutes les évaluations de la période ont une compétence.'} Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
-    <div class="row wrap" style="gap:6px"><button class="btn" data-ccab-ev ${eps.length?'':'disabled'}>⬇ Fiches par évaluation</button><button class="btn" data-ccab-comp ${eps.length?'':'disabled'}>⬇ Tableau par compétence</button></div></div>
-    <div class="scroll-x"><table class="t"><tr><th>Élève</th>${D.map(c=>`<th style="text-align:center" title="${esc(c.nom)}">${c.id}<div class="tiny" style="text-transform:none;letter-spacing:0;font-weight:600">${c.poids} %</div></th>`).join('')}<th style="text-align:center">Total pondéré</th></tr>
-    ${compOrdre(studs).map(s=>{ const g=compGlobal(key,per,s,D); return `<tr><td>${esc(nomEl(s))}</td>${D.map(c=>cell(c,s)).join('')}<td style="text-align:center">${g==null?'—':`<b>${compLettre(g)}</b> <span class="tiny muted">${Math.round(g)} %</span>`}</td></tr>`; }).join('')}
+    <p class="small muted" style="margin:4px 0 0">${avecCaps?'<b>Capsules</b> : moyenne des capsules des chapitres ouverts, toute l’année (pas faite = 0). ':''}<b>Formatives</b> : évaluations de la période, rangées par compétence dans « Évaluations et barème » (une évaluation peut compter pour plusieurs compétences). ${sans?`<b>${sans} évaluation(s) de cette période n’ont pas de compétence.</b> `:''}Lettres : TI 0–30 · I 31–49 · F 50–59 · S 60–69 · B 70–79 · TB 80–89 · E 90–100.</p></div>
+    <div class="row wrap" style="gap:6px"><button class="btn" data-ccab-ev ${eps.length?'':'disabled'}>⬇ Fiches par évaluation</button><button class="btn" data-ccab-comp>⬇ Tableau par compétence</button></div></div>
+    <div class="scroll-x"><table class="t"><tr><th rowspan="2">Élève</th>${D.map(c=>`<th colspan="${avecCaps?2:1}" style="text-align:center" title="${esc(c.nom)}">${c.id} · ${c.poids} %</th>`).join('')}<th colspan="${avecCaps?2:1}" style="text-align:center">Total pondéré</th></tr>
+    <tr>${D.concat([{}]).map(()=>`${avecCaps?'<th class="tiny" style="text-align:center">Capsules</th>':''}<th class="tiny" style="text-align:center">Formatives</th>`).join('')}</tr>
+    ${compOrdre(studs).map(s=>`<tr><td>${esc(nomEl(s))}</td>${D.map(c=>`${avecCaps?`<td style="text-align:center">${fmt(compCapsPct(key,c.id,s))}</td>`:''}<td style="text-align:center">${fmt(compPct(key,per,c.id,s))}</td>`).join('')}${avecCaps?`<td style="text-align:center">${tot(compGlobal(key,per,s,D,'caps'))}</td>`:''}<td style="text-align:center">${tot(compGlobal(key,per,s,D))}</td></tr>`).join('')}
     </table></div>
     <div class="pad"><details><summary class="small"><b>Les compétences de ce cours</b></summary>${D.map(c=>`<p class="small" style="margin:6px 0"><b>${c.id}</b> (${c.poids} %) ${esc(c.nom)}</p>`).join('')}</details></div></div>`;
 }
@@ -71,15 +98,16 @@ function exportCabangaEvals(key,per){
   const D=compDef(key)||[], P=periodes().find(p=>p.id===per), eps=epreuves(key,per), studs=compOrdre(carnetEleves(key));
   const tout=evalsOf(key).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')), pre=key.split('|')[1].includes('tp')?'TP':'CT';
   const code=e=>pre+(tout.indexOf(e)+1);
-  const comp=e=>{ const c=D.find(x=>x.id===e.comp); return c?c.id+' '+c.nom:''; };
+  const comp=e=>evComps(key,e).map(id=>{ const c=D.find(x=>x.id===id); return c?c.id+' '+c.nom:id; }).join(' + ');
   const L=[['Élève',...eps.map(code)],
     ['Titre',...eps.map(e=>e.lib)],['Compétence',...eps.map(comp)],['Pondération',...eps.map(e=>compFr(e.poids))],['Sur',...eps.map(e=>compFr(e.total))],['Date',...eps.map(e=>fmtD(e.date))]];
   studs.forEach(s=>L.push([nomEl(s),...eps.map(e=>compFr(effScore(key,per,e.id,s)))]));
   compTelecharger(compNomFichier(key,P,'evaluations'),L); toast('Fiches Cabanga exportées : élèves dans l’ordre alphabétique');
 }
 function exportCabangaComp(key,per){
-  const D=compDef(key)||[], P=periodes().find(p=>p.id===per), studs=compOrdre(carnetEleves(key));
-  const L=[['Élève',...D.flatMap(c=>[c.id+' %',c.id+' lettre']),'Total pondéré %','Total lettre']];
-  studs.forEach(s=>{ const g=compGlobal(key,per,s,D); L.push([nomEl(s),...D.flatMap(c=>{ const r=compPct(key,per,c.id,s); return [r?compFr(Math.round(r.pct)):'',r?compLettre(r.pct):'']; }),g==null?'':compFr(Math.round(g)),compLettre(g)]); });
+  const D=compDef(key)||[], P=periodes().find(p=>p.id===per), studs=compOrdre(carnetEleves(key)), avecCaps=courseHasChaps(key.split('|')[1]);
+  const col=(r)=>r?[compFr(Math.round(r.pct)),compLettre(r.pct)]:['',''];
+  const L=[['Élève',...D.flatMap(c=>[...(avecCaps?[c.id+' capsules %',c.id+' capsules lettre']:[]),c.id+' formatives %',c.id+' formatives lettre'])]];
+  studs.forEach(s=>L.push([nomEl(s),...D.flatMap(c=>[...(avecCaps?col(compCapsPct(key,c.id,s)):[]),...col(compPct(key,per,c.id,s))])]));
   compTelecharger(compNomFichier(key,P,'competences'),L); toast('Tableau par compétence exporté');
 }

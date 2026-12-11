@@ -532,7 +532,7 @@ function pageCarnet(){
       <td><input type="text" data-ev="${i}|total" value="${String(e.total).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|seuil" value="${String(e.seuil).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|poids" value="${String(e.poids).replace('.',',')}" style="width:48px;text-align:center"></td>
-      ${compDef(key)?`<td>${compSelect(i,e,compDef(key))}</td>`:''}
+      ${compDef(key)?`<td>${compChips(i,e,key,compDef(key))}</td>`:''}
       <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>${typeof appPersoBtn==='function'?appPersoBtn(e,i):''}`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10 ; capsule pas validée = 0</div>`
         :e.src==='plateforme'?`<span class="chip elec">plateforme</span>${e.orig&&+e.orig!==+e.total?`<div class="tiny muted">sur ${e.orig} à l'origine</div>`:''}${(S.bilans||[]).some(b=>b.course===co&&b.kind==='formative'&&'F'+b.ch===e.id)?'<div class="tiny muted">faite en ligne</div>':''}`:'<span class="chip">encodée par le prof</span>'}</td>
       <td>${e.src==='plateforme'?'':`<button class="btn sm ghost" data-edel="${i}">Supprimer</button>`}</td></tr>`; }).join('')}
@@ -582,6 +582,8 @@ function bindCarnet(m){
     if(['total','seuil','poids'].includes(f)){ const v=num(i.value); if(isNaN(v)||v<0||(f==='total'&&v===0)){ toast('Nombre invalide'); i.value=e[f]; return; } e[f]=v; if(f==='total'&&+e.seuil>v) e.seuil=v; }
     else e[f]=i.value;
     rer(); pushEvals(); });
+  m.querySelectorAll('[data-ecomp]').forEach(c=>c.onchange=()=>{ const [idx,id]=c.dataset.ecomp.split('|'); const e=ev[+idx], L=evComps(key,e).filter(x=>x!==id); if(c.checked) L.push(id);
+    e.comp=(compDef(key)||[]).map(x=>x.id).filter(x=>L.includes(x)).join(','); rer(); pushEvals(); });
   m.querySelectorAll('[data-edel]').forEach(b=>b.onclick=()=>{ if(!confirm('Supprimer cette évaluation et ses notes ?')) return; ev.splice(+b.dataset.edel,1); rer(); pushEvals(); });
   m.querySelectorAll('[data-ecap]').forEach(s=>s.onchange=()=>{ const [idx,j]=s.dataset.ecap.split('|'); const e=ev[+idx]; e.caps[+j]=s.value;
     const co=key.split('|')[1]; e.lib=`Capsules ${chapLbl(e.caps[0])}${e.caps[0]!==e.caps[1]?' à '+chapLbl(e.caps[1]):''}`; rer(); pushEvals(); });
