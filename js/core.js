@@ -118,12 +118,18 @@ async function pushProg(){
   PENDING++; setSync('cours');
   const taille=JSON.stringify(isProf()||isInvite()?(previewProg||S.prog):S.prog).length;   // le serveur refuse au-delà de 45 000 caractères
   if(taille>40000 && !pushProg.averti){ pushProg.averti=true; toast('Ta progression est presque pleine : préviens ton prof.'); }
-  let r;
-  if(isProf()||isInvite()) r = await API.call('saveMyProg', { prog: previewProg||S.prog });
-  else { r = await API.call('saveProg', { prog: S.prog }); if(r.ok){ S.prog.test.open = r.open || S.prog.test.open; S.prog.banc = r.banc; S.prog.atel = r.atel || {}; } }
+  clearTimeout(pushProg.reessai);
+  const envoi = () => isProf()||isInvite() ? API.call('saveMyProg', { prog: previewProg||S.prog }) : API.call('saveProg', { prog: S.prog });
+  let r = await envoi();
+  /* serveur occupé (toute une classe enregistre en même temps) ou connexion coupée un instant : on réessaie tout de suite une fois */
+  if(!r.ok && (r.code==='net' || r.code==='error')){ await new Promise(x=>setTimeout(x, 2500)); r = await envoi(); }
+  if(r.ok && !(isProf()||isInvite())){ S.prog.test.open = r.open || S.prog.test.open; S.prog.banc = r.banc; S.prog.atel = r.atel || {}; }
   PENDING--;
-  if(!r.ok) PEND_ERR = r.msg || 'Non enregistré';
-  if(saveTimer || PENDING > 0) setSync('cours'); else setSync(r.ok && !PEND_ERR ? 'ok' : 'err', PEND_ERR);
+  /* un envoi réussi efface l'erreur d'avant (sinon l'indicateur restait sur « non enregistré » alors que tout était parti) ;
+     un échec est réessayé tout seul 15 s plus tard */
+  if(r.ok) PEND_ERR = '';
+  else { PEND_ERR = r.msg || 'Non enregistré'; pushProg.reessai = setTimeout(()=>{ if(!saveTimer) pushProg(); }, 15000); }
+  if(saveTimer || PENDING > 0) setSync('cours'); else setSync(r.ok ? 'ok' : 'err', PEND_ERR);
 }
 window.addEventListener('beforeunload', ()=>{ if(saveTimer && !LOCAL){ navigator.sendBeacon && navigator.sendBeacon(CONFIG.API_URL, JSON.stringify({ t: (()=>{try{return localStorage.getItem('plateforme-jeton')}catch(e){return null}})(), a:isProf()||isInvite()?'saveMyProg':'saveProg', p:{ prog:isProf()||isInvite()?(previewProg||S.prog):S.prog } })); } });
 let SYNC_ST = { st:'ok', msg:'' };
