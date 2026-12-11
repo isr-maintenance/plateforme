@@ -455,11 +455,11 @@ function rawAuto(key, ep, stud){
   if(b){ if(!BIL.reps[co]) bilChargerReps(co); return bilanScore(b.id, stud, co); }
   return null;
 }
-/* moyenne des notes formatives (sur 10) des capsules des chapitres choisis ; une capsule pas validée compte 0 */
+/* moyenne des notes formatives (sur 10) des capsules des chapitres choisis ; seules les capsules faites comptent (une capsule pas faite ne compte pas) */
 function capsScore(co, caps, stud){
   const N=chapNums(co), a=N.indexOf(caps[0]), z=N.indexOf(caps[1]); if(a<0||z<0) return null;
   return withProg(progOf(stud), ()=>{ const L=N.slice(Math.min(a,z), Math.max(a,z)+1).flatMap(k=>CHAPTERS[k].caps);
-    if(!L.length) return null; return Math.round(L.reduce((s,c)=>s+(capDone(c)?(capNote(c)??10):0),0)/L.length*10)/10; });
+    const F=L.filter(capDone); if(!F.length) return null; return Math.round(F.reduce((s,c)=>s+(capNote(c)??10),0)/F.length*10)/10; });
 }
 function autoScore(key, ep, stud){
   const v=rawAuto(key,ep,stud); const e=evalsOf(key).find(x=>x.id===ep);
@@ -525,15 +525,15 @@ function pageCarnet(){
 
   <div class="card" style="margin-top:16px"><div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>Évaluations et barème — ${cls(cl).nom} ${COURS.find(x=>x.id===co).titre}</h3><p class="small muted" style="margin:4px 0 0">La date range chaque évaluation dans sa période. Si tu changes les points d'une évaluation faite sur la plateforme, les notes sont recalculées à la même proportion.</p></div>
     <div class="row wrap" style="gap:6px">${chapNums(co).length?`<button class="btn" data-ecaps>+ Colonne « Capsules »</button>`:''}<button class="btn" data-eapp>+ Note d’une application</button><button class="btn" data-eadd>+ Ajouter une évaluation</button></div></div>
-    <div class="scroll-x"><table class="t"><tr><th>Évaluation</th><th>Date</th><th>Période</th><th>Points</th><th>Seuil</th><th>Poids</th>${compDef(key)?'<th>Compétence</th>':''}<th>Origine</th><th></th></tr>
+    <div class="scroll-x"><table class="t"><tr><th>Évaluation</th><th>Date</th><th>Période</th><th>Points</th><th>Seuil</th><th>Poids</th>${compChipsOn(key)?'<th>Compétence</th>':''}<th>Origine</th><th></th></tr>
     ${all.map((e,i)=>{ const p=perOf(e.date); return `<tr><td><input type="text" data-ev="${i}|lib" value="${esc(e.lib)}" style="width:190px"></td>
       <td><input type="date" data-ev="${i}|date" value="${e.date||''}" style="padding:5px 6px"></td>
       <td class="small">${p?esc(p.nom):'<span class="chip warn">hors période</span>'}</td>
       <td><input type="text" data-ev="${i}|total" value="${String(e.total).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|seuil" value="${String(e.seuil).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|poids" value="${String(e.poids).replace('.',',')}" style="width:48px;text-align:center"></td>
-      ${compDef(key)?`<td>${compChips(i,e,key,compDef(key))}</td>`:''}
-      <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>${typeof appPersoBtn==='function'?appPersoBtn(e,i):''}`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10 ; capsule pas validée = 0</div>`
+      ${compChipsOn(key)?`<td>${compChips(i,e,key,compDef(key))}</td>`:''}
+      <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>${typeof appPersoBtn==='function'?appPersoBtn(e,i):''}`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10, des capsules faites seulement</div>`
         :e.src==='plateforme'?`<span class="chip elec">plateforme</span>${e.orig&&+e.orig!==+e.total?`<div class="tiny muted">sur ${e.orig} à l'origine</div>`:''}${(S.bilans||[]).some(b=>b.course===co&&b.kind==='formative'&&'F'+b.ch===e.id)?'<div class="tiny muted">faite en ligne</div>':''}`:'<span class="chip">encodée par le prof</span>'}</td>
       <td>${e.src==='plateforme'?'':`<button class="btn sm ghost" data-edel="${i}">Supprimer</button>`}</td></tr>`; }).join('')}
     </table></div></div>
