@@ -525,18 +525,20 @@ function pageCarnet(){
 
   <div class="card" style="margin-top:16px"><div class="pad row between wrap" style="border-bottom:1px solid var(--line)"><div><h3>Évaluations et barème — ${cls(cl).nom} ${COURS.find(x=>x.id===co).titre}</h3><p class="small muted" style="margin:4px 0 0">La date range chaque évaluation dans sa période. Si tu changes les points d'une évaluation faite sur la plateforme, les notes sont recalculées à la même proportion.</p></div>
     <div class="row wrap" style="gap:6px">${chapNums(co).length?`<button class="btn" data-ecaps>+ Colonne « Capsules »</button>`:''}<button class="btn" data-eapp>+ Note d’une application</button><button class="btn" data-eadd>+ Ajouter une évaluation</button></div></div>
-    <div class="scroll-x"><table class="t"><tr><th>Évaluation</th><th>Date</th><th>Période</th><th>Points</th><th>Seuil</th><th>Poids</th><th>Origine</th><th></th></tr>
+    <div class="scroll-x"><table class="t"><tr><th>Évaluation</th><th>Date</th><th>Période</th><th>Points</th><th>Seuil</th><th>Poids</th>${compDef(key)?'<th>Compétence</th>':''}<th>Origine</th><th></th></tr>
     ${all.map((e,i)=>{ const p=perOf(e.date); return `<tr><td><input type="text" data-ev="${i}|lib" value="${esc(e.lib)}" style="width:190px"></td>
       <td><input type="date" data-ev="${i}|date" value="${e.date||''}" style="padding:5px 6px"></td>
       <td class="small">${p?esc(p.nom):'<span class="chip warn">hors période</span>'}</td>
       <td><input type="text" data-ev="${i}|total" value="${String(e.total).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|seuil" value="${String(e.seuil).replace('.',',')}" style="width:56px;text-align:center"></td>
       <td><input type="text" data-ev="${i}|poids" value="${String(e.poids).replace('.',',')}" style="width:48px;text-align:center"></td>
+      ${compDef(key)?`<td>${compSelect(i,e,compDef(key))}</td>`:''}
       <td class="small">${e.app?`<span class="chip tp">application</span><div class="tiny muted">${esc(appDesc(e))}</div>${typeof appPersoBtn==='function'?appPersoBtn(e,i):''}`:e.dessin?`<span class="chip meca">atelier de dessin</span><div class="tiny muted">${esc(dessinDesc(e))}</div>`:e.caps?`<span class="chip meca">capsules</span> <select data-ecap="${i}|0" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[0]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select> à <select data-ecap="${i}|1" style="padding:3px 4px">${chapNums(co).map(k=>`<option value="${k}" ${k===e.caps[1]?'selected':''}>${chapLbl(k)}</option>`).join('')}</select><div class="tiny muted">moyenne des notes formatives sur 10 ; capsule pas validée = 0</div>`
         :e.src==='plateforme'?`<span class="chip elec">plateforme</span>${e.orig&&+e.orig!==+e.total?`<div class="tiny muted">sur ${e.orig} à l'origine</div>`:''}${(S.bilans||[]).some(b=>b.course===co&&b.kind==='formative'&&'F'+b.ch===e.id)?'<div class="tiny muted">faite en ligne</div>':''}`:'<span class="chip">encodée par le prof</span>'}</td>
       <td>${e.src==='plateforme'?'':`<button class="btn sm ghost" data-edel="${i}">Supprimer</button>`}</td></tr>`; }).join('')}
     </table></div></div>
 
+  ${compDef(key)&&P?compCard(key,per,studs,compDef(key)):''}
   <div class="grid g2" style="margin-top:16px">
     <div class="card pad"><div class="row between wrap"><h3>Périodes du bulletin</h3><button class="btn sm" data-padd>+ Ajouter une période</button></div>
       <p class="small muted">Communes à toute l'école : nombre, noms et dates au choix.</p>
@@ -573,6 +575,8 @@ function bindCarnet(m){
   m.querySelectorAll('[data-som]').forEach(s=>s.onchange=async()=>{ S.carnet.som[s.dataset.som]=s.value; const [mail,uaa]=s.dataset.som.split('|'); await act('setSom',{mail,uaa,v:s.value},'Validation enregistrée'); });
   const lk=m.querySelector('[data-clock]'); if(lk) lk.onclick=async()=>{ const N=notesOf(key), per=S.carnet.per; N.locked[per]=!N.locked[per]; rer(); await act('setNote',{key, kind:'lock', per, v:N.locked[per]}, N.locked[per]?'Période clôturée : les cotes sont figées':'Période rouverte'); };
   const ex=m.querySelector('[data-ccsv]'); if(ex) ex.onclick=exportCarnet;
+  const cev=m.querySelector('[data-ccab-ev]'); if(cev) cev.onclick=()=>exportCabangaEvals(key,S.carnet.per);
+  const cco=m.querySelector('[data-ccab-comp]'); if(cco) cco.onclick=()=>exportCabangaComp(key,S.carnet.per);
   const ev=evalsOf(key); const pushEvals=()=>act('setEvals',{key, evals:ev});
   m.querySelectorAll('[data-ev]').forEach(i=>i.onchange=()=>{ const [idx,f]=i.dataset.ev.split('|'); const e=ev[+idx];
     if(['total','seuil','poids'].includes(f)){ const v=num(i.value); if(isNaN(v)||v<0||(f==='total'&&v===0)){ toast('Nombre invalide'); i.value=e[f]; return; } e[f]=v; if(f==='total'&&+e.seuil>v) e.seuil=v; }
