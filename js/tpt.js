@@ -1,7 +1,8 @@
 /* =========================================================
    TRAITEMENT DE PROBLÈME TECHNIQUE — 5e et 6e EQEM (électricien de maintenance industrielle)
    Contenu original : « Électricien de maintenance industrielle — structure et notes de cours UAA1 à UAA6 »,
-   Philippe Dachelet (Institut Saint-Roch, novembre 2026), référentiel SeGEC D/2024/7362/3/08.
+   Philippe Dachelet (Institut Saint-Roch, novembre 2026 ; version PDF du 9 décembre 2026, 128 pages), référentiel SeGEC D/2024/7362/3/08.
+   Chaque capsule a son « sec » (section du cours) et son « pdf » (page du PDF lié au cours dans la Bibliothèque).
    Ici : le plan des deux cours, le formulaire (annexe B du cours) et les petits outils communs.
    Chapitres : js/tpt-5.js (5e : fin UAA2 et UAA3, début UAA4 et UAA5) et js/tpt-6.js (6e : fin UAA5, UAA6, fin UAA4).
    Clé interne d'un chapitre : « 50.N » en 5e, « 60.N » en 6e ; il s'affiche « N ».
