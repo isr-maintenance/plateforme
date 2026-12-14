@@ -11,7 +11,7 @@
    ========================================================= */
 const TPT5='5eqem-tpt', TPT6='6eqem-tpt';
 const TPT5_PLAN = [
-  ['Les protections en armoire','disjoncteur, disjoncteur-moteur, différentiel, DDR réglable','UAA2'],
+  ['Les protections en armoire','rappel de 4e · disjoncteur, disjoncteur-moteur, différentiel, DDR réglable','UAA2'],
   ['Temporisés, bobines MN et MX, surveillance, parafoudres','chronogrammes, sécurité positive, surtensions','UAA2'],
   ['Courant alternatif, puissances, éléments paramétrables','P, Q, S, cos φ, variateur, API, PID','UAA2'],
   ['Pneumatique, hydraulique et mécanique','force d’un vérin, distributeurs, purge, appoint, roulements','UAA3'],
@@ -50,6 +50,7 @@ function defTPT(y, n, ch){
     prereqNote:'Chaque point se coche tout seul quand la capsule correspondante est validée. Le geste lui-même se vérifie à l’atelier, avec ton prof.' }, ch));
 }
 /* petits blocs de texte */
+const tpRappel = () => `<div class="note"><b>Rappel de 4e</b>Selon l’annexe A du cours, cette matière se voit en 4e. Ici, tu la revois et tu l’appliques avant d’aller plus loin.</div>`;
 const tpGoal = t => `<p class="small muted" style="margin:0 0 10px"><b>À la fin de cette capsule :</b> <i>${t}</i></p>`;
 const tpNote = (t, h) => `<div class="note"><b>${t}</b>${h}</div>`;
 const tpRet = h => `<div class="note ok"><b>À retenir</b>${h}</div>`;

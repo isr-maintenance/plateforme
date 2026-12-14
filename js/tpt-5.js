@@ -17,8 +17,8 @@ defTPT(5, 1, {
     P51cq3:{q:'Un 300 mA instantané est en amont d’un 30 mA instantané. Est-ce sélectif ?',o:['Oui, les sensibilités suffisent','Non : il faut aussi temporiser l’amont (type S ou Δt réglé)','Non : il faut un 30 mA en amont'],g:1,e:'Sensibilité 2 à 3 fois plus grande en amont ET temps de non-déclenchement supérieur au temps de coupure de l’aval.',r:'P51c'},
   },
   caps:[
-    {id:'P51a', sec:'3.4 a-c, f', pdf:54, t:'Le disjoncteur : courbes, pouvoir de coupure, équivalent', quiz:['P51aq1','P51aq2'], ex:{keys:['P51a_mag','P51a_eq'], lbl:'Seuils et équivalent'},
-     body:()=>`${window.capVideo('videos/p51-disjoncteur/capsule.mp4','Choisir un disjoncteur équivalent (1 min 08)',1)}${tpGoal('Je sais lire un disjoncteur (In, courbe, pouvoir de coupure, pôles) et justifier un équivalent.')}
+    {id:'P51a', sec:'3.4 a-c, f · rappel de 4e', pdf:54, t:'Le disjoncteur : courbes, pouvoir de coupure, équivalent', quiz:['P51aq1','P51aq2'], ex:{keys:['P51a_mag','P51a_eq'], lbl:'Seuils et équivalent'},
+     body:()=>`${window.capVideo('videos/p51-disjoncteur/capsule.mp4','Choisir un disjoncteur équivalent (1 min 08)',1)}${tpRappel()}${tpGoal('Je sais lire un disjoncteur (In, courbe, pouvoir de coupure, pôles) et justifier un équivalent.')}
       <p>Un disjoncteur magnétothermique a deux déclencheurs : le <b>thermique</b> (bilame, lent) pour les surcharges et le <b>magnétique</b> (bobine, instantané) pour les courts-circuits. La courbe dit à partir de combien de fois In le magnétique coupe instantanément.</p>
       ${tbl(['Courbe','Seuil magnétique','Usage'],[['B','3 à 5 × In','grandes longueurs de câble, circuits résistifs, protection des personnes en TN'],['C','5 à 10 × In','usage général, éclairage, prises, petits moteurs'],['D','10 à 20 × In','forts appels de courant : transformateurs, moteurs à démarrage difficile']])}
       <p>Le <b>pouvoir de coupure</b> (Icn en kA) est le courant de court-circuit maximal que l’appareil coupe sans être détruit. Il doit être au moins égal au courant de court-circuit présumé à cet endroit. Le <b>calibre</b> protège le câble : il ne dépasse jamais le courant admissible de la canalisation. Valeurs usuelles du RGIE pour les circuits terminaux en cuivre : 1,5 mm² → 16 A ; 2,5 mm² → 20 A (25 A pour certains circuits de prises selon la pose) ; 4 mm² → 25 A ; 6 mm² → 32 A. Vérifie toujours dans les tables du RGIE selon la pose.</p>
@@ -37,8 +37,8 @@ defTPT(5, 1, {
          ['4P C20 · 6 kA','non','Nombre de pôles différent.'],
          ['3P C20 · 6 kA · 440 V','oui','Tension d’emploi égale ou supérieure : accepté.']],ok:'Juste : tu as vérifié chaque caractéristique critique.'});
      }},
-    {id:'P51b', sec:'3.4 b, d, e', pdf:55, t:'Fusible ou disjoncteur, sélectivité, disjoncteur-moteur', quiz:['P51bq1','P51bq2'], ex:{keys:['P51b_fd','P51b_cl'], lbl:'Choisir et régler'},
-     body:()=>`${tpGoal('Je sais comparer fusible et disjoncteur, expliquer la sélectivité et régler un disjoncteur-moteur.')}
+    {id:'P51b', sec:'3.4 b, d, e · rappel de 4e', pdf:55, t:'Fusible ou disjoncteur, sélectivité, disjoncteur-moteur', quiz:['P51bq1','P51bq2'], ex:{keys:['P51b_fd','P51b_cl'], lbl:'Choisir et régler'},
+     body:()=>`${tpRappel()}${tpGoal('Je sais comparer fusible et disjoncteur, expliquer la sélectivité et régler un disjoncteur-moteur.')}
       <p>Il y a <b>sélectivité</b> quand, sur un défaut, seul le disjoncteur juste en amont du défaut déclenche : le reste de l’installation continue de tourner.</p>
       <p>Le <b>disjoncteur-moteur</b> réunit le sectionnement, la protection magnétique (fixe, environ 13 × Ir) et la protection thermique réglable Ir. On règle Ir sur le courant nominal de la plaque du moteur, pour la tension et le couplage utilisés. La <b>classe</b> dit le temps admis au démarrage : 10 pour un démarrage normal, 20 ou 30 pour les démarrages longs.</p>
       ${tpEx('moteur 400 V Y, In = 8,2 A, démarrage direct d’un convoyeur.','Disjoncteur-moteur de plage 6-10 A, molette sur 8,2 A, classe 10. S’il déclenche au démarrage : on vérifie la charge mécanique et la durée de démarrage.')}
@@ -50,8 +50,8 @@ defTPT(5, 1, {
          ['Tous les pôles s’ouvrent ensemble','d'],['Erreur fréquente : le remplacer par un calibre supérieur','f'],['Erreur fréquente : le réarmer plusieurs fois sans chercher la cause','d']],ok:'Juste.'});
        mountSortW(tpBox(root,'P51bc'),'P51b_cl',{cats:[['10','Classe 10'],['30','Classe 20 ou 30']],items:[['Convoyeur, démarrage normal','10'],['Ventilateur à forte inertie','30'],['Broyeur','30'],['Pompe centrifuge, démarrage direct normal','10']],ok:'Juste : la classe suit la durée du démarrage.'});
      }},
-    {id:'P51c', sec:'3.5', pdf:57, t:'Le différentiel et le DDR réglable', quiz:['P51cq1','P51cq2','P51cq3'], ex:{keys:['P51c_type','P51c_ra','P51c_test'], lbl:'Type, règle des 50 V, test'},
-     body:()=>`${tpGoal('Je sais choisir la sensibilité, le type et la temporisation d’un différentiel, régler un DDR et le tester.')}
+    {id:'P51c', sec:'3.5 · rappel de 4e', pdf:57, t:'Le différentiel et le DDR réglable', quiz:['P51cq1','P51cq2','P51cq3'], ex:{keys:['P51c_type','P51c_ra','P51c_test'], lbl:'Type, règle des 50 V, test'},
+     body:()=>`${tpRappel()}${tpGoal('Je sais choisir la sensibilité, le type et la temporisation d’un différentiel, régler un DDR et le tester.')}
       <p>Les conducteurs actifs traversent un tore. Normalement, la somme des courants est nulle. Si une partie du courant s’échappe vers la terre, le tore voit un courant différentiel et le différentiel déclenche quand il dépasse le seuil : <b>entre IΔn/2 et IΔn</b>.</p>
       ${tbl(['Type','Détecte','Exemple'],[['AC','courants alternatifs sinusoïdaux','récepteurs résistifs (de moins en moins utilisé)'],['A','AC + courants pulsés redressés','usage général actuel, électronique monophasée'],['F','A + hautes fréquences mixtes','variateurs monophasés, pompes à chaleur'],['B','F + courants continus lisses','variateurs triphasés, bornes de recharge, onduleurs']])}
       <p>Le <b>DDR</b> (relais différentiel + tore séparé) commande la bobine MX ou MN d’un disjoncteur. On y règle IΔn (0,03 à 30 A), Δt (0 – 60 – 150 – 300 – 500 – 1 000 ms…) et le seuil de pré-alarme (souvent 50 % de IΔn).</p>
@@ -87,8 +87,8 @@ defTPT(5, 2, {
     P52bq2:{q:'Un parafoudre a un voyant rouge. Que fais-tu ?',o:['Rien, c’est normal','Je remplace la cartouche débrochable','Je le ponte'],g:1,e:'Le voyant rouge signale une cartouche défectueuse : elle se remplace.',r:'P52b'},
   },
   caps:[
-    {id:'P52a', sec:'3.6', pdf:61, t:'Le relais temporisé', quiz:['P52aq1','P52aq2'], ex:{keys:['P52a_fn','P52a_reg'], lbl:'Fonctions et réglage'},
-     body:()=>`${tpGoal('Je sais reconnaître une fonction de temporisation, lire un chronogramme et régler un relais équivalent.')}
+    {id:'P52a', sec:'3.6 · rappel de 4e', pdf:61, t:'Le relais temporisé', quiz:['P52aq1','P52aq2'], ex:{keys:['P52a_fn','P52a_reg'], lbl:'Fonctions et réglage'},
+     body:()=>`${tpRappel()}${tpGoal('Je sais reconnaître une fonction de temporisation, lire un chronogramme et régler un relais équivalent.')}
       ${tbl(['Fonction','Code usuel','Comportement'],[['Retard à l’enclenchement (travail)','A / E / ON-delay','le contact bascule t secondes après l’alimentation de la commande'],['Retard au déclenchement (repos)','B / R / OFF-delay','le contact bascule tout de suite, revient t secondes après la coupure'],['Impulsion à l’enclenchement','Wu / Ei','contact fermé pendant t à l’alimentation'],['Clignotant','Bi / Bp','alternance marche / arrêt'],['Étoile-triangle','ST / Y-Δ','deux contacts avec un temps mort de commutation']])}
       <p>Repérage : contacts temporisés 15-16-18 (ou 55-56, 67-68 selon les fabricants), bobine A1-A2, parfois une entrée de commande séparée B1. Un relais multifonction se règle par trois sélecteurs : <b>fonction</b>, <b>gamme</b> (0,1 s à 100 h) et <b>valeur</b>.</p>
       ${tpEx('un multifonction remplace un relais « travail » de 8 s.','Fonction A, gamme 1-10 s, valeur 8. On vérifie au chronomètre : le contact bascule 8 s après l’appui sur la commande.')}
@@ -188,8 +188,8 @@ defTPT(5, 4, {
     P54cq2:{q:'La pompe est arrêtée. Peut-on desserrer un raccord ?',o:['Oui','Non, pas avant d’avoir déchargé l’accumulateur et vu le manomètre à 0 bar','Oui, si on porte des gants'],g:1,e:'Un jet d’huile à 200 bar traverse la peau. Les vérins verticaux sont calés ou en position basse.',r:'P54c'},
   },
   caps:[
-    {id:'P54a', sec:'4.3', pdf:75, t:'La pneumatique : de l’air comprimé à la force du vérin', quiz:['P54aq1'], ex:{keys:['P54a_F'], lbl:'Force et pression'},
-     body:()=>`${window.capVideo('videos/p54-verin/capsule.mp4','La force d’un vérin (1 min 03)',1)}${tpGoal('Je sais décrire la chaîne de l’air comprimé et calculer la force d’un vérin.')}
+    {id:'P54a', sec:'4.3 · rappel de 4e', pdf:75, t:'La pneumatique : de l’air comprimé à la force du vérin', quiz:['P54aq1'], ex:{keys:['P54a_F'], lbl:'Force et pression'},
+     body:()=>`${window.capVideo('videos/p54-verin/capsule.mp4','La force d’un vérin (1 min 03)',1)}${tpRappel()}${tpGoal('Je sais décrire la chaîne de l’air comprimé et calculer la force d’un vérin.')}
       <p>Compresseur → réservoir (purge, soupape) → sécheur → réseau → unité <b>FRL</b> au pied de chaque machine : Filtre (purge du condensat), Régulateur de pression (manomètre), Lubrificateur (de moins en moins utilisé).</p>
       ${formula('F = p × S · 1 bar = 10<sup>5</sup> Pa = 10 N/cm²','S en cm², p en bar → F = p × 10 × S en N')}
       ${tpEx('vérin d’alésage 50 mm sous 6 bar.','S = π × 5² ÷ 4 = 19,6 cm². F = 6 × 10 × 19,6 = 1 178 N (≈ 120 kg) en sortie. En rentrée, on retire la surface de la tige.')}
@@ -198,8 +198,8 @@ defTPT(5, 4, {
        const v=vx('P54a_F',{D:[32,40,50,63,80],p:[5,6,7],F:[400,600,900]}), S=Math.PI*(v.D/10)**2/4;
        mountDrillW(tpBox(root,'P54aw'),'P54a_F',{rows:[{q:'Surface du piston S',unit:'cm²',ans:S,hint:'S = π × D² ÷ 4, avec D en cm.'},{q:'Force théorique en sortie',unit:'N',ans:v.p*10*S},{q:`Pression minimale pour ${v.F} N`,unit:'bar',ans:v.F/(10*S),hint:'p = F ÷ S en N/cm², puis ÷ 10 pour des bars.'}],ok:'Juste. En pratique, on garde une marge sur la pression.'});
      }},
-    {id:'P54b', sec:'4.4', pdf:76, t:'L’électropneumatique', quiz:['P54bq1','P54bq2'], ex:{keys:['P54b_iso','P54b_diag'], lbl:'Orifices et diagnostic'},
-     body:()=>`${tpGoal('Je sais identifier un distributeur, lire un schéma électropneumatique et diagnostiquer un vérin.')}
+    {id:'P54b', sec:'4.4 · rappel de 4e', pdf:76, t:'L’électropneumatique', quiz:['P54bq1','P54bq2'], ex:{keys:['P54b_iso','P54b_diag'], lbl:'Orifices et diagnostic'},
+     body:()=>`${tpRappel()}${tpGoal('Je sais identifier un distributeur, lire un schéma électropneumatique et diagnostiquer un vérin.')}
       ${tbl(['Désignation','Usage'],[['3/2','vérin simple effet, vanne de coupure'],['5/2','vérin double effet'],['5/3 centre fermé, ouvert ou en pression','arrêt du vérin en position intermédiaire']])}
       <p>Un distributeur se désigne par <b>nombre d’orifices / nombre de positions</b>. Monostable : une bobine et un ressort. Bistable : deux bobines, mémoire de position.</p>
       <p>Le lien entre les schémas se fait par le repère : la bobine <b>1Y1</b> du schéma pneumatique (vérin 1A, distributeur 1V1, capteurs 1S1/1S2) est la même que celle du schéma électrique.</p>
