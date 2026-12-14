@@ -110,7 +110,7 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 - Source : « Électricien de maintenance industrielle — Cours UAA1 à UAA6 » de P. Dachelet (Word de novembre 2026, PDF du 9 décembre 2026, 128 pages, lié aux deux cours dans la Bibliothèque).
 - Chaque capsule a `pdf:` = page de ce PDF : le bouton « Voir dans le PDF · p. N » ouvre le PDF du cours (`data-pdfkey` = le cours), pas celui d’Électricité 4e. Si le PDF change, mets à jour ces numéros de page.
-- Annexe A du PDF de décembre : 3.2 à 3.6 et 4.2 à 4.4 se voient en 4e. Philippe a choisi de les garder en 5e comme rappel : capsules `P51a`, `P51b`, `P51c`, `P52a`, `P54a`, `P54b` avec « · rappel de 4e » dans `sec` et l’encadré `tpRappel()` (`js/tpt.js`).
+- Annexe A du PDF de décembre : 3.2 à 3.6 et 4.2 à 4.4 se voient en 4e. Philippe a choisi de les garder en 5e comme rappel : capsules `P51a`, `P51b`, `P51c`, `P52a`, `P54a`, `P54b`, `P54d` avec « · rappel de 4e » dans `sec` et l’encadré `tpRappel()` (`js/tpt.js`).
 - Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) est décrit plus bas.
 - Fichiers : `js/tpt.js` (plans `TPT5_PLAN` / `TPT6_PLAN`, formulaire de l’annexe B, petits outils `tpGoal`, `tpVig`, `tpEx`…), `js/tpt-5.js` (chapitres 1 à 6 de 5e), `js/tpt-6.js` (chapitres 1 à 5 de 6e).
 - `defTPT(année, n, {Q, caps, prereq})` : clé `50.n` en 5e, `60.n` en 6e (affichée `n`), `noEval:true`, synthèse « Ce que tu sais faire maintenant ».
