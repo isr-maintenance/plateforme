@@ -108,7 +108,8 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 ## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
 
-- Source : « Électricien de maintenance industrielle — structure et notes de cours UAA1 à UAA6 » de P. Dachelet (Word, novembre 2026).
+- Source : « Électricien de maintenance industrielle — Cours UAA1 à UAA6 » de P. Dachelet (Word de novembre 2026, PDF du 9 décembre 2026, 128 pages, lié aux deux cours dans la Bibliothèque).
+- Chaque capsule a `pdf:` = page de ce PDF : le bouton « Voir dans le PDF · p. N » ouvre le PDF du cours (`data-pdfkey` = le cours), pas celui d’Électricité 4e. Si le PDF change, mets à jour ces numéros de page.
 - Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) est décrit plus bas.
 - Fichiers : `js/tpt.js` (plans `TPT5_PLAN` / `TPT6_PLAN`, formulaire de l’annexe B, petits outils `tpGoal`, `tpVig`, `tpEx`…), `js/tpt-5.js` (chapitres 1 à 6 de 5e), `js/tpt-6.js` (chapitres 1 à 5 de 6e).
 - `defTPT(année, n, {Q, caps, prereq})` : clé `50.n` en 5e, `60.n` en 6e (affichée `n`), `noEval:true`, synthèse « Ce que tu sais faire maintenant ».
