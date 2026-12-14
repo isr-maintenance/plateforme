@@ -16,7 +16,7 @@
    Toutes les pièces sont créées pour l'appli (aucune ne vient d'un livre).
    ===================================================================== */
 
-import { retouche, svgObjets, bornesObjet, aVfPerso } from './retouches.js';
+import { retoucheVue, svgObjets, bornesObjet, aVfPerso } from './retouches.js';
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const DEB = 3;
 
@@ -258,6 +258,11 @@ const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 const f2 = (v) => Math.round(v * 100) / 100;
 const nb = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
 
+/** Flèche VF en 3D : vers la face avant d'origine (pièce tournée : pc._vf). */
+const vf3 = (pc) => pc._vf || [[pc.L / 2, -30, pc.H * 0.85], [pc.L / 2, -3, pc.H * 0.85]];
+/** Matière au point p = [x, y, z] (pour l'éditeur de cotes). */
+export const dedansPrisme = (pc) => { const o = outils(pc); return (p) => o.dedans(p[0], p[1], p[2]); };
+
 export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, fleche = null, brut = false } = {}) {
   const pr = ([x, y, z]) => [(x - y) * C30, -((x + y) * S30 + z)];
   const trait = 'stroke="#111" stroke-width="1.5" stroke-linecap="round"';
@@ -315,6 +320,7 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
         const oA = offDe(vs[k]), oB = offDe(vs[k + 1]);
         const Ao = pr(A3.map((v, i) => v + oA[i])), Bo = pr(B3.map((v, i) => v + oB[i]));
         const ob = { t: 'q', e1: [A, Ao], e2: [B, Bo], txt: '' }; objs.push(ob);
+        { const i = [0, 1, 2].find((j) => Math.abs(A3[j] - vs[k]) < 1e-6 && Math.abs(B3[j] - vs[k + 1]) < 1e-6) ?? 0, n = Math.hypot(...oA) || 1; ob.g3 = { A: A3, B: B3, ax: 'xyz'[i], D: A3.map((v, j) => v + oA[j]), od: oA.map((v) => v / n) }; }
         const Lg = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (Lg < 1) continue;
         const u = [(Bo[0] - Ao[0]) / Lg, (Bo[1] - Ao[1]) / Lg];
         const txt = nb(vs[k + 1] - vs[k]), demi = txt.length * 2.6 + 0.8;
@@ -422,6 +428,7 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
         const pt = (q, d) => pr(q.map((v, i) => v + dir[i] * d)), bas = [bord[0], bord[1], 0];
         const C = pr(c3), H = pt(bord, e + 3), B0 = pr(bas), B = pt(bas, e + 3), Ht = pt(bord, e), Bt = pt(bas, e);
         const ob = { t: 'q', e1: [C, H], e2: [B0, B], d: [Bt, Ht], court: false }; objs.push(ob);
+        ob.g3 = { A: bas, B: c3, ax: 'z', D: bas.map((v, i) => v + dir[i] * e), od: dir };
         const Lg = Math.hypot(Ht[0] - Bt[0], Ht[1] - Bt[1]), u = [(Ht[0] - Bt[0]) / Lg, (Ht[1] - Bt[1]) / Lg];
         
         const txt = nb(c3[2]), w = txt.length * 5.5, yT = (Ht[1] + Bt[1]) / 2 + 3;
@@ -436,7 +443,7 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
     }
 
     if (fleche) {   // zone de la flèche VF : les libellés Ø l'évitent
-      const xm = pc.L / 2, zf = pc.H * 0.85, a = pr([xm, -30, zf]), b = pr([xm, -3, zf]);
+      const [a, b] = vf3(pc).map(pr);
       boites.push([Math.min(a[0], b[0]) - 4, Math.min(a[1], b[1]) - 16, Math.max(a[0], b[0]) + 22, Math.max(a[1], b[1]) + 4]);
     }
     for (const t of pc.trous) {
@@ -450,16 +457,16 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
       const coupe = ([dx, dy]) => { for (let k = 1; k < 10; k++) { const x = c[0] + dx * k / 10, y = c[1] + dy * k / 10; if ([...axeEt, ...serres, ...boites].some((e) => x > e[0] - 1 && x < e[2] + 1 && y > e[1] - 1 && y < e[3] + 1)) return true; } return false; };
       const [dx, dy, sg] = essais.find((e) => libre(boite(e)) && !coupe(e)) || essais.find((e) => libre(boite(e))) || essais[0];
       const q = [c[0] + dx, c[1] + dy];
-      objs.push({ t: 'r', c, q, sg, txt: `Ø${nb(t.d)}` });
+      objs.push({ t: 'r', c, q, sg, txt: `Ø${nb(t.d)}`, g3: { c: t._c } });
       const bx = boite([dx, dy, sg]); tous.push([bx[0], bx[1]], [bx[2], bx[3]]);
       boites.push(bx);
     }
 
   }
-  const ret = retouche(pc.id);
+  const ret = retoucheVue(pc);
   if (brut) {
-    const xm = pc.L / 2, zf = pc.H * 0.85, vf = fleche ? fleche(pr([xm, -30, zf]), pr([xm, -3, zf])) : { svg: '', pts: [] };
-    return { corps: corps + repere, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets, aretes: aretesVues, trous: pc.trous.filter((t) => t._c).map((t) => ({ c: t._c, r: t.d / 2, axe: t.axe })), corpsBornes: tous.slice(0, nTous).concat(vf.pts) };
+    const vf = fleche ? fleche(...vf3(pc).map(pr)) : { svg: '', pts: [] };
+    return { piece: pc, corps: corps + repere, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets, aretes: aretesVues, trous: pc.trous.filter((t) => t._c).map((t) => ({ c: t._c, r: t.d / 2, axe: t.axe })), corpsBornes: tous.slice(0, nTous).concat(vf.pts) };
   }
   if (cotes) {
     const liste = ret || objs;
@@ -467,8 +474,7 @@ export function svgPrisme(pc, { cotes = true, largeur = 420, arete = true, flech
     cot += svgObjets(liste); for (const o of liste) tous.push(...bornesObjet(o));
   }
   if (fleche && !(cotes && aVfPerso(ret))) {
-    const xm = pc.L / 2, zf = pc.H * 0.85;
-    const r = fleche(pr([xm, -30, zf]), pr([xm, -3, zf])); cot += r.svg; tous.push(...r.pts);
+    const r = fleche(...vf3(pc).map(pr)); cot += r.svg; tous.push(...r.pts);
   }
   const m = 10, us = tous.map((p) => p[0]), vs = tous.map((p) => p[1]);
   const x0 = Math.min(...us) - m, y0 = Math.min(...vs) - m, w = Math.max(...us) - Math.min(...us) + 2 * m, h = Math.max(...vs) - Math.min(...vs) + 2 * m;

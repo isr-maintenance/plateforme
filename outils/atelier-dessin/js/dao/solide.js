@@ -14,7 +14,8 @@
    prim extrudé = { ax, a: [a0, a1], f: profil (u, v), nerv? }
    prim de révolution = { k: 'rev', ax, c: [u, v], prof: [[w, r], …] }
      ax : 'x' | 'y' | 'z' (u, v) = (y, z) | (x, z) | (x, y),
-          ou { w: [dx, dy, dz], o: [x, y, z] } (axe quelconque, extrudé seulement).
+          ou { w: [dx, dy, dz], o: [x, y, z], u? } (axe quelconque, extrudé seulement ; u : direction
+          de la 1re coordonnée du profil, sinon choisie d'après w).
    Calcul : toutes les faces sont planes (arcs découpés tous les 3°) ; les
    arêtes candidates sont les intersections de faces ; on garde celles
    qui sont de vraies arêtes (motif de matière autour du point, les
@@ -51,7 +52,7 @@ function repere(ax) {
     const I = AXES[ax], e = (i) => [0, 1, 2].map((k) => (k === i ? 1 : 0));
     return { I, U: e(I[0]), V: e(I[1]), W: e(I[2]), O: [0, 0, 0] };
   }
-  const W = unit(ax.w), U = unit(Math.abs(W[1]) < 0.9 ? croix([0, 1, 0], W) : croix([1, 0, 0], W)), V = croix(W, U);
+  const W = unit(ax.w), U = ax.u ? unit(ax.u) : unit(Math.abs(W[1]) < 0.9 ? croix([0, 1, 0], W) : croix([1, 0, 0], W)), V = croix(W, U);
   return { I: null, U, V, W, O: ax.o || [0, 0, 0] };
 }
 function compiler(pr) {
@@ -643,7 +644,17 @@ function simplifier(b) {   // Douglas-Peucker fermé
 
 /* ---------- utilisation : vues, coupe, perspective ---------- */
 import { SOLIDES } from './cahier-solides.js';
-import { retouche, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
+import { retoucheVue, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
+/** Perspective isométrique seule (pièce tournée, éditeur de cotes) : { iso, segs3 } (arêtes vues en 3D). */
+export function isoSolide(pc) {
+  const dirs = directions(pc).filter((d) => d.nom === 'iso'), ar = aretes(pc, null, [], dirs), m = [], segs3 = [];
+  for (const { a, b, vis } of ar) { if (vis[0] !== 1) continue; m.push({ p: dirs[0].P(a), q: dirs[0].P(b), s: 'v' }); segs3.push([a, b]); }
+  return { iso: vers2D(m), segs3 };
+}
+/** Matière au point p = [x, y, z] (pour l'éditeur de cotes). */
+export const dedansSolide = (pc) => outils(pc).dedans;
+/** Le repère (u, v, w) d'un prim (pour le tourner). */
+export const repereDe = (ax) => repere(ax);
 function donnees(pc) { if (!pc._r) pc._r = SOLIDES[pc.id] || calculSolide(pc); return pc._r; }
 export function solide(def) {
   const pc = { ...def, cs: true, creux: def.creux || [] };
@@ -760,7 +771,8 @@ export function svgSolide(pc, { cotes = true, largeur = 420, fleche = null, brut
     const fl = (t, u) => { const n = [-u[1], u[0]], Lf = 5; return `<path d="M${f2(t[0])} ${f2(t[1])}L${f2(t[0] - u[0] * Lf + n[0] * 1.6)} ${f2(t[1] - u[1] * Lf + n[1] * 1.6)}L${f2(t[0] - u[0] * Lf - n[0] * 1.6)} ${f2(t[1] - u[1] * Lf - n[1] * 1.6)}Z" fill="#1d5fd1"/>`; };
     const cote = (A3, B3, off, txt) => {
       const A = pr(A3), B = pr(B3), Ao = pr(A3.map((v, i) => v + off[i])), Bo = pr(B3.map((v, i) => v + off[i]));
-      objs.push(coteObj(A, B, Ao, Bo, txt));
+      const ob = coteObj(A, B, Ao, Bo, txt), n = Math.hypot(...off) || 1; objs.push(ob);
+      ob.g3 = { A: A3, B: B3, ax: 'xyz'[[0, 1, 2].sort((i, j) => Math.abs(B3[j] - A3[j]) - Math.abs(B3[i] - A3[i]))[0]], D: A3.map((v, i) => v + off[i]), od: off.map((v) => v / n) };
       cot += `<path d="M${f2(A[0])} ${f2(A[1])}L${f2(Ao[0])} ${f2(Ao[1])}M${f2(B[0])} ${f2(B[1])}L${f2(Bo[0])} ${f2(Bo[1])}" ${fin} stroke-dasharray="2 2" fill="none"/>`;
       const Lg = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (Lg < 1) return;
       const u = [(Bo[0] - Ao[0]) / Lg, (Bo[1] - Ao[1]) / Lg];
@@ -779,14 +791,14 @@ export function svgSolide(pc, { cotes = true, largeur = 420, fleche = null, brut
     for (const c of pc.cotes || []) cote(c.a, c.b, c.off, c.txt || nb(Math.hypot(...c.b.map((v, k) => v - c.a[k]))));
     for (const rp of pc.reperes || []) {
       const c = pr(rp.p), q = [c[0] + (rp.dx ?? 20), c[1] - (rp.dy ?? 24)], g = (rp.dx ?? 20) < 0;
-      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: g ? -1 : 1, txt: rp.txt });
+      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: g ? -1 : 1, txt: rp.txt, g3: { c: rp.p } });
       cot += `<path d="M${f2(c[0])} ${f2(c[1])}L${f2(q[0])} ${f2(q[1])}h${g ? -16 : 16}" ${fin} fill="none"/><circle cx="${f2(c[0])}" cy="${f2(c[1])}" r="1.3" fill="#1d5fd1"/><text x="${f2(q[0] + (g ? -2 : 2))}" y="${f2(q[1] - 2)}" ${g ? 'text-anchor="end" ' : ''}font-size="9" font-family="Segoe UI,Arial,sans-serif" fill="#1d5fd1">${rp.txt}</text>`;
       const lg = rp.txt.length * 5.2 + 20; tous.push([q[0] + (g ? -lg : lg), q[1] - 12]);
     }
   }
-  const vf = fleche ? fleche(pr([pc.L / 2, -30, pc.H * 0.85]), pr([pc.L / 2, -3, pc.H * 0.85])) : { svg: '', pts: [] };
-  const ret = retouche(pc.id);
-  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
+  const vf = fleche ? fleche(...(pc._vf || [[pc.L / 2, -30, pc.H * 0.85], [pc.L / 2, -3, pc.H * 0.85]]).map(pr)) : { svg: '', pts: [] };
+  const ret = retoucheVue(pc);
+  if (brut) return { piece: pc, corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: sommetsR, corpsBornes: tous.slice(0, nCorps).concat(vf.pts) };
   if (!cotes) cot = '';
   else if (ret) { tous.length = nCorps; cot = svgObjets(ret); for (const o of ret) tous.push(...bornesObjet(o)); }
   if (!(cotes && aVfPerso(ret))) { cot += vf.svg; tous.push(...vf.pts); }

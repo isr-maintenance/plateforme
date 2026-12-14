@@ -14,7 +14,8 @@ import { boite, intervallesZ } from './pieces.js';
 import { svgRevolution } from './revolution.js';
 import { svgPrisme } from './prisme.js';
 import { svgSolide, perspSolide } from './solide.js';
-import { retouche, svgObjets, bornesObjet, coteObj, accroches, aVfPerso } from './retouches.js';
+import { retoucheVue, svgObjets, bornesObjet, coteObj, accroches, aVfPerso, orientPubliee } from './retouches.js';
+import { tournerPiece } from './orientation.js';
 
 const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 const f2 = (v) => Math.round(v * 100) / 100;
@@ -30,15 +31,21 @@ export function flecheFace(s, e) {
   return { svg, pts: [s, e] };
 }
 
-/** Pièce « à plat » pour l'éditeur de cotes : { corps, vf, auto, objs, sommets, corpsBornes }, quel que soit le type. */
-export function brutPerspective(piece) {
-  if (piece.rev) return svgRevolution(piece, { brut: true });
+/** Pièce « à plat » pour l'éditeur de cotes : { corps, vf, auto, objs, sommets, corpsBornes, piece }, quel que soit le type.
+ *  q : quarts de tour (par défaut : l'orientation publiée pour les élèves) ; piece = la pièce dessinée (tournée). */
+export function brutPerspective(piece0, { q } = {}) {
+  const qq = q ?? orientPubliee(piece0.id), piece = (qq && tournerPiece(piece0, qq)) || piece0;
+  if (piece.rev) return { ...svgRevolution(piece, { brut: true }), piece };
   if (piece.p3) return svgPrisme(piece, { brut: true, fleche: flecheFace });
   if (piece.cs) return svgSolide(piece, { brut: true, fleche: flecheFace });
   return svgPerspective(piece, { brut: true });
 }
 
 export function svgPerspective(piece, { cotes = true, largeur = 420, brut = false } = {}) {
+  if (!brut && !piece._rot) {   // orientation choisie par le prof pour les élèves
+    const q = orientPubliee(piece.id), t = q && tournerPiece(piece, q);
+    if (t) return svgPerspective(t, { cotes, largeur });
+  }
   if (!brut && piece.rev) return svgRevolution(piece, { cotes, largeur });
   if (!brut && piece.p3) return svgPrisme(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
   if (!brut && piece.cs) return svgSolide(piece, { cotes, largeur, fleche: cotes ? flecheFace : null });
@@ -99,7 +106,8 @@ export function svgPerspective(piece, { cotes = true, largeur = 420, brut = fals
       const A3 = pt3(vs[k]), B3 = pt3(vs[k + 1]);
       const A = pr(A3), B = pr(B3);
       const Ao = pr([A3[0] + off[0], A3[1] + off[1], A3[2] + off[2]]), Bo = pr([B3[0] + off[0], B3[1] + off[1], B3[2] + off[2]]);
-      objs.push(coteObj(A, B, Ao, Bo, nb(vs[k + 1] - vs[k])));
+      const ob = coteObj(A, B, Ao, Bo, nb(vs[k + 1] - vs[k])); objs.push(ob);
+      { const ax = 'xyz'[[0, 1, 2].find((i) => Math.abs(B3[i] - A3[i]) > 1e-9) ?? 0], n = Math.hypot(...off); ob.g3 = { A: A3, B: B3, ax, D: A3.map((v, i) => v + off[i]), od: off.map((v) => v / n) }; }
       cot += `<path d="M${f2(A[0])} ${f2(A[1])}L${f2(Ao[0])} ${f2(Ao[1])}M${f2(B[0])} ${f2(B[1])}L${f2(Bo[0])} ${f2(Bo[1])}" ${fin} stroke-dasharray="2 2" fill="none"/>`;
       const L = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]); if (L < 1) continue;
       const u = [(Bo[0] - Ao[0]) / L, (Bo[1] - Ao[1]) / L];
@@ -128,9 +136,9 @@ export function svgPerspective(piece, { cotes = true, largeur = 420, brut = fals
     const ys = [0, P, ...(piece.trous || []).filter((t) => t.axe === 'z').map((t) => t.y)];
     chaine(ys, (y) => [b.x0, y, b.z0], [-D * 0.7, 0, -D * 0.7]);                       // profondeurs
     for (const t of piece.trous || []) {
-      const c = t.axe === 'y' ? pr([t.x, 0, t.z]) : pr([t.x, t.y, Math.max(...intervallesZ(prof, t.x).map((v) => v[1]))]);
+      const c3 = t.axe === 'y' ? [t.x, 0, t.z] : [t.x, t.y, Math.max(...intervallesZ(prof, t.x).map((v) => v[1]))], c = pr(c3);
       const q = [c[0] + 22, c[1] - 22];
-      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: 1, txt: `Ø${nb(t.d)}` });
+      objs.push({ t: 'r', c: c.map(f2), q: q.map(f2), sg: 1, txt: `Ø${nb(t.d)}`, g3: { c: c3 } });
       cot += `<path d="M${f2(c[0])} ${f2(c[1])}L${f2(q[0])} ${f2(q[1])}h16" ${fin} fill="none"/><text x="${f2(q[0] + 2)}" y="${f2(q[1] - 2)}" font-size="9" font-family="Segoe UI,Arial,sans-serif" fill="#1d5fd1">Ø${nb(t.d)}</text>`;
       bornes.push([q[0] + 20, q[1] - 12]);
     }
@@ -138,8 +146,8 @@ export function svgPerspective(piece, { cotes = true, largeur = 420, brut = fals
   // flèche « Vue de face » : regarde la face avant (y = 0)
   const xm = (b.x0 + b.x1) / 2, zf = b.z0 + (b.z1 - b.z0) * 0.85;
   const vf = cotes || brut ? flecheFace(pr([xm, -30, zf]), pr([xm, -3, zf])) : { svg: '', pts: [] };
-  const ret = retouche(piece.id), ptsCorps = [...faces.flatMap((f) => f.pts), ...avant.pts];
-  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: accroches([...faces.filter((f) => f.vue).flatMap((f) => f.pts), ...avant.pts]), corpsBornes: ptsCorps.concat(vf.pts) };
+  const ret = retoucheVue(piece), ptsCorps = [...faces.flatMap((f) => f.pts), ...avant.pts];
+  if (brut) return { corps, vf: vf.svg, auto: objs, objs: ret || objs, vfPts: vf.pts, sommets: accroches([...faces.filter((f) => f.vue).flatMap((f) => f.pts), ...avant.pts]), corpsBornes: ptsCorps.concat(vf.pts), piece };
   if (ret && cotes) { cot = svgObjets(ret); bornes.length = 0; for (const o of ret) bornes.push(...bornesObjet(o)); }
   if (!(cotes && aVfPerso(ret))) { cot += vf.svg; bornes.push(...vf.pts); }
   // cadre de la figure
