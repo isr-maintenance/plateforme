@@ -104,7 +104,8 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - Identifiants : capsules `M6a`, questions `M6aq1`, exercices `M6x1` (M = Mécanique).
 - Partie 1 (chapitres 1 à 12) en ligne. Parties 2 et 3 (chapitres 13 à 27) : dans le plan, « En préparation ». Un nouveau chapitre se met dans un fichier `js/meca4-5.js`… (à brancher dans `index.html` et `sw.js`).
 - Les charges des machines simples sont en kg (kilogramme-force), comme dans le cours. Vitesse de coupe : π = 3,14, et le résultat avec π = 3 (atelier) est accepté (`alt`).
-- Vidéos : une par chapitre, sur la capsule clé (`videos/m41-…` à `m412-…` et `m420-vernier` ; Mécanique 3TT : une par étape du chapitre 2.4, `t34a-tours` à `t34g-unites` et `t34-coupe`), scénarios dans `videos/outils/gen_meca4.py`, voix faites dans la session avec `videos/outils/kokoro.py`.
+- **Mécanique 3TT** (`3tt-meca`) : `js/meca3tt.js` (plan `TT_PLAN`, `defTT(n,…)` clé `30.n`, exercices `TX`, étapes `ttS`, animations), un fichier par chapitre (`js/meca3tt-4.js` = 2.4, `js/meca3tt-5.js` = 2.5 L’accélération : capsules `T5a` à `T5g`, exercices `T5x1`…, animations `ttChariot`, `ttDemarrage`, `ttCycle`).
+- Vidéos : une par chapitre, sur la capsule clé (`videos/m41-…` à `m412-…` et `m420-vernier` ; Mécanique 3TT : une par étape des chapitres 2.4 (`t34a-tours` à `t34g-unites` et `t34-coupe`) et 2.5 (`t35a-mesure` à `t35f-cycle`)), scénarios dans `videos/outils/gen_meca4.py`, voix faites dans la session avec `videos/outils/kokoro.py`.
 
 ## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
 

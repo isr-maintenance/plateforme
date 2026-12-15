@@ -1,0 +1,184 @@
+{
+ "id": "t35f-cycle",
+ "titre": "Le cycle d’une machine",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35f_cycle_1": {
+   "k": "intro",
+   "title": "Le cycle d’une machine",
+   "sub": "trois phases",
+   "chips": [
+    "montée",
+    "plateau",
+    "descente"
+   ],
+   "fit": 600
+  },
+  "v_t35f_cycle_2": {
+   "k": "steps",
+   "items": [
+    "Le démarrage : la vitesse monte",
+    "Le régime établi : la vitesse reste constante",
+    "Le freinage : la vitesse descend"
+   ],
+   "dt": 0.7,
+   "title": "Trois phases",
+   "g": [
+    0,
+    0,
+    0
+   ]
+  },
+  "v_t35f_cycle_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Un trapèze",
+     72,
+     "#f5b82e"
+    ],
+    [
+     "montée · plateau · descente",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35f_cycle_4": {
+   "k": "table",
+   "head": [
+    "Phase",
+    "Durée",
+    "Distance"
+   ],
+   "rows": [
+    [
+     "Démarrage",
+     "4 s",
+     "2,4 m"
+    ],
+    [
+     "Régime établi",
+     "20 s",
+     "24 m"
+    ],
+    [
+     "Freinage",
+     "3 s",
+     "1,8 m"
+    ],
+    [
+     "Total",
+     "27 s",
+     "28,2 m"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    380,
+    240,
+    280
+   ]
+  },
+  "v_t35f_cycle_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une ligne par phase",
+     56,
+     "#e9edf3"
+    ],
+    [
+     "puis on additionne",
+     52,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35f_cycle_6": {
+   "k": "pair",
+   "l": [
+    "Rampe trop courte",
+    [
+     "la charge glisse,",
+     "le pont roulant balance"
+    ],
+    "#ff6b5f"
+   ],
+   "r": [
+    "Rampe trop longue",
+    [
+     "on perd",
+     "de la cadence"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_t35f_cycle_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "Démarrage|+ a",
+     "#45c47e"
+    ],
+    [
+     "Régime|a = 0",
+     "#5b9bf5"
+    ],
+    [
+     "Freinage|− a",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : le cycle complet",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35f_cycle_1",
+   "texte": "Dans cette capsule, tu vas décomposer le cycle d’une machine en trois phases.",
+   "voix": "Dans cette capsule, tu vas décomposer le cycle d’une machine en trois phases."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35f_cycle_2",
+   "texte": "Presque tous les cycles ont trois phases : un démarrage, un régime établi et un freinage.",
+   "voix": "Presque tous les cycles ont trois phases : un démarrage, un régime établi et un freinage."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35f_cycle_3",
+   "texte": "Sur le diagramme vitesse-temps, elles forment un trapèze.",
+   "voix": "Sur le diagramme vitesse-temps, elles forment un trapèze."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35f_cycle_4",
+   "texte": "Le convoyeur : 2,4 m pour démarrer, 24 m en régime, 1,8 m pour freiner. 28,2 m en 27 s.",
+   "voix": "Le convoyeur : deux virgule quatre mètres pour démarrer, vingt-quatre mètres en régime, un virgule huit mètre pour freiner. Vingt-huit virgule deux mètres en vingt-sept secondes."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35f_cycle_5",
+   "texte": "Je calcule chaque phase sur sa ligne, puis j’additionne.",
+   "voix": "Je calcule chaque phase sur sa ligne, puis j’additionne."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35f_cycle_6",
+   "texte": "Sur le terrain, ce trapèze se règle dans le variateur : ce sont les rampes. Trop courtes, la charge glisse ou le pont roulant balance. Trop longues, on perd de la cadence.",
+   "voix": "Sur le terrain, ce trapèze se règle dans le variateur : ce sont les rampes. Trop courtes, la charge glisse ou le pont roulant balance. Trop longues, on perd de la cadence."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35f_cycle_7",
+   "texte": "À retenir : un cycle, trois phases, un trapèze. À toi de calculer le cycle complet d’une machine.",
+   "voix": "À retenir : un cycle, trois phases, un trapèze. À toi de calculer le cycle complet d’une machine."
+  }
+ ]
+}

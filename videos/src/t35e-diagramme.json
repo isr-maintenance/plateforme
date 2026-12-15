@@ -1,0 +1,188 @@
+{
+ "id": "t35e-diagramme",
+ "titre": "Le diagramme vitesse-temps",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35e_diagramme_1": {
+   "k": "intro",
+   "title": "Le diagramme vitesse-temps",
+   "sub": "deux lectures",
+   "chips": [
+    "pente",
+    "aire"
+   ],
+   "fit": 600
+  },
+  "v_t35e_diagramme_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "vitesse en hauteur",
+     52,
+     "#5b9bf5"
+    ],
+    [
+     "temps en largeur",
+     52,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35e_diagramme_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une droite inclinée",
+     56,
+     "#e9edf3"
+    ],
+    [
+     "= un mouvement uniformément varié",
+     42,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35e_diagramme_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "pente = a",
+     80,
+     "#f5b82e"
+    ],
+    [
+     "comme la pente du d-t donnait la vitesse",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35e_diagramme_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "aire = d",
+     80,
+     "#45c47e"
+    ],
+    [
+     "vitesse × temps = distance",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35e_diagramme_6": {
+   "k": "pair",
+   "l": [
+    "Rectangle",
+    [
+     "vitesse constante",
+     "d = v × t"
+    ],
+    "#5b9bf5"
+   ],
+   "r": [
+    "Triangle",
+    [
+     "départ de l’arrêt",
+     "d = v × t ÷ 2"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_t35e_diagramme_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Lis les axes",
+     58,
+     "#ff6b5f"
+    ],
+    [
+     "avec leurs unités",
+     44,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35e_diagramme_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Pente|= a",
+     "#f5b82e"
+    ],
+    [
+     "Aire|= d",
+     "#45c47e"
+    ],
+    [
+     "Axes|m/s et s",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : lis le diagramme",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35e_diagramme_1",
+   "texte": "Dans cette capsule, tu vas lire une accélération et une distance sur un diagramme vitesse-temps.",
+   "voix": "Dans cette capsule, tu vas lire une accélération et une distance sur un diagramme vitesse-temps."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35e_diagramme_2",
+   "texte": "On porte la vitesse en hauteur et le temps en largeur.",
+   "voix": "On porte la vitesse en hauteur et le temps en largeur."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35e_diagramme_3",
+   "texte": "Un mouvement uniformément varié donne une droite inclinée : montante s’il accélère, descendante s’il freine.",
+   "voix": "Un mouvement uniformément varié donne une droite inclinée : montante s’il accélère, descendante s’il freine."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35e_diagramme_4",
+   "texte": "La pente de cette droite, c’est l’accélération. Comme la pente du diagramme déplacement-temps donnait la vitesse.",
+   "voix": "La pente de cette droite, c’est l’accélération. Comme la pente du diagramme déplacement-temps donnait la vitesse."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35e_diagramme_5",
+   "texte": "L’aire sous la courbe, c’est la distance parcourue : vitesse fois temps donne une distance.",
+   "voix": "L’aire sous la courbe, c’est la distance parcourue : vitesse fois temps donne une distance."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35e_diagramme_6",
+   "texte": "Sous un plateau, l’aire est un rectangle. Sous une montée depuis l’arrêt, c’est un triangle : base fois hauteur divisé par deux.",
+   "voix": "Sous un plateau, l’aire est un rectangle. Sous une montée depuis l’arrêt, c’est un triangle : base fois hauteur divisé par deux."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35e_diagramme_7",
+   "texte": "Attention : lis les valeurs sur les axes avec leurs unités, et prends deux points bien lisibles.",
+   "voix": "Attention : lis les valeurs sur les axes avec leurs unités, et prends deux points bien lisibles."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t35e_diagramme_8",
+   "texte": "À retenir : la pente donne l’accélération, l’aire donne la distance. À toi de lire les diagrammes.",
+   "voix": "À retenir : la pente donne l’accélération, l’aire donne la distance. À toi de lire les diagrammes."
+  }
+ ]
+}

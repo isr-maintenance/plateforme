@@ -1,0 +1,202 @@
+{
+ "id": "t35a-mesure",
+ "titre": "Ce que mesure une accélération",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35a_mesure_1": {
+   "k": "intro",
+   "title": "L’accélération",
+   "sub": "de combien la vitesse change",
+   "chips": [
+    "a",
+    "m/s²"
+   ],
+   "fit": 600
+  },
+  "v_t35a_mesure_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le convoyeur démarre",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "de 0 à 1,2 m/s… en quelques secondes",
+     42,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35a_mesure_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "a = variation de vitesse ÷ durée",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "a en m/s²",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35a_mesure_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "m/s²",
+     90,
+     "#f5b82e"
+    ],
+    [
+     "mètres par seconde, par seconde",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35a_mesure_5": {
+   "k": "table",
+   "head": [
+    "Après…",
+    "avec a = 2 m/s²"
+   ],
+   "rows": [
+    [
+     "0 s",
+     "0 m/s"
+    ],
+    [
+     "1 s",
+     "2 m/s"
+    ],
+    [
+     "2 s",
+     "4 m/s"
+    ],
+    [
+     "3 s",
+     "6 m/s"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    420,
+    420
+   ]
+  },
+  "v_t35a_mesure_6": {
+   "k": "pair",
+   "l": [
+    "La vitesse",
+    [
+     "en m/s",
+     "où j’en suis"
+    ],
+    "#5b9bf5"
+   ],
+   "r": [
+    "L’accélération",
+    [
+     "en m/s²",
+     "à quel rythme ça change"
+    ],
+    "#f5b82e"
+   ]
+  },
+  "v_t35a_mesure_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Vitesse constante",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "accélération nulle",
+     58,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35a_mesure_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "a|en m/s²",
+     "#f5b82e"
+    ],
+    [
+     "Gain|par seconde",
+     "#5b9bf5"
+    ],
+    [
+     "v|≠ a",
+     "#ff6b5f"
+    ]
+   ],
+   "btn": "À toi : lis une accélération",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35a_mesure_1",
+   "texte": "Dans cette capsule, tu vas découvrir ce que mesure une accélération.",
+   "voix": "Dans cette capsule, tu vas découvrir ce que mesure une accélération."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35a_mesure_2",
+   "texte": "Un convoyeur ne passe jamais d’un coup de l’arrêt à sa vitesse de travail : il lui faut quelques secondes.",
+   "voix": "Un convoyeur ne passe jamais d’un coup de l’arrêt à sa vitesse de travail : il lui faut quelques secondes."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35a_mesure_3",
+   "texte": "L’accélération, c’est la variation de vitesse divisée par la durée de cette variation. Elle s’exprime en mètres par seconde carrée.",
+   "voix": "L’accélération, c’est la variation de vitesse divisée par la durée de cette variation. Elle s’exprime en mètres par seconde carrée."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35a_mesure_4",
+   "texte": "Lis-la mètres par seconde, par seconde : de combien de mètres par seconde la vitesse change à chaque seconde.",
+   "voix": "Lis-la mètres par seconde, par seconde : de combien de mètres par seconde la vitesse change à chaque seconde."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35a_mesure_5",
+   "texte": "Avec 2 m/s², la vitesse passe de 0 à 2, puis 4, puis 6 m/s.",
+   "voix": "Avec deux mètres par seconde carrée, la vitesse passe de zéro à deux, puis quatre, puis six mètres par seconde."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35a_mesure_6",
+   "texte": "Ne confonds pas les deux : la vitesse dit où tu en es, l’accélération dit à quel rythme elle change.",
+   "voix": "Ne confonds pas les deux : la vitesse dit où tu en es, l’accélération dit à quel rythme elle change."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35a_mesure_7",
+   "texte": "Attention : un convoyeur peut rouler vite avec une accélération nulle. Sa vitesse ne change plus.",
+   "voix": "Attention : un convoyeur peut rouler vite avec une accélération nulle. Sa vitesse ne change plus."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t35a_mesure_8",
+   "texte": "À retenir : l’accélération, c’est le gain de vitesse à chaque seconde. À toi de calculer des vitesses avec une accélération.",
+   "voix": "À retenir : l’accélération, c’est le gain de vitesse à chaque seconde. À toi de calculer des vitesses avec une accélération."
+  }
+ ]
+}

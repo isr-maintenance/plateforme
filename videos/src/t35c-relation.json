@@ -1,0 +1,169 @@
+{
+ "id": "t35c-relation",
+ "titre": "Calculer une accélération",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35c_relation_1": {
+   "k": "intro",
+   "title": "Calculer une accélération",
+   "sub": "la relation de base",
+   "chips": [
+    "a = (v − v0) ÷ t"
+   ],
+   "fit": 600
+  },
+  "v_t35c_relation_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "a = (v − v0) ÷ t",
+     76,
+     "#f5b82e"
+    ],
+    [
+     "v finale · v0 initiale · t durée",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35c_relation_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "v = v0 + a × t",
+     64,
+     "#5b9bf5"
+    ],
+    [
+     "t = (v − v0) ÷ a",
+     64,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35c_relation_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Au départ de l’arrêt",
+     52,
+     "#e9edf3"
+    ],
+    [
+     "a = v ÷ t",
+     80,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35c_relation_5": {
+   "k": "steps",
+   "items": [
+    "Je relève : v0 = 0 ; v = 1,2 m/s ; t = 4 s",
+    "J’écris : a = (v − v0) ÷ t",
+    "Je calcule : (1,2 − 0) ÷ 4 = 0,3",
+    "Je réponds : a = 0,3 m/s²"
+   ],
+   "dt": 0.6,
+   "title": "Les quatre cases · le convoyeur",
+   "g": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "v_t35c_relation_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "15 m/s → arrêt en 6 s",
+     52,
+     "#e9edf3"
+    ],
+    [
+     "(0 − 15) ÷ 6 = − 2,5 m/s²",
+     54,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35c_relation_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "a|(v − v0) ÷ t",
+     "#f5b82e"
+    ],
+    [
+     "v|v0 + a × t",
+     "#5b9bf5"
+    ],
+    [
+     "t|(v − v0) ÷ a",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les quatre cases",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35c_relation_1",
+   "texte": "Dans cette capsule, tu vas calculer une accélération, une vitesse ou une durée.",
+   "voix": "Dans cette capsule, tu vas calculer une accélération, une vitesse ou une durée."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35c_relation_2",
+   "texte": "L’accélération, c’est la vitesse finale moins la vitesse initiale, divisée par la durée.",
+   "voix": "L’accélération, c’est la vitesse finale moins la vitesse initiale, divisée par la durée."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35c_relation_3",
+   "texte": "Retournée, elle donne la vitesse finale, ou la durée.",
+   "voix": "Retournée, elle donne la vitesse finale, ou la durée."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35c_relation_4",
+   "texte": "Au départ de l’arrêt, la vitesse initiale vaut zéro : l’accélération vaut la vitesse divisée par la durée.",
+   "voix": "Au départ de l’arrêt, la vitesse initiale vaut zéro : l’accélération vaut la vitesse divisée par la durée."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35c_relation_5",
+   "texte": "Exemple : un convoyeur passe de 0 à 1,2 m/s en 4 s.",
+   "voix": "Exemple : un convoyeur passe de zéro à un virgule deux mètre par seconde en quatre secondes."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35c_relation_5",
+   "texte": "On calcule 1,2 ÷ 4 : a = 0,3 m/s².",
+   "voix": "On calcule un virgule deux divisé par quatre : l’accélération vaut zéro virgule trois mètre par seconde carrée."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35c_relation_6",
+   "texte": "Un chariot à 15 m/s s’arrête en 6 s : a = − 2,5 m/s². Garde le signe moins.",
+   "voix": "Un chariot à quinze mètres par seconde s’arrête en six secondes : moins deux virgule cinq mètres par seconde carrée. Garde le signe moins."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t35c_relation_7",
+   "texte": "À retenir : une seule relation, trois façons de l’écrire. À toi de calculer avec les quatre cases.",
+   "voix": "À retenir : une seule relation, trois façons de l’écrire. À toi de calculer avec les quatre cases."
+  }
+ ]
+}
