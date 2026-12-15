@@ -5,7 +5,9 @@
    (vues incomplètes à terminer, rectangle capable, arête repérée…),
    mais toutes les pièces, cotes et énoncés ont été inventés pour l'appli.
    Exercice : { n, titre, type, matiere, echelle, piece (prisme),
-                donne: { face, dessus, gauche } : 'complet' | 'contour' | 'rien',
+                donne: { face, dessus, gauche } : 'complet' | 'contour' | 'coins' | 'rien',
+                ('coins' : seuls les 4 coins de la vue sont marqués, l'élève construit toute la vue ;
+                 les « Vues incomplètes à terminer » reçoivent 'coins' à la place de 'contour'),
                 donnees: [..], exercice: [..] }
    ===================================================================== */
 
@@ -16,7 +18,7 @@ import { solide, E as Es, disque as Dq, rect as Rc, arc as Ar, Rv } from './soli
 import { ARETES } from './cahier-aretes.js';
 
 export const TYPES = {
-  terminer: { titre: 'Vues incomplètes à terminer', intro: 'La vue de face est complète, les autres vues sont seulement esquissées (leur contour). Termine-les : arêtes vues en trait fort, cachées en interrompu, axes en mixte.' },
+  terminer: { titre: 'Vues incomplètes à terminer', intro: 'La vue de face est complète ; pour les autres vues, seuls leurs 4 coins sont marqués. Construis-les entièrement, contour compris : arêtes vues en trait fort, cachées en interrompu, axes en mixte.' },
   rectangle: { titre: 'Rectangle capable', intro: 'Une vue manque entièrement : esquisse son rectangle capable (encombrement, avec les lignes de rappel), puis les détails, puis fais la mise au net.' },
   intersection: { titre: 'Intersections, congés et raccordements', intro: 'Cylindres qui se coupent, rainures de clavetage, congés, nervures : repère les points particuliers (extrêmes, de tangence) sur les vues données, puis trace les courbes. Un raccordement tangent ne donne pas d\'arête.' },
   coupe: { titre: 'Coupes', intro: 'Le plan de coupe A-A est tracé sur la vue de dessus. Dessine la vue de face en coupe : on enlève la partie avant, la matière coupée est hachurée, les trous restent vides, pas de traits cachés.' },
@@ -52,6 +54,7 @@ function textes(ex) {
   const d = ex.donne, nom = ex.piece.nom.toLowerCase();
   const complets = Object.keys(d).filter((k) => d[k] === 'complet').map((k) => vue[k]);
   const contours = Object.keys(d).filter((k) => d[k] === 'contour').map((k) => vue[k]);
+  const coins = Object.keys(d).filter((k) => d[k] === 'coins').map((k) => vue[k]);
   const manque = Object.keys(d).filter((k) => d[k] === 'rien').map((k) => vue[k]);
   const liste0 = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} et ${a[a.length - 1]}` : a[0]);
   const liste = (a) => liste0(a.map((v, i) => (i ? `la ${v}` : v)));   // « la vue de face et la vue de gauche »
@@ -84,13 +87,16 @@ function textes(ex) {
   const donnees = [];
   if (complets.length) donnees.push(`la ${liste(complets)} complète${complets.length > 1 ? 's' : ''} ;`);
   if (contours.length) donnees.push(`le contour de la ${liste0(contours.map((v, i) => (i ? `de la ${v}` : v)))} (vue${contours.length > 1 ? 's' : ''} incomplète${contours.length > 1 ? 's' : ''}) d'un${/^(bride|butée|chape|semelle|équerre|extrémité|coulisse)/.test(nom) ? 'e' : ''} ${nom} ;`);
+  if (coins.length) donnees.push(`les 4 coins de la ${liste0(coins.map((v, i) => (i ? `de la ${v}` : v)))} (place de${coins.length > 1 ? 's vues' : ' la vue'} à construire) ;`);
   if (manque.length) donnees.push(`la perspective cotée de la pièce.`);
   else donnees.push('la perspective cotée de la pièce.');
   const exercice = [];
   if (ex.type === 'rectangle') {
     exercice.push(`Esquisser le rectangle capable de la ${liste(manque)}.`, 'Esquisser les détails sur toutes les vues.', 'Faire la mise au net.');
   } else {
-    exercice.push('Reconnaître les vues dessinées.', `Terminer la ${liste(contours)} (arêtes vues, arêtes cachées, axes).`);
+    exercice.push('Reconnaître les vues dessinées.');
+    if (contours.length) exercice.push(`Terminer la ${liste(contours)} (arêtes vues, arêtes cachées, axes).`);
+    if (coins.length) exercice.push(`Construire toute la ${liste(coins)} entre ses coins : contour en trait fort, arêtes vues, arêtes cachées, axes.`);
   }
   if (ex.piece.arete) exercice.push('Repasser en orange, sur toutes les vues, l\'arête repérée sur la perspective (là où elle est cachée, le trait interrompu est aussi accepté).');
   return { donnees, exercice };
@@ -327,6 +333,7 @@ const EX = [
 for (const ex of EX) {
   const pre = ARETES[ex.piece.id];   // arêtes précalculées : l'Atelier s'affiche tout de suite
   if (pre) ex.piece._a = pre.map((r) => ({ a: r.slice(0, 3), b: r.slice(3, 6), vis: [...r[6]].map((c) => c === '1') }));
+  if (ex.type === 'terminer') for (const k of Object.keys(ex.donne || {})) if (ex.donne[k] === 'contour') ex.donne[k] = 'coins';
   const t = textes(ex); ex.donnees = t.donnees; ex.exercice = [...t.exercice, ...(ex.plusTxt || [])]; ex.id = `c${ex.old}`; ex.mode = ex.mode || 'completer'; ex.niveau = ex.type === 'rectangle' ? 2 : 1; ex.titreCourt = (ex.titre.charAt(0) + ex.titre.slice(1).toLowerCase()).replace(/ en t /, ' en T ').replace('(chc)', '(CHC)'); }
 export const CAHIER = EX;
 

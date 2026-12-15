@@ -68,6 +68,7 @@ function entitesPage(ex, corrige) {
   for (const k of ['face', 'dessus', 'gauche']) {
     const d = ex.donne[k];
     if (d === 'complet') out.push(...v[k]);
+    else if (d === 'coins') { const q = v.cadres[k], c = Math.min(4, q.w / 3), h = Math.min(4, q.h / 3); out.push(...[[q.x, q.y, 1, 1], [q.x + q.w, q.y, -1, 1], [q.x + q.w, q.y + q.h, -1, -1], [q.x, q.y + q.h, 1, -1]].flatMap(([x, y, sx, sy]) => [[x, y, x + sx * c, y], [x, y, x, y + sy * h]]).map(([x1, y1, x2, y2]) => ({ t: 'l', x1, y1, x2, y2, s: 'n' }))); }
     else if (d === 'contour') { const q = v.cadres[k]; out.push(...[[q.x, q.y, q.x + q.w, q.y], [q.x + q.w, q.y, q.x + q.w, q.y + q.h], [q.x + q.w, q.y + q.h, q.x, q.y + q.h], [q.x, q.y + q.h, q.x, q.y]].map(([x1, y1, x2, y2]) => ({ t: 'l', x1, y1, x2, y2, s: 'v' }))); }
   }
   return out;
