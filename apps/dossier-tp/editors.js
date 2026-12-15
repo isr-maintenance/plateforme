@@ -221,6 +221,7 @@ class CablageEditor {
       <div class="tool-group" role="group" aria-label="Outil">
         <button type="button" data-mode="placer" class="tbtn">Placer un appareil</button>
         <button type="button" data-mode="fil" class="tbtn">Tirer un fil</button>
+        <button type="button" data-mode="trajet" class="tbtn">Modifier un trajet</button>
         <button type="button" data-mode="gomme" class="tbtn">Effacer</button>
       </div>
       <div class="tool-group swatches" role="group" aria-label="Couleur du fil">
@@ -241,11 +242,16 @@ class CablageEditor {
     this.svg = S('svg', { viewBox: '0 0 800 600', class: 'board-svg', role: 'img', 'aria-label': 'Schéma de câblage sur la planche' });
     wrap.appendChild(this.svg); h.appendChild(wrap);
     this.hint = document.createElement('p'); this.hint.className = 'hint'; h.appendChild(this.hint);
+    this.hint.addEventListener('click', e => {
+      const b = e.target.closest('[data-auto]'); if (!b) return;
+      const w = this.st.wires.find(x => x.id === this.selW); if (!w) return;
+      delete w.via; delete w.dec; this.changed();
+    });
     this.summary = document.createElement('div'); this.summary.className = 'cab-summary'; h.appendChild(this.summary);
 
     bar.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.mode) { this.mode = b.dataset.mode; this.pending = null; }
+      if (b.dataset.mode) { this.mode = b.dataset.mode; this.pending = null; if (this.mode !== 'trajet') this.selW = null; }
       if (b.dataset.color) { this.color = b.dataset.color; if (this.mode !== 'fil') this.mode = 'fil'; }
       if (b.dataset.view) { this.st.view = b.dataset.view; this.opts.onChange && this.opts.onChange(); }
       if (b.dataset.zoom) this.zoom = b.dataset.zoom;
@@ -257,6 +263,9 @@ class CablageEditor {
     });
     this.svg.addEventListener('click', e => this.onClick(e));
     this.svg.addEventListener('pointermove', e => this.onMove(e));
+    this.svg.addEventListener('pointerdown', e => this.onDown(e));
+    this.svg.addEventListener('pointerup', e => this.onUp(e));
+    this.svg.addEventListener('pointercancel', e => this.onUp(e));
     document.addEventListener('keydown', this._key = e => { if (e.key === 'Escape') { this.pending = null; this.render(); } });
     this.render();
   }
@@ -308,34 +317,38 @@ class CablageEditor {
       list.forEach((key, i) => this.off.set(key, (i - (n - 1) / 2) * sp));
     }
   }
-  leg(ep, key) {
-    // du terminal jusqu'à l'intérieur de la boîte ; renvoie {pts, dir}
+  leg(ep, key, s = 0) {
+    // du terminal jusqu'à l'intérieur de la boîte ; renvoie {pts, dir, voie}
+    // s : décalage choisi par l'élève (mm) ; voie : le tronçon qu'il peut déplacer (axe et sens du décalage)
     const el = this.elemOf(ep), t = PLANCHE.tubes[el];
     const o = this.off.get(key) || 0;
+    let voie = null;
     const tube = offsetPolyline(roundPolyline(t.pts, t.r), o);
     const [tx, ty] = this.endpointPos(ep);
     const m = tube[0];
     const pts = [[tx, ty]];
     if (ep.k === 'lamp') {
-      const yl = ty + 7 + o * 0.6;
-      pts.push([tx, yl], [m[0], yl]);
+      const yl = ty + 7 + o * 0.6 + s;
+      pts.push([tx, yl], [m[0], yl]); voie = { a: [tx, yl], b: [m[0], yl], axe: 1, sens: 1 };
     } else if (PLANCHE.slots.find(p => p.id === ep.pos).kind === 'rail') {
       // module sur rail : vers le haut du module, puis la bouche du tube
       const pos = PLANCHE.slots.find(p => p.id === ep.pos), elx = PLANCHE.elements.find(e => e.id === el);
-      const yl = elx.y - 4 - Math.abs(o) * 0.5;
-      if (ty < pos.cy) pts.push([tx, yl], [m[0] + o, yl]);
-      else { const lane = (tx < pos.cx ? pos.cx - 15 : pos.cx + 15) + o * 0.3; pts.push([tx, ty + 5], [lane, ty + 5], [lane, yl], [m[0] + o, yl]); }
+      if (ty < pos.cy) { const yl = elx.y - 4 - Math.abs(o) * 0.5 - s; pts.push([tx, yl], [m[0] + o, yl]); voie = { a: [tx, yl], b: [m[0] + o, yl], axe: 1, sens: -1 }; }
+      else {
+        const yl = elx.y - 4 - Math.abs(o) * 0.5, lane = (tx < pos.cx ? pos.cx - 15 : pos.cx + 15) + o * 0.3 + s;
+        pts.push([tx, ty + 5], [lane, ty + 5], [lane, yl], [m[0] + o, yl]); voie = { a: [lane, ty + 5], b: [lane, yl], axe: 0, sens: 1 };
+      }
     } else {
       const pos = PLANCHE.positions.find(p => p.id === ep.pos);
       const elx = PLANCHE.elements.find(e => e.id === el);
       const topRow = ty < pos.cy && pos.cy < elx.y + 80;
       if (topRow) {
-        const yl = ty - 6 - Math.abs(o) * 0.4;
-        pts.push([tx, yl], [m[0], yl]);
+        const yl = ty - 6 - Math.abs(o) * 0.4 - s;
+        pts.push([tx, yl], [m[0], yl]); voie = { a: [tx, yl], b: [m[0], yl], axe: 1, sens: -1 };
       } else {
-        const lane = (tx < pos.cx ? elx.x + 5 : elx.x + elx.w - 5) + o * 0.5;
+        const lane = (tx < pos.cx ? elx.x + 5 : elx.x + elx.w - 5) + o * 0.5 + s;
         const yl = elx.y + 6 + Math.abs(o);
-        pts.push([tx < pos.cx ? tx - 6 : tx + 6, ty], [lane, ty], [lane, yl], [m[0], yl]);
+        pts.push([tx < pos.cx ? tx - 6 : tx + 6, ty], [lane, ty], [lane, yl], [m[0], yl]); voie = { a: [lane, ty], b: [lane, yl], axe: 0, sens: 1 };
       }
     }
     for (const p of tube) pts.push(p);
@@ -343,18 +356,26 @@ class CablageEditor {
     const dx = Math.sign(last[0] - prev[0]), dy = Math.sign(last[1] - prev[1]);
     const end = tube[tube.length - 1];
     pts.push([end[0] + dx * 5, end[1] + dy * 5]);
-    return { pts, dir: [dx, dy] };
+    return { pts, dir: [dx, dy], voie };
   }
-  route(w) {
-    const ea = this.elemOf(w.a), eb = this.elemOf(w.b);
+  route(w, info) {
+    // info (facultatif) : reçoit les tronçons modifiables (voies des jambes, morceau dans la boîte)
+    const ea = this.elemOf(w.a), eb = this.elemOf(w.b), dec = w.dec || {};
     if (ea && ea === eb) {
       const A = this.endpointPos(w.a), B = this.endpointPos(w.b);
-      const y = Math.min(A[1], B[1]) - 7;
+      const y = Math.min(A[1], B[1]) - 7 - (dec.a || 0);
+      if (info) info.voies = [{ cote: 'a', a: [A[0], y], b: [B[0], y], axe: 1, sens: -1 }];
       return [A, [A[0], y], [B[0], y], B];
     }
     let A, B, dirA = null;
-    if (ea) { const l = this.leg(w.a, w.id + 'a'); A = l.pts; dirA = l.dir; } else A = [this.endpointPos(w.a)];
-    if (eb) { const l = this.leg(w.b, w.id + 'b'); B = l.pts.reverse(); } else B = [this.endpointPos(w.b)];
+    if (info) info.voies = [];
+    if (ea) { const l = this.leg(w.a, w.id + 'a', dec.a || 0); A = l.pts; dirA = l.dir; if (info && l.voie) info.voies.push(Object.assign({ cote: 'a' }, l.voie)); } else A = [this.endpointPos(w.a)];
+    if (eb) { const l = this.leg(w.b, w.id + 'b', dec.b || 0); B = l.pts.reverse(); if (info && l.voie) info.voies.push(Object.assign({ cote: 'b' }, l.voie)); } else B = [this.endpointPos(w.b)];
+    // coudes posés par l'élève dans la boîte : ils remplacent la liaison directe
+    if (w.via && w.via.length) {
+      if (info) info.boite = [A[A.length - 1], ...w.via, B[0]];
+      return [...A, ...w.via, ...B];
+    }
     // dans la boîte : liaison directe (comme sur un schéma de câblage dessiné à la main)
     // pour ne jamais longer les bords ni passer sur les bornes d'alimentation
     const p = A[A.length - 1], q = B[0];
@@ -374,6 +395,7 @@ class CablageEditor {
         break;
       }
     }
+    if (info) info.boite = [p, ...mid, q];
     return [...A, ...mid, ...B];
   }
 
@@ -416,9 +438,14 @@ class CablageEditor {
     // fils
     st.wires = st.wires.filter(w => this.valid(w.a) && this.valid(w.b));
     this.computeOffsets();
+    if (this.selW && !st.wires.some(w => w.id === this.selW)) this.selW = null;
+    svg.classList.toggle('a-selection', !!this.selW);
+    let selInfo = null;
     for (const w of st.wires) {
-      const pts = this.route(w);
-      this.drawWire(svg, pts, w.color, w.id);
+      const info = w.id === this.selW ? {} : null;
+      const pts = this.route(w, info);
+      this.drawWire(svg, pts, w.color, w.id, !!info);
+      if (info) selInfo = info;
     }
     // zone cliquable de la boîte (création de connexions)
     S('rect', { x: P.box.x + 12, y: P.box.y + 4, width: P.box.w - 16, height: P.box.h - 8, class: 'box-zone' }, svg).dataset.box = '1';
@@ -444,6 +471,7 @@ class CablageEditor {
       for (const [lbl, bx, by] of APPAREILS.douille.bornes) term(pt.cx + bx, pt.cy + by, { 'data-ep': JSON.stringify({ k: 'lamp', pl: pt.id, t: lbl }) });
     }
     for (const f of ALIM_FILS) term(P.box.x + 6, P.box.y + P.box.h / 2 + f.dy, { 'data-ep': JSON.stringify({ k: 'alim', t: f.term }) }, true);
+    if (this.mode === 'trajet' && selInfo) this.drawPoignees(svg, selInfo);
     if (this.pending) {
       const p = this.endpointPos(this.pending);
       if (p) S('circle', { cx: p[0], cy: p[1], r: 5, class: 'pending' }, svg);
@@ -451,14 +479,74 @@ class CablageEditor {
     }
     this.renderChrome();
   }
-  drawWire(svg, pts, color, id) {
+  drawWire(svg, pts, color, id, sel) {
     const d = pathD(pts);
-    const g = S('g', { class: 'wire' + (id ? '' : ' wire-fixed'), 'data-wire': id || '' }, svg);
+    const g = S('g', { class: 'wire' + (id ? '' : ' wire-fixed') + (sel ? ' wire-sel' : ''), 'data-wire': id || '' }, svg);
+    if (sel) S('path', { d, class: 'wire-halo' }, g);
     if (color === 'vj') {
       S('path', { d, stroke: '#2fa84f', class: 'wire-line' }, g);
       S('path', { d, stroke: '#e8c71a', class: 'wire-line wire-stripe' }, g);
     } else S('path', { d, stroke: colorHex(color), class: 'wire-line' }, g);
     if (id) S('path', { d, class: 'wire-hit', 'data-wire': id }, g);
+  }
+  // poignées du fil sélectionné : voies des jambes (glisser de côté), coudes dans la boîte, « + » pour ajouter un coude
+  drawPoignees(svg, info) {
+    const r = this.zoom === 'boite' ? 1.8 : 3.2, g = S('g', { class: 'poignees' }, svg);
+    const w = this.st.wires.find(x => x.id === this.selW), via = (w && w.via) || [];
+    for (const v of info.voies || []) {
+      const x = (v.a[0] + v.b[0]) / 2, y = (v.a[1] + v.b[1]) / 2;
+      const p = S('rect', { x: x - r * 1.3, y: y - r * 1.3, width: r * 2.6, height: r * 2.6, rx: r * .5, class: 'pg pg-voie' + (v.axe ? ' pg-v' : ' pg-h'), 'data-pg': 'voie', 'data-cote': v.cote, 'data-axe': v.axe, 'data-sens': v.sens }, g);
+      S('title', {}, p).textContent = 'Glisser pour écarter ce fil des autres';
+    }
+    const b = info.boite || [];
+    for (let i = 0; i < b.length - 1; i++) {
+      const x = (b[i][0] + b[i + 1][0]) / 2, y = (b[i][1] + b[i + 1][1]) / 2;
+      const p = S('circle', { cx: x, cy: y, r, class: 'pg pg-plus', 'data-pg': 'plus', 'data-i': i }, g);
+      S('title', {}, p).textContent = 'Glisser pour plier le fil ici';
+    }
+    via.forEach(([x, y], i) => {
+      const p = S('circle', { cx: x, cy: y, r: r * 1.15, class: 'pg pg-via', 'data-pg': 'via', 'data-i': i }, g);
+      S('title', {}, p).textContent = 'Glisser pour déplacer le coude · deux clics rapides pour le retirer';
+    });
+  }
+  // --- modifier un trajet : sélection et glisser ---
+  dansBoite(x, y) {
+    const b = PLANCHE.box, m = 3;
+    return [Math.round(Math.min(b.x + b.w - m, Math.max(b.x + m, x)) * 2) / 2, Math.round(Math.min(b.y + b.h - m, Math.max(b.y + m, y)) * 2) / 2];
+  }
+  onDown(e) {
+    if (this.mode !== 'trajet') return;
+    const t = e.target, st = this.st, p = svgPoint(this.svg, e);
+    const w = st.wires.find(x => x.id === this.selW);
+    if (t.dataset.pg && w) {
+      e.preventDefault();
+      const k = t.dataset.pg, i = +t.dataset.i;
+      if (k === 'plus') { (w.via ||= []).splice(i, 0, this.dansBoite(p.x, p.y)); this.drag = { k: 'via', i }; }
+      else if (k === 'via') {
+        // deux touches rapides sur un coude : il est retiré (marche aussi au doigt)
+        const now = Date.now(), dbl = this.dernierVia && this.dernierVia.i === i && now - this.dernierVia.t < 400;
+        this.dernierVia = { i, t: now };
+        if (dbl) { w.via.splice(i, 1); if (!w.via.length) delete w.via; this.dernierVia = null; return this.changed(); }
+        this.drag = { k: 'via', i };
+      }
+      else this.drag = { k: 'voie', cote: t.dataset.cote, axe: +t.dataset.axe, sens: +t.dataset.sens, p0: p, s0: ((w.dec || {})[t.dataset.cote]) || 0 };
+      this.svg.setPointerCapture(e.pointerId);
+      this.render(); return;
+    }
+    if (t.dataset.node) {
+      e.preventDefault();
+      this.drag = { k: 'node', id: t.dataset.node };
+      this.svg.setPointerCapture(e.pointerId); return;
+    }
+    const wEl = t.closest('[data-wire]');
+    this.selW = wEl && wEl.dataset.wire ? wEl.dataset.wire : null;
+    this.render();
+  }
+  onUp(e) {
+    if (!this.drag) return;
+    try { this.svg.releasePointerCapture(e.pointerId); } catch (x) { /* déjà relâché */ }
+    this.drag = null;
+    this.changed();
   }
   renderChrome() {
     const h = this.host;
@@ -474,8 +562,11 @@ class CablageEditor {
       placer: this.pick ? (this.pick === 'douille' ? 'Cliquez sur une rosace libre pour y poser la douille.' : estRail(this.pick) ? 'Cliquez sur un emplacement libre du rail DIN pour y clipser le module.' : 'Cliquez sur un emplacement libre (cadre en pointillés) pour y placer l\'appareil.') : 'Choisissez un appareil, puis cliquez sur un emplacement libre.',
       fil: this.pending ? 'Cliquez sur la borne d\'arrivée, ou dans la boîte de dérivation pour créer une connexion (borne Wago). Échap pour annuler.' : 'Cliquez sur une borne de départ. Les fils suivent automatiquement les tubes.',
       gomme: 'Cliquez sur un fil, une connexion ou un appareil pour l\'effacer.',
+      trajet: this.selW ? 'Glissez un carré pour écarter le fil des autres, un rond « + » pour le plier dans la boîte. Deux clics rapides sur un coude le retirent. Les connexions (points noirs) se déplacent aussi.' : 'Cliquez sur un fil pour le sélectionner, puis déplacez-le pour qu\'il ne soit plus superposé aux autres. Les connexions (points noirs) se déplacent aussi. Astuce : « Zoom boîte » pour travailler dans la boîte.',
     };
     this.hint.textContent = hints[this.mode];
+    const ws = this.mode === 'trajet' && this.st.wires.find(x => x.id === this.selW);
+    if (ws && (ws.via || ws.dec)) this.hint.insertAdjacentHTML('beforeend', ' <button type="button" class="as-link" data-auto>Remettre le trajet automatique</button>');
     // résumé : fils par tube et connexions
     const perTube = {};
     for (const w of this.st.wires) for (const s of ['a', 'b']) {
@@ -490,6 +581,21 @@ class CablageEditor {
       <div><span class="k">Connexions dans la boîte</span> ${wagos.length ? `${wagos.length} point(s) : ${w2 ? w2 + ' × 2 fils ' : ''}${w3 ? w3 + ' × 3 fils ' : ''}${w5 ? w5 + ' × 4–5 fils ' : ''}${wx ? `<span class="warn">${wx} avec plus de 5 fils</span>` : ''}` : '—'}</div>`;
   }
   onMove(e) {
+    if (this.drag) {
+      const p = svgPoint(this.svg, e), d = this.drag;
+      if (d.k === 'node') {
+        const n = this.st.nodes.find(x => x.id === d.id); if (!n) return;
+        [n.x, n.y] = this.dansBoite(p.x, p.y);
+      } else {
+        const w = this.st.wires.find(x => x.id === this.selW); if (!w) return;
+        if (d.k === 'via' && w.via) w.via[d.i] = this.dansBoite(p.x, p.y);
+        if (d.k === 'voie') {
+          const delta = (d.axe ? p.y - d.p0.y : p.x - d.p0.x) * d.sens;
+          (w.dec ||= {})[d.cote] = Math.round(Math.max(-14, Math.min(14, d.s0 + delta)) * 2) / 2;
+        }
+      }
+      this.render(); return;
+    }
     if (!this.ghost) return;
     const p = svgPoint(this.svg, e);
     this.ghost.setAttribute('x2', p.x); this.ghost.setAttribute('y2', p.y);
@@ -497,6 +603,7 @@ class CablageEditor {
   onClick(e) {
     const t = e.target, st = this.st;
     const p = svgPoint(this.svg, e);
+    if (this.mode === 'trajet') return;   // géré par onDown (sélection et glisser)
     if (this.mode === 'placer') {
       if (!this.pick) return;
       const posG = t.closest('[data-pos]'), plG = t.closest('[data-pl]');

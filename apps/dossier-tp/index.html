@@ -431,6 +431,17 @@ dialog::backdrop { background: rgba(15, 20, 28, .45); }
 .board-svg[data-mode="gomme"] .wire-hit { cursor: not-allowed; }
 .board-svg[data-mode="gomme"] .wire:hover .wire-line { stroke-width: 3; }
 .node { fill: #111; pointer-events: none; }
+.board-svg[data-mode="trajet"] { touch-action: none; }
+.board-svg[data-mode="trajet"] .wire-hit { cursor: pointer; }
+.board-svg[data-mode="trajet"] .hit[data-node] { cursor: move; }
+.board-svg[data-mode="trajet"] .hit[data-ep] { pointer-events: none; }
+.board-svg.a-selection .wire:not(.wire-sel):not(.wire-fixed) .wire-line { opacity: .45; }
+.wire-halo { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; opacity: .9; pointer-events: none; }
+.wire-sel .wire-line { stroke-width: 2.2; }
+.pg { stroke: #8c1d2e; stroke-width: .8; cursor: grab; }
+.pg-voie { fill: #fff; } .pg-voie.pg-v { cursor: ns-resize; } .pg-voie.pg-h { cursor: ew-resize; }
+.pg-plus { fill: #fff; stroke-dasharray: 1.2 .8; }
+.pg-via { fill: #8c1d2e; }
 .node-cnt { font: 600 5px var(--font-mono); fill: #8c1d2e; pointer-events: none; }
 .box-zone { fill: transparent; }
 .board-svg[data-mode="fil"] .box-zone { cursor: cell; }
@@ -640,7 +651,7 @@ dialog:has(.annot-dlg) { width: min(1000px, calc(100vw - 24px)); }
 <dialog id="dlg" aria-label="Fenêtre"></dialog>
 <script src="config.js"></script>
 <script src="data.js?v=27"></script>
-<script src="editors.js?v=27"></script>
+<script src="editors.js?v=28"></script>
 <script src="correction.js?v=29"></script>
 <script src="pratique.js?v=27"></script>
 <script src="createur.js?v=27"></script>
