@@ -360,10 +360,6 @@ function corrigerPrincipe(ex, v, st) {
   const surPoly = (p, pts) => pts.some((q, i) => i < pts.length - 1 && surSeg(p, q, pts[i + 1]));
   const bornes = [];
   for (const s of syms) SYM_P[s.type].terms.forEach(([x, y], i) => { const [rx, ry] = rotPt(x, y, s.rot); bornes.push({ key: `s:${s.id}:${i}`, p: [s.x + rx, s.y + ry] }); });
-  const traces = [...Object.entries(lignes).map(([k, pts]) => ({ key: 'b:' + k, pts })), ...wires.map(w => ({ key: 'w:' + w.id, pts: w.pts }))];
-  traces.forEach(t => base.find(t.key));
-  for (const w of wires) for (const p of [w.pts[0], w.pts[w.pts.length - 1]]) for (const t of traces) if (t.key !== 'w:' + w.id && surPoly(p, t.pts)) base.union('w:' + w.id, t.key);
-  for (const b of bornes) for (const t of traces) if (surPoly(b.p, t.pts)) base.union(b.key, t.key);
   const c = { base, P: 'b:L1', N: 'b:N', PE: 'b:PE', switches: [], lamps: [], prises: [] };
   let nL = 0;
   for (const s of syms) {
@@ -383,6 +379,49 @@ function corrigerPrincipe(ex, v, st) {
       if (['min4', 'min3', 'crep', 'horl'].includes(s.type)) (c.alims ||= []).push({ nom: { min4: 'La minuterie', min3: 'La minuterie', crep: 'Le crépusculaire', horl: "L'interrupteur horaire" }[s.type], L: Tb('L'), N: Tb('N') });
     }
   }
+  // Ce qui est dessiné entre les deux bornes d'un même élément (lampe, contact, bobine) passe SOUS le symbole :
+  // le symbole est inséré dans le fil, comme on le lit sur papier. Ces morceaux de fil sont donc retirés,
+  // au lieu de court-circuiter le symbole.
+  const posB = new Map(bornes.map(b => [b.key, b.p]));
+  const paires = [...c.lamps.map(l => [l.a, l.b]), ...c.switches.flatMap(sw => sw.touches.flat(2))]
+    .map(([x, y]) => [posB.get(x), posB.get(y)]).filter(([x, y]) => x && y);
+  const morceaux = pts => {
+    const out = [[pts[0]]];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1], h = a[1] === b[1], v = a[0] === b[0];
+      const L = h ? b[0] - a[0] : b[1] - a[1];
+      let coupes = [];
+      if ((h || v) && L) for (const [p, q] of paires) {
+        const surLigne = r => h ? Math.abs(r[1] - a[1]) < .5 : Math.abs(r[0] - a[0]) < .5;
+        if (!surLigne(p) || !surLigne(q)) continue;
+        const tp = (h ? p[0] - a[0] : p[1] - a[1]) / L, tq = (h ? q[0] - a[0] : q[1] - a[1]) / L;
+        const u0 = Math.min(tp, tq), u1 = Math.max(tp, tq), m = (u1 - u0) * 0.3;
+        // le fil doit passer sur le corps du symbole (le milieu), pas seulement sur l'amorce d'une borne
+        if (Math.min(1, u1 - m) - Math.max(0, u0 + m) <= 1e-9) continue;
+        coupes.push([Math.max(0, u0), Math.min(1, u1)]);
+      }
+      coupes.sort((x, y) => x[0] - y[0]);
+      coupes = coupes.reduce((m, c) => { const d = m[m.length - 1]; if (d && c[0] <= d[1]) d[1] = Math.max(d[1], c[1]); else m.push(c.slice()); return m; }, []);
+      const at = t => h ? [a[0] + t * L, a[1]] : [a[0], a[1] + t * L];
+      for (const [t0, t1] of coupes) { out[out.length - 1].push(at(t0)); out.push([at(t1)]); }
+      out[out.length - 1].push(b);
+    }
+    const nul = m => m.every(q => q[0] === m[0][0] && q[1] === m[0][1]);
+    return out.filter(m => m.length >= 2 && (out.length === 1 || !nul(m)));
+  };
+  const traces = Object.entries(lignes).map(([k, pts]) => ({ key: 'b:' + k, pts })), finsFil = [];
+  const meme = (p, q) => p[0] === q[0] && p[1] === q[1];
+  for (const w of wires) {
+    const ms = w.pts.length >= 2 ? morceaux(w.pts) : [], k0 = 'w:' + w.id + '#';
+    ms.forEach((m, k) => traces.push({ key: k0 + k, pts: m }));
+    if (!ms.length) continue;
+    const debut = w.pts[0], fin = w.pts[w.pts.length - 1], last = ms[ms.length - 1];
+    if (meme(ms[0][0], debut)) finsFil.push([debut, k0 + 0]);
+    if (meme(last[last.length - 1], fin)) finsFil.push([fin, k0 + (ms.length - 1)]);
+  }
+  traces.forEach(t => base.find(t.key));
+  for (const [p, cle] of finsFil) for (const t of traces) if (t.key !== cle && surPoly(p, t.pts)) base.union(cle, t.key);
+  for (const b of bornes) for (const t of traces) if (surPoly(b.p, t.pts)) base.union(b.key, t.key);
   // correspondance lampes : on associe chaque lampe dessinée à une lampe attendue selon ses interrupteurs
   const attendu = attenduExercice(ex, v);
   // prises commandées : on repère les prises dessinées qu'un interrupteur commande
