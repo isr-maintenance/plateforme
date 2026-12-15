@@ -6,12 +6,14 @@
    Un quart de tour : (x, y, z) → (P − y, x, z) ; la pièce L × P devient
    P × L. La flèche VF garde la face avant d'origine (pc._vf, en 3D).
    Les pièces de révolution ne tournent pas (null).
-   geo3D(pc) : sommets, arêtes et cercles vus en perspective, en 3D, pour
-   l'éditeur de cotes (js/vues/retouche.js), plus le test de matière.
+   geo3D(pc, a) : sommets, arêtes et cercles vus en perspective, la pièce
+   tournée de a degrés (quelconque), en 3D dans le repère de la pièce
+   d'origine, pour l'éditeur de cotes (js/vues/retouche.js) et la perspective
+   tournée librement (svgLibre, js/dao/perspective.js), plus le test de matière.
    ===================================================================== */
-import { prisme, aretes3D, svgPrisme, dedansPrisme } from './prisme.js';
-import { isoSolide, dedansSolide, repereDe } from './solide.js';
-import { rot3 } from './retouches.js';
+import { prisme, aretesVue, dedansPrisme } from './prisme.js';
+import { isoSolide, dedansSolide, repereDe, segmentsVus } from './solide.js';
+import { rot3, normAngle, projection, directionVue } from './retouches.js';
 
 const CACHE = new Map();
 const sansCache = (k, v) => (k && k[0] === '_' ? undefined : v);
@@ -89,7 +91,7 @@ export function tournerPiece(pc, q) {
     Object.defineProperty(r, '_r', { configurable: true, get() { if (!iso) { iso = faire().iso; try { localStorage.setItem(cle, JSON.stringify(iso)); } catch (e) { /* plein */ } } return { iso }; } });
     Object.defineProperty(r, '_s3', { configurable: true, get() { return faire(); } });
   }
-  r._rot = { q, L, P };
+  r._rot = { q, a: q * 90, L, P };
   r._vf = [[L / 2, -30, H * 0.85], [L / 2, -3, H * 0.85]].map((p) => rot3(p, q, L, P));
   CACHE.set(k, { src: pc, out: r });
   return r;
@@ -166,46 +168,45 @@ function decouper(segs3) {
 }
 
 /**
- * Géométrie 3D de la perspective d'une pièce (dans son repère, tournée ou non) :
- * { sommets: [[x,y,z]], aretes: [{a, b}], cercles: [{c, r, n, nv, arcs: [[pts3]], trou, d}], dedans(p), bornes: [min, max] }
- * null pour une pièce de révolution.
+ * Géométrie 3D de la perspective d'une pièce tournée de a degrés autour de la verticale, dans le repère
+ * de la pièce d'origine : { sommets: [[x,y,z]], aretes: [{a, b}], cercles: [{c, r, n, nv, arcs: [[pts3]], trou, d}],
+ * dedans(p), bornes: [min, max] }. null pour une pièce de révolution.
  */
-export function geo3D(pc) {
+export function geo3D(pc, a = 0) {
   if (!tournable(pc)) return null;
-  if (pc._geo) return pc._geo;
+  a = normAngle(a);
+  if (!pc._geos) pc._geos = {};
+  if (pc._geos[a]) return pc._geos[a];
+  const base = pc.cs ? pc : enPrisme(pc), [L, P, H] = dims(base), rot = { a, L, P }, D = directionVue(rot);
   let g;
   if (pc.cs) {
     // arêtes et cercles gardés sur l'appareil : le calcul d'un solide prend quelques secondes
-    const cle = `atelier.geo.${pc.id}.${pc._rot?.q || 0}.${empreinte(JSON.stringify([pc.corps, pc.creux, pc.L, pc.P, pc.H], sansCache))}`;
+    const cle = `atelier.geo2.${pc.id}.${a}.${empreinte(JSON.stringify([pc.corps, pc.creux, pc.L, pc.P, pc.H], sansCache))}`;
     let d = null; try { d = JSON.parse(localStorage.getItem(cle) || 'null'); } catch (e) { d = null; }
     if (!d) {
-      if (!pc._s3) pc._s3 = isoSolide(pc);
-      d = decouper(pc._s3.segs3);
-      for (const c of d.cercles) c.arcs = c.arcs.map((a) => { const pas = Math.max(1, Math.ceil(a.length / 40)); return a.filter((_, i) => i % pas === 0 || i === a.length - 1).map((p) => p.map(r3)); });
+      d = decouper(segmentsVus(pc, D, projection(rot)));
+      for (const c of d.cercles) c.arcs = c.arcs.map((ar) => { const pas = Math.max(1, Math.ceil(ar.length / 40)); return ar.filter((_, i) => i % pas === 0 || i === ar.length - 1).map((p) => p.map(r3)); });
       try { localStorage.setItem(cle, JSON.stringify(d)); } catch (e) { /* plein */ }
     }
     const dedans = dedansSolide(pc);
     for (const c of d.cercles) {
-      const plein = c.ferme || c.arcs.reduce((t, a) => t + a.length, 0) > 100;
+      const plein = c.ferme || c.arcs.reduce((t, ar) => t + ar.length, 0) > 30;
       const e = unit(croix(c.nv, Math.abs(c.nv[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0])), p = ajt(c.c, mul(e, c.r * 0.3));
       c.trou = plein && !dedans(ajt(p, mul(c.nv, 0.4))) && !dedans(ajt(p, mul(c.nv, -0.4)));
       c.d = Math.round(20 * c.r) / 10;
     }
     g = { aretes: d.aretes, cercles: d.cercles, dedans };
   } else {
-    const p3 = enPrisme(pc);
-    svgPrisme(p3, { brut: true });   // place les centres de trous vus (t._c)
-    const r2 = (p) => p.map((v) => Math.round(v * 100) / 100);   // 11,998 → 12
-    const aretes = aretes3D(p3).filter((e) => e.vis[3]).map((e) => ({ a: r2(e.a), b: r2(e.b) }));
-    const cercles = p3.trous.filter((t) => t._c).map((t) => { const r = t.d / 2, nv = [0, 0, 0]; nv['xyz'.indexOf(t.axe)] = 1; return { c: t._c.map(r3), r, n: t.axe, nv, arcs: [cerclePts(t._c, r, t.axe)], trou: true, d: t.d, M: t.M }; });
-    const o = dedansPrisme(p3);
-    g = { aretes, cercles, dedans: o };
+    const av = aretesVue(base, D), r2 = (p) => p.map((v) => Math.round(v * 100) / 100);   // 11,998 → 12
+    const aretes = av.aretes.map((e) => ({ a: r2(e.a), b: r2(e.b) }));
+    const cercles = av.trous.map((t) => { const nv = [0, 0, 0]; nv['xyz'.indexOf(t.n)] = 1; return { c: t.c, r: t.r, n: t.n, nv, arcs: [cerclePts(t.c, t.r, t.n)], trou: true, ferme: true, d: t.d, M: t.M }; });
+    g = { aretes, cercles, dedans: dedansPrisme(base) };
   }
   const K = (p) => p.map((v) => Math.round(v * 100)).join(','), vu = new Set();
   g.sommets = [];
   for (const e of g.aretes) for (const p of [e.a, e.b]) { const k = K(p); if (!vu.has(k)) { vu.add(k); g.sommets.push(p); } }
-  const [L, P, H] = dims(pc.cs || pc.p3 ? pc : enPrisme(pc));
   g.bornes = [[0, 0, 0], [L, P, H]];
-  pc._geo = g;
+  g.rot = rot;
+  pc._geos[a] = g;
   return g;
 }

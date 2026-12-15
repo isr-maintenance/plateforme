@@ -15,13 +15,14 @@
      { t: 'v', s, e }                   flèche « VF » déplacée (remplace la flèche automatique).
    Cotes en 3D (pièce tournable) : un objet peut porter g, en coordonnées de la pièce d'origine (mm) :
      cote   g = { A, B, ax, D, od, mt? }  points mesurés A et B, sens mesuré ax ('x'|'y'|'z'), ligne de
-            cote passant par D parallèle à ax, lignes d'attache selon od (vecteur unité) ; mt = { q, m, ang,
-            an, rp? } : chiffre déplacé à la main dans l'orientation q.
+            cote passant par D parallèle à ax, lignes d'attache selon od (vecteur unité) ; mt = { a, m, ang,
+            an, rp? } : chiffre déplacé à la main quand la pièce était tournée de a degrés.
      renvoi g = { c, dq }   centre 3D, coude à dq (écran) du centre.
      angle  g = { c, p1, p2, mt? }.
-   Ses champs 2D sont recalculés pour l'orientation montrée (vueObjet). Un objet sans g ne vaut que pour
-   l'orientation où il a été posé (o.oq, 0 par défaut). L'orientation montrée aux élèves est un objet
-   marque { t: 'x', orient: q } (q quarts de tour autour de la verticale).
+   Ses champs 2D sont recalculés pour l'orientation montrée (vueObjet, projection). Un objet sans g ne vaut
+   que pour l'orientation où il a été posé (o.oa degrés, ou o.oq quarts de tour ; 0 par défaut).
+   L'orientation montrée aux élèves est un objet marque { t: 'x', orient: q, ang: a } (a degrés autour de
+   la verticale, q le quart de tour le plus proche).
    Une cote 2D de l'ancien éditeur garde aussi ref = { A, P, ax, ox, k } ; les perspectives l'ignorent.
    L'admin peut redessiner cette cotation (js/vues/retouche.js) ; la liste
    retouchée est enregistrée dans Firestore (content/dessin/retouches-cotes.json,
@@ -67,17 +68,40 @@ export const rotVec = (v, q) => { let r = [...v]; for (let i = 0; i < q; i++) r 
 export const invVec = (v, q) => { let r = [...v]; for (let i = 0; i < q; i++) r = [r[1], -r[0], r[2]]; return r; };
 export const rotAxe = (ax, q) => (ax === 'z' || q % 2 === 0 ? ax : ax === 'x' ? 'y' : 'x');
 export const estMarque = (o) => !!o && o.t === 'x' && o.orient != null;
-export const orientDe = (objs) => { const m = (objs || []).find(estMarque); return m ? ((Math.round(m.orient) % 4) + 4) % 4 : 0; };
-/** Orientation publiée pour les élèves (0 : comme à l'origine). */
-export const orientPubliee = (id) => orientDe(retouche(id));
-const r2 = (v) => Math.round(v * 1000) / 1000;
-/** g (pièce d'origine) → g dans le repère de la pièce tournée de q quarts de tour */
-export function gVers(g, rot) {
-  if (!rot?.q) return g;
-  const P = (p) => p && rot3(p, rot.q, rot.L, rot.P), V = (v) => v && rotVec(v, rot.q);
-  return { ...g, A: P(g.A), B: P(g.B), D: P(g.D), c: P(g.c), p1: P(g.p1), p2: P(g.p2), od: V(g.od), ax: g.ax && rotAxe(g.ax, rot.q) };
+export const normAngle = (a) => ((Math.round(Number(a) || 0) % 360) + 360) % 360;
+/** angle (degrés) d'une orientation rot = { a } ou { q } (quarts de tour) */
+export const angleRot = (rot) => normAngle(rot?.a ?? (rot?.q || 0) * 90);
+/** Angle de la perspective montrée aux élèves (degrés, 0 : comme à l'origine). */
+export const angleDe = (objs) => { const m = (objs || []).find(estMarque); return m ? normAngle(m.ang ?? m.orient * 90) : 0; };
+export const anglePublie = (id) => angleDe(retouche(id));
+/**
+ * Projection d'un point 3D de la pièce d'origine sur le dessin, pièce tournée de rot.a degrés autour de la
+ * verticale (rot = { a, L, P }). Pour un quart de tour, la même que la pièce tournée (tournerPiece).
+ */
+export function projection(rot) {
+  const a = angleRot(rot);
+  if (a % 90 === 0) { const q = a / 90; return q ? (p) => pr3(rot3(p, q, rot.L, rot.P)) : pr3; }
+  const t = (a * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), cx = rot.L / 2, cy = rot.P / 2;
+  return (p) => { const x = p[0] - cx, y = p[1] - cy; return pr3([x * c - y * s + cx, x * s + y * c + cy, p[2]]); };
 }
-/** g dans le repère montré → g de la pièce d'origine (arrondi) */
+/** Vecteur 3D → vecteur sur le dessin */
+export const projVec = (rot) => { const P = projection(rot), o = P([0, 0, 0]); return (v) => { const p = P(v); return [p[0] - o[0], p[1] - o[1]]; }; };
+const tourneXY = (v, a) => { const t = (a * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
+/** Direction vers l'observateur, dans le repère de la pièce d'origine */
+export const directionVue = (rot) => tourneXY([-1, -1, 1].map((v) => v / Math.sqrt(3)), -angleRot(rot));
+/** Point du dessin → { X0, k } : les points 3D (pièce d'origine) X0 + t·k se dessinent tous là */
+export function antecedent(rot) {
+  const a = angleRot(rot), k = tourneXY([1, 1, -1], -a);
+  return (u, v) => {
+    const A = u / C30, Bv = -2 * v, Y = [(A + Bv) / 2, (Bv - A) / 2, 0];
+    let X0;
+    if (a % 90 === 0) X0 = inv3(Y, a / 90, rot.L, rot.P);
+    else { const d = tourneXY([Y[0] - rot.L / 2, Y[1] - rot.P / 2, 0], -a); X0 = [d[0] + rot.L / 2, d[1] + rot.P / 2, 0]; }
+    return { X0, k };
+  };
+}
+const r2 = (v) => Math.round(v * 1000) / 1000;
+/** g dans le repère d'une pièce tournée de q quarts de tour (cotes automatiques) → g de la pièce d'origine (arrondi) */
 export function gDepuis(g, rot) {
   const q = rot?.q || 0, P = (p) => p && (q ? inv3(p, q, rot.L, rot.P) : p).map(r2), V = (v) => v && (q ? invVec(v, q) : v).map(r2);
   const o = { ...g };
@@ -96,15 +120,17 @@ export function attache3(gd, X) {
 /** Valeur mesurée par une cote 3D */
 export const valeur3 = (g) => Math.abs(g.B[AX3[g.ax]] - g.A[AX3[g.ax]]);
 const nbv = (v) => { const r = Math.abs(v - Math.round(v)) < 0.15 ? Math.round(v) : v; return String(Math.round(r * 10) / 10).replace('.', ','); };
-/** Objet 2D d'une cote 3D (g dans le repère montré) */
-export function cote3Vue(gd, txt, rot, { centre = false } = {}) {
-  const la = attache3(gd, gd.A), lb = attache3(gd, gd.B), P = (p) => pr3(p).map(f2);
+/** angle (degrés) où un chiffre a été placé à la main */
+const angleMt = (mt) => normAngle(mt.a ?? (mt.q || 0) * 90);
+/** Objet 2D d'une cote 3D (g de la pièce d'origine) dessinée dans l'orientation rot */
+export function cote3Vue(g, txt, rot, { centre = false } = {}) {
+  const pj = projection(rot), la = attache3(g, g.A), lb = attache3(g, g.B), P = (p) => pj(p).map(f2);
   const A = la[la.length - 2], B = lb[lb.length - 2], TA = la[la.length - 1], TB = lb[lb.length - 1];
-  const o = coteObj(P(A), P(B), P(TA), P(TB), txt ?? nbv(valeur3(gd)));
+  const o = coteObj(P(A), P(B), P(TA), P(TB), txt ?? nbv(valeur3(g)));
   const ex = []; if (la.length > 2) ex.push([P(la[0]), P(la[1])]); if (lb.length > 2) ex.push([P(lb[0]), P(lb[1])]);
   if (ex.length) o.ex = ex;
-  const mt = gd.mt;
-  if (mt && (mt.q || 0) === (rot?.q || 0) && mt.m) { o.m = mt.m; o.ang = mt.ang ?? 0; o.an = mt.an || 'middle'; if (mt.rp) o.rp = mt.rp; if (mt.court != null) o.court = mt.court; }
+  const mt = g.mt;
+  if (mt && mt.m && angleMt(mt) === angleRot(rot)) { o.m = mt.m; o.ang = mt.ang ?? 0; o.an = mt.an || 'middle'; if (mt.rp) o.rp = mt.rp; if (mt.court != null) o.court = mt.court; }
   else if (o.d && o.m && !centre) {   // trop court pour le chiffre entre les flèches : chiffre au-delà de la flèche
     const [Ao, Bo] = o.d, Lg = Math.hypot(Bo[0] - Ao[0], Bo[1] - Ao[1]), demi = String(o.txt).length * 2.6 + 0.8;
     if (Lg >= 1 && Lg < 2 * demi + 1 && o.an !== 'start') {
@@ -116,30 +142,32 @@ export function cote3Vue(gd, txt, rot, { centre = false } = {}) {
   }
   return o;
 }
+/** angle (degrés) où a été posé un objet sans 3D */
+export const angleObjet = (o) => normAngle(o.oa ?? (o.oq || 0) * 90);
 /**
- * Objet tel qu'il se dessine dans l'orientation rot = { q, L, P } (dimensions de la pièce d'origine) ;
+ * Objet tel qu'il se dessine dans l'orientation rot = { a, L, P } (dimensions de la pièce d'origine) ;
  * null s'il ne s'y montre pas (marque d'orientation, objet 2D posé dans une autre orientation).
  */
 export function vueObjet(o, rot) {
   if (!o || estMarque(o)) return null;
-  const q = rot?.q || 0;
-  if (!o.g) return (o.oq || 0) === q ? o : null;
-  const gd = gVers(o.g, rot);
-  if (o.t === 'q' && gd.A && gd.B && gd.D) { const c = cote3Vue(gd, o.txt, rot); return { ...o, txt: o.txt ?? c.txt, e1: c.e1, e2: c.e2, d: c.d, m: c.m, ang: c.ang, an: c.an, rp: c.rp, court: c.court, ex: c.ex }; }
-  if (o.t === 'r' && gd.c) { const c = pr3(gd.c).map(f2), dq = o.g.dq || [-20, -24]; return { ...o, c, q: [f2(c[0] + dq[0]), f2(c[1] + dq[1])] }; }
-  if (o.t === 'a' && gd.c && gd.p1 && gd.p2) {
-    const c = pr3(gd.c), an = (p) => { const s = pr3(p); return f2(Math.atan2(s[1] - c[1], s[0] - c[0]) * 180 / Math.PI); };
-    const v = { ...o, c: c.map(f2), a1: an(gd.p1), a2: an(gd.p2) };
-    if (gd.mt && (gd.mt.q || 0) === q) v.m = gd.mt.m; else delete v.m;
+  const a = angleRot(rot);
+  if (!o.g) return angleObjet(o) === a ? o : null;
+  const g = o.g, pj = projection(rot);
+  if (o.t === 'q' && g.A && g.B && g.D) { const c = cote3Vue(g, o.txt, rot); return { ...o, txt: o.txt ?? c.txt, e1: c.e1, e2: c.e2, d: c.d, m: c.m, ang: c.ang, an: c.an, rp: c.rp, court: c.court, ex: c.ex }; }
+  if (o.t === 'r' && g.c) { const c = pj(g.c).map(f2), dq = g.dq || [-20, -24]; return { ...o, c, q: [f2(c[0] + dq[0]), f2(c[1] + dq[1])] }; }
+  if (o.t === 'a' && g.c && g.p1 && g.p2) {
+    const c = pj(g.c), an = (p) => { const s = pj(p); return f2(Math.atan2(s[1] - c[1], s[0] - c[0]) * 180 / Math.PI); };
+    const v = { ...o, c: c.map(f2), a1: an(g.p1), a2: an(g.p2) };
+    if (g.mt && angleMt(g.mt) === a) v.m = g.mt.m; else delete v.m;
     return v;
   }
-  return (o.oq || 0) === q ? o : null;
+  return angleObjet(o) === a ? o : null;
 }
 export const vueObjets = (objs, rot) => (objs || []).map((o) => vueObjet(o, rot)).filter(Boolean);
 /** Retouche d'une pièce, prête à dessiner dans l'orientation de cette pièce (pc._rot si elle est tournée). */
 export function retoucheVue(pc) {
   const r = retouche(pc.id); if (!r) return null;
-  return vueObjets(r, pc._rot || { q: 0 });
+  return vueObjets(r, pc._rot || { a: 0 });
 }
 
 /** Largeur approximative d'un texte de cote (police 9). */

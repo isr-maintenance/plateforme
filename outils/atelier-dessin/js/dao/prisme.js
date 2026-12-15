@@ -173,6 +173,52 @@ export function aretes3D(pc) {
   return out;
 }
 
+/**
+ * Arêtes vues depuis une direction quelconque D (vers l'observateur) : [{ a, b }] en 3D,
+ * pour la perspective tournée librement (js/dao/orientation.js).
+ */
+export function aretesVue(pc, D) {
+  const cle = D.map((v) => v.toFixed(4)).join(',');
+  if (!pc._av) pc._av = {};
+  if (pc._av[cle]) return pc._av[cle];
+  const o = outils(pc), out = [], tmax = pc.L + pc.P + pc.H;
+  const vu = (q) => { for (let t = 0.08; t < tmax; t += 0.4) if (o.dedans(q[0] + D[0] * t, q[1] + D[1] * t, q[2] + D[2] * t)) return false; return true; };
+  for (const dr of droites(pc)) {
+    const P = (t) => dr.p.map((v, k) => v + t * dr.u[k]);
+    const cl = (t) => { const q = P(t); if (!estArete(o, q, dr.u)) return ''; return vu(q) ? 'v' : 'c'; };
+    const n = Math.max(8, Math.ceil((dr.t1 - dr.t0) / 0.5));
+    const affiner = (a, b, ca) => { for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (cl(m) === ca) a = m; else b = m; } return (a + b) / 2; };
+    let tp = dr.t0, cp = cl(tp), deb = tp;
+    const fin = (t1) => { if (cp === 'v' && t1 - deb > 0.05) out.push({ a: P(deb).map(r3), b: P(t1).map(r3) }); };
+    for (let i = 1; i <= n; i++) {
+      const t = dr.t0 + ((dr.t1 - dr.t0) * i) / n, c = cl(t);
+      if (c !== cp) { const tb = affiner(tp, t, cp); fin(tb); deb = tb; cp = c; }
+      tp = t;
+    }
+    fin(dr.t1);
+  }
+  // trous : une ellipse par face d'entrée vue depuis D
+  const trous = [];
+  for (const t of pc.trous) {
+    const iv = t.axe === 'y' ? o.selonY(t.x, t.z) : t.axe === 'z' ? o.selonZ(t.x, t.y) : o.selonX(t.y, t.z);
+    const faces = t.axe === 'y' ? iv.flatMap((v) => [[t.x, v[0], t.z], [t.x, v[1], t.z]]) : t.axe === 'z' ? iv.flatMap((v) => [[t.x, t.y, v[0]], [t.x, t.y, v[1]]]) : iv.flatMap((v) => [[v[0], t.y, t.z], [v[1], t.y, t.z]]);
+    const k = 'xyz'.indexOf(t.axe), r = t.d / 2;
+    for (const c of faces) {
+      // côté de la face qui donne dehors : on regarde dans la matière autour du trou (1,3 r de l'axe)
+      const j = (k + 1) % 3, autour = c.map((v, i) => v + (i === j ? r * 1.3 : 0)), n = [0, 0, 0];
+      const pl = [...autour]; pl[k] += 0.05; const mo = [...autour]; mo[k] -= 0.05;
+      const dp = o.dedans(...pl), dm = o.dedans(...mo);
+      if (dp === dm) continue;
+      n[k] = dp ? -1 : 1;
+      if (n[k] * D[k] <= 0.02) continue;
+      if (!vu(autour.map((v, i) => v + n[i] * 0.05)) && !vu(c.map((v, i) => v + n[i] * 0.05))) continue;
+      trous.push({ c: c.map(r3), r, n: t.axe, d: t.d, M: t.M });
+    }
+  }
+  pc._av[cle] = { aretes: out, trous };
+  return pc._av[cle];
+}
+
 /* ---------- fusion 2D des segments colinéaires (le fort l'emporte sur le caché) ---------- */
 function fusionner(es) {
   const lignes = es.filter((e) => e.t === 'l'), autres = es.filter((e) => e.t !== 'l');
