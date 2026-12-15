@@ -325,7 +325,8 @@ function bindTop() {
   if ($('#sync')) setSync(SYNC.etat, SYNC.msg);
 }
 function deconnecter(msg) {
-  store.set('tp3pelec:cle', null); CLE = null; USER = null; DATA = null; LOGIN_MSG = msg || ''; go({ page: 'login' });
+  if (USER) try { localStorage.removeItem('tp3pelec:eleves:' + USER.email); } catch (e) { /* rien */ }
+  store.set('tp3pelec:cle', null); CLE = null; USER = null; DATA = null; ELEVES = null; PV = null; LOGIN_MSG = msg || ''; go({ page: 'login' });
 }
 
 /* ---------- accueil élève ---------- */
@@ -1525,7 +1526,11 @@ function profHome(main) {
     box.querySelectorAll('[data-aff]').forEach(b => b.addEventListener('click', () => openAffecter(ELEVES.find(e => e.email === b.dataset.aff), draw)));
   };
   const choisirVue = v => { VUE_ELEVES = v; store.set('tp3pelec:vue-eleves', v); draw(); };
-  const charger = () => api('profEleves').then(r => { ELEVES = r; draw(); }).catch(e => { const box = $('#eleves'); if (box) box.innerHTML = `<p class="err">${esc(e.message)}</p>`; if (e.auth) deconnecter(e.message); });
+  // la dernière liste reçue est gardée sur l'appareil : elle s'affiche tout de suite, puis se met à jour
+  const CLE_LISTE = 'tp3pelec:eleves:' + USER.email;
+  if (!ELEVES) { const c = store.get(CLE_LISTE, null); if (Array.isArray(c)) ELEVES = c; }
+  const enMaj = on => { const b = $('#el-maj'); if (b) { b.disabled = on; b.textContent = on ? 'Mise à jour…' : 'Actualiser'; } };
+  const charger = () => { enMaj(true); return api('profEleves').then(r => { ELEVES = r; store.set(CLE_LISTE, r); enMaj(false); draw(); }).catch(e => { enMaj(false); const box = $('#eleves'); if (box && !ELEVES) box.innerHTML = `<p class="err">${esc(e.message)}</p>`; else if (box) box.insertAdjacentHTML('afterbegin', `<p class="err small">Liste pas à jour : ${esc(e.message)}</p>`); if (e.auth) deconnecter(e.message); }); };
   main.querySelectorAll('.el-bar [data-vue]').forEach(b => b.addEventListener('click', () => choisirVue(b.dataset.vue)));
   $('#el-classe').addEventListener('change', e => { FILTRE_CLASSE = e.target.value; draw(); });
   $('#el-q').addEventListener('input', e => { FILTRE_ELEVES = e.target.value; draw(); });

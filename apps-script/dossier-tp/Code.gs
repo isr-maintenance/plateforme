@@ -90,6 +90,7 @@ function installer() {
   if (!props.getProperty('DOSSIER_PHOTOS')) props.setProperty('DOSSIER_PHOTOS', DriveApp.createFolder('Dossier TP – photos des élèves').getId());
   const premier = ss.getSheets()[0];
   if (/^(Feuille 1|Sheet1)$/.test(premier.getName()) && premier.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(premier);
+  oublier_('profs', 'classes', 'bloques', 'catalogue', 'exercices', 'periodes');
   Logger.log('Installation terminée.');
 }
 
@@ -206,19 +207,55 @@ function sso_(ticket) {
 /* =========================================================
    Outils
    ========================================================= */
+// gardés en mémoire pendant un appel : chaque lecture du Google Sheet coûte du temps
+const ONGLET_ = {}, LUES_ = {};
+let SS_;
 function onglet_(k) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ONGLET_[k]) return ONGLET_[k];
+  const ss = SS_ || (SS_ = SpreadsheetApp.getActiveSpreadsheet());
   let sh = ss.getSheetByName(ONGLETS[k].nom);
   if (!sh) { // onglet ajouté par une mise à jour : créé à la première utilisation (sans relancer « installer »)
     sh = ss.insertSheet(ONGLETS[k].nom);
     sh.getRange(1, 1, 1, ONGLETS[k].entetes.length).setValues([ONGLETS[k].entetes]).setFontWeight('bold').setBackground('#e9edf1');
     sh.setFrozenRows(1);
   }
-  return sh;
+  return (ONGLET_[k] = sh);
 }
 function lignes_(k) {
   const sh = onglet_(k), n = sh.getLastRow();
   return n < 2 ? [] : sh.getRange(2, 1, n - 1, ONGLETS[k].entetes.length).getValues();
+}
+/* listes de référence (profs, classes, bloqués, catalogue, exercices, périodes) pour LIRE seulement :
+   gardées 10 minutes dans le cache du script, pour que l'ouverture de l'app ne lise presque plus le Google Sheet.
+   Toute modification par l'app les efface (oublier_). Une modification faite à la main dans le Google Sheet
+   apparaît dans l'app au plus tard 10 minutes après. Pour modifier une ligne, toujours relire avec lignes_. */
+const LUES_CACHE = 'lignes-v1:', LUES_SEC = 600;
+function lignesLues_(k) {
+  if (LUES_[k]) return LUES_[k];
+  const c = CacheService.getScriptCache();
+  try { const t = cacheLire_(c, LUES_CACHE + k); if (t) return (LUES_[k] = JSON.parse(t)); } catch (e) { /* cache illisible : on relit */ }
+  const v = lignes_(k);
+  try { cacheEcrire_(c, LUES_CACHE + k, JSON.stringify(v), LUES_SEC); } catch (e) { /* trop gros pour le cache : tant pis */ }
+  return (LUES_[k] = v);
+}
+function oublier_(...ks) {
+  const c = CacheService.getScriptCache();
+  ks.forEach(k => { delete LUES_[k]; try { c.remove(LUES_CACHE + k); } catch (e) { /* rien à effacer */ } });
+}
+/* seulement certaines colonnes (n° à partir de 0) : les colonnes lourdes (dossier, historique…) ne sont pas lues.
+   Chaque ligne garde les numéros de colonnes d'origine : r[4] reste la colonne « Remis ». */
+function colonnes_(k, cols) {
+  const sh = onglet_(k), n = sh.getLastRow();
+  if (n < 2) return [];
+  const out = Array.from({ length: n - 1 }, () => []);
+  cols = cols.slice().sort((a, b) => a - b);
+  for (let j = 0; j < cols.length;) {
+    let f = j; while (f + 1 < cols.length && cols[f + 1] === cols[f] + 1) f++;
+    const v = sh.getRange(2, cols[j] + 1, n - 1, f - j + 1).getValues();
+    for (let r = 0; r < v.length; r++) for (let c = 0; c <= f - j; c++) out[r][cols[j] + c] = v[r][c];
+    j = f + 1;
+  }
+  return out;
 }
 function cap_(s) { return String(s || '').split('-').map(p => p ? p.charAt(0).toUpperCase() + p.slice(1) : p).join('-'); }
 function html_(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -234,10 +271,10 @@ function nomDepuisEmail_(email) {
    Comptes communs : c'est la Plateforme technique qui tient la liste
    =========================================================
    Profs (le coordinateur est administrateur ici), élèves avec leur classe, profs de chaque classe et adresses
-   bloquées viennent de la plateforme (action « annuaire »), gardés 5 minutes en mémoire. Les onglets Profs,
+   bloquées viennent de la plateforme (action « annuaire »), gardés 15 minutes en mémoire. Les onglets Profs,
    Classes et Autorisés ne servent plus qu'aux personnes extérieures à l'école, et de plan B si la plateforme
    ne répond pas. Propriété du script PLATEFORME_CLE : la clé donnée par clesApps() dans le script de la plateforme. */
-const APP_ID = 'dossier', ANN_CACHE = 'annuaire-v1', ANN_SEC = 300;
+const APP_ID = 'dossier', ANN_CACHE = 'annuaire-v1', ANN_SEC = 900;   // 15 minutes : une classe changée dans la plateforme arrive ici au plus tard 15 minutes après
 let ANN_;
 function annuaire_() {
   if (ANN_ !== undefined) return ANN_;
@@ -307,14 +344,14 @@ function utilisateur_(email) {
     if (A.profs.has(email)) return { email, role: 'prof', plateforme: true };
   }
   if (email.split('@')[1] !== DOMAINE) throw erreurAuth_("Cette app est réservée aux comptes de l'école (…@" + DOMAINE + ').');
-  if (lignes_('profs').some(r => String(r[0]).trim().toLowerCase() === email)) return { email, role: 'prof' };
-  if (lignes_('bloques').some(r => String(r[0]).trim().toLowerCase() === email)) throw erreurAuth_('Votre accès à cette app a été bloqué. Parlez-en à votre professeur.');
+  if (lignesLues_('profs').some(r => String(r[0]).trim().toLowerCase() === email)) return { email, role: 'prof' };
+  if (lignesLues_('bloques').some(r => String(r[0]).trim().toLowerCase() === email)) throw erreurAuth_('Votre accès à cette app a été bloqué. Parlez-en à votre professeur.');
   // Toute autre adresse de l'école est un élève (avec ou sans « .student »).
   // Un collègue absent de l'onglet Profs arrive donc en vue élève : il suffit de l'y ajouter.
   return { email, role: 'eleve' };
 }
 function prof_(u) { if (u.role !== 'prof') throw new Error('Réservé aux professeurs.'); }
-function estAdmin_(email) { const A = annuaire_(), p = A && A.profs.get(email); if (p && p.coord) return true; return lignes_('profs').some(r => String(r[0]).trim().toLowerCase() === email && /propri|admin/i.test(String(r[2]))); }
+function estAdmin_(email) { const A = annuaire_(), p = A && A.profs.get(email); if (p && p.coord) return true; return lignesLues_('profs').some(r => String(r[0]).trim().toLowerCase() === email && /propri|admin/i.test(String(r[2]))); }
 function admin_(u) { prof_(u); if (!estAdmin_(u.email)) throw new Error('Réservé au propriétaire de l\'app (onglet Profs, remarque « Propriétaire »).'); }
 function anneeScolaire_(d) { const y = d.getFullYear(); return d.getMonth() >= 7 ? y + '-' + (y + 1) : (y - 1) + '-' + y; }
 function annee_() { return PropertiesService.getScriptProperties().getProperty('ANNEE') || anneeScolaire_(new Date()); }
@@ -322,8 +359,12 @@ function listeProfs_() {
   const A = annuaire_(), pf = A ? [...A.profs.values()].map(p => ({ email: adr_(p.mail), nom: p.nom })) : [], vus = new Set(pf.map(p => p.email));
   return pf.concat(listeProfsLocaux_().filter(p => !vus.has(p.email)));
 }
-function listeProfsLocaux_() { return lignes_('profs').filter(r => String(r[0]).trim()).map(r => ({ email: String(r[0]).trim().toLowerCase(), nom: String(r[1] || '').trim() || nomDepuisEmail_(String(r[0]).trim().toLowerCase()).nom })); }
+function listeProfsLocaux_() { return lignesLues_('profs').filter(r => String(r[0]).trim()).map(r => ({ email: String(r[0]).trim().toLowerCase(), nom: String(r[1] || '').trim() || nomDepuisEmail_(String(r[0]).trim().toLowerCase()).nom })); }
+let CLASSES_;
 function listeClasses_() {
+  return CLASSES_ || (CLASSES_ = listeClassesCalc_());
+}
+function listeClassesCalc_() {
   const A = annuaire_(), loc = listeClassesLocales_();
   if (!A) return loc;
   // classes de la plateforme : le prof vient de la plateforme (profs de la classe), sinon de l'ancienne ligne de l'onglet Classes
@@ -333,7 +374,7 @@ function listeClasses_() {
   });
   return pf.concat(loc.filter(c => !idClasse_(c.classe)));
 }
-function listeClassesLocales_() { return lignes_('classes').filter(r => String(r[0]).trim()).map(r => ({ classe: String(r[0]).trim(), prof: String(r[1] || '').trim().toLowerCase(), prof2: String(r[2] || '').trim().toLowerCase() })); }
+function listeClassesLocales_() { return lignesLues_('classes').filter(r => String(r[0]).trim()).map(r => ({ classe: String(r[0]).trim(), prof: String(r[1] || '').trim().toLowerCase(), prof2: String(r[2] || '').trim().toLowerCase() })); }
 
 /* =========================================================
    Élève
@@ -355,11 +396,12 @@ function moi_(u) {
     if (pf) { res.profil.classe = pf.classe; res.profil.prof = res.profil.prof && res.profil.prof === pf.prof ? res.profil.prof : (pf.prof || res.profil.prof); res.profil.confirme = true; res.profil.plateforme = true; }
     res.planche = { validee: r[5] === true, lignes: json_(r[6], []) };
     res.resume = {};
-    lignes_('dossiers').forEach(d => {
+    const shD = onglet_('dossiers');
+    colonnes_('dossiers', [0, 1, 3, 4, 9, 10]).forEach((d, k) => {
       if (String(d[0]).toLowerCase() !== u.email) return;
       const e = { maj: d[3] ? new Date(d[3]).getTime() : 0, remis: d[4] === true, corrige: d[9] === true, remises: Number(d[10]) || 0 };
       // dossier rendu par le professeur (et pas encore remis) : l'accueil de l'élève l'affiche avec le message
-      const h = d[4] === true ? null : (json_(d[11], []) || []).slice(-1)[0];
+      const h = d[4] === true || !e.remises ? null : (json_(shD.getRange(k + 2, 12).getValue(), []) || []).slice(-1)[0];
       if (h && h.rendu) e.rendu = { le: h.le || 0, message: h.message || '' };
       res.resume[d[1]] = e;
     });
@@ -382,8 +424,10 @@ function sauverProfil_(u, p) {
   });
 }
 function ligneDossier_(email, ex) {
-  const rows = lignes_('dossiers');
-  return { rows, i: rows.findIndex(r => String(r[0]).toLowerCase() === email && String(r[1]) === ex) };
+  const cles = colonnes_('dossiers', [0, 1]), rows = [];
+  const i = cles.findIndex(r => String(r[0]).toLowerCase() === email && String(r[1]) === ex);
+  if (i >= 0) rows[i] = onglet_('dossiers').getRange(i + 2, 1, 1, ONGLETS.dossiers.entetes.length).getValues()[0];
+  return { rows, i };
 }
 function lireDossier_(u, ex) {
   const { rows, i } = ligneDossier_(u.email, ex);
@@ -513,7 +557,7 @@ function retirer_(u, ex, partie) {
 
 function monFichier_(u, id) {
   // l'élève ne peut lire que la photo et les schémas de ses propres dossiers
-  const a = id && lignes_('dossiers').some(r => String(r[0]).toLowerCase() === u.email &&
+  const a = id && colonnes_('dossiers', [0, 6, 12]).some(r => String(r[0]).toLowerCase() === u.email &&
     (String(r[6]) === id || Object.values(json_(r[12], {}) || {}).some(m => m && m.id === id)));
   if (!a) throw new Error('Fichier introuvable.');
   return profPhoto_(id);
@@ -540,8 +584,8 @@ function reprendre_(u, ex) {
    Professeur
    ========================================================= */
 function profEleves_() {
-  const dossiers = lignes_('dossiers');
-  return lignes_('eleves').map(r => {
+  const dossiers = colonnes_('dossiers', [0, 1, 3, 4, 5, 6, 8, 9, 10, 13]);
+  return colonnes_('eleves', [0, 1, 2, 3, 5, 10, 11]).map(r => {
     const email = String(r[0]).toLowerCase(), ex = {};
     dossiers.forEach(d => {
       if (String(d[0]).toLowerCase() !== email) return;
@@ -555,7 +599,7 @@ function profEleves_() {
 }
 function profDossier_(email, ex) {
   const { rows, i } = ligneDossier_(email, ex);
-  const el = lignes_('eleves').find(r => String(r[0]).toLowerCase() === email);
+  const el = colonnes_('eleves', [0, 1, 2, 3, 5, 6]).find(r => String(r[0]).toLowerCase() === email);
   return {
     data: i >= 0 ? json_(rows[i][2], null) : null,
     remis: i >= 0 && rows[i][4] === true,
@@ -572,13 +616,14 @@ function profDossier_(email, ex) {
 }
 /* ---------- périodes : chaque professeur clôture les siennes ; une période va de la clôture précédente à la sienne ---------- */
 function periodes_(email) {
-  return lignes_('periodes').filter(r => String(r[0]).trim().toLowerCase() === email && r[2])
+  return lignesLues_('periodes').filter(r => String(r[0]).trim().toLowerCase() === email && r[2])
     .map(r => ({ nom: String(r[1] || ''), fin: new Date(r[2]).getTime() })).sort((a, b) => a.fin - b.fin);
 }
 function cloturer_(email, nom) {
   return verrou_(() => {
     const n = periodes_(email).length;
     onglet_('periodes').appendRow([email, nom || 'Période ' + (n + 1), new Date()]);
+    oublier_('periodes');
     return periodes_(email);
   });
 }
@@ -589,6 +634,7 @@ function annulerCloture_(email) {
     rows.forEach((r, i) => { if (String(r[0]).trim().toLowerCase() === email && r[2] && new Date(r[2]).getTime() >= t) { t = new Date(r[2]).getTime(); k = i; } });
     if (k < 0) throw new Error('Aucune période clôturée.');
     sh.deleteRow(k + 2);
+    oublier_('periodes');
     return periodes_(email);
   });
 }
@@ -624,7 +670,7 @@ function profEssai_(u, email, ex, essai) {
 
 /* ---------- exercices créés par les professeurs ---------- */
 function listeExercices_(role) {
-  return lignes_('exercices').filter(r => String(r[0]).trim()).map(r => {
+  return lignesLues_('exercices').filter(r => String(r[0]).trim()).map(r => {
     const def = json_(r[3], null);
     if (!def) return null;
     return Object.assign(def, { id: String(r[0]), num: String(r[1]), titre: String(r[2]), auteur: String(r[4] || ''), visible: r[6] !== false, perso: true });
@@ -641,6 +687,7 @@ function exSauver_(u, e) {
     const vals = [id, String(e.num || '').slice(0, 10), String(e.titre || 'Nouvel exercice').slice(0, 80), json, u.email, new Date(), e.visible !== false];
     if (i < 0) { sh.appendRow(vals); sh.getRange(sh.getLastRow(), 7).insertCheckboxes().setValue(e.visible !== false); }
     else sh.getRange(i + 2, 1, 1, 7).setValues([vals]);
+    oublier_('exercices');
     return { id };
   });
 }
@@ -649,6 +696,7 @@ function exVisible_(id, visible) {
     const rows = lignes_('exercices'), i = rows.findIndex(r => String(r[0]) === id);
     if (i < 0) throw new Error('Exercice introuvable.');
     onglet_('exercices').getRange(i + 2, 7).setValue(visible);
+    oublier_('exercices');
     return true;
   });
 }
@@ -675,6 +723,7 @@ function nouvelleAnnee_(confirmation) {
     const [a, b] = annee.split('-').map(Number);
     const suivante = (a + 1) + '-' + (b + 1);
     props.setProperty('ANNEE', suivante);
+    oublier_('bloques', 'periodes');
     return { annee: suivante, archive: copie.getUrl(), dossier: dossier.getUrl() };
   });
 }
@@ -721,7 +770,7 @@ function profRendre_(email, ex, message, par) {
    Catalogue
    ========================================================= */
 function lireCatalogue_(role) {
-  return lignes_('catalogue').filter(r => r[0] !== '').map(r => ({
+  return lignesLues_('catalogue').filter(r => r[0] !== '').map(r => ({
     id: String(r[0]), cat: String(r[1]), des: String(r[2]), ref: String(r[3]), marque: String(r[4]), unite: String(r[5] || 'pc'),
     prix: Number(r[6]) || 0, couleur: r[7] ? String(r[7]) : null, visible: r[8] !== false, verif: r[9] === true,
   })).filter(it => role === 'prof' || it.visible);
@@ -737,6 +786,7 @@ function catMaj_(it) {
       sh.getRange(n, 9, 1, 2).insertCheckboxes().setValues([[vals[8], vals[9]]]);
       sh.getRange(n, 7).setNumberFormat('0.00');
     } else sh.getRange(i + 2, 1, 1, vals.length).setValues([vals]);
+    oublier_('catalogue');
     return true;
   });
 }
@@ -744,6 +794,7 @@ function catSuppr_(id) {
   return verrou_(() => {
     const rows = lignes_('catalogue'), i = rows.findIndex(r => String(r[0]) === id);
     if (i >= 0) onglet_('catalogue').deleteRow(i + 2);
+    oublier_('catalogue');
     return true;
   });
 }
