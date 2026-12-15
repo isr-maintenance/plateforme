@@ -1113,23 +1113,90 @@ function htmlHistorique(hist, ouvrirDernier) {
 }
 // le dernier « rendu » si le dossier est encore entre les mains de l'élève
 const dernierRendu = (d, remis) => { const h = (d.historique || []).slice(-1)[0]; return !remis && h && h.rendu ? h : null; };
-// boîte de dialogue « Rendre le dossier » : message facultatif pour l'élève
+// constats de la correction automatique à reprendre dans le message (erreurs et remarques non acceptées)
+function constatsARendre(ex) {
+  if (!PV || !PV.data || !CTX.eleve) return [];
+  const saved = PV.correction, hDer = (PV.historique || []).slice().reverse().find(h => h && h.correction);
+  const acc = PV.acceptes || (saved && saved.acceptes) || (hDer && hDer.correction.acceptes) || [];
+  let auto;
+  try { auto = corrigerDossier(ex, variante(ex, CTX.eleve), PV.data, acc); } catch (e) { return []; }
+  return auto.parties.map(p => ({ id: p.id, titre: p.titre, F: p.F.filter(f => f.g === 'erreur' || f.g === 'remarque').sort((x, y) => ORDRE_G[x.g] - ORDRE_G[y.g]) })).filter(p => p.F.length);
+}
+const nbTxt = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+function comptesTxt(e, r) { return [e ? nbTxt(e, 'erreur') : '', r ? nbTxt(r, 'remarque') : ''].filter(Boolean).join(' et '); }
+// texte envoyé à l'élève : nombre d'erreurs et de remarques, puis le détail (ou le résumé par partie), puis le mot du professeur
+function messageRendu(parties, choix, mode, libre) {
+  const lignes = [];
+  if (mode !== 'aucun') {
+    const sel = parties.map(p => ({ titre: p.titre, F: p.F.filter((f, i) => choix[p.id + '#' + i]) })).filter(p => p.F.length);
+    const e = sel.reduce((s, p) => s + p.F.filter(f => f.g === 'erreur').length, 0), r = sel.reduce((s, p) => s + p.F.filter(f => f.g === 'remarque').length, 0);
+    if (e + r) {
+      lignes.push(`À corriger : ${comptesTxt(e, r)}.`);
+      if (mode === 'resume') sel.forEach(p => lignes.push(`${p.titre} : ${comptesTxt(p.F.filter(f => f.g === 'erreur').length, p.F.filter(f => f.g === 'remarque').length)}`));
+      else sel.forEach(p => { lignes.push(''); p.F.forEach(f => lignes.push(f.msg)); });
+    }
+  }
+  if (libre) { if (lignes.length) lignes.push(''); lignes.push(libre); }
+  return lignes.join('\n').trim();
+}
+// boîte de dialogue « Rendre le dossier » : les erreurs et remarques de la correction sont déjà prêtes, le professeur coche ce qu'il garde
 function ouvrirRendre(ex, apres) {
   const dlg = $('#dlg'), el = PV.profil || {};
-  dlg.innerHTML = `<div class="dlg-in dlg-petit"><div class="dlg-head"><div><span class="eyebrow">Rendre le dossier</span><h2>${esc(el.prenom || '')} ${esc(el.nom || '')}</h2></div><button type="button" class="ibtn" data-close aria-label="Fermer">✕</button></div>
+  const parties = constatsARendre(ex);
+  const choix = {}; parties.forEach(p => p.F.forEach((f, i) => { choix[p.id + '#' + i] = true; }));
+  const nE = parties.reduce((s, p) => s + p.F.filter(f => f.g === 'erreur').length, 0), nR = parties.reduce((s, p) => s + p.F.filter(f => f.g === 'remarque').length, 0);
+  let mode = store.get('tp3pelec:rendre-mode') || 'detail';
+  if (!['detail', 'resume', 'aucun'].includes(mode)) mode = 'detail';
+  dlg.innerHTML = `<div class="dlg-in dlg-rendre"><div class="dlg-head"><div><span class="eyebrow">Rendre le dossier</span><h2>${esc(el.prenom || '')} ${esc(el.nom || '')}</h2></div><button type="button" class="ibtn" data-close aria-label="Fermer">✕</button></div>
     <form id="rd" class="form-grid">
       <p class="muted">L'élève pourra modifier son dossier puis le remettre (${nomRemise((PV.remises || 0) + 1)}).${PV.publiee ? ' Votre correction reste dans son historique.' : ''}</p>
-      <label>Ce qu'il doit corriger ou modifier <span class="muted small">(facultatif)</span>
-        <textarea id="rd-msg" rows="5" maxlength="3000" placeholder="Ex. : refais le schéma de câblage, la navette du va-et-vient arrive sur la mauvaise borne. Ajoute les bornes Wago au bon de commande."></textarea></label>
+      ${parties.length ? `<div class="rd-bloc">
+        <div class="rd-tete"><b>Correction automatique</b> <span class="corr-badges">${nE ? `<span class="pill-err">${nbTxt(nE, 'erreur')}</span>` : ''}${nR ? `<span class="pill-rem">${nbTxt(nR, 'remarque')}</span>` : ''}</span></div>
+        <div class="chips" role="group" aria-label="Ce que l'élève reçoit">
+          <button type="button" class="chip" data-mode="detail">Le détail</button>
+          <button type="button" class="chip" data-mode="resume">Juste le nombre</button>
+          <button type="button" class="chip" data-mode="aucun">Rien</button></div>
+        <p class="muted small" id="rd-aide"></p>
+        <div id="rd-liste" class="rd-liste">${parties.map(p => `<fieldset class="rd-part"><legend><label><input type="checkbox" data-tout="${p.id}"> ${esc(p.titre)}</label></legend>
+          <ul class="constats">${p.F.map((f, i) => `<li class="c-${f.g}"><label class="rd-c"><input type="checkbox" data-c="${p.id}#${i}" checked><span class="c-ico" aria-hidden="true">${f.g === 'erreur' ? '✕' : '!'}</span><span class="rd-t">${esc(f.msg)}</span></label></li>`).join('')}</ul></fieldset>`).join('')}</div>
+      </div>` : `<p class="muted small">${PV.data ? 'La correction automatique ne trouve ni erreur ni remarque dans ce dossier.' : ''}</p>`}
+      <label>${parties.length ? 'Autre chose à dire' : 'Ce qu\'il doit corriger ou modifier'} <span class="muted small">(facultatif)</span>
+        <textarea id="rd-msg" rows="3" maxlength="3000" placeholder="Ex. : refais le schéma de câblage, la navette du va-et-vient arrive sur la mauvaise borne."></textarea></label>
+      <details class="rd-apercu" ${parties.length ? 'open' : ''}><summary>Ce que l'élève verra <span class="muted small" id="rd-nb"></span></summary><div class="corr-comment msg-rendu"><span class="k">À corriger ou modifier</span><p id="rd-txt"></p></div></details>
       <p class="muted small">L'élève verra ce message en haut de son dossier. Il est aussi repris dans le dossier imprimé.</p>
       <p id="rd-err" class="err" role="status"></p>
       <div class="row wrapr"><button type="submit" class="btn primary">Rendre le dossier</button><button type="button" class="btn ghost" data-close>Annuler</button></div>
     </form></div>`;
   dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  const texte = () => messageRendu(parties, choix, mode, $('#rd-msg', dlg).value.trim());
+  const maj = () => {
+    dlg.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    const aide = $('#rd-aide', dlg);
+    if (aide) aide.textContent = mode === 'detail' ? 'Chaque point coché est recopié dans le message. Décochez ce que vous ne voulez pas lui signaler.' : mode === 'resume' ? 'L\'élève reçoit le nombre d\'erreurs et de remarques (points cochés), partie par partie, sans le détail : à lui de les retrouver.' : 'Aucun point de la correction dans le message : seulement ce que vous écrivez ci-dessous.';
+    const liste = $('#rd-liste', dlg); if (liste) liste.classList.toggle('off', mode === 'aucun');
+    parties.forEach(p => {
+      const t = dlg.querySelector(`[data-tout="${p.id}"]`), n = p.F.filter((f, i) => choix[p.id + '#' + i]).length;
+      t.checked = n === p.F.length; t.indeterminate = n > 0 && n < p.F.length;
+    });
+    const m = texte();
+    $('#rd-txt', dlg).textContent = m || '(pas de message)';
+    const nb = $('#rd-nb', dlg); nb.textContent = m.length > 3000 ? `· trop long (${m.length} caractères, 3000 au plus) : passez à « Juste le nombre » ou décochez des points` : '';
+    nb.classList.toggle('err', m.length > 3000);
+  };
+  dlg.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; store.set('tp3pelec:rendre-mode', mode); maj(); }));
+  $('#rd', dlg).addEventListener('change', e => {
+    const c = e.target.closest('[data-c]'), t = e.target.closest('[data-tout]');
+    if (c) choix[c.dataset.c] = c.checked;
+    if (t) dlg.querySelectorAll(`[data-c^="${t.dataset.tout}#"]`).forEach(x => { x.checked = t.checked; choix[x.dataset.c] = t.checked; });
+    maj();
+  });
+  $('#rd-msg', dlg).addEventListener('input', maj);
+  maj();
   $('#rd', dlg).addEventListener('submit', async e => {
     e.preventDefault();
+    const msg = texte();
+    if (msg.length > 3000) { $('#rd-err', dlg).textContent = 'Le message est trop long (3000 caractères au plus) : passez à « Juste le nombre » ou décochez des points.'; return; }
     const btn = dlg.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Envoi…';
-    const msg = $('#rd-msg', dlg).value.trim();
     try {
       const r = await api('profRendre', { email: CTX.eleve, ex: ex.id, message: msg });
       PV = null; ELEVES = null;
@@ -1144,7 +1211,7 @@ function ouvrirRendre(ex, apres) {
     }
     catch (err) { btn.disabled = false; btn.textContent = 'Rendre le dossier'; $('#rd-err', dlg).textContent = err.message; }
   });
-  dlg.showModal(); setTimeout(() => { const t = $('#rd-msg', dlg); if (t) t.focus(); }, 50);
+  dlg.showModal(); setTimeout(() => { const t = $('#rd-msg', dlg); if (t && !parties.length) t.focus(); }, 50);
 }
 function htmlParties(parties, ouvert, accepter) {
   return parties.map(p => {
