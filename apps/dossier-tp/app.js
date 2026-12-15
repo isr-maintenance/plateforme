@@ -1143,7 +1143,7 @@ function messageRendu(parties, choix, mode, libre) {
     if (e + r) {
       lignes.push(`À corriger : ${comptesTxt(e, r)}.`);
       if (mode === 'resume') sel.forEach(p => lignes.push(`${p.titre} : ${comptesTxt(p.F.filter(f => f.g === 'erreur').length, p.F.filter(f => f.g === 'remarque').length)}`));
-      else sel.forEach(p => { lignes.push(''); p.F.forEach(f => lignes.push(f.msg)); });
+      else sel.forEach(p => { lignes.push('', p.titre + ' :'); p.F.forEach(f => lignes.push('- ' + f.msg)); });
     }
   }
   if (libre) { if (lignes.length) lignes.push(''); lignes.push(libre); }
