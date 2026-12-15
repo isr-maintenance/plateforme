@@ -651,6 +651,12 @@ export function isoSolide(pc) {
   for (const { a, b, vis } of ar) { if (vis[0] !== 1) continue; m.push({ p: dirs[0].P(a), q: dirs[0].P(b), s: 'v' }); segs3.push([a, b]); }
   return { iso: vers2D(m), segs3 };
 }
+/** Arêtes vues depuis une direction quelconque D (vers l'observateur), en 3D : [[a, b]]. */
+export function segmentsVus(pc, D, P) {
+  const ar = aretes(pc, null, [], [{ nom: 'libre', D, P }]), out = [];
+  for (const { a, b, vis } of ar) if (vis[0] === 1) out.push([a, b]);
+  return out;
+}
 /** Matière au point p = [x, y, z] (pour l'éditeur de cotes). */
 export const dedansSolide = (pc) => outils(pc).dedans;
 /** Le repère (u, v, w) d'un prim (pour le tourner). */

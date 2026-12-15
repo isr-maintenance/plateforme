@@ -16,7 +16,8 @@
      contour de cercle ou d'arrondi (la cote touche son bord ; deux fois le
      même cercle : son diamètre), puis choisir le sens mesuré (longueur,
      largeur, hauteur) et le côté ;
-   - tourner la pièce d’un quart de tour (⟲ ⟳) pour coter plus facilement,
+   - tourner la pièce de l’angle voulu autour de la verticale (curseur, ⟲ ⟳ de 15°)
+     pour coter plus facilement,
      et choisir si les élèves la voient ainsi (« Élèves : comme ici ») ;
      les cotes sont gardées en 3D (js/dao/retouches.js) : elles suivent la
      rotation et mesurent vraiment entre deux points éloignés dans les trois
@@ -32,7 +33,7 @@
    - vérifier la cotation avant de l'enregistrer.
    ===================================================================== */
 import { brutPerspective } from '../dao/perspective.js';
-import { svgObjet, bornesObjet, boiteTexte, coteObj, largeurTexte, vueObjet, gVers, gDepuis, cote3Vue, valeur3, pr3, orientDe, retouche } from '../dao/retouches.js';
+import { svgObjet, bornesObjet, boiteTexte, coteObj, largeurTexte, vueObjet, gDepuis, cote3Vue, valeur3, angleDe, normAngle, angleObjet, projection, projVec, antecedent, retouche } from '../dao/retouches.js';
 import { geo3D, tournable, dims } from '../dao/orientation.js';
 import { esc, toast } from '../utils.js';
 import { enregistrerCotes, estProf } from '../plateforme.js';
@@ -52,6 +53,7 @@ const lire = (txt) => { const m = String(txt ?? '').replace(',', '.').match(/-?\
 
 /* les trois directions de la perspective isométrique (longueur 1 à l'écran = 1 mm) */
 const AXES = { x: unite(pr([1, 0, 0])), y: unite(pr([0, 1, 0])), z: unite(pr([0, 0, 1])) };
+const AXES3 = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
 const NOMS_AXES = { x: 'Longueur', y: 'Largeur', z: 'Hauteur' };
 const AX3 = { x: 0, y: 1, z: 2 };
 /** v = t·a + s·o (deux directions différentes) */
@@ -217,8 +219,8 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   const lireBrouillon = () => { try { return JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) { return null; } };
   const garderBrouillon = (o) => { try { if (o) localStorage.setItem(CLE, JSON.stringify(o)); else localStorage.removeItem(CLE); } catch (e) { /* stockage plein ou bloqué */ } };
   const brouillon = lireBrouillon(), enLigne = retouche(pc.id);
-  let qPub = orientDe(Array.isArray(brouillon) ? brouillon : enLigne);   // orientation montrée aux élèves
-  let q = peutTourner ? qPub : 0;                                          // orientation affichée ici
+  let angPub = angleDe(Array.isArray(brouillon) ? brouillon : enLigne);   // orientation montrée aux élèves (degrés)
+  let ang = peutTourner ? angPub : 0;                                       // orientation affichée ici (degrés)
   let objs = [], sel = new Set(), mode = 'choisir', clics = [], survol = null, drag = null, guide = null, modifie = Array.isArray(brouillon), confirmeAuto = false, aimant = true, verif = null, forcer = false, chaine = null;
   const pile = [];
   let erreur = Array.isArray(brouillon) ? '· brouillon repris (pas encore enregistré pour les élèves)' : '';
@@ -226,19 +228,19 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   const seul = () => (sel.size === 1 ? [...sel][0] : null);
 
   /* ---------- la pièce dans l'orientation affichée ---------- */
-  let rot, B, geo, D3, sommets, aretes, milieux, contours, vb0, vb, centre;
+  let rot, pj, pv, B, geo, D3, sommets, aretes, milieux, contours, vb0, vb, centre;
   const couvert = new Map();
   function charger() {
-    rot = { q, L: L0, P: P0 };
-    B = brutPerspective(pc, { q });
-    geo = geo3D(B.piece);
-    D3 = dims(B.piece);
+    rot = { a: ang, L: L0, P: P0 }; pj = projection(rot); pv = projVec(rot);
+    B = brutPerspective(pc, { a: ang });
+    geo = geo3D(pc, ang);
+    D3 = dims(pc);
     couvert.clear();
     if (geo) {
-      sommets = geo.sommets.map((a) => ({ p: pr3(a), a, type: 'sommet' }));
-      for (const C of geo.cercles) sommets.push({ p: pr3(C.c), a: C.c, d: C.trou ? C.d : null, C, type: C.trou ? 'centre du trou' : 'centre du cercle' });
-      aretes = geo.aretes.map((e) => ({ p: pr3(e.a), q: pr3(e.b), a: e.a, b: e.b }));
-      contours = geo.cercles.flatMap((C, id) => C.arcs.map((pts) => { const p2 = pts.map(pr3); return { pts: p2, id, C, n: C.n, ferme: norme(moins(p2[0], p2[p2.length - 1])) < 0.5 }; }));
+      sommets = geo.sommets.map((a) => ({ p: pj(a), a, type: 'sommet' }));
+      for (const C of geo.cercles) sommets.push({ p: pj(C.c), a: C.c, d: C.trou ? C.d : null, C, type: C.trou ? 'centre du trou' : 'centre du cercle' });
+      aretes = geo.aretes.map((e) => ({ p: pj(e.a), q: pj(e.b), a: e.a, b: e.b }));
+      contours = geo.cercles.flatMap((C, id) => C.arcs.map((pts) => { const p2 = pts.map(pj); return { pts: p2, id, C, n: C.n, ferme: norme(moins(p2[0], p2[p2.length - 1])) < 0.5 }; }));
     } else {   // pièce de révolution : lecture du dessin (pas de 3D)
       sommets = B.sommets.map((s) => ({ p: [s[0], s[1]], a: Array.isArray(s[2]) ? s[2] : null, d: s[3], type: s[3] ? 'centre du trou' : 'sommet' }));
       const dessin = lireDessin(B.corps);
@@ -257,7 +259,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     vb = [...vb0];
     const cx = B.corpsBornes.map((p) => p[0]), cy = B.corpsBornes.map((p) => p[1]);
     centre = [(Math.min(...cx) + Math.max(...cx)) / 2, (Math.min(...cy) + Math.max(...cy)) / 2];
-    fond._accroches = { sommets, aretes, contours, geo, rot };   // lecture par les tests automatiques
+    fond._accroches = { sommets, aretes, contours, geo, rot, objs: () => objs };   // lecture par les tests automatiques
   }
   /** plan d'un cercle vu en perspective : le petit axe de son ellipse suit la normale (rapport des axes ≈ 0,58) */
   function normale(pts) {
@@ -272,8 +274,17 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   /** objet tel qu'il se montre ici (null : posé dans une autre orientation) */
   const vue = (o) => vueObjet(o, rot);
   /** g de l'objet dans le repère affiché */
-  const gIci = (o) => gVers(o.g, rot);
-  const poser = (o, gd) => { o.g = { ...gDepuis(gd, rot), ...(gd.mt ? { mt: gd.mt } : {}), ...(gd.dq ? { dq: gd.dq } : {}) }; if (!gd.mt) delete o.g.mt; return o; };
+  const gIci = (o) => o.g;
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  /** cote 3D (pièce d'origine) arrondie posée sur l'objet */
+  const poser = (o, gd) => {
+    const g = { ...gd };
+    for (const k of ['A', 'B', 'D', 'c', 'p1', 'p2', 'od']) if (g[k]) g[k] = g[k].map(r3);
+    if (!g.mt) delete g.mt; if (!g.dq) delete g.dq;
+    o.g = g; return o;
+  };
+  /** sens 3D dont le dessin suit la direction v (écran), pour reprendre une ancienne cote */
+  const axeVu = (v) => { const n = norme(v); if (n < 1e-6) return null; for (const k of 'xyz') { const u = pv(AXES3[k]), m = norme(u); if (m > 1e-6 && Math.abs(v[0] * u[1] - v[1] * u[0]) / (n * m) < 0.01) return k; } return null; };
 
   /* ---------- objets 2D d'avant → cotes 3D (quand la pièce le permet) ---------- */
   function lever(p) {
@@ -291,22 +302,23 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   /** vecteur 3D (dans le plan des deux axes autres que ax) qui se voit comme w à l'écran */
   function vecteur3(w, ax) {
     const [j, l] = [0, 1, 2].filter((k) => k !== AX3[ax]), ej = [0, 0, 0], el = [0, 0, 0]; ej[j] = 1; el[l] = 1;
-    const [a, b] = decompose(w, pr3(ej), pr3(el)); return [0, 1, 2].map((k) => (k === j ? a : k === l ? b : 0));
+    const [a, b] = decompose(w, pv(ej), pv(el)); return [0, 1, 2].map((k) => (k === j ? a : k === l ? b : 0));
   }
-  const mtDe = (o) => ({ q, m: o.m, ang: o.ang ?? 0, an: o.an || 'middle', ...(o.rp ? { rp: o.rp } : {}), ...(o.court != null ? { court: o.court } : {}) });
+  const mtDe = (o) => ({ a: ang, m: o.m, ang: o.ang ?? 0, an: o.an || 'middle', ...(o.rp ? { rp: o.rp } : {}), ...(o.court != null ? { court: o.court } : {}) });
   function versG(o) {
     if (o.g || o.t === 'x' && o.orient != null) return o;
     const { g3, ref, ...r } = o;
     if (g3 && rot) {   // cote automatique : déjà en 3D (repère affiché)
-      if (o.t === 'q') { if (!o.d) return null; const g = { ...g3, mt: mtDe(o) }; return poser({ t: 'q', txt: o.txt }, g); }
-      if (o.t === 'r') return poser({ t: 'r', txt: o.txt, sg: o.sg }, { c: g3.c, dq: [f2(o.q[0] - o.c[0]), f2(o.q[1] - o.c[1])] });
+      const rq = { q: Math.round(ang / 90) % 4, L: L0, P: P0 };   // pièce dessinée tournée d'un quart de tour
+      if (o.t === 'q') { if (!o.d) return null; const g = { ...gDepuis(g3, rq), mt: mtDe(o) }; return poser({ t: 'q', txt: o.txt }, g); }
+      if (o.t === 'r') return poser({ t: 'r', txt: o.txt, sg: o.sg }, { c: gDepuis({ c: g3.c }, rq).c, dq: [f2(o.q[0] - o.c[0]), f2(o.q[1] - o.c[1])] });
     }
-    const ici = (o.oq || 0) === q;
+    const ici = angleObjet(o) === ang;
     if (g3 && !ici) return null;
-    if (g3 && q) r.oq = q;
+    if (g3 && ang) r.oa = ang;
     if (!geo || !ici) return g3 ? r : o;
     if (o.t === 'q' && o.d && o.e1 && o.e2) {
-      const A = lever(o.e1[0]), Bp = lever(o.e2[0]), ax = axeDe(moins(o.d[1], o.d[0]));
+      const A = lever(o.e1[0]), Bp = lever(o.e2[0]), ax = axeVu(moins(o.d[1], o.d[0]));
       if (A && Bp && ax) {
         const w1 = moins(o.e1[1], o.e1[0]), w2 = moins(o.e2[1], o.e2[0]), w = norme(w1) > 0.01 ? w1 : w2, base = norme(w1) > 0.01 ? A : Bp;
         if (norme(w) > 0.01) {
@@ -314,7 +326,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
           if (n > 0.01) {
             const g = { A, B: Bp, ax, D: base.map((x, k) => x + v[k]), od: v.map((x) => x / n), mt: mtDe(o) };
             const c = cote3Vue(g, o.txt, rot);
-            if (c.d && norme(moins(c.d[0], o.d[0])) + norme(moins(c.d[1], o.d[1])) < 1.2) { const { oq: _q, e1, e2, d, m, ang, an, rp, court, ...reste } = r; return poser({ ...reste }, g); }
+            if (c.d && norme(moins(c.d[0], o.d[0])) + norme(moins(c.d[1], o.d[1])) < 1.2) { const { oq: _q, oa: _a, e1, e2, d, m, ang: _g, an, rp, court, ...reste } = r; return poser({ ...reste }, g); }
           }
         }
       }
@@ -340,7 +352,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       <button class="btn" type="button" data-rt="trous" title="Renvoi Ø et position de chaque trou, s'ils manquent">◎ Trous</button>
       <button class="btn" type="button" data-rt="ranger" title="Toutes les cotes hors de la pièce, tous les 7 mm, sans chevauchement">⇶ Ranger</button>
       <span class="rt-sep"></span>
-      <span class="rt-groupe rt-orient" title="Tourner la pièce d'un quart de tour autour de la verticale (pour coter plus facilement)"><button class="btn" type="button" data-rt="tourner-g" aria-label="Tourner vers la gauche">⟲ 90°</button><button class="btn" type="button" data-rt="tourner-d" aria-label="Tourner vers la droite">⟳ 90°</button></span>
+      <span class="rt-groupe rt-orient" title="Tourner la pièce autour de la verticale, de l'angle que tu veux, pour coter plus facilement"><button class="btn" type="button" data-rt="tourner-g" aria-label="Tourner de 15° vers la gauche" title="15° vers la gauche">⟲</button><input type="range" min="0" max="359" step="1" value="0" data-rt-angle aria-label="Angle de la pièce" style="width:110px;vertical-align:middle"><button class="btn" type="button" data-rt="tourner-d" aria-label="Tourner de 15° vers la droite" title="15° vers la droite">⟳</button><input type="number" min="0" max="359" step="1" value="0" data-rt-deg aria-label="Angle en degrés" style="width:4.2em"> °</span>
       <label class="rt-aimant rt-pub" title="Les élèves voient la perspective dans cette orientation (la flèche VF garde la vraie face avant)"><input type="checkbox" data-rt-pub> Élèves : comme ici</label>
       <label class="rt-aimant" title="Les lignes de cote s'accrochent tous les 7 mm et s'alignent entre elles (Alt pendant le glissé : sans aimant)"><input type="checkbox" data-rt-aimant checked> 🧲 Aimanter</label>
       <span class="rt-sep"></span>
@@ -364,7 +376,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   let pret = false;
 
   const AIDES = {
-    choisir: 'Clique sur une cote pour la choisir (Maj + clic : plusieurs). Glisse la ligne : elle s’éloigne ou se rapproche de la pièce ; glisse le chiffre : il bouge seul. Glisse le fond pour déplacer la vue, molette pour zoomer. Suppr : effacer. ⟲ ⟳ : tourner la pièce ; « Ranger » replace alors les cotes pour cette vue.',
+    choisir: 'Clique sur une cote pour la choisir (Maj + clic : plusieurs). Glisse la ligne : elle s’éloigne ou se rapproche de la pièce ; glisse le chiffre : il bouge seul. Glisse le fond pour déplacer la vue, molette pour zoomer. Suppr : effacer. ⟲ ⟳ ou le curseur : tourner la pièce de l’angle voulu ; « Ranger » replace alors les cotes pour cette vue.',
     cote: () => (clics.length ? 'Clique sur le second élément : sommet, centre, milieu, arête ou cercle (deux fois le même cercle : son diamètre). Le sens et le côté sont choisis tout seuls ; tu peux enchaîner une autre cote. Échap : fini.' : 'Clique sur le premier élément de la cote : un sommet, un centre, le milieu d’une arête, une arête ou un cercle.'),
     arete: 'Clique sur une arête : sa longueur est cotée hors de la pièce. Clique sur un trou : son renvoi Ø. Échap : fini.',
     chaine: () => (chaine ? 'Clique le point suivant : la cote se met sur la même ligne. Entrée ou Échap : la chaîne est finie.' : clics.length ? 'Clique le deuxième point de la chaîne.' : 'Clique le premier point de la chaîne (sommet, centre, arête…).'),
@@ -387,7 +399,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       const r = projete(pt, { p: c.pts[k - 1], q: c.pts[k] }), d = norme(moins(r, pt));
       if (d < dl) { dl = d; lig = { t: 'k', pts: c.pts, id: c.id, n: c.n, C: c.C, s: r, type: c.C?.trou || c.ferme ? 'contour du cercle' : 'contour courbe' }; }
     }
-    if (pnt && !(lig && dl < 3 * e && dl < dp * 0.5)) return { t: 'p', p: pnt.p, a: pnt.a, d: pnt.d, C: pnt.C, type: pnt.type };
+    if (pnt && !(lig && dl < 3 * e && dl < dp * 0.5 && dp > 2 * e)) return { t: 'p', p: pnt.p, a: pnt.a, d: pnt.d, C: pnt.C, type: pnt.type };
     return lig;
   }
   const pointDe = (E) => (E.t === 'p' ? E.p : E.s);
@@ -426,11 +438,14 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   /** le point écran est-il couvert par la pièce ? (rayon de vue à travers la matière) */
   function couvre(p) {
     const k = `${Math.round(p[0] * 2)}|${Math.round(p[1] * 2)}`; if (couvert.has(k)) return couvert.get(k);
-    const a = p[0] / Math.cos(Math.PI / 6), b = -2 * p[1], X0 = [(a + b) / 2, (b - a) / 2, 0];
+    const { X0, k: kv } = antecedent(rot)(p[0], p[1]);
     const [mn, mx] = geo.bornes; let t0 = -Infinity, t1 = Infinity;
-    for (const [k2, s] of [[0, 1], [1, 1], [2, -1]]) { const lo = (mn[k2] - 0.2 - X0[k2]) / s, hi = (mx[k2] + 0.2 - X0[k2]) / s; t0 = Math.max(t0, Math.min(lo, hi)); t1 = Math.min(t1, Math.max(lo, hi)); }
+    for (let k2 = 0; k2 < 3; k2++) {
+      if (Math.abs(kv[k2]) < 1e-9) { if (X0[k2] < mn[k2] - 0.2 || X0[k2] > mx[k2] + 0.2) t1 = -Infinity; continue; }
+      const lo = (mn[k2] - 0.2 - X0[k2]) / kv[k2], hi = (mx[k2] + 0.2 - X0[k2]) / kv[k2]; t0 = Math.max(t0, Math.min(lo, hi)); t1 = Math.min(t1, Math.max(lo, hi));
+    }
     let r = false;
-    if (t1 > t0) { const n = Math.min(160, Math.ceil((t1 - t0) / 0.6)); for (let i = 0; i <= n && !r; i++) { const t = t0 + ((t1 - t0) * i) / n; r = geo.dedans([X0[0] + t, X0[1] + t, X0[2] - t]); } }
+    if (t1 > t0) { const n = Math.min(160, Math.ceil((t1 - t0) / 0.6)); for (let i = 0; i <= n && !r; i++) { const t = t0 + ((t1 - t0) * i) / n; r = geo.dedans([X0[0] + kv[0] * t, X0[1] + kv[1] * t, X0[2] + kv[2] * t]); } }
     couvert.set(k, r); return r;
   }
   const portee = (g) => { const k = AX3[g.ax]; return [Math.min(g.A[k], g.B[k]), Math.max(g.A[k], g.B[k])]; };
@@ -478,15 +493,15 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     for (const [o, g] of tri) {
       const c = cote3Vue(g, o.txt, rot, { centre: true });
       if (!c.d || !c.m) continue;
-      const mt = { q, m: c.m, ang: c.ang ?? 0, an: c.an || 'middle' }, bt = coinsTexte({ ...c, txt: o.txt ?? c.txt });
+      const mt = { a: ang, m: c.m, ang: c.ang ?? 0, an: c.an || 'middle' }, bt = coinsTexte({ ...c, txt: o.txt ?? c.txt });
       const gene = (b, tout = true) => prises.some((x) => chevauche(b, x, -0.5)) || (tout && autres.some((x) => chevauche(b, x, -0.5)));
       if (!gene(bt)) { poser(o, { ...g, mt }); prises.push(bt); continue; }
-      const w = unite(pr3(g.od)), mil = fois(plus(c.d[0], c.d[1]), 0.5), wt = largeurTexte(o.txt ?? c.txt);
+      const w = unite(pv(g.od)), mil = fois(plus(c.d[0], c.d[1]), 0.5), wt = largeurTexte(o.txt ?? c.txt);
       let fait = false;
       for (let niv = 1; niv <= 3 && !fait; niv++) {
         const e3 = 6 + niv * 11, m = [f2(mil[0] + w[0] * e3), f2(mil[1] + w[1] * e3 + 3)], r = rect4([m[0] - wt / 2, m[1] - 9, m[0] + wt / 2, m[1] + 2]);
         if (gene(r)) { if (niv < 3) continue; if (!gene(bt, false)) { poser(o, { ...g, mt }); prises.push(bt); fait = true; break; } }
-        poser(o, { ...g, mt: { q, m, ang: 0, an: 'middle', rp: [mil.map(f2), [f2(m[0] - w[0] * 5), f2(m[1] - 3 - w[1] * 5)]] } });
+        poser(o, { ...g, mt: { a: ang, m, ang: 0, an: 'middle', rp: [mil.map(f2), [f2(m[0] - w[0] * 5), f2(m[1] - 3 - w[1] * 5)]] } });
         prises.push(r); fait = true;
       }
     }
@@ -532,7 +547,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   }
   /** coude d'un renvoi : la direction où le texte et le bout du trait sont hors de la pièce et des autres chiffres */
   function placerRenvoi(o, boites) {
-    const c = pr3(gIci(o).c);
+    const c = pj(o.g.c);
     let best = null;
     for (const L of [28, 42, 58]) for (const a of [-60, -120, -35, -145, 35, 145, -90, 90]) {
       const t = (a * Math.PI) / 180, dq = [f2(L * Math.cos(t)), f2(L * Math.sin(t))], sg = dq[0] >= 0 ? 1 : -1;
@@ -569,7 +584,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   function trous() {
     let n = 0;
     for (const C of (geo?.cercles || []).filter((c) => c.trou)) {
-      const c2 = pr3(C.c);
+      const c2 = pj(C.c);
       const marque = C.M ? `M${nb(C.M)}` : `Ø${nb(C.d)}`;
       const aRenvoi = objs.some((o) => { const v = vue(o); if (!v) return false; if (String(v.txt ?? '').replace(/\s/g, '').includes(marque)) return true; if (o.t !== 'r') return false; if (o.g?.c) return n3(s3(gIci(o).c, C.c)) < 0.5; return norme(moins(v.c, c2)) < 1; });
       if (!aRenvoi) { objs.push(renvoi3(C)); n++; }   // eslint-disable-line
@@ -673,16 +688,18 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     };
     if (survol) { const r = pointDe(survol); s += surligne(survol, false) + `<text x="${f2(r[0] + 7 * e)}" y="${f2(r[1] - 7 * e)}" font-size="${f2(10 * e)}" fill="#e11d48" font-family="Segoe UI,Arial,sans-serif" pointer-events="none">${esc(survol.type || '')}</text>`; }
     for (const c of clics) s += surligne(c, true);
-    if (chaine) { const r = pr3(chaine.dernier); s += `<circle cx="${f2(r[0])}" cy="${f2(r[1])}" r="${f2(4 * e)}" fill="#16a34a" pointer-events="none"/>`; }
+    if (chaine) { const r = pj(chaine.dernier); s += `<circle cx="${f2(r[0])}" cy="${f2(r[1])}" r="${f2(4 * e)}" fill="#16a34a" pointer-events="none"/>`; }
     if (verif) for (const v of verif) for (const i of v.objs || []) { const b = vues[i] && boiteTexte(vues[i]); if (b) s += `<rect x="${f2(b[0] - 2)}" y="${f2(b[1] - 2)}" width="${f2(b[2] - b[0] + 4)}" height="${f2(b[3] - b[1] + 4)}" fill="none" stroke="#d97706" stroke-width="${f2(1.2 * e)}" rx="2" pointer-events="none"/>`; }
     svg.innerHTML = s;
     fond.querySelectorAll('[data-rt]').forEach((b) => b.classList.toggle('on', b.dataset.rt === mode));
     for (const k of ['arete', 'chaine', 'encombrement', 'trous', 'ranger']) { const b = fond.querySelector(`[data-rt=${k}]`); b.disabled = !geo; if (!geo) b.title = 'Pas pour une pièce de révolution'; }
-    fond.querySelectorAll('[data-rt^=tourner]').forEach((b) => { b.disabled = !peutTourner; });
-    const pub = fond.querySelector('[data-rt-pub]'); pub.checked = qPub === q; pub.disabled = !peutTourner; pub.parentElement.hidden = !peutTourner;
+    fond.querySelectorAll('[data-rt^=tourner], [data-rt-angle], [data-rt-deg]').forEach((b) => { b.disabled = !peutTourner; });
+    if (document.activeElement !== curseur) curseur.value = ang; if (document.activeElement !== degres) degres.value = ang;
+    fond.querySelector('.rt-orient').hidden = !peutTourner;
+    const pub = fond.querySelector('[data-rt-pub]'); pub.checked = angPub === ang; pub.disabled = !peutTourner; pub.parentElement.hidden = !peutTourner;
     const caches = objs.filter((o) => !vue(o) && o.t !== 'v' && !(o.t === 'x' && o.orient != null)).length;
     aide.textContent = (typeof AIDES[mode] === 'function' ? AIDES[mode]() : AIDES[mode])
-      + (peutTourner ? ` · Ici : ${q ? `pièce tournée de ${q * 90}°` : 'orientation d’origine'} ; élèves : ${qPub === q ? 'comme ici' : qPub ? `tournée de ${qPub * 90}°` : 'orientation d’origine'}.` : '')
+      + (peutTourner ? ` · Ici : ${ang ? `pièce tournée de ${ang}°` : 'orientation d’origine'} ; élèves : ${angPub === ang ? 'comme ici' : angPub ? `tournée de ${angPub}°` : 'orientation d’origine'}.` : '')
       + (caches ? ` · ${caches} objet${caches > 1 ? 's' : ''} posé${caches > 1 ? 's' : ''} dans une autre orientation (caché${caches > 1 ? 's' : ''} ici).` : '');
     const et = fond.querySelector('.rt-etat'); et.textContent = erreur || (modifie ? '· modifications non enregistrées' : ''); et.style.color = erreur ? 'var(--bad, #c0262d)' : ''; et.style.fontWeight = erreur ? '600' : '';
     const be = fond.querySelector('[data-rt=enregistrer]'); if (!be.disabled) be.textContent = forcer ? 'Enregistrer quand même' : 'Enregistrer pour tous';
@@ -778,7 +795,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   function coteSurLigne(b1, b2, d0, u, w, txt) {
     const D = (b) => { const [l] = decompose(moins(d0, b), w, fois(u, -1)); return plus(b, fois(w, l)); };
     const D1 = D(b1), D2 = D(b2), L = norme(moins(D2, D1));
-    const c = coteObj(b1.map(f2), b2.map(f2), D1, D2, txt ?? (axeDe(u) ? nb(L) : '?')); if (q) c.oq = q; return c;
+    const c = coteObj(b1.map(f2), b2.map(f2), D1, D2, txt ?? (axeDe(u) ? nb(L) : '?')); if (ang) c.oa = ang; return c;
   }
   const tous3 = (ids) => ids.every((i) => objs[i].t === 'q' && objs[i].g);
   function fusionner(ids) {
@@ -864,7 +881,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     if (c.a && p1.a && p2.a) { const u = p1.a.map((x, k) => x - c.a[k]), v = p2.a.map((x, k) => x - c.a[k]); const cs = u.reduce((s, x, k) => s + x * v[k], 0) / (Math.hypot(...u) * Math.hypot(...v) || 1); txt = `${nb(Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI)}°`; }
     const o = { t: 'a', c: c.p.map(f2), a1: f2(ang(p1.p)), a2: f2(ang(p2.p)), r: f2(r), txt };
     if (c.a && p1.a && p2.a && geo) return poser(o, { c: c.a, p1: p1.a, p2: p2.a });
-    if (q) o.oq = q;
+    if (ang) o.oa = ang;
     return o;
   }
 
@@ -888,9 +905,10 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
     for (const [k, nom] of [[0, 'La longueur totale'], [1, 'La largeur totale'], [2, 'La hauteur totale']]) {
       const v = Number(D3[k]); if (!(v > 0) || pc.rev) continue;
       const ax = 'xyz'[k], chaines = new Map();
-      for (const [o] of qs) {
-        if (!o.d || axeDe(moins(o.d[1], o.d[0])) !== ax) continue;
-        const u = AXES[ax], kk = Math.round(pscal(o.d[0], [-u[1], u[0]])), x = lire(o.txt) ?? NaN;
+      for (const [o, i] of qs) {
+        const g = objs[i].g;
+        if (!o.d || (g ? g.ax : axeVu(moins(o.d[1], o.d[0]))) !== ax) continue;
+        const u = unite(pv(AXES3[ax])), kk = g ? `${(g.od || []).map((x2) => Math.round(x2 * 100))}|${[0, 1, 2].filter((j) => j !== k).map((j) => Math.round(g.D[j] * 2))}` : Math.round(pscal(o.d[0], [-u[1], u[0]])), x = lire(o.txt) ?? NaN;
         chaines.set(kk, (chaines.get(kk) || 0) + x);
         if (Math.abs(x - v) < 0.05) chaines.set('seule', v);
       }
@@ -923,14 +941,14 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       for (const [i, o0] of drag.o0) {
         const o = objs[i], v0 = vue(o0);
         if (o.t === 'q' && o0.g && v0?.d) {
-          const g0 = gVers(o0.g, rot);
+          const g0 = o0.g;
           if (drag.part === 'ligne') {
-            const wv = pr3(g0.od), s0 = norme(wv) || 1, w = fois(wv, 1 / s0); let k = pscal(dl, w);
+            const wv = pv(g0.od), s0 = norme(wv) || 1, w = fois(wv, 1 / s0); let k = pscal(dl, w);
             if (drag.o0.size === 1 && aimant && !ev.altKey) k = aimanter(i, v0, w, k);
             const g = { ...g0, D: g0.D.map((x, j) => f2(x + g0.od[j] * k / s0)) };
-            if (g0.mt && (g0.mt.q || 0) === q) g.mt = { ...g0.mt, m: [f2(g0.mt.m[0] + w[0] * k), f2(g0.mt.m[1] + w[1] * k)] };
+            if (g0.mt && normAngle(g0.mt.a ?? (g0.mt.q || 0) * 90) === ang) g.mt = { ...g0.mt, m: [f2(g0.mt.m[0] + w[0] * k), f2(g0.mt.m[1] + w[1] * k)] };
             poser(o, g);
-          } else poser(o, { ...g0, mt: { q, m: plus(v0.m, dl).map(f2), ang: v0.ang ?? 0, an: v0.an || 'middle', ...(v0.rp ? { rp: v0.rp } : {}), ...(v0.court != null ? { court: v0.court } : {}) } });
+          } else poser(o, { ...g0, mt: { a: ang, m: plus(v0.m, dl).map(f2), ang: v0.ang ?? 0, an: v0.an || 'middle', ...(v0.rp ? { rp: v0.rp } : {}), ...(v0.court != null ? { court: v0.court } : {}) } });
         } else if (o.t === 'q' && drag.part === 'ligne' && o0.d) {
           const w = dirAttache(o0); let k = pscal(dl, w);
           if (drag.o0.size === 1 && aimant && !ev.altKey) k = aimanter(i, o0, w, k);
@@ -941,7 +959,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
         else if (o.t === 'r') o.q = [f2(o0.q[0] + dl[0]), f2(o0.q[1] + dl[1])];
         else if (o.t === 'v') { o.s = plus(o0.s, dl).map(f2); o.e = plus(o0.e, dl).map(f2); }
         else if (o.t === 'a') {
-          if (drag.part === 'txt') { const m = plus(v0.m || boiteMilieu(v0), dl).map(f2); if (o0.g) o.g = { ...o0.g, mt: { q, m } }; else o.m = m; }
+          if (drag.part === 'txt') { const m = plus(v0.m || boiteMilieu(v0), dl).map(f2); if (o0.g) o.g = { ...o0.g, mt: { a: ang, m } }; else o.m = m; }
           else o.r = f2(Math.max(4, norme(moins(pt, v0.c))));
         } else if (o0.m) o.m = [f2(o0.m[0] + dl[0]), f2(o0.m[1] + dl[1])];
       }
@@ -987,7 +1005,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       if (s.t === 'p' && clics[0].t === 'p' && norme(moins(s.p, clics[0].p)) < 0.3) return;
       const c = geo ? nouvelleCote3(clics[0], s) : nouvelleCote(clics[0], s);
       if (!c) { toast('Ces deux éléments ne donnent pas de cote (arêtes parallèles au sens mesuré ?).'); clics = []; dessiner(); return; }
-      if (!geo && q) c.oq = q;
+      if (!geo && ang) c.oa = ang;
       memo(); ajouter(c); clics = []; dessiner(); return;   // le mode reste actif : cote suivante
     }
     if (mode === 'arete') {
@@ -1016,7 +1034,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       if (!s) { toast('Vise un sommet ou une arête.'); return; }
       clics.push(s);
       let o = null;
-      if (clics.length === 2 && clics[0].t === 'l' && clics[1].t === 'l') { o = angleAretes(clics[0], clics[1]); if (!o) { toast('Ces deux arêtes sont parallèles.'); clics = []; dessiner(); return; } if (q) o.oq = q; }
+      if (clics.length === 2 && clics[0].t === 'l' && clics[1].t === 'l') { o = angleAretes(clics[0], clics[1]); if (!o) { toast('Ces deux arêtes sont parallèles.'); clics = []; dessiner(); return; } if (ang) o.oa = ang; }
       else if (clics.length < 3) { dessiner(); return; }
       else o = nouvelAngle(...clics.map((E) => ({ p: pointDe(E), a: E.t === 'p' ? E.a : rep3(E) })));
       memo(); ajouter(o); clics = []; mode = 'choisir'; survol = null; dessiner();
@@ -1032,11 +1050,11 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       memo();
       if (s?.C && geo) ajouter(renvoi3(s.C));
       else if (s && geo && rep3(s)) ajouter(poser({ t: 'r', sg: -1, txt: 'Ø' }, { c: rep3(s).map(f2), dq: [-20, -24] }));
-      else { const c = s ? pointDe(s) : pt; ajouter({ t: 'r', c: c.map(f2), q: [f2(c[0] - 20), f2(c[1] - 24)], sg: -1, txt: s?.d ? `Ø${nb(s.d)}` : 'Ø', ...(q ? { oq: q } : {}) }); }
+      else { const c = s ? pointDe(s) : pt; ajouter({ t: 'r', c: c.map(f2), q: [f2(c[0] - 20), f2(c[1] - 24)], sg: -1, txt: s?.d ? `Ø${nb(s.d)}` : 'Ø', ...(ang ? { oa: ang } : {}) }); }
       mode = 'choisir'; survol = null; dessiner(); return;
     }
     if (mode === 'texte') {
-      memo(); ajouter({ t: 'x', m: pt.map(f2), txt: 'Texte', ang: 0, an: 'middle', ...(q ? { oq: q } : {}) }); mode = 'choisir'; dessiner();
+      memo(); ajouter({ t: 'x', m: pt.map(f2), txt: 'Texte', ang: 0, an: 'middle', ...(ang ? { oa: ang } : {}) }); mode = 'choisir'; dessiner();
       prop.querySelector('[data-p=txt]')?.select();
     }
   });
@@ -1061,24 +1079,36 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   });
 
   /* ---------- orientation ---------- */
-  function tourner(sens) {
-    if (!peutTourner || !pret) return;
-    pret = false; aide.textContent = 'Rotation de la pièce… (un solide : quelques secondes la première fois)';
-    setTimeout(() => {
-      q = (q + sens + 4) % 4; sel = new Set(); clics = []; survol = null; finChaine();
-      try { charger(); } catch (e) { q = (q - sens + 4) % 4; charger(); toast('Rotation impossible pour cette pièce.'); }
+  /** pièce tournée de a degrés autour de la verticale (un solide : calcul de quelques secondes la première fois) */
+  let enCours = null;
+  function aller(a, { vite = false } = {}) {
+    if (!peutTourner) return;
+    a = normAngle(a);
+    if (a === ang && pret) return;
+    const faire = () => {
+      const avant = ang; ang = a; sel = new Set(); clics = []; survol = null; finChaine();
+      try { charger(); } catch (e) { ang = avant; charger(); toast('Rotation impossible pour cette pièce.'); }
       pret = true; dessiner();
-    }, 20);
+    };
+    if (vite && !pc.cs) { faire(); return; }
+    pret = false; aide.textContent = `Rotation de la pièce à ${a}°…${pc.cs ? ' (un solide : quelques secondes la première fois)' : ''}`;
+    clearTimeout(enCours); enCours = setTimeout(faire, 20);
   }
+  const tourner = (d) => aller(ang + d);
+  const curseur = fond.querySelector('[data-rt-angle]'), degres = fond.querySelector('[data-rt-deg]');
+  let rafA = 0;
+  curseur.addEventListener('input', () => { degres.value = curseur.value; if (!pc.cs) { cancelAnimationFrame(rafA); rafA = requestAnimationFrame(() => aller(+curseur.value, { vite: true })); } });
+  curseur.addEventListener('change', () => aller(+curseur.value));
+  degres.addEventListener('change', () => aller(+degres.value || 0));
   /** liste enregistrée : marque d'orientation, champs 2D recalculés pour l'orientation des élèves */
   function aEnregistrer() {
-    const rp = { q: qPub, L: L0, P: P0 };
+    const rp = { a: angPub, L: L0, P: P0 };
     const out = objs.filter((o) => !(o.t === 'x' && o.orient != null)).map((o) => {
       if (!o.g) return o;
       const v = vueObjet(o, rp); if (!v) return o;
       const { ref, g3, ...r } = v; return r;
     });
-    if (qPub) out.push({ t: 'x', orient: qPub, txt: '' });
+    if (angPub) out.push({ t: 'x', orient: Math.round(angPub / 90) % 4, ang: angPub, txt: '' });
     return out;
   }
 
@@ -1093,12 +1123,12 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
   }
   document.addEventListener('keydown', touches);
   fond.querySelector('[data-rt-aimant]').addEventListener('change', (ev) => { aimant = ev.target.checked; });
-  fond.querySelector('[data-rt-pub]').addEventListener('change', (ev) => { qPub = ev.target.checked ? q : 0; modifie = true; dessiner(); });
+  fond.querySelector('[data-rt-pub]').addEventListener('change', (ev) => { angPub = ev.target.checked ? ang : 0; modifie = true; dessiner(); });
   fond.querySelector('.rt-barre').addEventListener('click', async (ev) => {
     const b = ev.target.closest('[data-rt]'); if (!b || !pret) return;
     const a = b.dataset.rt;
     if (['choisir', 'cote', 'arete', 'chaine', 'angle', 'renvoi', 'texte'].includes(a)) { mode = a; clics = []; finChaine(); survol = null; if (a !== 'choisir') sel = new Set(); dessiner(); return; }
-    if (a === 'tourner-g' || a === 'tourner-d') { tourner(a === 'tourner-d' ? 1 : -1); return; }
+    if (a === 'tourner-g' || a === 'tourner-d') { tourner(a === 'tourner-d' ? 15 : -15); return; }
     if (a === 'encombrement' || a === 'trous' || a === 'ranger') {
       if (!geo) return;
       memo(); const n0 = objs.length;
@@ -1145,7 +1175,7 @@ export function ouvrirRetouche(pc, { surFin } = {}) {
       charger();
       const depart = Array.isArray(brouillon) ? brouillon : enLigne ? copie(enLigne) : copie(B.auto);
       objs = depart.filter((o) => !(o.t === 'x' && o.orient != null)).map(versG).filter(Boolean);
-      if (q === 0 && B.vfPts?.length === 2 && !objs.some((o) => o.t === 'v' && !o.oq)) objs.push({ t: 'v', s: B.vfPts[0].map(f2), e: B.vfPts[1].map(f2) });
+      if (ang === 0 && B.vfPts?.length === 2 && !objs.some((o) => o.t === 'v' && angleObjet(o) === 0)) objs.push({ t: 'v', s: B.vfPts[0].map(f2), e: B.vfPts[1].map(f2) });
       charger();   // cadre avec les cotes
     } catch (e) { aide.textContent = 'Cette pièce n’a pas de perspective cotée à retoucher.'; return; }
     pret = true; dessiner();

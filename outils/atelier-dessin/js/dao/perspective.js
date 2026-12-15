@@ -14,8 +14,8 @@ import { boite, intervallesZ } from './pieces.js';
 import { svgRevolution } from './revolution.js';
 import { svgPrisme } from './prisme.js';
 import { svgSolide, perspSolide } from './solide.js';
-import { retoucheVue, svgObjets, bornesObjet, coteObj, accroches, aVfPerso, orientPubliee } from './retouches.js';
-import { tournerPiece } from './orientation.js';
+import { retoucheVue, svgObjets, bornesObjet, coteObj, accroches, aVfPerso, anglePublie, normAngle, projection, vueObjets, retouche } from './retouches.js';
+import { tournerPiece, tournable, geo3D, dims, enPrisme } from './orientation.js';
 
 const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 const f2 = (v) => Math.round(v * 100) / 100;
@@ -31,10 +31,32 @@ export function flecheFace(s, e) {
   return { svg, pts: [s, e] };
 }
 
+/**
+ * Perspective de la pièce tournée d'un angle quelconque a (degrés, autour de la verticale), dessinée à partir de
+ * ses arêtes vues en 3D (geo3D) : pour un angle qui n'est pas un quart de tour. Cotes : la retouche (en 3D).
+ */
+export function svgLibre(piece, a, { cotes = true, largeur = 420, brut = false } = {}) {
+  const [L, P, H] = dims(piece.cs ? piece : enPrisme(piece)), rot = { a: normAngle(a), L, P }, pj = projection(rot), g = geo3D(piece, rot.a);
+  const trait = 'stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"', pts = [];
+  let corps = '';
+  for (const e of g.aretes) { const p = pj(e.a), q = pj(e.b); pts.push(p, q); corps += `<path d="M${f2(p[0])} ${f2(p[1])}L${f2(q[0])} ${f2(q[1])}" ${trait}/>`; }
+  for (const c of g.cercles) for (const ar of c.arcs) {
+    const q = ar.map(pj); pts.push(...q);
+    corps += `<path d="M${q.map((p) => `${f2(p[0])} ${f2(p[1])}`).join('L')}${!piece.cs && c.trou ? 'Z" fill="#e9eef5"' : '" fill="none"'} ${trait}/>`;
+  }
+  const ret = vueObjets(retouche(piece.id), rot), vf = cotes || brut ? flecheFace(pj([L / 2, -30, H * 0.85]), pj([L / 2, -3, H * 0.85])) : { svg: '', pts: [] };
+  if (brut) return { piece, corps, vf: vf.svg, vfPts: vf.pts, auto: [], objs: ret, sommets: [], corpsBornes: pts.concat(vf.pts), libre: true };
+  const objs = cotes ? ret : [], perso = aVfPerso(objs), tous = [...pts, ...(perso ? [] : vf.pts), ...objs.flatMap(bornesObjet)];
+  const xs = tous.map((p) => p[0]), ys = tous.map((p) => p[1]), M = 8, x0 = Math.min(...xs) - M, y0 = Math.min(...ys) - M, w = Math.max(...xs) - x0 + M, h = Math.max(...ys) - y0 + M;
+  return `<svg viewBox="${f2(x0)} ${f2(y0)} ${f2(w)} ${f2(h)}" width="${largeur}" role="img" aria-label="Perspective isométrique de la pièce ${String(piece.nom || '').replace(/"/g, '')}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;background:#fff">${corps}${perso ? '' : vf.svg}${svgObjets(objs)}</svg>`;
+}
+
 /** Pièce « à plat » pour l'éditeur de cotes : { corps, vf, auto, objs, sommets, corpsBornes, piece }, quel que soit le type.
- *  q : quarts de tour (par défaut : l'orientation publiée pour les élèves) ; piece = la pièce dessinée (tournée). */
-export function brutPerspective(piece0, { q } = {}) {
-  const qq = q ?? orientPubliee(piece0.id), piece = (qq && tournerPiece(piece0, qq)) || piece0;
+ *  a : angle en degrés (par défaut : l'orientation publiée pour les élèves) ; piece = la pièce dessinée (tournée d'un quart de tour). */
+export function brutPerspective(piece0, { a } = {}) {
+  const aa = tournable(piece0) ? normAngle(a ?? anglePublie(piece0.id)) : 0;
+  if (aa % 90) return svgLibre(piece0, aa, { brut: true });
+  const piece = (aa && tournerPiece(piece0, aa / 90)) || piece0;
   if (piece.rev) return { ...svgRevolution(piece, { brut: true }), piece };
   if (piece.p3) return svgPrisme(piece, { brut: true, fleche: flecheFace });
   if (piece.cs) return svgSolide(piece, { brut: true, fleche: flecheFace });
@@ -42,8 +64,10 @@ export function brutPerspective(piece0, { q } = {}) {
 }
 
 export function svgPerspective(piece, { cotes = true, largeur = 420, brut = false } = {}) {
-  if (!brut && !piece._rot) {   // orientation choisie par le prof pour les élèves
-    const q = orientPubliee(piece.id), t = q && tournerPiece(piece, q);
+  if (!brut && !piece._rot && tournable(piece)) {   // orientation choisie par le prof pour les élèves
+    const a = anglePublie(piece.id);
+    if (a % 90) return svgLibre(piece, a, { cotes, largeur });
+    const t = a && tournerPiece(piece, a / 90);
     if (t) return svgPerspective(t, { cotes, largeur });
   }
   if (!brut && piece.rev) return svgRevolution(piece, { cotes, largeur });
