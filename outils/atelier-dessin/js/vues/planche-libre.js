@@ -169,11 +169,15 @@ function formMep(p) {
     <span class="dao-mep-msg">${n ? `<span class="dao-l-man">${esc(m.msg || '')}</span>` : ''}</span>
   </form>`;
 }
-/** Vues à compléter : ce qui est donné (vue complète ou seulement son contour), marqué don:1. */
+/** Les 4 coins d'une vue : petites équerres de 4 mm en trait fin. */
+const equerres = (q, k = 4) => [[q.x, q.y, 1, 1], [q.x + q.w, q.y, -1, 1], [q.x + q.w, q.y + q.h, -1, -1], [q.x, q.y + q.h, 1, -1]]
+  .flatMap(([x, y, sx, sy]) => [[x, y, x + sx * Math.min(k, q.w / 3), y], [x, y, x, y + sy * Math.min(k, q.h / 3)]]);
+/** Vues à compléter : ce qui est donné (vue complète, son contour ou seulement ses 4 coins), marqué don:1. */
 function donneesCompleter(pc, exo) {
   const v = vues(pc, exo.o, exo.ecart), d = exo.donne || { face: 'complet', dessus: 'contour', gauche: 'contour' }, out = [];
   for (const k of ['face', 'dessus', 'gauche']) {
     if (d[k] === 'complet') out.push(...v[k].map((e) => ({ ...e, don: 1 })));
+    else if (d[k] === 'coins') out.push(...equerres(v.cadres[k]).map(([x1, y1, x2, y2]) => ({ t: 'l', x1, y1, x2, y2, s: 'n', don: 1, coin: 1 })));
     else if (d[k] === 'contour') { const q = v.cadres[k]; out.push(...[[q.x, q.y, q.x + q.w, q.y], [q.x + q.w, q.y, q.x + q.w, q.y + q.h], [q.x + q.w, q.y + q.h, q.x, q.y + q.h], [q.x, q.y + q.h, q.x, q.y]].map(([x1, y1, x2, y2]) => ({ t: 'l', x1, y1, x2, y2, s: 'v', don: 1 }))); }
   }
   return out;
@@ -206,7 +210,7 @@ function solutionCompleter(pc, exo) {
 }
 function corrigerCompleter(pc, exo, es) {
   const sol = solutionCompleter(pc, exo);
-  const don = es.filter((e) => e.don);
+  const don = es.filter((e) => e.don && !e.coin);   // les coins ne dessinent pas la vue : tout reste à faire
   const couvert = (e) => e.s !== 'b' && don.length && corriger([{ ...e, tol: undefined }], don.map((g) => ({ ...g, s: e.s }))).ok.length === 1;
   const reste = sol.filter((s) => !couvert(s));
   const eleve = es.filter((e) => !e.don && !((e.t === 'l' || e.t === 'c' || e.t === 'a') && couvert(e)));
