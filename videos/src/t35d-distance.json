@@ -1,0 +1,170 @@
+{
+ "id": "t35d-distance",
+ "titre": "La distance de démarrage",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35d_distance_1": {
+   "k": "intro",
+   "title": "La distance de démarrage",
+   "sub": "pendant que la vitesse change",
+   "chips": [
+    "d",
+    "m"
+   ],
+   "fit": 600
+  },
+  "v_t35d_distance_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "1,2 × 4 = 4,8 m ?",
+     66,
+     "#ff6b5f"
+    ],
+    [
+     "non : il n’a pas roulé à 1,2 m/s tout le temps",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35d_distance_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "vitesse moyenne = (v0 + v) ÷ 2",
+     54,
+     "#f5b82e"
+    ],
+    [
+     "si l’accélération reste constante",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35d_distance_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "d = (v0 + v) ÷ 2 × t",
+     72,
+     "#f5b82e"
+    ],
+    [
+     "d en m",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35d_distance_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "(0 + 1,2) ÷ 2 × 4",
+     58,
+     "#e9edf3"
+    ],
+    [
+     "d = 2,4 m",
+     74,
+     "#45c47e"
+    ],
+    [
+     "la moitié de 4,8 m",
+     40,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35d_distance_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "Moteur réel",
+     56,
+     "#e9edf3"
+    ],
+    [
+     "plus fort au début : un ordre de grandeur",
+     40,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35d_distance_7": {
+   "k": "recap",
+   "cards": [
+    [
+     "d|(v0 + v) ÷ 2 × t",
+     "#f5b82e"
+    ],
+    [
+     "Pas|d = v × t",
+     "#ff6b5f"
+    ],
+    [
+     "a|constante",
+     "#5b9bf5"
+    ]
+   ],
+   "btn": "À toi : la distance",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35d_distance_1",
+   "texte": "Dans cette capsule, tu vas calculer la distance parcourue pendant un démarrage ou un freinage.",
+   "voix": "Dans cette capsule, tu vas calculer la distance parcourue pendant un démarrage ou un freinage."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35d_distance_2",
+   "texte": "Le convoyeur atteint 1,2 m/s en 4 s. A-t-il fait 4,8 m ? Non : sa vitesse n’était pas constante.",
+   "voix": "Le convoyeur atteint un virgule deux mètre par seconde en quatre secondes. Peut-on dire qu’il a fait quatre virgule huit mètres ? Non : sa vitesse n’était pas constante."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35d_distance_3",
+   "texte": "Si l’accélération reste constante, la vitesse moyenne vaut la moyenne de la vitesse de début et de la vitesse de fin.",
+   "voix": "Si l’accélération reste constante, la vitesse moyenne vaut la moyenne de la vitesse de début et de la vitesse de fin."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35d_distance_4",
+   "texte": "La distance, c’est cette vitesse moyenne multipliée par la durée.",
+   "voix": "La distance, c’est cette vitesse moyenne multipliée par la durée."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35d_distance_5",
+   "texte": "Pour le convoyeur : (0 + 1,2) ÷ 2 × 4 = 2,4 m. La moitié.",
+   "voix": "Pour le convoyeur : zéro plus un virgule deux, divisé par deux, fois quatre, donne deux virgule quatre mètres. La moitié."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35d_distance_6",
+   "texte": "Attention : un moteur réel accélère plus fort au début qu’à la fin. La formule donne alors un ordre de grandeur.",
+   "voix": "Attention : un moteur réel accélère plus fort au début qu’à la fin. La formule donne alors un ordre de grandeur."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35d_distance_7",
+   "texte": "À retenir : pendant un démarrage, on prend la vitesse moyenne. À toi de calculer des distances de démarrage et de freinage.",
+   "voix": "À retenir : pendant un démarrage, on prend la vitesse moyenne. À toi de calculer des distances de démarrage et de freinage."
+  }
+ ]
+}

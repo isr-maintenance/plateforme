@@ -69,6 +69,10 @@ FORMULAIRES[TT_COURSE] = {
     ['Transmission par poulies','n1 × D1 = n2 × D2',['n2 = n1 × D1 ÷ D2'],'1 : menante (le moteur) — 2 : menée','2.4'],
     ['Engrenages et chaînes','n1 × Z1 = n2 × Z2',['n2 = n1 × Z1 ÷ Z2'],'Z : nombre de dents','2.4'],
     ['Rapport de transmission','i = n2 ÷ n1',[],'i < 1 : réducteur · i > 1 : multiplicateur · i = 1 : rien ne change','2.4'],
+    ['Accélération','a = (v − v0) ÷ t',['v = v0 + a × t','t = (v − v0) ÷ a','au départ de l’arrêt : a = v ÷ t'],'a : m/s² — v (finale) et v0 (initiale) : m/s — t : s · a négative = la vitesse diminue','2.5'],
+    ['Distance pendant la variation','d = (v0 + v) ÷ 2 × t',[],'d : m · seulement si l’accélération reste constante pendant toute la phase','2.5'],
+    ['Accélération de la pesanteur','g = 9,81 m/s²',[],'on ne l’arrondit jamais à 10','2.5'],
+    ['Diagramme vitesse-temps','pente = a ; aire = d',[],'la pente donne l’accélération, l’aire sous la courbe la distance parcourue','2.5'],
   ]};
 
 /* =========================================================
@@ -100,6 +104,8 @@ function ttGraph(o){
   const g=[], fmt=v=>n3(v, Math.abs(v)<10&&v%1?1:0);
   tick(o.x0||0,o.x1,o.nx||5).forEach(v=>g.push(`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${H-B}" stroke="${C_LN}"/><text x="${X(v)}" y="${H-B+14}" text-anchor="middle" font-size="10" fill="${C_MU}">${fmt(v)}</text>`));
   tick(o.y0||0,o.y1,o.ny||4).forEach(v=>g.push(`<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="${C_LN}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="${C_MU}">${fmt(v)}</text>`));
+  if(o.area) g.push(`<polygon points="${o.area.map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}" fill="${o.areaC||C_AC}" opacity="0.16"/>`);
+  (o.texts||[]).forEach(([x,y,t,c])=>g.push(`<text x="${X(x)}" y="${Y(y)}" text-anchor="middle" font-size="11" font-weight="700" fill="${c||C_INK}">${t}</text>`));
   if(o.band) g.push(`<rect x="${L}" y="${Y(Math.min(o.band[1],o.y1))}" width="${W-L-R}" height="${Math.max(0,Y(Math.max(o.band[0],o.y0||0))-Y(Math.min(o.band[1],o.y1)))}" fill="var(--ok)" opacity="0.18"/><text x="${W-R-4}" y="${Y(Math.min(o.band[1],o.y1))+12}" text-anchor="end" font-size="10" fill="var(--ok)">${o.bandLbl||''}</text>`);
   (o.series||[]).forEach(sr=>{ const pts=sr.pts.filter(([x,y])=>x>=(o.x0||0)&&x<=o.x1&&y>=(o.y0||0)-1e-9&&y<=o.y1*1.0001).map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`); if(pts.length>1) g.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${sr.c||C_AC}" stroke-width="${sr.w||2.5}" ${sr.dash?'stroke-dasharray="5 4"':''}/>`); });
   (o.dots||[]).forEach(([x,y,c,lbl])=>{ if(x<(o.x0||0)||x>o.x1||y>o.y1) return; const right=X(x)>W-150; g.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${c||C_RED}"/>${lbl?`<text x="${right?X(x)-8:X(x)+8}" y="${Y(y)-8}" text-anchor="${right?'end':'start'}" font-size="11" font-weight="700" fill="${c||C_RED}">${lbl}</text>`:''}`); });
@@ -290,3 +296,68 @@ function ttTransmission(el){
 }
 
 Object.assign(window, { ttTours, ttRoue, ttDisque, ttPerceuse, ttAbaque, ttRadian, ttTransmission });
+
+/* =========================================================
+   CHAPITRE 2.5 — L'ACCÉLÉRATION
+   ========================================================= */
+/* 2.5 · Le chariot : la vitesse change de a à chaque seconde ; flèche verte = vitesse, flèche ambre = accélération */
+function ttChariot(el, o={}){
+  ttStyle(); el.classList.add('ttw');
+  const id=el.id||'c5';
+  el.innerHTML=`<svg viewBox="0 0 520 150" role="img" aria-label="Chariot sur un rail, sa vitesse et son accélération"></svg>
+    <div class="ctrl">${o.signe?ttSlider(id+'v0','Vitesse au départ v0 (m/s)',0,3,0.1,2.4):''}${ttSlider(id+'a','Accélération a (m/s²)',o.signe?-1.2:0.1,o.signe?1.2:1.2,0.1,o.signe?-0.6:0.5)}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm primary" data-go type="button">▶ Lancer pendant 5 s</button><span class="small muted">flèche verte : la vitesse · flèche ambre : l’accélération</span></div>
+    <div class="out"></div><div data-g></div>`;
+  const sa=el.querySelector('#'+id+'a'), sv=el.querySelector('#'+id+'v0'), svg=el.querySelector('svg'), out=el.querySelector('.out'), gr=el.querySelector('[data-g]');
+  const oa=el.querySelector(`[data-o="${id}a"]`), ov=sv&&el.querySelector(`[data-o="${id}v0"]`);
+  let run=false, t=0, last=-1;
+  const A=()=>+sa.value, V0=()=>sv?+sv.value:0;
+  const vit=tt=>{ const a=A(), v0=V0(); if(a<0){ const ts=v0/-a; return tt>=ts?0:v0+a*tt; } return v0+a*tt; };
+  const pos=tt=>{ const a=A(), v0=V0(); const te=a<0?Math.min(tt,v0/-a):tt; return v0*te+a*te*te/2; };
+  const upd=()=>{ oa.textContent=n3(A(),1).replace('-','− ')+' m/s²'; if(ov) ov.textContent=n3(V0(),1)+' m/s'; run=false; t=0; last=-1; };
+  sa.oninput=upd; if(sv) sv.oninput=upd;
+  el.querySelector('[data-go]').onclick=()=>{ run=true; t=0; last=-1; };
+  upd();
+  ttLoop(el, dt=>{
+    if(run){ t+=dt; if(t>=5){ t=5; run=false; } }
+    const v=vit(t), x=pos(t), X0=30, k=440/30, cx=X0+Math.min(30,x)*k, a=A();
+    const va=Math.min(120,v*22), aa=Math.abs(a)*40*Math.sign(a);
+    svg.innerHTML=`<line x1="20" y1="112" x2="500" y2="112" stroke="${C_INK}" stroke-width="2"/>${[...Array(7)].map((_,i)=>`<line x1="${X0+i*5*k}" y1="112" x2="${X0+i*5*k}" y2="118" stroke="${C_MU}"/><text x="${X0+i*5*k}" y="132" text-anchor="middle" font-size="10" fill="${C_MU}">${i*5} m</text>`).join('')}
+      <rect x="${cx-24}" y="80" width="48" height="24" rx="3" fill="none" stroke="${C_INK}" stroke-width="2"/><circle cx="${cx-14}" cy="108" r="5" fill="none" stroke="${C_INK}" stroke-width="2"/><circle cx="${cx+14}" cy="108" r="5" fill="none" stroke="${C_INK}" stroke-width="2"/>
+      ${va>2?arrowSVG(cx,62,cx+va,62,'var(--ok)',3):''}${Math.abs(aa)>2?arrowSVG(cx,40,cx+aa,40,C_AC,3):''}
+      <text x="16" y="22" font-size="13" fill="${C_INK}">t = ${n3(t,1)} s · v = ${n3(v,2)} m/s · chemin : ${n3(x,1)} m</text>`;
+    const s=Math.floor(t);
+    if(s!==last){ last=s;
+      const pts=[...Array(51)].map((_,i)=>[i/10,vit(i/10)]).filter(([tt])=>tt<=t+1e-9);
+      const vmax=Math.max(0.5,...[...Array(51)].map((_,i)=>vit(i/10)));
+      gr.innerHTML=ttGraph({x1:5,nx:5,y1:vmax,nice:true,ny:4,h:170,xl:'temps (s)',yl:'vitesse (m/s)',series:[{pts:pts.length>1?pts:[[0,vit(0)],[0,vit(0)]]}],dots:[...Array(s+1)].map((_,i)=>[i,vit(i),C_RED])});
+      out.innerHTML=[...Array(s+1)].map((_,i)=>`<span>${i} s : <b>${n3(vit(i),1)} m/s</b></span>`).join('')+(t>=5&&a>0?`<span>La vitesse a gagné <b>${n3(a,1)} m/s</b> à chaque seconde.</span>`:'')+(t>=5&&a<0?`<span>Elle a perdu <b>${n3(-a,1)} m/s</b> à chaque seconde${vit(5)===0?' jusqu’à l’arrêt':''}… et le chariot a toujours avancé.</span>`:'');
+    }
+  });
+}
+
+/* 2.5 · Le démarrage : triangle sous la droite (distance réelle) et rectangle « à pleine vitesse » */
+function ttDemarrage(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<div class="ctrl">${ttSlider('d5v','Vitesse atteinte v (m/s)',0.4,3,0.2,1.2)}${ttSlider('d5t','Durée du démarrage t (s)',1,10,1,4)}</div><div data-g></div><div class="out"></div>`;
+  const sv=el.querySelector('#d5v'), st=el.querySelector('#d5t'), gr=el.querySelector('[data-g]'), out=el.querySelector('.out');
+  const upd=()=>{ const v=+sv.value, t=+st.value, d=v/2*t;
+    el.querySelector('[data-o="d5v"]').textContent=n3(v,1)+' m/s'; el.querySelector('[data-o="d5t"]').textContent=t+' s';
+    gr.innerHTML=ttGraph({x1:10,nx:10,y1:3,ny:6,h:190,xl:'temps (s)',yl:'vitesse (m/s)',area:[[0,0],[t,v],[t,0]],series:[{pts:[[0,v],[t,v]],c:C_MU,dash:true},{pts:[[0,0],[t,v]]}],texts:[[t*0.66,v*0.25,n3(d,2)+' m']],dots:[[t,v,C_RED,`${n3(v,1)} m/s`]]});
+    out.innerHTML=`<span>Pendant le démarrage : <b>(0 + ${n3(v,1)}) ÷ 2 × ${t} = ${n3(d,2)} m</b> (le triangle)</span><span>À pleine vitesse pendant ${t} s : ${n3(v,1)} × ${t} = ${n3(v*t,2)} m (le rectangle en tirets)</span><span>Le démarrage fait <b>la moitié</b>.</span>`; };
+  sv.oninput=upd; st.oninput=upd; upd();
+}
+
+/* 2.5 · Le cycle d'une machine : démarrage, régime établi, freinage ; le trapèze et son aire */
+function ttCycle(el){
+  ttStyle(); el.classList.add('ttw');
+  el.innerHTML=`<div class="ctrl">${ttSlider('y5a','Rampe de montée (s)',1,10,1,4)}${ttSlider('y5v','Vitesse de travail (m/s)',0.2,2,0.1,1.2)}${ttSlider('y5b','Régime établi (s)',0,30,1,20)}${ttSlider('y5c','Rampe de descente (s)',1,10,1,3)}</div><div data-g></div><div data-t></div>`;
+  const q=k=>el.querySelector('#y5'+k), gr=el.querySelector('[data-g]'), tb=el.querySelector('[data-t]');
+  const upd=()=>{ const t1=+q('a').value, v=+q('v').value, t2=+q('b').value, t3=+q('c').value, T=t1+t2+t3;
+    el.querySelector('[data-o="y5a"]').textContent=t1+' s'; el.querySelector('[data-o="y5v"]').textContent=n3(v,1)+' m/s'; el.querySelector('[data-o="y5b"]').textContent=t2+' s'; el.querySelector('[data-o="y5c"]').textContent=t3+' s';
+    const d1=v/2*t1, d2=v*t2, d3=v/2*t3, P=[[0,0],[t1,v],[t1+t2,v],[T,0]];
+    gr.innerHTML=ttGraph({x1:Math.max(10,T),nice:false,nx:5,y1:2,ny:4,h:190,xl:'temps (s)',yl:'vitesse (m/s)',area:P,series:[{pts:P}],texts:[[t1/2,v*0.55+0.12,'+ '+n3(v/t1,2)+' m/s²',C_AC],[T-t3/2,v*0.55+0.12,'− '+n3(v/t3,2)+' m/s²',C_RED]]});
+    tb.innerHTML=tbl(['Phase','Durée','Vitesse','Accélération','Distance'],[['Démarrage',t1+' s','0 → '+n3(v,1)+' m/s','+ '+n3(v/t1,2)+' m/s²',n3(d1,2)+' m'],['Régime établi',t2+' s',n3(v,1)+' m/s','0',n3(d2,2)+' m'],['Freinage',t3+' s',n3(v,1)+' → 0 m/s','− '+n3(v/t3,2)+' m/s²',n3(d3,2)+' m'],['<b>Total</b>','<b>'+T+' s</b>','','','<b>'+n3(d1+d2+d3,2)+' m</b> = l’aire du trapèze']]); };
+  ['a','v','b','c'].forEach(k=>q(k).oninput=upd); upd();
+}
+

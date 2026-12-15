@@ -1,0 +1,211 @@
+{
+ "id": "t35b-signe",
+ "titre": "Accélérer, freiner",
+ "chapitre": "CHAPITRE 2.5 · L’ACCÉLÉRATION",
+ "cours": "Mécanique 3TT",
+ "specs": {
+  "v_t35b_signe_1": {
+   "k": "intro",
+   "title": "Accélérer, freiner",
+   "sub": "le signe de l’accélération",
+   "chips": [
+    "+",
+    "−"
+   ],
+   "fit": 600
+  },
+  "v_t35b_signe_2": {
+   "k": "table",
+   "head": [
+    "Le mouvement est…",
+    "L’accélération est…"
+   ],
+   "rows": [
+    [
+     "accéléré",
+     "positive"
+    ],
+    [
+     "décéléré (retardé)",
+     "négative"
+    ],
+    [
+     "uniforme",
+     "nulle"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    460,
+    420
+   ]
+  },
+  "v_t35b_signe_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "Il freine… mais il avance",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "a négative ≠ recul",
+     60,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35b_signe_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Uniformément varié",
+     56,
+     "#f5b82e"
+    ],
+    [
+     "a reste la même pendant toute la phase",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35b_signe_5": {
+   "k": "table",
+   "head": [
+    "Situation",
+    "Accélération"
+   ],
+   "rows": [
+    [
+     "Ascenseur qui démarre",
+     "0,8 à 1,2 m/s²"
+    ],
+    [
+     "Voiture ordinaire",
+     "2 à 3 m/s²"
+    ],
+    [
+     "Freinage d’urgence",
+     "− 7 à − 9 m/s²"
+    ],
+    [
+     "Convoyeur chargé",
+     "0,2 à 0,5 m/s²"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    500,
+    380
+   ]
+  },
+  "v_t35b_signe_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "g = 9,81 m/s²",
+     80,
+     "#f5b82e"
+    ],
+    [
+     "tout ce qui tombe, quelle que soit sa masse",
+     38,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_t35b_signe_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Jamais 10",
+     70,
+     "#ff6b5f"
+    ],
+    [
+     "2 % d’erreur sur un élingage, c’est trop",
+     40,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_t35b_signe_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "+|ça accélère",
+     "#45c47e"
+    ],
+    [
+     "−|ça freine",
+     "#ff6b5f"
+    ],
+    [
+     "g|9,81 m/s²",
+     "#f5b82e"
+    ]
+   ],
+   "btn": "À toi : classe les mouvements",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_t35b_signe_1",
+   "texte": "Dans cette capsule, tu vas distinguer accélération et décélération.",
+   "voix": "Dans cette capsule, tu vas distinguer accélération et décélération."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_t35b_signe_2",
+   "texte": "Quand la vitesse augmente, l’accélération est positive. Quand elle diminue, elle est négative. Quand elle ne change pas, elle est nulle.",
+   "voix": "Quand la vitesse augmente, l’accélération est positive. Quand elle diminue, elle est négative. Quand elle ne change pas, elle est nulle."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_t35b_signe_3",
+   "texte": "Attention : une accélération négative n’est pas un recul. Un chariot qui freine avance toujours.",
+   "voix": "Attention : une accélération négative n’est pas un recul. Un chariot qui freine avance toujours."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_t35b_signe_4",
+   "texte": "Quand l’accélération garde la même valeur pendant toute la phase, le mouvement est uniformément varié. C’est le seul que tu calcules.",
+   "voix": "Quand l’accélération garde la même valeur pendant toute la phase, le mouvement est uniformément varié. C’est le seul que tu calcules."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_t35b_signe_5",
+   "texte": "Quelques ordres de grandeur : un convoyeur chargé démarre doucement, un freinage d’urgence est très violent.",
+   "voix": "Quelques ordres de grandeur : un convoyeur chargé démarre doucement, un freinage d’urgence est très violent."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_t35b_signe_6",
+   "texte": "Tout ce qui tombe librement accélère de 9,81 m/s². On la note g.",
+   "voix": "Tout ce qui tombe librement accélère de neuf virgule quatre-vingt-un mètres par seconde carrée. On la note gé."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_t35b_signe_7",
+   "texte": "Ne l’arrondis jamais à 10 : 2 % d’erreur sur un calcul d’élingage, ce n’est pas acceptable.",
+   "voix": "Ne l’arrondis jamais à dix : deux pour cent d’erreur sur un calcul d’élingage, ce n’est pas acceptable."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_t35b_signe_8",
+   "texte": "À retenir : le signe de l’accélération dit si la vitesse augmente ou diminue. À toi de classer les mouvements.",
+   "voix": "À retenir : le signe de l’accélération dit si la vitesse augmente ou diminue. À toi de classer les mouvements."
+  }
+ ]
+}
