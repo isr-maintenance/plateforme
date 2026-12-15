@@ -127,12 +127,14 @@ function doPost(e) {
   try {
     const q = JSON.parse(e.postData.contents);
     if (q.a === 'sso') { rep = { ok: true, data: sso_(String(q.ticket || '')) }; return ContentService.createTextOutput(JSON.stringify(rep)).setMimeType(ContentService.MimeType.JSON); }
-    const email = verifier_(q.cle);
-    const u = utilisateur_(email);
+    const T0 = Date.now(), dt = {};
+    const email = verifier_(q.cle); dt.cle = Date.now() - T0;
+    const u = utilisateur_(email); dt.compte = Date.now() - T0;
     const fn = ACTIONS[q.a];
     if (!fn) throw new Error('Action inconnue.');
     if (q.an && ECRITURES.includes(q.a) && q.an !== annee_()) { const err = new Error('Une nouvelle année scolaire a commencé : les données de l\'an dernier sont archivées.'); err.annee = annee_(); throw err; }
     rep = { ok: true, data: fn(u, q) };
+    if (q.dbg) { dt.fin = Date.now() - T0; rep.dt = dt; }   // temps passés dans le serveur (mesure)
   } catch (err) {
     rep = { ok: false, erreur: err.message, auth: !!err.auth, annee: err.annee || '' };
   }
@@ -337,7 +339,18 @@ function profilPf_(email) {
   return { classe: A.nom(e.classe), prof: c ? c.prof : '' };
 }
 
+/* le compte d'une adresse est gardé 5 minutes dans le cache : la plupart des appels (enregistrements des élèves)
+   n'ont alors plus besoin de relire l'annuaire de la plateforme ni le Google Sheet */
 function utilisateur_(email) {
+  const c = CacheService.getScriptCache(), k = 'u2:' + email;
+  try { const t = c.get(k); if (t) { const o = JSON.parse(t); if (o.bloque) throw erreurAuth_(o.bloque); return o.u; } } catch (e) { if (e.auth) throw e; }
+  let u;
+  try { u = utilisateurCalc_(email); }
+  catch (e) { if (e.auth && /bloqu/.test(e.message)) try { c.put(k, JSON.stringify({ bloque: e.message }), 300); } catch (x) { /* rien */ } throw e; }
+  try { c.put(k, JSON.stringify({ u }), 300); } catch (e) { /* rien */ }
+  return u;
+}
+function utilisateurCalc_(email) {
   const A = annuaire_();
   if (A) {
     if (A.bloques.has(email)) throw erreurAuth_('Votre accès a été bloqué dans la plateforme. Parlez-en à votre professeur.');

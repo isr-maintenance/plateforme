@@ -88,7 +88,7 @@ function loadUser(u) {
   store.set('tp3pelec:session', u.email);
 }
 function persist() { if (USER) store.set('tp3pelec:' + USER.email, DATA); }
-let CUR_EX = null, syncTimer = null;
+let CUR_EX = null, syncTimer = null, DIRTY_DEPUIS = 0;
 function save() {
   if (!USER) return;
   if (ONLINE && USER.role === 'prof') return; // le prof consulte : rien n'est enregistré
@@ -98,11 +98,20 @@ function save() {
     (DATA.dirty ||= {})[CUR_EX] = true;
   }
   persist();
-  if (ONLINE) { clearTimeout(syncTimer); syncTimer = setTimeout(flushDirty, 1500); if (!enLigne()) setSync('hors'); }
+  if (ONLINE) {
+    // envoi groupé : 5 s après la dernière modification, et au moins toutes les 30 s pendant que l'élève travaille.
+    // Le dossier est déjà gardé sur l'appareil ; moins d'envois = un serveur plus rapide pour toute la classe.
+    const now = Date.now();
+    if (!syncTimer) DIRTY_DEPUIS = now;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { syncTimer = null; flushDirty(); }, Math.max(0, Math.min(5000, DIRTY_DEPUIS + 30000 - now)));
+    if (!enLigne()) setSync('hors');
+  }
 }
 let flushing = false;
 async function flushDirty() {
   if (!ONLINE || !USER || USER.role !== 'eleve' || flushing) return;
+  clearTimeout(syncTimer); syncTimer = null;
   const ids = Object.keys(DATA.dirty || {});
   if (!ids.length) return;
   if (!enLigne()) { setSync('hors'); return; }
