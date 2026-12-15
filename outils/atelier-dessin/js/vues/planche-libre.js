@@ -101,7 +101,7 @@ export function vuePlancheLibre(el, piece = null) {
         tt[n] = { ...np, format: 'A4', orientation: 'paysage', echelle: '1:1', cartouche: { ...np.cartouche, titre: String(ex.titre).slice(0, 31), auteur: dep?.cartouche?.auteur || np.cartouche.auteur, classe: dep?.cartouche?.classe || np.cartouche.classe },
           entites: ex.cons.donnees.map((e) => ({ ...e, don: 1 })), exo: { mode: 'ancien', piece: '', cat: ex.id, sol: ex.cons.solution, donRef: ex.cons.donnees.filter((e) => e.t === 'l'), consigne: '' }, maj: Date.now() };
         stockage.ecrire(CLE, tt); stockage.ecrire(CLE_COURANTE, n);
-      } else creerExo(ex.piece, normaliser(toutes()[idCourant()]), ex.mode, 0, { cat: ex.id, titre: ex.titre, donne: ex.donne });
+      } else creerExo(ex.piece, normaliser(toutes()[idCourant()]), ex.mode, 0, { cat: ex.id, titre: ex.titre, donne: ex.donne, type: ex.type });
     }
     history.replaceState(null, '', '#/dessin/libre');
   } else if (piece) {
@@ -146,6 +146,41 @@ function placementVues(p, pc) {
   if (m.note) return a;
   return detecter(pc, p.entites || []) || a;
 }
+/* ---------- Rectangle capable : placer la vue manquante (formule à compléter) ---------- */
+/** La vue manquante doit-elle encore être placée (avant de pouvoir dessiner) ? */
+function placeAFaire(p) {
+  const pl = p.exo?.place;
+  return !!(pl && !pl.ok && !(p.entites || []).some((e) => !e.don));
+}
+/** Valeurs attendues : cotes, écart, résultat (X du bord gauche de la vue de gauche, ou Y du haut de la vue de dessus). */
+function placeAttendu(p, pc) {
+  const v = vues(pc, p.exo.o, p.exo.ecart), c = v.cadres, b = boitePiece(pc), L = b.x1 - b.x0, H = b.z1 - b.z0, P = pc.prof;
+  const [ex, ey] = Array.isArray(p.exo.ecart) ? p.exo.ecart : [p.exo.ecart, p.exo.ecart];
+  if (p.exo.place.vue === 'gauche') return { vue: 'gauche', depart: c.face.x, cotes: { L, e: ex }, res: c.face.x + L + ex, dims: { P, H }, cadre: c.gauche };
+  return { vue: 'dessus', depart: c.face.y, cotes: { e: ey }, res: c.face.y - ey, dims: { L, P }, cadre: c.dessus };
+}
+const lireNb = (x) => parseFloat(String(x ?? '').replace(',', '.'));
+function formPlace(p, pc) {
+  const pl = p.exo.place, a = placeAttendu(p, pc), s = pl.saisie || {}, faux = new Set(pl.faux || []);
+  const ca = (k, lbl, larg = 52) => `<label class="dao-pl-c${faux.has(k) ? ' faux' : ''}">${lbl} <input class="field" name="${k}" inputmode="decimal" style="width:${larg}px" value="${esc(s[k] ?? '')}" aria-label="${lbl || 'résultat'}"></label>`;
+  const formule = a.vue === 'gauche'
+    ? `<b>Vue de gauche :</b> X = ${nombreFr(a.depart)} + ${ca('L', 'L')} + ${ca('e', 'e')} = ${ca('res', '', 60)} mm`
+    : `<b>Vue de dessus :</b> Y (haut) = ${nombreFr(a.depart)} − ${ca('e', 'e′')} = ${ca('res', '', 60)} mm`;
+  const dims = a.vue === 'gauche' ? `largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')}` : `largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')}`;
+  const zu = zoneUtile(p, 'sans');
+  const aide = a.vue === 'gauche'
+    ? `X = bord gauche de la vue de gauche ; ${nombreFr(a.depart)} = X du bord gauche de la vue de face. L, P, H : sur la perspective (bouton Pièce). e = (A − L − P) / 3, arrondi au mm inférieur, avec A = ${nombreFr(Math.round(zu.w * 10) / 10)} mm (largeur du cadre) : c'est aussi la marge de gauche. La vue de gauche a le même bas que la vue de face.`
+    : `Y (haut) = bord haut de la vue de dessus ; ${nombreFr(a.depart)} = Y du bas de la vue de face. L, H, P : sur la perspective (bouton Pièce). e′ = (B − H − P) / 3, arrondi au mm inférieur, avec B = ${nombreFr(Math.round(zu.h * 10) / 10)} mm (hauteur du cadre au-dessus du cartouche). La vue de dessus a le même bord gauche que la vue de face.`;
+  return `<form class="dao-place-form" autocomplete="off">
+    <span class="dao-pl-f">${formule}</span><span class="dao-pl-f">${dims}</span>
+    <button class="btn primary" type="submit">Valider</button>
+    <details class="dao-pl-aide"><summary title="Aide">?</summary><span class="small">${aide}</span></details>
+    ${pl.msg ? `<span class="dao-mep-msg dao-l-man">${esc(pl.msg)}</span>` : ''}
+  </form>`;
+}
+/** Note du placement (sur 20) : 20 au premier essai, 5 de moins par essai raté. */
+const notePlace = (pl) => Math.max(0, 20 - 5 * Math.max(0, (pl.essais || 1) - 1));
+
 /** La mise en page notée doit-elle encore être calculée (avant de pouvoir dessiner) ? */
 function mepAFaire(p) {
   const m = p.exo?.mep;
@@ -365,6 +400,8 @@ function creerExo(pc, depuis = null, mode = 'vues', examen = 0, cat = null) {
   const mep = mode === 'vues' ? { note: true, zone: 'sans' } : null;
   const pl = mep || mode === 'completer' ? attendu(base, pc, 'sans') : null;
   const exo = { piece: pc.id, o: pl ? pl.o : o, ecart: pl ? pl.ecart : ecart, ...(mep ? { mep } : {}), ...(r0 ? { r: r0 } : {}), ...(mode !== 'vues' ? { mode } : {}), ...(examen ? { examen: { duree: examen, debut: Date.now() } } : {}), ...(cat ? { cat: cat.cat } : {}), ...(cat?.donne ? { donne: cat.donne } : {}) };
+  // rectangle capable : l'élève place lui-même la vue manquante (formule à compléter) avant de dessiner
+  if (mode === 'completer' && cat?.type === 'rectangle') { const vm = ['gauche', 'dessus'].find((k) => cat.donne?.[k] === 'rien'); if (vm) exo.place = { vue: vm, essais: 0 }; }
   let entites = [];
   if (mode === 'completer') entites = donneesCompleter(pc, exo);
   if (mode === 'cotes') { const v = vues(pc, o, ecart); entites = [...v.face, ...v.dessus, ...v.gauche]; }
@@ -486,12 +523,14 @@ function monterPage(el, remonter) {
               return `<span class="dao-exo-nav">${lien(EXERCICES[i - 1], '◀ Précédent', 'dao-prec')}<span class="muted dao-exo-n">${i + 1} / ${EXERCICES.length}</span>${lien(EXERCICES[i + 1], 'Suivant ▶', 'dao-suiv')}</span>`;
             })()}
           </span>
+          ${placeAFaire(p) && pieceDe(p.exo) ? formPlace(p, pieceDe(p.exo)) : p.exo.place?.ok ? `<span class="dao-mep-ok">✓ Vue placée${p.exo.place.essais > 1 ? ` en ${p.exo.place.essais} essais` : ' du premier coup'} : ses 4 coins sont marqués.</span>` : ''}
           ${mepAFaire(p) ? formMep(p) : p.exo.mep?.note && p.exo.mep.ok ? `<span class="dao-mep-ok">Mise en page validée${p.exo.mep.essais > 1 ? ` en ${p.exo.mep.essais} essais` : ' du premier coup'} : les 4 coins de chaque vue sont marqués en trait fin (accroches) : dessine le contour de chaque vue en trait fort entre ses coins.</span>` : ''}
           <span class="dao-exo-res">${p.exo.examen && !p.exo.examen.fini ? '<b>Mode examen</b> : pas de correction ni de solution avant d\'avoir rendu la copie.' : p.exo.score != null ? `Meilleur score : <b>${p.exo.score} %</b>${p.exo.essais ? ` · ${p.exo.essais} essai${p.exo.essais > 1 ? 's' : ''}` : ''}` : ''}</span>
           ${p.exo.examen?.note != null ? `<span class="dao-exam-note">Note d'examen : <b>${p.exo.examen.note} %</b> · rendu en ${p.exo.examen.temps} min sur ${p.exo.examen.duree}</span>` : ''}
         </div>` : ''}
-        <div class="dao-zone" ${p.exo && mepAFaire(p) ? 'data-bloque' : ''}>
+        <div class="dao-zone" ${p.exo && (mepAFaire(p) || placeAFaire(p)) ? 'data-bloque' : ''}>
         ${p.exo && mepAFaire(p) ? '<div class="dao-bloque-msg">Calcule d\'abord la mise en page (cases au-dessus) : la feuille se débloque quand elle est juste.</div>' : ''}
+        ${p.exo && placeAFaire(p) ? '<div class="dao-bloque-msg">Place d\'abord la vue manquante (formule au-dessus) : la feuille se débloque quand c\'est juste.</div>' : ''}
         <div class="dao-guide" aria-live="polite"><span class="dao-guide-t"></span><button class="dao-guide-x" type="button" data-guide-x title="Masquer cette bulle : l'aide reste écrite sous le dessin" aria-label="Masquer la bulle d'aide">×</button><button class="btn" type="button" data-fin hidden title="Terminer le tracé en cours (comme Échap ou le clic droit)">Terminer</button></div>
         <form class="dao-saisie-f" hidden autocomplete="off" title="Tape une valeur puis Entrée (ou ✓). Au clavier, tu peux aussi taper directement sans cliquer ici.">
           <span class="dao-saisie-t"></span>
@@ -948,7 +987,10 @@ function monterPage(el, remonter) {
         r = corriger(sol.traits, (p.entites || []).filter((e) => !e.don && ((e.t === 'l' && dans((e.x1 + e.x2) / 2, (e.y1 + e.y2) / 2)) || ((e.t === 'c' || e.t === 'a') && dans(e.cx, e.cy)))));
       }
       else if (['coupe', 'demi', 'locale'].includes(p.exo.mode)) r = corrigerCoupe(pc, p.exo, p.entites || []);
-      else if (p.exo.mode === 'completer') r = corrigerCompleter(pc, p.exo, p.entites || []);
+      else if (p.exo.mode === 'completer') {
+        r = corrigerCompleter(pc, p.exo, p.entites || []);
+        if (p.exo.place?.ok) { r.scoreVues = r.score; r.place = notePlace(p.exo.place); r.score = Math.round(r.score * 0.8 + r.place); }
+      }
       else {
         // placement des vues : là où l'élève les a dessinées (boîte de ses traits forts) ou l'emplacement attendu,
         // on garde celui qui donne le meilleur score (un contour oublié ne doit pas décaler toute une vue)
@@ -981,7 +1023,26 @@ function monterPage(el, remonter) {
         + (r.hach ? ` · hachures : <b>${r.hach.score} %</b>${r.hach.manque.length ? ' <span class="dao-l-man">(points rouges : matière non hachurée)</span>' : ''}${r.hach.trop.length ? ' <span class="dao-l-trop">(points orange : hachures dans un vide)</span>' : ''}` : '')
         + ` · meilleur : ${meilleur} %${nEss}`
         + (r.aRepasser ? `<span class="dao-regles"><span class="dao-l-man">${n(r.aRepasser, 'trait', 'traits')} du contour manque${r.aRepasser > 1 ? 'nt' : ''} sur le cadre de construction</span> : le cadre est en trait fin (aide), il faut repasser le contour de la vue en trait fort.</span>` : '')
+        + (r.place != null ? `<span class="dao-regles">Vues : <b>${r.scoreVues} %</b> · placement de la vue : <b>${r.place}/20</b>${p.exo.place.essais > 1 ? ` (${p.exo.place.essais} essais)` : ''}</span>` : '')
         + (r.mep ? `<span class="dao-regles">Vues : <b>${r.scoreVues} %</b> · mise en page : <b>${r.mep.ok}/4</b>${r.mep.d ? ` (${r.mep.items.map((i) => `<span class="${i.ok ? '' : 'dao-l-man'}">${i.nom} ${nombreFr(i.v)}${i.ok ? ' ✓' : ` au lieu de ${nombreFr(i.att)}`}</span>`).join(' · ')})` : ''}${r.mep.ok < 4 ? ' — emplacement attendu en tirets rouges' : ''}. Calcul : ${texteCalcul(r.mep.a)}.</span>` : '');
+    });
+    el.querySelector('.dao-place-form')?.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const pc2 = pieceDe(p.exo); if (!pc2) return;
+      const a = placeAttendu(p, pc2), f = new FormData(ev.target), saisie = {}, faux = [];
+      const att = { ...a.cotes, ...a.dims, res: a.res };
+      for (const k of Object.keys(att)) { saisie[k] = String(f.get(k) ?? ''); if (!(Math.abs(lireNb(saisie[k]) - att[k]) <= 0.05)) faux.push(k); }
+      const essais = (p.exo.place.essais || 0) + 1, nom = { L: 'L', H: 'H', P: 'P', e: a.vue === 'gauche' ? 'e' : 'e′', res: 'le résultat' };
+      if (faux.length) {
+        let msg = `À revoir : ${faux.map((k) => nom[k]).join(', ')}.`;
+        if (faux.length === 1 && faux[0] === 'res') msg += ' Les cotes sont justes : refais le calcul.';
+        if (essais >= 2) msg += ' Ouvre l\'aide « ? ».';
+        if (essais >= 4) msg += ` Réponse : ${Object.keys(att).filter((k) => k !== 'res').map((k) => `${nom[k]} = ${nombreFr(att[k])}`).join(', ')} ; résultat ${nombreFr(a.res)} mm.`;
+        p = { ...p, exo: { ...p.exo, place: { ...p.exo.place, essais, saisie, faux, msg } } }; sauver(); remonter(); return;
+      }
+      // juste : les 4 coins de la vue manquante en trait fin (comme la 1re série)
+      const coins = equerres(a.cadre).map(([x1, y1, x2, y2]) => ({ t: 'l', x1, y1, x2, y2, s: 'n', don: 1, coin: 1 }));
+      p = { ...p, entites: [...(p.entites || []), ...coins], exo: { ...p.exo, place: { ...p.exo.place, ok: true, essais, saisie, faux: [], msg: '' } } }; sauver(); remonter();
     });
     el.querySelector('.dao-mep-form')?.addEventListener('input', (ev) => {
       const fm = ev.currentTarget, zu = { w: +fm.dataset.a, h: +fm.dataset.b };
