@@ -144,6 +144,7 @@ function vtDimExpr(T, A){
 }
 /* une ligne de formule : 'ok', 'H' (pas homogène), 'nb' (des nombres à la place des lettres), 'inc' (symbole inconnu : on ne juge pas) */
 function vtFormule(course, line){
+  line=String(line).replace(/[\s.·,;:!]+$/,'');   // le point final d’une phrase n’est pas une multiplication
   const parts=String(line).split(/=|≈/).map(x=>x.trim());
   if(parts.length<2 || parts.some(x=>!x || /\?/.test(x))) return { st:'inc' };
   const toks=parts.map(vtTokens), ids=[...new Set([].concat(...toks.map(t=>t.filter(k=>k.t==='id').map(k=>k.v))))];
