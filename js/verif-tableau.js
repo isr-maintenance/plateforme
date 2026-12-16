@@ -62,7 +62,7 @@ GRANDEURS['3em-elec'] = {
   t:[vtG('temps','en secondes (s) ou en heures (h)',VT_S), vtG('température','en degrés Celsius (°C)',VT_K)],
   'ρ':vtG('résistivité','en Ω·mm²/m',VT_RHO), L:vtG('longueur','en mètres (m)',VT_M), l:vtG('longueur','en mètres (m)',VT_M),
   S:vtG('section','en millimètres carrés (mm²)',VT_M2), d:vtG('diamètre','en millimètres (mm)',VT_M), D:vtG('diamètre','en millimètres (mm)',VT_M),
-  'α':vtG('coefficient de température','par degré Celsius (/°C)',VT_PK),
+  'α':vtG('coefficient de température','par degré Celsius (/°C)',VT_PK), 'θ':vtG('température','en degrés Celsius (°C)',VT_K),
   J:vtG('densité de courant','en ampères par millimètre carré (A/mm²)',VT_DENS),
   n:vtG('nombre d’éléments','sans unité',VT_0), 'π':vtG('pi','≈ 3,14, sans unité',VT_0),
   RT:vtG('résistance totale','en ohms (Ω)',VT_OHM), IT:vtG('courant total','en ampères (A)',VT_A), UT:vtG('tension totale','en volts (V)',VT_V),
@@ -84,6 +84,7 @@ function vtSym(course, raw){
   if(/^f\.?é\.?m\.?$/i.test(s) || /^fem$/i.test(s)) s='E';
   if(/^d\.?d\.?p\.?$/i.test(s)) s='U';
   if(G[s]) return { sym:s, sens:vtSens(G[s]), base:s, idx:'' };
+  if(/^Δ./.test(s)){ const g=vtSym(course,s.slice(1)); if(g) return Object.assign({},g,{sym:s}); }   // Δt, ΔR : une variation a l’unité de la grandeur
   for(let k=s.length-1;k>=1;k--){ const b=s.slice(0,k), rest=s.slice(k);
     if(G[b] && b!=='π' && /^[0-9A-Za-zÀ-ÿ]+$/.test(rest)) return { sym:s, sens:vtSens(G[b]), base:b, idx:rest }; }
   return null;
@@ -280,7 +281,8 @@ function verifTableau(cfg, d){
     const jug=L.filter(x=>x.st==='ok'||x.st==='H'||x.st==='nb'), bons=L.filter(x=>x.st==='ok');
     L.filter(x=>x.st==='H').forEach(x=>msg.push(`${fm(x.l)} n’est pas juste : les unités ne correspondent pas des deux côtés. Formule retournée ?`));
     L.filter(x=>x.st==='nb').forEach(x=>msg.push(`${fm(x.l)} : écris la formule avec les lettres ; les nombres vont dans la Solution.`));
-    const cov=dimsRes.map(dim=>{ const c=bons.some(x=>x.lhsDims&&x.lhsDims.some(dd=>vtEq(dd,dim)));
+    const lhsLu=x=>{ const g=vtSym(course,String(x.l).split(/=|≈/)[0]); return g?vtDims(g):[]; };   // formule qu’on ne sait pas lire : on regarde seulement ce qu’elle donne
+    const cov=dimsRes.map(dim=>{ const c=bons.some(x=>x.lhsDims&&x.lhsDims.some(dd=>vtEq(dd,dim))) || L.some(x=>x.st==='inc'&&lhsLu(x).some(dd=>vtEq(dd,dim)));
       if(!c){ const q=vtQuiSym(course,dim); msg.push(q?`Écris la formule sous la forme qui donne l’inconnue : <b>${esc(q)} = …</b>`:`Écris la formule sous la forme qui donne l’inconnue.`); }
       return c?1:0; });
     const scH = jug.length ? bons.length/jug.length : 1, scC = cov.length ? cov.reduce((a,b)=>a+b,0)/cov.length : 1;
