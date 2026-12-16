@@ -177,6 +177,8 @@ defTPM(5, 5, {
   Q:{
     U55aq1:{q:'Un vérin manque de vitesse mais pas de force. Tu soupçonnes…',o:['la pression','le débit','la section'],g:1,e:'La pression fait la force, le débit fait la vitesse : ce ne sont pas les mêmes pannes.',r:'U55a'},
     U55aq2:{q:'Un vacuostat affiche −0,7 bar. Pression absolue ?',o:['−0,7 bar','0,3 bar','1,7 bar'],g:1,e:'p abs = p rel + 1,013 ≈ 0,3 bar. Il n’existe pas de pression absolue négative.',r:'U55a'},
+    U55cq1:{q:'Vérin ⌀ 80 (S = 50,3 cm²) à 6 bar. Force en sortie ?',o:['302 daN','3 016 daN','30 daN'],g:0,e:'1 bar = 1 daN/cm² : 6 × 50,3 = 302 daN, soit 3 016 N — le repère « ≈ 3 000 N » du cours.',r:'U55c'},
+    U55cq2:{q:'La notice d’un vérin annonce 1,2 kN. En daN, cela fait…',o:['12 daN','120 daN','1 200 daN'],g:1,e:'1 kN = 1 000 N = 100 daN : 1,2 kN = 120 daN.',r:'U55c'},
     U55bq1:{q:'Un ⌀ 6 remplace un ⌀ 10 « parce qu’il était là ». La perte de charge est multipliée par environ…',o:['1,7','3','13'],g:2,e:'Δp varie en 1/D⁵ : (10/6)⁵ ≈ 12,9. Le poste tombe sous sa pression sans qu’aucun composant ne soit en panne.',r:'U55b'},
     U55bq2:{q:'Une pompe fait un bruit de gravier. Où traites-tu ?',o:['Au refoulement','À l’aspiration','Sur la pompe'],g:1,e:'La cavitation naît toujours à l’aspiration : vanne, niveau, crépine, viscosité, hauteur.',r:'U55b'},
   },
@@ -193,6 +195,22 @@ defTPM(5, 5, {
        tmDrill(root,'U55aw','U55a_v',[{q:'Section de poussée',unit:'mm²',ans:S},{q:'Force en sortie',unit:'N',ans:v.p/10*S},{q:'Force en rentrée',unit:'N',ans:v.p/10*Sa},{q:'Vitesse de sortie',unit:'m/min',ans:v.Q*1e6/S/1000,hint:'Q en mm³/min ÷ S, puis mm → m.'},{q:'Vitesse de rentrée',unit:'m/min',ans:v.Q*1e6/Sa/1000}],'Juste : la rentrée est plus rapide et moins forte.');
        tmSort(root,'U55ab','U55a_ab',[['rel','Relative'],['abs','Absolue']],[['Ce qu’affiche le manomètre de l’atelier','rel'],['Le calcul de consommation d’air','abs'],['Le réglage du détendeur à 6 bar','rel'],['Le taux de compression d’un vérin','abs']]);
      }},
+    {id:'U55c', sec:'2.5.2', t:'La force en décanewton (daN)', quiz:['U55cq1','U55cq2'], ex:{keys:['U55c_conv','U55c_F'], lbl:'Conversions et force en daN'},
+     body:()=>`${tpGoal('J’exprime la force d’un vérin en décanewtons, comme sur une fiche technique, et je passe sans erreur du N au daN et au kN.')}
+      <p>Le cours le dit : à l’atelier, une force se donne en N, en <b>daN</b> ou en kN. Les techniciens et les catalogues de vérins parlent souvent en décanewtons : 1 daN = 10 N, à peu près le poids d’une masse de 1 kg. Comme 1 bar = 10 N/cm² = <b>1 daN/cm²</b>, le calcul se fait de tête.</p>
+      ${tmF('F (daN) = p (bar) × S (cm²) · F (daN) = p (bar) × S (mm²) ÷ 100','1 cm² = 100 mm² · même résultat que F (N) = p (N/mm²) × S (mm²), divisé par 10')}
+      ${tbl(['Grandeur','Équivalence'],[['1 daN','10 N · ≈ 1 kg (poids)'],['1 kN','100 daN = 1 000 N'],['1 bar','0,1 N/mm² = 10 N/cm² = 1 daN/cm²']])}
+      ${tpEx('vérin ⌀ 80 à 6 bar (le repère du cours).','S = π × 8² ÷ 4 = 50,3 cm² (5 027 mm²). F = 6 × 50,3 = 302 daN, soit 3 016 N : le « ≈ 3 000 N, 300 kg » du cours.')}
+      ${tpVig('Un facteur 10 sépare le daN du N : écris toujours l’unité. Et la force est théorique : le frottement des joints en retire 5 à 15 %.')}
+      ${terrain('Une fiche annonce « 302 daN à 6 bar » ? 302 ÷ 6 ≈ 50 cm² : c’est un alésage de 80. De quoi vérifier en dix secondes qu’un vérin de remplacement est équivalent.')}
+      ${(v=>exbox('U55cc','Convertis',`${fr(v.a)} daN · ${fr(v.b)} kN · ${fr(v.c)} N`))(vx('U55c_conv',{a:[250,380,640,95],b:[1.2,2.5,4.8],c:[3016,870,1450,600]}))}
+      ${(v=>exbox('U55cw',`Vérin ⌀ ${v.D}, tige ⌀ ${v.d}, ${v.p} bar`,`Puis : quelle pression minimale pour qu’un vérin ⌀ ${v.c[0]} pousse ${v.c[1]} daN ?`))(vx('U55c_F',{D:[50,63,80,100],d:[20,25],p:[5,6,7],c:[[32,40],[40,60],[50,90],[63,150]]}))}`,
+     mount:root=>{
+       const a=vx('U55c_conv',{a:[250,380,640,95],b:[1.2,2.5,4.8],c:[3016,870,1450,600]});
+       tmDrill(root,'U55cc','U55c_conv',[{q:`${fr(a.a)} daN en N`,unit:'N',ans:a.a*10,tol:0.001,hint:'1 daN = 10 N.'},{q:`${fr(a.b)} kN en daN`,unit:'daN',ans:a.b*100,tol:0.001,hint:'1 kN = 1 000 N = 100 daN.'},{q:`${fr(a.c)} N en daN`,unit:'daN',ans:a.c/10,tol:0.001,hint:'Divise par 10.'}]);
+       const v=vx('U55c_F',{D:[50,63,80,100],d:[20,25],p:[5,6,7],c:[[32,40],[40,60],[50,90],[63,150]]}), S=PI*(v.D/10)**2/4, Sa=PI*((v.D/10)**2-(v.d/10)**2)/4, S2=PI*(v.c[0]/10)**2/4;
+       tmDrill(root,'U55cw','U55c_F',[{q:'Section de poussée',unit:'cm²',ans:S,hint:'S = π × D² ÷ 4, avec D en cm.'},{q:'Force en sortie',unit:'daN',ans:v.p*S,hint:'F (daN) = p (bar) × S (cm²).'},{q:'Force en rentrée',unit:'daN',ans:v.p*Sa,hint:'Section annulaire : π × (D² − d²) ÷ 4, en cm².'},{q:`Pression minimale pour ${v.c[1]} daN (vérin ⌀ ${v.c[0]})`,unit:'bar',ans:v.c[1]/S2,hint:'p (bar) = F (daN) ÷ S (cm²).'}],'Juste : en daN, pression × section en cm² donne la force directement.');
+     }},
     {id:'U55b', sec:'2.5.2 – 2.5.3', t:'Consommation d’air, pertes de charge, cavitation', quiz:['U55bq1','U55bq2'], ex:{keys:['U55b_dp','U55b_frl'], lbl:'Diagnostic de pression'},
      body:()=>`${tpGoal('J’estime une perte de charge, la consommation d’un vérin, et je diagnostique un filtre encrassé ou une cavitation.')}
       ${tmF('Δp₂ = Δp₁ × (D₁ ÷ D₂)⁵','diviser le diamètre par deux multiplie la perte par 32')}
@@ -206,7 +224,7 @@ defTPM(5, 5, {
        tmOrder(root,'U55bf','U55b_frl',['Mettre la machine en fonctionnement (à l’arrêt, un filtre encrassé ne se voit pas)','Mesurer la pression avant et après le groupe FRL','Calculer le Δp et le comparer à 0,2 – 0,3 bar','Purger le bol avant de conclure','Remplacer la cartouche, recontrôler le Δp et le noter au rapport']);
      }},
   ],
-  prereq:[{t:'Calculer la force et la vitesse d’un vérin dans les deux sens.',cap:'U55a'},{t:'Estimer une perte de charge et une consommation, diagnostiquer un FRL ou une cavitation.',cap:'U55b'}],
+  prereq:[{t:'Calculer la force et la vitesse d’un vérin dans les deux sens.',cap:'U55a'},{t:'Exprimer la force d’un vérin en décanewtons et convertir daN, N et kN.',cap:'U55c'},{t:'Estimer une perte de charge et une consommation, diagnostiquer un FRL ou une cavitation.',cap:'U55b'}],
 });
 
 /* =================== 6 — Grandeurs électriques (2.6) =================== */
