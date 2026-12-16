@@ -86,7 +86,7 @@ FORMULAIRES[TPT5] = FORMULAIRES[TPT6] = {
     ['Transformateur','U_2 / U_1 = N_2 / N_1',['S ≈ U_1 . I_1 ≈ U_2 . I_2'],'m = U₂ ÷ U₁',''],
     ['Défaut à la terre','I_d = U_0 / Z_s',['R_a . IΔn ≤ 50 V (TT)'],'',''],
     ['Signal 4-20 mA','I = 4 + 16 . mesure / étendue',['mesure = (I − 4) / 16 . étendue'],'I en mA',''],
-    ['Pression, force','F = p . S',['1 bar = 10 N/cm² = 10^5 Pa'],'',''],
+    ['Pression, force','F = p . S',['1 bar = 10 N/cm² = 1 daN/cm² = 10^5 Pa','F (daN) = p (bar) . S (cm²)'],'1 daN = 10 N ≈ 1 kg (poids)',''],
     ['Batterie','autonomie ≈ capacité / courant',['E = U . capacité'],'h — Wh',''],
     ['Perçage','n = 1000 . V_c / (π . d)',[],'n : tr/min — Vc : m/min — d : mm',''],
   ],

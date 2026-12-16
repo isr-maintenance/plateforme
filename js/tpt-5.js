@@ -182,6 +182,8 @@ defTPT(5, 3, {
 defTPT(5, 4, {
   Q:{
     P54aq1:{q:'Que contient l’unité FRL au pied d’une machine ?',o:['Filtre, Régulateur, Lubrificateur','Fusible, Relais, Limiteur','Filtre, Réservoir, Lubrificateur'],g:0,e:'On y ajoute une vanne de mise en pression progressive et une vanne d’isolement cadenassable 3/2 avec échappement.',r:'P54a'},
+    P54eq1:{q:'Vérin : S = 19,6 cm², pression 6 bar. Quelle force en sortie ?',o:['118 daN','1 178 daN','11,8 daN'],g:0,e:'1 bar = 1 daN/cm², donc F = 6 × 19,6 = 118 daN, soit 1 178 N.',r:'P54e'},
+    P54eq2:{q:'Une fiche technique annonce 250 daN. Combien de newtons ?',o:['25 N','2 500 N','250 N'],g:1,e:'1 daN = 10 N : 250 × 10 = 2 500 N.',r:'P54e'},
     P54bq1:{q:'On remplace un distributeur monostable par un bistable. Conséquence ?',o:['Aucune','Le comportement de sécurité change : à la remise sous tension, le vérin peut bouger','Le vérin va plus vite'],g:1,e:'Le bistable garde sa position à la coupure ; le monostable retourne au repos.',r:'P54b'},
     P54bq2:{q:'Pourquoi règle-t-on la vitesse d’un vérin pneumatique sur l’échappement ?',o:['Pour économiser l’air','Le piston est poussé d’un côté et freiné de l’autre : le mouvement est régulier','Parce que c’est plus accessible'],g:1,e:'En réglant l’arrivée, le vérin avance par saccades.',r:'P54b'},
     P54dq1:{q:'Après le remplacement d’un vérin, son capteur de fin de course ne détecte plus rien. Le capteur est bien placé et câblé. Hypothèse ?',o:['Le vérin neuf n’a pas de piston magnétique','La pression est trop basse','Le distributeur est bistable'],g:0,e:'Le capteur ILS ou à effet Hall détecte l’aimant du piston à travers le tube : un vérin sans piston magnétique n’est pas un équivalent.',r:'P54d'},
@@ -195,10 +197,27 @@ defTPT(5, 4, {
       <p>Compresseur → réservoir (purge, soupape) → sécheur → réseau → unité <b>FRL</b> au pied de chaque machine : Filtre (purge du condensat), Régulateur de pression (manomètre), Lubrificateur (de moins en moins utilisé).</p>
       ${formula('F = p × S · 1 bar = 10<sup>5</sup> Pa = 10 N/cm²','S en cm², p en bar → F = p × 10 × S en N')}
       ${tpEx('vérin d’alésage 50 mm sous 6 bar.','S = π × 5² ÷ 4 = 19,6 cm². F = 6 × 10 × 19,6 = 1 178 N (≈ 120 kg) en sortie. En rentrée, on retire la surface de la tige.')}
+      <p class="small">Sur le terrain, on donne souvent cette force en <b>décanewtons</b> : 118 daN. Voir la capsule suivante.</p>
       ${(v=>exbox('P54aw',`Vérin d’alésage ${v.D} mm sous ${v.p} bar`,`Puis : quelle pression minimale pour qu’un vérin de ${v.D} mm fournisse ${v.F} N ?`))(vx('P54a_F',{D:[32,40,50,63,80],p:[5,6,7],F:[400,600,900]}))}`,
      mount:root=>{
        const v=vx('P54a_F',{D:[32,40,50,63,80],p:[5,6,7],F:[400,600,900]}), S=Math.PI*(v.D/10)**2/4;
        mountDrillW(tpBox(root,'P54aw'),'P54a_F',{rows:[{q:'Surface du piston S',unit:'cm²',ans:S,hint:'S = π × D² ÷ 4, avec D en cm.'},{q:'Force théorique en sortie',unit:'N',ans:v.p*10*S},{q:`Pression minimale pour ${v.F} N`,unit:'bar',ans:v.F/(10*S),hint:'p = F ÷ S en N/cm², puis ÷ 10 pour des bars.'}],ok:'Juste. En pratique, on garde une marge sur la pression.'});
+     }},
+    {id:'P54e', sec:'4.3 d · rappel de 4e', pdf:76, t:'La force en décanewton (daN)', quiz:['P54eq1','P54eq2'], ex:{keys:['P54e_conv','P54e_F'], lbl:'Conversions et force en daN'},
+     body:()=>`${tpRappel()}${tpGoal('Je sais exprimer et calculer la force d’un vérin en décanewtons, comme sur une fiche technique.')}
+      <p>Sur le terrain, les techniciens et les catalogues de vérins donnent souvent la force en <b>décanewtons</b> : 1 daN = 10 N, soit à peu près le poids d’une masse de 1 kg (1 kg ≈ 9,81 N). Comme 1 bar = 10 N/cm² = <b>1 daN/cm²</b>, le calcul se fait sans le facteur 10.</p>
+      ${formula('F (daN) = p (bar) × S (cm²) · p (bar) = F (daN) ÷ S (cm²)','S = π × D² ÷ 4, avec D en cm')}
+      ${tbl(['Grandeur','Équivalence'],[['1 daN','10 N · ≈ 1 kg (poids)'],['1 kN','100 daN = 1 000 N'],['1 bar','10 N/cm² = 1 daN/cm² = 10<sup>5</sup> Pa']])}
+      ${tpEx('vérin d’alésage 50 mm sous 6 bar.','S = 19,6 cm² ; F = 6 × 19,6 = 118 daN (1 178 N, ≈ 120 kg). En rentrée, avec une tige de 20 mm : S = π × (5² − 2²) ÷ 4 = 16,5 cm² ; F = 6 × 16,5 = 99 daN.')}
+      ${tpVig('Un facteur 10 sépare le daN du N : écris toujours l’unité. La force calculée est théorique (frottement des joints, chute de pression) : prévois une marge sur la pression.')}
+      ${terrain('Une fiche de vérin annonce « 118 daN à 6 bar » ? Divise par la pression : 118 ÷ 6 ≈ 19,6 cm², c’est un alésage de 50 mm. Pratique pour vérifier qu’un vérin de remplacement est équivalent.')}
+      ${(v=>exbox('P54ec','Convertis',`${fr(v.a)} daN · ${fr(v.b)} kN · ${fr(v.c)} N`))(vx('P54e_conv',{a:[250,380,640,95],b:[1.5,2.2,3.6],c:[1180,870,2450,600]}))}
+      ${(v=>exbox('P54ew',`Vérin d’alésage ${v.D} mm sous ${v.p} bar`,`Puis : quelle pression minimale pour qu’un vérin de ${v.c[0]} mm pousse ${v.c[1]} daN ?`))(vx('P54e_F',{D:[40,50,63,80,100],p:[4,5,6,7],c:[[32,40],[40,60],[50,90],[63,150]]}))}`,
+     mount:root=>{
+       const a=vx('P54e_conv',{a:[250,380,640,95],b:[1.5,2.2,3.6],c:[1180,870,2450,600]});
+       mountDrillW(tpBox(root,'P54ec'),'P54e_conv',{rows:[{q:`${fr(a.a)} daN en N`,unit:'N',ans:a.a*10,tol:0.001,hint:'1 daN = 10 N.'},{q:`${fr(a.b)} kN en daN`,unit:'daN',ans:a.b*100,tol:0.001,hint:'1 kN = 1 000 N = 100 daN.'},{q:`${fr(a.c)} N en daN`,unit:'daN',ans:a.c/10,tol:0.001,hint:'Divise par 10.'}],ok:'Juste.'});
+       const v=vx('P54e_F',{D:[40,50,63,80,100],p:[4,5,6,7],c:[[32,40],[40,60],[50,90],[63,150]]}), S=Math.PI*(v.D/10)**2/4, S2=Math.PI*(v.c[0]/10)**2/4;
+       mountDrillW(tpBox(root,'P54ew'),'P54e_F',{rows:[{q:'Surface du piston S',unit:'cm²',ans:S,hint:'S = π × D² ÷ 4, avec D en cm.'},{q:'Force en sortie',unit:'daN',ans:v.p*S,hint:'F (daN) = p (bar) × S (cm²), sans facteur 10.'},{q:'La même force',unit:'N',ans:v.p*10*S,hint:'× 10.'},{q:`Pression minimale pour ${v.c[1]} daN (vérin de ${v.c[0]} mm)`,unit:'bar',ans:v.c[1]/S2,hint:'p (bar) = F (daN) ÷ S (cm²).'}],ok:'Juste : en daN, pression × surface donne la force directement.'});
      }},
     {id:'P54b', sec:'4.4 · rappel de 4e', pdf:76, t:'L’électropneumatique', quiz:['P54bq1','P54bq2'], ex:{keys:['P54b_iso','P54b_diag'], lbl:'Orifices et diagnostic'},
      body:()=>`${tpRappel()}${tpGoal('Je sais identifier un distributeur, lire un schéma électropneumatique et diagnostiquer un vérin.')}
@@ -247,6 +266,7 @@ defTPT(5, 4, {
   ],
   prereq:[
     {t:'Décrire la chaîne de l’air comprimé et calculer la force d’un vérin.', cap:'P54a'},
+    {t:'Calculer la force d’un vérin en décanewtons et convertir daN, N et kN.', cap:'P54e'},
     {t:'Identifier un distributeur et diagnostiquer un vérin électropneumatique.', cap:'P54b'},
     {t:'Reconnaître actionneurs et composants pneumatiques, calculer la force en rentrée, consigner l’air.', cap:'P54d'},
     {t:'Remplacer un composant hydraulique, purger, faire l’appoint ; décoder un roulement.', cap:'P54c'},
