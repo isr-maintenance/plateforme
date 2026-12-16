@@ -109,8 +109,8 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 
 ## Le cours de Traitement de problème technique 5e et 6e EQEM (Philippe Dachelet)
 
-- Source : « Électricien de maintenance industrielle — Cours UAA1 à UAA6 » de P. Dachelet (Word de novembre 2026, PDF du 9 décembre 2026, 128 pages, lié aux deux cours dans la Bibliothèque).
-- PDF mis à jour le 16 décembre 2026 : page « 76 bis » ajoutée (4.3 d, la force en décanewton) et ligne « Pression, force » de l’annexe B complétée ; la numérotation imprimée des autres pages ne change pas (le PDF a 129 pages). Capsule `P54e` (daN).
+- Source : « Électricien de maintenance industrielle — Cours UAA1 à UAA6 » de P. Dachelet (Word de novembre 2026 ; PDF lié aux deux cours dans la Bibliothèque).
+- PDF actuel (16 décembre 2026) : version refaite par Philippe (LibreOffice, 130 pages), la force en décanewton est dans 4.3 b (p. 75), pied de page « Page N / 130 · UAAx » (UAA de la partie, ajoutée par-dessus le PDF). Même fichier Drive dans « uaa 5q em mm 26 » et « 27 ». Capsule `P54e` (daN).
 - Chaque capsule a `pdf:` = page de ce PDF : le bouton « Voir dans le PDF · p. N » ouvre le PDF du cours (`data-pdfkey` = le cours), pas celui d’Électricité 4e. Si le PDF change, mets à jour ces numéros de page.
 - Annexe A du PDF de décembre : 3.2 à 3.6 et 4.2 à 4.4 se voient en 4e. Philippe a choisi de les garder en 5e comme rappel : capsules `P51a`, `P51b`, `P51c`, `P52a`, `P54a`, `P54e`, `P54b`, `P54d` avec « · rappel de 4e » dans `sec` et l’encadré `tpRappel()` (`js/tpt.js`).
 - Deux cours : `5eqem-tpt` (fin UAA2 et UAA3, début UAA4 et UAA5) et `6eqem-tpt` (fin UAA5, UAA6, fin UAA4), suivant l’annexe A du cours. Le TPT des mécaniciens (`eqmm`) est décrit plus bas.

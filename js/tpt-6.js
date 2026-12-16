@@ -13,7 +13,7 @@ defTPT(6, 1, {
     P61bq1:{q:'Une borne qui a chauffé dans un circuit de puissance…',o:['peut attendre le prochain arrêt annuel','demande une intervention rapide','se resserre sous tension'],g:1,e:'Un câble à la gaine abîmée peut être protégé provisoirement et remplacé au prochain arrêt planifié ; une borne qui a chauffé, non.',r:'P61b'},
   },
   caps:[
-    {id:'P61a', sec:'6.8', pdf:104, t:'Batteries, UPS et groupe électrogène', quiz:['P61aq1','P61aq2'], ex:{keys:['P61a_bat'], lbl:'Autonomie et énergie'},
+    {id:'P61a', sec:'6.8', pdf:106, t:'Batteries, UPS et groupe électrogène', quiz:['P61aq1','P61aq2'], ex:{keys:['P61a_bat'], lbl:'Autonomie et énergie'},
      body:()=>`${window.capVideo('videos/p61-secours/capsule.mp4','Batteries, UPS et groupe électrogène (1 min 05)',1)}${tpGoal('Je sais contrôler une batterie, un UPS et un groupe électrogène, et calculer une autonomie.')}
       ${formula('Autonomie ≈ capacité (Ah) ÷ courant (A) · Énergie (Wh) = U × capacité','En série, les tensions s’additionnent ; en parallèle, les capacités s’additionnent.')}
       ${tpEx('batterie 24 V – 7 Ah pour un automate de 1,5 A.','Autonomie théorique ≈ 4,7 h ; moins en pratique (vieillissement, température, tension de fin de décharge).')}
@@ -25,7 +25,7 @@ defTPT(6, 1, {
        const v=vx('P61a_bat',{C:[7,12,18,40],I:[1.5,2.5,4]});
        mountDrillW(tpBox(root,'P61aw'),'P61a_bat',{rows:[{q:'Autonomie théorique',unit:'h',ans:v.C/v.I},{q:'Deux en série : tension',unit:'V',ans:24,tol:0.001},{q:'Deux en série : capacité',unit:'Ah',ans:v.C,tol:0.001,hint:'En série, la capacité reste celle d’une batterie.'},{q:'Deux en série : énergie stockée',unit:'Wh',ans:24*v.C}],ok:'Juste.'});
      }},
-    {id:'P61b', sec:'6.9', pdf:105, t:'Détecter, traiter et rapporter les anomalies', quiz:['P61bq1'], ex:{keys:['P61b_sens','P61b_lim'], lbl:'Détecter et décider'},
+    {id:'P61b', sec:'6.9', pdf:107, t:'Détecter, traiter et rapporter les anomalies', quiz:['P61bq1'], ex:{keys:['P61b_sens','P61b_lim'], lbl:'Détecter et décider'},
      body:()=>`${tpGoal('Je sais détecter une anomalie avec mes sens, rester dans mon champ d’intervention et rédiger le rapport en GMAO.')}
       ${tbl(['Sens','Ce qui alerte'],[['Vue','câble endommagé, boîtier fissuré, voyant de défaut, trace de brûlure, fuite, flexible craquelé'],['Ouïe','bourdonnement de contacteur, grésillement (arc), bruit de roulement, sifflement d’air'],['Toucher (avec prudence, hors parties actives)','échauffement anormal d’un carter, vibrations'],['Odorat','odeur de chaud, d’isolant brûlé, d’ozone, de gasoil']])}
       <p>Tu présentes au responsable les interventions possibles, <b>provisoire ou définitive</b>, en argumentant : durée, matériel disponible, planning de production, risque si l’on attend.</p>
@@ -52,7 +52,7 @@ defTPT(6, 2, {
     P62cq1:{q:'Le moteur M3 ne démarre pas. Par quoi commences-tu ?',o:['La bobine de KM3, après consignation','La LED de la sortie API, au milieu de la chaîne, sans rien ouvrir','La carte de sortie'],g:1,e:'Allumée : le défaut est entre la sortie et la bobine. Éteinte : l’automate ne commande pas, on regarde ses entrées.',r:'P62c'},
   },
   caps:[
-    {id:'P62a', sec:'7.2 a, 7.3', pdf:109, t:'Les six étapes et le recueil d’informations', quiz:['P62aq1'], ex:{keys:['P62a_etapes'], lbl:'Les six étapes'},
+    {id:'P62a', sec:'7.2 a, 7.3', pdf:111, t:'Les six étapes et le recueil d’informations', quiz:['P62aq1'], ex:{keys:['P62a_etapes'], lbl:'Les six étapes'},
      body:()=>`${window.capVideo('videos/p62-diagnostic/capsule.mp4','Les six étapes du diagnostic (59 s)',1)}${tpGoal('Je sais suivre une démarche structurée et interroger l’opérateur.')}
       <p>On boucle sur l’étape 5 tant que l’hypothèse est éliminée.</p>
       <p><b>L’opérateur</b> : questions ouvertes d’abord (« Qu’est-ce qui s’est passé ? »), puis précises (étape du cycle, bruit, odeur, fuite, ce qu’il a fait, si c’est déjà arrivé). Il décrit des effets ; toi, tu cherches des causes.</p>
@@ -61,7 +61,7 @@ defTPT(6, 2, {
      mount:root=>{
        mountOrderW(tpBox(root,'P62ae'),'P62a_etapes',{items:['Recueillir les informations sans rien toucher','Constater soi-même le symptôme, si c’est sans danger','Formuler des hypothèses à partir de la chaîne fonctionnelle','Classer les hypothèses : probabilité, rapidité, accessibilité','Contrôler les hypothèses une à une, par la mesure','Conclure, intervenir ou passer le relais, rapporter, informer'],ok:'Juste.'});
      }},
-    {id:'P62b', sec:'7.2 b-c', pdf:109, t:'QQOCCP, 5M et arbre des causes', quiz:['P62bq1','P62bq2'], ex:{keys:['P62b_5m'], lbl:'Les 5M'},
+    {id:'P62b', sec:'7.2 b-c', pdf:111, t:'QQOCCP, 5M et arbre des causes', quiz:['P62bq1','P62bq2'], ex:{keys:['P62b_5m'], lbl:'Les 5M'},
      body:()=>`${tpGoal('Je sais bien poser le problème et ne pas me focaliser sur une seule piste.')}
       ${tbl(['Question','Exemple (convoyeur arrêté)'],[['Qui ?','qui a constaté ? qui a agi depuis ?'],['Quoi ?','que se passe-t-il exactement ? message, voyant ?'],['Où ?','quelle machine, quel poste, quelle étape du cycle ?'],['Quand ?','depuis quand ? au démarrage, en cours de cycle, après un changement de série ?'],['Comment ?','arrêt brutal ou progressif ? bruit, odeur, fumée ?'],['Combien ?','une fois, à chaque cycle, de façon intermittente ?'],['Pourquoi ? (en dernier)','une intervention ou une modification récente ?']])}
       <p>Le diagramme d’<b>Ishikawa</b> (arêtes de poisson) range les causes possibles en cinq familles : Matériel, Méthode, Main-d’œuvre, Milieu, Matière. L’<b>arbre des causes</b> remonte du fait constaté en se demandant à chaque niveau « qu’a-t-il fallu pour que cela se produise ? ».</p>
@@ -69,7 +69,7 @@ defTPT(6, 2, {
      mount:root=>{
        mountSortW(tpBox(root,'P62bm'),'P62b_5m',{cats:[['mat','Matériel'],['met','Méthode'],['mo','Main-d’œuvre'],['mil','Milieu'],['mati','Matière']],items:[['Composant défectueux','mat'],['Mauvais réglage, mauvaise procédure','met'],['Erreur de manipulation','mo'],['Humidité, poussière, coupure réseau','mil'],['Produit hors tolérance qui n’est pas détecté','mati']],ok:'Juste.'});
      }},
-    {id:'P62c', sec:'7.2 d-f', pdf:110, t:'Chaîne fonctionnelle, dichotomie et priorités', quiz:['P62cq1'], ex:{keys:['P62c_dic','P62c_prio'], lbl:'Dichotomie et priorités'},
+    {id:'P62c', sec:'7.2 d-f', pdf:112, t:'Chaîne fonctionnelle, dichotomie et priorités', quiz:['P62cq1'], ex:{keys:['P62c_dic','P62c_prio'], lbl:'Dichotomie et priorités'},
      body:()=>`${tpGoal('Je sais parcourir une chaîne fonctionnelle par dichotomie et classer mes hypothèses.')}
       <p>Toute action suit une chaîne : alimentation → protection → commande (conditions, API) → pré-actionneur → actionneur → effecteur ; et en retour : capteur → entrée API.</p>
       <p><b>Dichotomie</b> : on mesure au milieu de la chaîne. Signal présent : le défaut est en aval ; absent : en amont. On recommence sur la moitié fautive. Sur 8 éléments, 3 mesures suffisent au lieu de 8.</p>
@@ -98,7 +98,7 @@ defTPT(6, 3, {
     P63cq1:{q:'Un défaut d’alimentation se recherche…',o:['de l’amont vers l’aval','de l’aval vers l’amont, jusqu’au premier point où la tension est correcte','au hasard'],g:1,e:'On trace sur l’unifilaire le chemin du TGBT jusqu’à l’équipement, avec chaque protection et chaque point de mesure.',r:'P63c'},
   },
   caps:[
-    {id:'P63a', sec:'7.4-7.5', pdf:112, t:'Lire un Grafcet et visualiser les E/S d’un API', quiz:['P63aq1','P63aq2'], ex:{keys:['P63a_api'], lbl:'LED et conclusions'},
+    {id:'P63a', sec:'7.4-7.5', pdf:114, t:'Lire un Grafcet et visualiser les E/S d’un API', quiz:['P63aq1','P63aq2'], ex:{keys:['P63a_api'], lbl:'LED et conclusions'},
      body:()=>`${window.capVideo('videos/p63-grafcet/capsule.mp4','Grafcet et automate : où est la panne ? (1 min 03)',1)}${tpGoal('Je sais trouver l’étape active et la transition bloquée, puis comparer les états des E/S aux états attendus.')}
       ${tbl(['Élément','Représentation','Signification'],[['Étape initiale','carré double','état au démarrage'],['Étape','carré numéroté','situation stable ; actions dans un rectangle à droite'],['Transition','trait horizontal sur la liaison','franchie quand l’étape précédente est active et que la réceptivité est vraie'],['Divergence en OU','trait simple','choix entre deux séquences'],['Divergence en ET','double trait','séquences simultanées']])}
       <p>L’API lit ses entrées, exécute le programme et commande ses sorties, à chaque cycle (quelques ms). Repérage selon le fabricant : %I0.3 / I0.3 / X3 (entrée), %Q0.5 / Q0.5 / Y5 (sortie). On regarde d’abord les LED des cartes, puis la console ou le logiciel en ligne, en lecture seule.</p>
@@ -106,7 +106,7 @@ defTPT(6, 3, {
      mount:root=>{
        mountSortW(tpBox(root,'P63al'),'P63a_api',{cats:[['in','Entre capteur et entrée'],['cfg','Carte ou configuration'],['out','En aval de la sortie'],['cond','Condition non remplie']],items:[['Capteur actionné, LED du capteur allumée, LED de l’entrée éteinte','in','Câble, bornier, fusible de la carte.'],['LED de l’entrée allumée, mais la variable ne change pas dans le programme','cfg','Passer le relais à l’automaticien.'],['Sortie à 1 (LED allumée), actionneur immobile','out','Câble, relais d’interface, bobine, pré-actionneur, énergie.'],['Sortie à 0 alors que l’étape est active','cond','Chercher la condition de sécurité ou de verrouillage.']],ok:'Juste.'});
      }},
-    {id:'P63b', sec:'7.6', pdf:114, t:'Les lois de l’électricité au service du diagnostic', quiz:['P63bq1'], ex:{keys:['P63b_lois'], lbl:'Quelle loi ?'},
+    {id:'P63b', sec:'7.6', pdf:116, t:'Les lois de l’électricité au service du diagnostic', quiz:['P63bq1'], ex:{keys:['P63b_lois'], lbl:'Quelle loi ?'},
      body:()=>`${tpGoal('Je sais mobiliser une loi de l’électricité pour interpréter une mesure.')}
       ${tbl(['Loi','Énoncé','Utilité en diagnostic'],[['Ohm','U = R × I','tension sans courant → circuit ouvert ; courant élevé → résistance trop faible'],['Pouillet','R = ρ × L ÷ S','chute de tension sur un câble long : le contacteur « colle » mal en bout de ligne'],['Matthiessen','R = R₀ (1 + α Δθ)','un enroulement mesuré à chaud est plus résistant'],['Joule','P = R × I²','un mauvais contact chauffe : caméra thermique'],['Laplace','F = B × I × L','principe du moteur : couple proportionnel au courant'],['Lenz','le courant induit s’oppose à sa cause','surtension à l’ouverture d’une bobine → diode de roue libre ou varistance'],['Foucault','courants induits dans les masses','échauffement ; tôles feuilletées des moteurs et transformateurs']])}
       <p>Un condensateur de démarrage claqué empêche un moteur monophasé de démarrer (il ronfle). Des condensateurs vieillis dans une alimentation donnent une tension ondulée. En série, un accumulateur défectueux fait chuter toute la batterie.</p>
@@ -114,7 +114,7 @@ defTPT(6, 3, {
      mount:root=>{
        mountSortW(tpBox(root,'P63bl'),'P63b_lois',{cats:[['ohm','Ohm'],['pou','Pouillet'],['jou','Joule'],['len','Lenz']],items:[['Une borne desserrée est chaude à la caméra','jou'],['Tension présente aux bornes, mais aucun courant','ohm'],['En bout de 80 m de câble fin, le contacteur vibre','pou'],['On ajoute une diode de roue libre sur une bobine 24 V DC','len']],ok:'Juste.'});
      }},
-    {id:'P63c', sec:'7.7', pdf:115, t:'La distribution : TGBT, mesures de ligne, SLT en défaut', quiz:['P63cq1'], ex:{keys:['P63c_mes','P63c_slt'], lbl:'Mesures et SLT'},
+    {id:'P63c', sec:'7.7', pdf:117, t:'La distribution : TGBT, mesures de ligne, SLT en défaut', quiz:['P63cq1'], ex:{keys:['P63c_mes','P63c_slt'], lbl:'Mesures et SLT'},
      body:()=>`${tpGoal('Je sais suivre l’arborescence de distribution, interpréter les tensions de ligne et de phase, et reconnaître un SLT en défaut.')}
       <p>Cabine HT/BT ou raccordement → <b>TGBT</b> (arrivée, disjoncteur général, comptage, compensation, départs) → canalisations → tableaux divisionnaires → armoires de machines → départs.</p>
       ${tbl(['Mesure','Réseau sain','Anomalie'],[['L1-L2, L2-L3, L3-L1','400 V','valeur nulle ou faible : phase perdue'],['L-N','230 V','très inégales en charge : neutre coupé'],['N-PE','< quelques V','élevée : neutre mal raccordé, ou N et PE inversés'],['Ordre des phases','direct','inversé après intervention : moteurs à l’envers']])}
@@ -142,7 +142,7 @@ defTPT(6, 4, {
     P64cq1:{q:'Une réparation provisoire est…',o:['interdite','toujours sûre, documentée et suivie d’une réparation définitive planifiée','définitive si elle tient'],g:1,e:'On décide selon la sécurité, la pièce disponible, la production, l’arrêt et le temps standard.',r:'P64c'},
   },
   caps:[
-    {id:'P64a', sec:'7.8', pdf:116, t:'Moteurs, démarrages et transformateurs : diagnostiquer par la mesure', quiz:['P64aq1','P64aq2'], ex:{keys:['P64a_pan','P64a_dem'], lbl:'Pannes et démarrages'},
+    {id:'P64a', sec:'7.8', pdf:118, t:'Moteurs, démarrages et transformateurs : diagnostiquer par la mesure', quiz:['P64aq1','P64aq2'], ex:{keys:['P64a_pan','P64a_dem'], lbl:'Pannes et démarrages'},
      body:()=>`${window.capVideo('videos/p64-moteur/capsule.mp4','Mesurer un moteur (1 min 00)',1)}${tpGoal('Je sais mesurer un moteur in situ, vérifier un courant de démarrage et reconnaître les pannes types.')}
       ${tbl(['Démarrage','Courant de démarrage','Couple'],[['Direct','5 à 8 × In','1,5 à 2,5 × Cn'],['Étoile-triangle','≈ 1/3 du direct (≈ 2 × In)','1/3 du direct'],['Démarreur progressif','2 à 4 × In, réglable','progressif'],['Variateur de fréquence','≈ In','disponible dès l’arrêt']])}
       ${tbl(['Mesure','Conditions','Valeur saine'],[['Résistance des trois enroulements','hors tension, barrettes retirées','trois valeurs égales (± 5 %)'],['Isolement','hors tension, 500 V, variateur débranché','≥ 1 MΩ, souvent plusieurs centaines'],['Courant à vide et en charge','pince','≤ In, trois courants équilibrés'],['Tension aux bornes','sous tension','400 V équilibrés']])}
@@ -154,7 +154,7 @@ defTPT(6, 4, {
        const v=vx('P64a_dem',{In:[8.2,11,15,22]});
        mountDrillW(tpBox(root,'P64ad'),'P64a_dem',{rows:[{q:'Démarrage direct',unit:'A',ans:6*v.In},{q:'Même moteur en étoile-triangle (1/3 du direct)',unit:'A',ans:2*v.In}],ok:'Juste.'});
      }},
-    {id:'P64b', sec:'7.9', pdf:119, t:'La régulation P, PI, PID', quiz:['P64bq1'], ex:{keys:['P64b_pid'], lbl:'Symptômes de régulation'},
+    {id:'P64b', sec:'7.9', pdf:121, t:'La régulation P, PI, PID', quiz:['P64bq1'], ex:{keys:['P64b_pid'], lbl:'Symptômes de régulation'},
      body:()=>`${tpGoal('Je sais décrire une boucle de régulation et reconnaître une régulation déréglée.')}
       <p>Une boucle : consigne, capteur (mesure), régulateur (compare et calcule), actionneur (vanne, résistance, variateur), procédé.</p>
       ${tbl(['Action','Effet','Paramètre'],[['P','réagit proportionnellement à l’écart ; laisse un écart résiduel','Xp (%) ou Kp'],['I','supprime l’écart résiduel ; trop forte → oscillations','Ti (s)'],['D','anticipe les variations rapides ; sensible au bruit','Td (s)']])}
@@ -163,7 +163,7 @@ defTPT(6, 4, {
      mount:root=>{
        mountSortW(tpBox(root,'P64bs'),'P64b_pid',{cats:[['i','I absente ou trop faible, ou actionneur saturé'],['osc','P trop élevé ou I trop forte'],['lent','Gain trop faible'],['cap','Capteur ou câble']],items:[['La mesure reste sous la consigne','i'],['La mesure oscille autour de la consigne','osc'],['Réponse très lente','lent'],['Mesure figée, régulateur à 100 %','cap']],ok:'Juste.'});
      }},
-    {id:'P64c', sec:'7.10-7.11bis', pdf:119, t:'Passer le relais, décider, rapporter, informer', quiz:['P64cq1'], ex:{keys:['P64c_rel','P64c_cas'], lbl:'Relais et étude de cas'},
+    {id:'P64c', sec:'7.10-7.11bis', pdf:121, t:'Passer le relais, décider, rapporter, informer', quiz:['P64cq1'], ex:{keys:['P64c_rel','P64c_cas'], lbl:'Relais et étude de cas'},
      body:()=>`${tpGoal('Je sais contrôler la partie électrique d’une chaîne fluide, passer le relais, rédiger le rapport ERP et informer l’opérateur.')}
       <p>Si la bobine est alimentée et que le distributeur ne bascule pas, ou si la pression est correcte et que le vérin ne bouge pas, l’origine est pneumatique, hydraulique ou mécanique : tu <b>passes le relais</b>, avec une information exploitable (machine, symptôme, contrôles et mesures, ce qui est éliminé, hypothèse retenue).</p>
       <p><b>Rapport ERP</b> : les contrôles et les mesures dans l’ordre où tu les as faits, avec valeurs et unités. C’est ce qui prouve ta démarche dichotomique. <b>L’opérateur</b> : explique simplement la cause, ce qui a été fait et les précautions (ne pas réarmer plusieurs fois un thermique), puis vérifie qu’il a compris.</p>
@@ -191,7 +191,7 @@ defTPT(6, 5, {
     P65cq2:{q:'Après le raccordement d’un groupe, que vérifies-tu sur les deux sources ?',o:['La couleur des câbles','L’ordre des phases','La marque du groupe'],g:1,e:'Sinon, les moteurs tournent à l’envers sur le groupe.',r:'P65c'},
   },
   caps:[
-    {id:'P65a', sec:'5.7 a-b', pdf:90, t:'Les signaux et le capteur 4-20 mA', quiz:['P65aq1'], ex:{keys:['P65a_sig','P65a_ma'], lbl:'Signaux et 4-20 mA'},
+    {id:'P65a', sec:'5.7 a-b', pdf:92, t:'Les signaux et le capteur 4-20 mA', quiz:['P65aq1'], ex:{keys:['P65a_sig','P65a_ma'], lbl:'Signaux et 4-20 mA'},
      body:()=>`${window.capVideo('videos/p65-capteur/capsule.mp4','Le capteur 4-20 mA (1 min 07)',1)}${tpGoal('Je sais distinguer les signaux, raccorder et paramétrer un capteur, et calculer un signal 4-20 mA.')}
       ${tbl(['Signal','Caractéristique','Câblage'],[['TOR','0 ou 24 V','2 ou 3 fils, non blindé'],['4-20 mA','courant proportionnel ; 4 mA = début d’échelle, 0 mA = fil coupé','2 fils (boucle alimentée) ou 3-4 fils, blindé'],['0-10 V','tension proportionnelle ; sensible aux chutes de tension','3 fils, blindé'],['IO-Link','numérique point à point, mesure + paramètres + diagnostic','câble capteur 3 fils M12, ≤ 20 m'],['Bus de terrain','plusieurs appareils adressés sur un câble','câble spécifique, terminaisons']])}
       ${formula('I = 4 + 16 × mesure ÷ étendue','mesure = (I − 4) ÷ 16 × étendue')}
@@ -204,7 +204,7 @@ defTPT(6, 5, {
        const v=vx('P65a_ma',{E:[6,10,16],u:['bar'],m:[2,3,4.5],I:[7,9,12,14.5]});
        mountDrillW(tpBox(root,'P65am'),'P65a_ma',{rows:[{q:`Courant pour ${fr(v.m,1)} ${v.u}`,unit:'mA',ans:4+16*v.m/v.E},{q:`Mesure pour ${fr(v.I,1)} mA`,unit:v.u,ans:(v.I-4)/16*v.E}],ok:'Juste.'});
      }},
-    {id:'P65b', sec:'5.7 c-d', pdf:91, t:'Les réseaux et le câblage DATA', quiz:['P65bq1'], ex:{keys:['P65b_res','P65b_rj'], lbl:'Réseaux et RJ45'},
+    {id:'P65b', sec:'5.7 c-d', pdf:93, t:'Les réseaux et le câblage DATA', quiz:['P65bq1'], ex:{keys:['P65b_res','P65b_rj'], lbl:'Réseaux et RJ45'},
      body:()=>`${tpGoal('Je sais reconnaître les réseaux courants et poser un câblage DATA propre.')}
       ${tbl(['Réseau','Support','Remarque'],[['Modbus RTU','RS-485, paire torsadée blindée','maître/esclaves, adresses 1 à 247, terminaisons 120 Ω aux deux extrémités'],['Modbus TCP, Profinet, EtherNet/IP','Ethernet, RJ45 ou M12 cat. 5e/6','adresses IP ou noms, switchs'],['Profibus DP','RS-485, câble violet','terminaisons sur les connecteurs d’extrémité'],['AS-i','câble plat jaune 2 fils','raccordement par perçage du câble'],['IO-Link','point à point via un maître','paramètres stockés dans le maître']])}
       ${tpUl(['le câble prévu par le constructeur, pas un câble quelconque','séparé de la puissance (20 à 30 cm, ou croisement à 90°, ou cloison)','blindage à la masse aux deux extrémités (colliers CEM), sauf prescription contraire','RJ45 sertis selon la même norme aux deux bouts, testés au testeur de câble'])}
@@ -214,7 +214,7 @@ defTPT(6, 5, {
        mountSortW(tpBox(root,'P65br'),'P65b_res',{cats:[['mb','Modbus RTU'],['pb','Profibus DP'],['as','AS-i'],['io','IO-Link']],items:[['Câble plat jaune, raccordement par perçage','as'],['Câble violet','pb'],['Adresses 1 à 247, terminaisons 120 Ω','mb'],['Les paramètres sont gardés dans le maître : remplacement facilité','io']],ok:'Juste.'});
        mountOrderW(tpBox(root,'P65bj'),'P65b_rj',{items:['blanc-orange','orange','blanc-vert','bleu','blanc-bleu','vert','blanc-brun','brun'],ok:'Juste : T568B.'});
      }},
-    {id:'P65c', sec:'5.8-5.9', pdf:92, t:'Variateur, relais, différentiel, groupe électrogène', quiz:['P65cq1','P65cq2'], ex:{keys:['P65c_comp','P65c_ge'], lbl:'Compatibilité et groupe'},
+    {id:'P65c', sec:'5.8-5.9', pdf:94, t:'Variateur, relais, différentiel, groupe électrogène', quiz:['P65cq1','P65cq2'], ex:{keys:['P65c_comp','P65c_ge'], lbl:'Compatibilité et groupe'},
      body:()=>`${tpGoal('Je sais vérifier chaque équipement avant de l’installer, détecter l’équipement incompatible et raccorder un groupe par un inverseur.')}
       ${tpVig('À l’épreuve, un des équipements fournis n’est pas compatible : c’est un piège volontaire. Vérifie chacun (tension, puissance, type de signal, type de différentiel, couplage…) et rédige une justification technique.')}
       ${tbl(['Équipement','Vérifier'],[['Différentiel','pôles, calibre, sensibilité, type (AC, A, F, B) selon les charges, sélectivité'],['Relais thermique','plage contenant In, classe, montage compatible'],['Variateur','alimentation mono/tri, puissance ≥ moteur, courant ≥ In, tension de sortie compatible avec le couplage'],['Capteur','grandeur et étendue, type de signal compatible avec l’entrée, raccord process'],['Groupe électrogène','kVA ≥ besoins (avec les appels au démarrage), tension, phases, régime de neutre']])}
