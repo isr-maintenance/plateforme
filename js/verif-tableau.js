@@ -43,7 +43,7 @@ const VT_NOMS = {volt:'V',volts:'V','ampère':'A','ampères':'A',ampere:'A',ampe
 function vtNormU(u){
   let s=String(u||'').trim().replace(/^[([]\s*|\s*[)\]]$/g,'').trim();
   if(VT_NOMS[s.toLowerCase()]) return VT_NOMS[s.toLowerCase()];
-  s=s.replace(/Ω/g,'Ω').replace(/μ/g,'µ').replace(/ohms?/gi,'Ω').replace(/\s+/g,'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^-1/g,'⁻¹')
+  s=s.replace(/Ω/g,'Ω').replace(/μ/g,'µ').replace(/ohms?/gi,'Ω').replace(/\s+/g,'').replace(/[()]/g,'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\^-1/g,'⁻¹')
      .replace(/([a-z])2(?![0-9])/g,'$1²').replace(/[.*×⋅]/g,'·').replace(/^°?C·?⁻¹$/,'/°C').replace(/^deg?C$/i,'°C').replace(/^°c$/,'°C');
   return s;
 }
@@ -176,7 +176,7 @@ function vtFormule(course, line){
 const VT_NUM = '(?<![A-Za-zÀ-ÿ0-9,_.])(-?(?:\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+|\\d+)(?:,\\d+)?(?:\\s*[·.×x*]\\s*10\\s*(?:\\^\\s*\\(?-?\\d+\\)?|[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?)';
 const VT_QTE = new RegExp(VT_NUM+'\\s*('+VT_UNIT_RE+')(?![A-Za-zÀ-ÿ0-9²³])','g');
 function vtQuantites(txt){
-  const s=String(txt||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/Ω\s*[.·×*⋅]?\s*mm\s*[²2]\s*\/\s*m\b/g,'Ω·mm²/m');
+  const s=String(txt||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\^\s*\(?\s*([23])\s*\)?/g,(m,c)=>c==='2'?'²':'³').replace(/\b(mm|cm|dm|km|m)\s*([23])(?![0-9,])/g,(m,u,c)=>u+(c==='2'?'²':'³')).replace(/([a-zA-Zµ])\s+([²³])/g,'$1$2')   // mm^2 (bouton x²), mm2, mm ² → mm².replace(/Ω\s*[.·×*⋅]?\s*mm\s*[²2]\s*\/\s*m\b/g,'Ω·mm²/m');
   const L=[]; let m; VT_QTE.lastIndex=0;
   while((m=VT_QTE.exec(s))){
     const u=vtUnit(m[2]); const v=parseVal(m[1]); if(!u||!isFinite(v)) continue;
