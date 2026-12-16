@@ -80,7 +80,7 @@ FORMULAIRES[TPM5] = FORMULAIRES[TPM6] = {
     ['Dilatation','ΔL = α . L . ΔT',['ΔT = (serrage + jeu) / (α . ⌀)'],'α acier 11,5 . 10^(−6) /K — roulement ≤ 120 °C',''],
     ['Durée de vie d’un roulement','L_10 = (C / P)^3',['L_10h = L_10 . 10^6 / (60 . n)'],'millions de tours — billes : exposant 3',''],
     ['Alignement au comparateur','H + B = G + D',['corr. verticale = (H − B) / 2','corr. horizontale = (G − D) / 2'],'mm',''],
-    ['Pression','p = F / S',['1 bar = 0,1 N/mm^2 = 10^5 Pa'],'bar ÷ 10 = N/mm²',''],
+    ['Pression','p = F / S',['1 bar = 0,1 N/mm^2 = 10^5 Pa','F (daN) = p (bar) . S (cm²)'],'bar ÷ 10 = N/mm² — 1 bar = 1 daN/cm² — 1 daN = 10 N',''],
     ['Vérin','F = p . π . D^2 / 4',['F_rentrée = p . π . (D^2 − d^2) / 4','v = Q / S'],'p : N/mm² — D, d : mm',''],
     ['Débit','Q = S . v',['S_1 . v_1 = S_2 . v_2'],'1 l/min = 16 667 mm³/s',''],
     ['Air comprimé','V_N = V . (p_rel + 1,013) / 1,013',[],'normo-litres (Nl)',''],
