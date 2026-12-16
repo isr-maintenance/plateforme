@@ -255,7 +255,8 @@ function attenduExercice(ex, v) {
 function corrigerCablage(ex, v, st) {
   const F = [];
   st = st || {};
-  const placed = st.placed || {}, douilles = st.douilles || {}, wires = st.wires || [], nodes = st.nodes || [];
+  // un fil entre deux arrivées de l'alimentation est invisible sur la planche (et l'éditeur le retire) : on n'en tient pas compte
+  const placed = st.placed || {}, douilles = st.douilles || {}, wires = (st.wires || []).filter(w => !filAlimAlim(w)), nodes = st.nodes || [];
   if (!wires.length && !Object.keys(placed).length) return [{ g: 'erreur', msg: 'Le schéma de câblage est vide.' }];
   // emplacements
   for (const d of v.devices) {
@@ -496,7 +497,7 @@ function longueurFils(st) {
   const out = {};
   if (!st || !(st.wires || []).length) return out;
   const ed = Object.create(CablageEditor.prototype);
-  ed.st = { placed: st.placed || {}, douilles: st.douilles || {}, nodes: st.nodes || [], wires: (st.wires || []).filter(w => w.a && w.b) };
+  ed.st = { placed: st.placed || {}, douilles: st.douilles || {}, nodes: st.nodes || [], wires: (st.wires || []).filter(w => w.a && w.b && !filAlimAlim(w)) };
   try { ed.computeOffsets(); } catch (e) { return out; }
   for (const w of ed.st.wires) {
     let L = 0;
