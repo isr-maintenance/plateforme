@@ -114,7 +114,7 @@ function vtTokens(src){
     if(c==='π'){ T.push({t:'id',v:'π'}); i++; continue; }
     if(isL(c)){ let j=i+1; while(j<s.length && (isL(s[j])&&s[j]!=='π'&&!/[0-9₀-₉]/.test(s[j-1]) || /[0-9₀-₉_]/.test(s[j]))) j++; T.push({t:'id',v:s.slice(i,j)}); i=j; continue; }
     if(s.startsWith('sqrt',i)){ T.push({t:'op',v:'√'}); i+=4; continue; }
-    T.push({t:'op',v:({'×':'*','·':'*','.':'*','⋅':'*','−':'-','÷':'/',':':'/'})[c]||c}); i++;
+    T.push({t:'op',v:({'×':'*','·':'*','.':'*','⋅':'*','∙':'*','•':'*','✕':'*','−':'-','÷':'/',':':'/'})[c]||c}); i++;
   }
   return T;
 }
