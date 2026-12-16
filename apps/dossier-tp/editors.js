@@ -47,16 +47,6 @@ function roundPolyline(pts, r) {
   out.push([pts[pts.length - 1][0], pts[pts.length - 1][1]]);
   return out;
 }
-/* voie d'un fil dans un tube : décalage oD côté appareil, oB côté boîte ; le fil change de voie en douceur
-   dans la dernière partie droite du tube (comme des fils qui se croisent dans une gaine) */
-function voieTube(pts, oD, oB) {
-  const n = pts.length, P = pts[n - 2], Q = pts[n - 1];
-  const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-  const debut = n > 2 ? offsetPolyline(pts.slice(0, n - 1), oD) : [[P[0] + nx * oD, P[1] + ny * oD]];
-  if (Math.abs(oB - oD) < 1e-6) return [...debut, [Q[0] + nx * oD, Q[1] + ny * oD]];
-  const at = (t, o) => [P[0] + dx * t + nx * o, P[1] + dy * t + ny * o];
-  return [...debut, at(0.3, oD), at(0.6, oB), [Q[0] + nx * oB, Q[1] + ny * oB]];
-}
 function offsetPolyline(pts, d) {
   if (!d) return pts.map(p => [p[0], p[1]]);
   const n = pts.length, out = [];
@@ -316,90 +306,133 @@ class CablageEditor {
   }
   /* --- routage --- */
   /* Ordre des fils dans chaque tube et tracé dans les boîtiers, pour qu'aucun fil ne se superpose ni ne croise :
-     - dans le tube, les fils sont rangés dans l'ordre de leurs bornes (gauche → droite) ;
+     - dans le tube, les fils gardent le même ordre d'un bout à l'autre ;
      - chaque fil a son propre niveau horizontal au-dessus (ou au-dessous) des bornes ;
      - les fils de l'appareil du bas (et des bornes basses d'un appareil du haut) contournent l'appareil du haut
        par un couloir sur le côté, chacun le sien : le plus à l'extérieur est le plus haut. */
   computeOffsets() {
-    this.off = new Map(); this.legs = new Map(); this.couloirs = {};
+    this.legs = new Map();
     const parEl = {};
     for (const w of this.st.wires) {
       const ea = this.elemOf(w.a), eb = this.elemOf(w.b);
       if (ea && ea === eb) continue;   // fil qui reste dans le même boîtier : pas dans le tube
       for (const side of ['a', 'b']) {
         const el = side === 'a' ? ea : eb;
-        if (el) (parEl[el] ||= []).push({ key: w.id + side, ep: w[side] });
+        if (el) (parEl[el] ||= []).push({ key: w.id + side, ep: w[side], w, cote: side });
       }
     }
-    for (const el in parEl) {
-      const list = parEl[el], t = PLANCHE.tubes[el], elx = PLANCHE.elements.find(e => e.id === el);
-      for (const f of list) {
-        [f.tx, f.ty] = this.endpointPos(f.ep);
-        f.kind = 'haut';
-        if (f.ep.k === 'lamp') f.kind = 'lampe';
-        else {
-          const pos = PLANCHE.slots.find(p => p.id === f.ep.pos);
-          if (pos.kind === 'rail') f.kind = 'rail';
-          else {
-            // appareil du haut posé dans ce boîtier double ? alors on le contourne
-            const haut = PLANCHE.positions.find(p => p.el === el && p.cy < pos.cy);
-            const hautPose = haut && this.st.placed[haut.id];
-            if (f.ty > pos.cy || (haut && hautPose)) { f.kind = 'cote'; f.gauche = f.tx < pos.cx; f.desc = f.ty > pos.cy; }
-          }
+    // bout d'un tube côté boîte : point, direction et normale (même sens que le décalage d'offsetPolyline)
+    const bout = el => {
+      const t = PLANCHE.tubes[el], rp = roundPolyline(t.pts, t.r), Q = rp[rp.length - 1], P = rp[rp.length - 2];
+      const ux = Q[0] - P[0], uy = Q[1] - P[1], ul = Math.hypot(ux, uy) || 1;
+      return { Q, dir: [ux / ul, uy / ul], nrm: [-uy / ul, ux / ul], rp };
+    };
+    // deux passes : la 2e connaît la voie de l'autre bout des fils qui vont d'un tube à un autre
+    this.off = new Map();
+    for (let passe = 0; passe < 2; passe++) {
+      const offPrec = this.off;
+      this.off = new Map(); this.couloirs = {};
+      for (const el in parEl) this.rangerTube(el, parEl[el], bout, offPrec);
+    }
+  }
+  /* Un seul ordre des fils sur toute la longueur du tube (aucun croisement dans le tube).
+     Dans le boîtier, l'ordre suit les bornes (gauche → droite) ; les seuls choix libres sont
+     de quel côté les fils du bas contournent l'appareil du haut, et l'ordre des fils d'une même borne.
+     Parmi ces choix, on garde celui qui croise le moins de fils dans la boîte de dérivation. */
+  rangerTube(el, list, bout, offPrec) {
+    const t = PLANCHE.tubes[el], elx = PLANCHE.elements.find(e => e.id === el);
+    for (const f of list) {
+      [f.tx, f.ty] = this.endpointPos(f.ep);
+      f.kind = 'haut'; f.niv = undefined; f.ex = f.tx;
+      if (f.ep.k === 'lamp') f.kind = 'lampe';
+      else {
+        const pos = PLANCHE.slots.find(p => p.id === f.ep.pos);
+        if (pos.kind === 'rail') {
+          f.kind = 'rail'; f.pos = pos;
+          if (f.ty > pos.cy) { f.bas = true; f.dl = f.tx < pos.cx ? -1 : 1; }   // borne du bas : monte entre deux modules
+        } else {
+          // appareil du haut posé dans ce boîtier double ? alors on le contourne
+          const haut = PLANCHE.positions.find(p => p.el === el && p.cy < pos.cy);
+          const hautPose = haut && this.st.placed[haut.id];
+          if (f.ty > pos.cy || (haut && hautPose)) { f.kind = 'cote'; f.gDef = f.tx < pos.cx; f.desc = f.ty > pos.cy; }
         }
       }
-      const parX = (a, b) => a.tx - b.tx || a.ty - b.ty;
-      const G = list.filter(f => f.kind === 'cote' && f.gauche).sort(parX);
-      const D = list.filter(f => f.kind === 'cote' && !f.gauche).sort(parX);
-      const M = list.filter(f => f.kind !== 'cote').sort(parX);
-      const ordre = [...G, ...M, ...D], n = ordre.length;
-      // sens du décalage : un décalage positif déplace-t-il la bouche vers la droite (x croissant) ?
-      const p0 = offsetPolyline(roundPolyline(t.pts, t.r), 0)[0], p1 = offsetPolyline(roundPolyline(t.pts, t.r), 1)[0];
-      const sx = Math.sign(p1[0] - p0[0]) || 1;
-      const sp = Math.min(3, (t.d - 5) / Math.max(n, 1));
-      ordre.forEach((f, i) => { f.o = sx * (i - (n - 1) / 2) * sp; f.lx = p0[0] + sx * f.o; this.off.set(f.key, f.o); });
-      // côté boîte : chaque fil arrive face à sa destination (connexion, autre tube, alimentation), sans croiser les autres
-      const rp = roundPolyline(t.pts, t.r), Q = rp[rp.length - 1], P = rp[rp.length - 2];
-      const ux = Q[0] - P[0], uy = Q[1] - P[1], ul = Math.hypot(ux, uy) || 1, dir = [ux / ul, uy / ul], nrm = [-dir[1], dir[0]];
-      for (const f of list) {
-        const w = this.st.wires.find(x => x.id === f.key.slice(0, -1)), cote = f.key.slice(-1);
-        const autre = cote === 'a' ? w.b : w.a, via = w.via && w.via.length ? (cote === 'a' ? w.via[0] : w.via[w.via.length - 1]) : null;
-        let q = via;
-        if (!q) { const ea = this.elemOf(autre); q = ea ? PLANCHE.tubes[ea].pts[PLANCHE.tubes[ea].pts.length - 1] : this.endpointPos(autre); }
-        const vx = q[0] - Q[0], vy = q[1] - Q[1];
-        f.angB = Math.atan2(vx * nrm[0] + vy * nrm[1], vx * dir[0] + vy * dir[1] + 2);
-      }
-      list.slice().sort((a, b) => a.angB - b.angB || a.o - b.o).forEach((f, i) => { f.oB = (i - (n - 1) / 2) * sp; });
-      // niveaux des fils qui montent (ou descendent) droit vers la bouche
-      const niv = (grp, loin) => {
-        const R = grp.filter(f => f.lx > f.tx + .5).sort(parX), L = grp.filter(f => f.lx < f.tx - .5).sort((a, b) => b.tx - a.tx);
-        R.forEach((f, i) => { f.niv = loin(R.length - 1 - i); });
-        L.forEach((f, i) => { f.niv = loin(L.length - 1 - i); });
-        grp.filter(f => f.niv === undefined).forEach(f => { f.niv = loin(0); });
-      };
-      const C = [...G, ...D];
-      if (elx.kind === 'rosace') {
-        const Ms = M.filter(f => f.kind === 'lampe'), st = Math.min(2.2, 14 / Math.max(Ms.length, 1));
-        niv(Ms, k => ({ y: f => f.ty + 4 + k * st }));
-      } else {
-        const Ms = M.filter(f => f.kind === 'haut');
-        const ny = Math.max(1, Ms.length) + C.length, st = Math.min(2.4, 20 / Math.max(ny, 1));
-        niv(Ms, k => ({ y: f => f.ty - 4 - k * st }));
-        // contournement : couloirs sur les côtés, niveaux près du haut du boîtier, niveaux près des bornes
-        const sw = (grp, gauche) => {
-          const so = gauche ? grp : grp.slice().reverse();   // du plus extérieur au plus intérieur
-          const sx2 = Math.min(2.2, 6 / Math.max(grp.length, 1));
-          so.forEach((f, i) => {
-            f.xs = gauche ? elx.x + 2.5 + i * sx2 : elx.x + elx.w - 2.5 - i * sx2;
-            f.yt = elx.y + 3.5 + i * st;
-            f.yg = f.ty + (f.desc ? 1 : -1) * (3 + i * 2);
-          });
-        };
-        sw(G, true); sw(D, false);
-        this.couloirs[el] = { g: G.length ? G[G.length - 1].xs : elx.x + 0.3, d: D.length ? D[0].xs : elx.x + elx.w - 0.3 };
-      }
-      for (const f of list) this.legs.set(f.key, f);
     }
+    const bas = list.filter(f => f.bas);
+    for (const f of bas) {
+      // plusieurs fils vers le même espace entre deux modules : le plus proche passe au-dessus et à l'intérieur
+      const grp = bas.filter(g => g.pos === f.pos && g.dl === f.dl).sort((a, b) => f.dl * (b.tx - a.tx) || a.key.localeCompare(b.key));
+      const j = grp.indexOf(f);
+      f.ex = f.pos.cx + f.dl * (14.2 + 0.7 * j); f.yb = f.ty + 4 + 1.6 * j;
+    }
+    const B = bout(el);
+    // sens du décalage : un décalage positif déplace-t-il la bouche vers la droite (x croissant) ?
+    const p0 = offsetPolyline(B.rp, 0)[0], p1 = offsetPolyline(B.rp, 1)[0];
+    const sx = Math.sign(p1[0] - p0[0]) || 1;
+    // direction de chaque fil en sortant du tube dans la boîte
+    for (const f of list) {
+      const autre = f.cote === 'a' ? f.w.b : f.w.a, v = f.w.via;
+      let q = v && v.length ? (f.cote === 'a' ? v[0] : v[v.length - 1]) : null;
+      if (!q) {
+        const ea = this.elemOf(autre);
+        if (ea) {
+          const b2 = bout(ea), o2 = offPrec.get(f.w.id + (f.cote === 'a' ? 'b' : 'a')) || 0;
+          q = [b2.Q[0] + b2.nrm[0] * o2 + b2.dir[0] * 5, b2.Q[1] + b2.nrm[1] * o2 + b2.dir[1] * 5];
+        } else q = this.endpointPos(autre);
+      }
+      const vx = q[0] - B.Q[0], vy = q[1] - B.Q[1];
+      f.angB = Math.atan2(vx * B.nrm[0] + vy * B.nrm[1], vx * B.dir[0] + vy * B.dir[1] + 2);
+    }
+    // fils d'une même borne : rangés selon leur direction dans la boîte
+    const parX = (a, b) => a.ex - b.ex || a.ty - b.ty || sx * (a.angB - b.angB);
+    const C = list.filter(f => f.kind === 'cote').sort(parX);
+    const M = list.filter(f => f.kind !== 'cote').sort(parX);
+    let best = null;
+    for (let k = 0; k <= C.length; k++) {
+      const G = C.slice(0, k), D = C.slice(k), ordre = [...G, ...M, ...D];
+      let inv = 0;
+      for (let i = 0; i < ordre.length; i++) for (let j = i + 1; j < ordre.length; j++) if (sx * (ordre[j].angB - ordre[i].angB) < -1e-6) inv++;
+      // à égalité, chaque fil contourne par le côté de sa borne
+      const pen = C.reduce((s, f, i) => s + ((i < k) !== f.gDef ? 1 : 0), 0);
+      const sc = inv * 10 + pen;
+      if (!best || sc < best.sc) best = { sc, G, D, ordre };
+    }
+    const { G, D, ordre } = best, n = ordre.length;
+    const sp = Math.min(3, (t.d - 5) / Math.max(n, 1));
+    ordre.forEach((f, i) => { f.o = sx * (i - (n - 1) / 2) * sp; f.lx = p0[0] + sx * f.o; this.off.set(f.key, f.o); });
+    // niveaux des fils qui montent (ou descendent) droit vers la bouche
+    const niv = (grp, loin) => {
+      const R = grp.filter(f => f.lx > f.ex + .5).sort((a, b) => a.ex - b.ex || a.lx - b.lx);
+      const L = grp.filter(f => f.lx < f.ex - .5).sort((a, b) => b.ex - a.ex || b.lx - a.lx);
+      R.forEach((f, i) => { f.niv = loin(R.length - 1 - i); });
+      L.forEach((f, i) => { f.niv = loin(L.length - 1 - i); });
+      grp.filter(f => f.niv === undefined).forEach(f => { f.niv = loin(0); });
+    };
+    if (elx.kind === 'rosace') {
+      const Ms = M.filter(f => f.kind === 'lampe'), st = Math.min(2.2, 14 / Math.max(Ms.length, 1));
+      niv(Ms, k => ({ y: f => f.ty + 4 + k * st }));
+    } else if (elx.kind === 'rail') {
+      // modules sur rail : chaque fil a son niveau entre le haut du rail et la bouche du tube
+      const st = Math.min(2.4, 7 / Math.max(M.length, 1));
+      niv(M, k => ({ y: () => elx.y - 4 - k * st }));
+    } else {
+      const Ms = M.filter(f => f.kind === 'haut');
+      const ny = Math.max(1, Ms.length) + C.length, st = Math.min(2.4, 20 / Math.max(ny, 1));
+      niv(Ms, k => ({ y: f => f.ty - 4 - k * st }));
+      // contournement : couloirs sur les côtés, niveaux près du haut du boîtier, niveaux près des bornes
+      const sw = (grp, gauche) => {
+        const so = gauche ? grp : grp.slice().reverse();   // du plus extérieur au plus intérieur
+        const sx2 = Math.min(2.2, 6 / Math.max(grp.length, 1));
+        so.forEach((f, i) => {
+          f.xs = gauche ? elx.x + 2.5 + i * sx2 : elx.x + elx.w - 2.5 - i * sx2;
+          f.yt = elx.y + 3.5 + i * st;
+          f.yg = f.ty + (f.desc ? 1 : -1) * (3 + i * 2);
+        });
+      };
+      sw(G, true); sw(D, false);
+      this.couloirs[el] = { g: G.length ? G[G.length - 1].xs : elx.x + 0.3, d: D.length ? D[0].xs : elx.x + elx.w - 0.3 };
+    }
+    for (const f of list) this.legs.set(f.key, f);
   }
   leg(ep, key, s = 0) {
     // du terminal jusqu'à l'intérieur de la boîte ; renvoie {pts, dir, voie}
@@ -407,7 +440,7 @@ class CablageEditor {
     const el = this.elemOf(ep), t = PLANCHE.tubes[el];
     const o = this.off.get(key) || 0, f = (this.legs && this.legs.get(key)) || {};
     let voie = null;
-    const tube = f.oB !== undefined ? voieTube(roundPolyline(t.pts, t.r), o, f.oB) : offsetPolyline(roundPolyline(t.pts, t.r), o);
+    const tube = offsetPolyline(roundPolyline(t.pts, t.r), o);
     const [tx, ty] = this.endpointPos(ep);
     const m = tube[0];
     const pts = [[tx, ty]];
@@ -418,12 +451,14 @@ class CablageEditor {
       const xs = f.xs + s;
       pts.push([tx, f.yg], [xs, f.yg], [xs, f.yt], [m[0], f.yt]); voie = { a: [xs, f.yg], b: [xs, f.yt], axe: 0, sens: 1 };
     } else {
-      // module sur rail : vers le haut du module, puis la bouche du tube
-      const pos = PLANCHE.slots.find(p => p.id === ep.pos), elx = PLANCHE.elements.find(e => e.id === el);
-      if (ty < pos.cy) { const yl = elx.y - 4 - Math.abs(o) * 0.5 - s; pts.push([tx, yl], [m[0] + o, yl]); voie = { a: [tx, yl], b: [m[0] + o, yl], axe: 1, sens: -1 }; }
+      // module sur rail : vers son niveau au-dessus du rail, puis la bouche du tube ;
+      // une borne du bas passe d'abord sous le module et monte entre deux modules
+      const elx = PLANCHE.elements.find(e => e.id === el);
+      const yn = f.niv ? f.niv.y(f) : elx.y - 4;
+      if (!f.bas) { const yl = yn - s; pts.push([tx, yl], [m[0], yl]); voie = { a: [tx, yl], b: [m[0], yl], axe: 1, sens: -1 }; }
       else {
-        const yl = elx.y - 4 - Math.abs(o) * 0.5, lane = (tx < pos.cx ? pos.cx - 15 : pos.cx + 15) + o * 0.3 + s;
-        pts.push([tx, ty + 5], [lane, ty + 5], [lane, yl], [m[0] + o, yl]); voie = { a: [lane, ty + 5], b: [lane, yl], axe: 0, sens: 1 };
+        const lane = f.ex + s;
+        pts.push([tx, f.yb], [lane, f.yb], [lane, yn], [m[0], yn]); voie = { a: [lane, f.yb], b: [lane, yn], axe: 0, sens: 1 };
       }
     }
     for (const p of tube) pts.push(p);
