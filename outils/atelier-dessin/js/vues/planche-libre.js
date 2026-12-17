@@ -164,19 +164,31 @@ function formPlace(p, pc) {
   const pl = p.exo.place, a = placeAttendu(p, pc), s = pl.saisie || {}, faux = new Set(pl.faux || []);
   const ca = (k, lbl, larg = 52) => `<label class="dao-pl-c${faux.has(k) ? ' faux' : ''}">${lbl} <input class="field" name="${k}" inputmode="decimal" style="width:${larg}px" value="${esc(s[k] ?? '')}" aria-label="${lbl || 'résultat'}"></label>`;
   const zu = zoneUtile(p, 'sans'), A = nombreFr(Math.round(zu.w * 10) / 10), B = nombreFr(Math.round(zu.h * 10) / 10);
-  const m = (t) => `<span class="small muted">${t}</span>`;   // ce que représente chaque terme (mêmes cases qu'avant)
-  const formule = a.vue === 'gauche'
-    ? `<b>Bord gauche de la vue de gauche :</b> X = ${nombreFr(a.depart)} ${m('(bord gauche de la vue de face)')} + ${ca('L', 'L')} + ${ca('e', 'e')} ${m('(écart entre les vues)')} = ${ca('res', '', 60)} mm`
-    : `<b>Bord haut de la vue de dessus :</b> Y = ${nombreFr(a.depart)} ${m('(bas de la vue de face)')} − ${ca('e', 'e′')} ${m('(écart entre les vues)')} = ${ca('res', '', 60)} mm`;
-  const calcE = a.vue === 'gauche'
-    ? m(`e = (A − L − P) ÷ 3, arrondi au mm inférieur, avec A = ${A} mm (largeur du cadre)`)
-    : m(`e′ = (B − H − P) ÷ 3, arrondi au mm inférieur, avec B = ${B} mm (hauteur du cadre au-dessus du cartouche)`);
-  const dims = a.vue === 'gauche' ? `<b>Taille de la vue :</b> largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')} mm` : `<b>Taille de la vue :</b> largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')} mm`;
+  const m = (t) => `<span class="small muted">${t}</span>`;
+  const D = nombreFr(a.depart), g = a.vue === 'gauche';
+  // le calcul pas à pas, avec l'origine de chaque donnée (mêmes cases qu'avant : e, res, puis la taille de la vue)
+  const lignes = g ? [
+    `<b>Où placer la vue de gauche ?</b> Son bord gauche X = (bord gauche de la vue de face) + L + e`,
+    m(`• Bord gauche de la vue de face = <b>${D} mm</b> (donné : c'est là que commence la vue de face sur la feuille)`),
+    m(`• L = longueur de la pièce, P = profondeur, H = hauteur : à lire sur la perspective (bouton <b>Pièce</b>)`),
+    m(`• A = <b>${A} mm</b> = largeur du cadre (donnée)`),
+    `<b>1.</b> Écart entre les vues : e = (A − L − P) ÷ 3 = (${A} − L − P) ÷ 3, arrondi au mm inférieur → e = ${ca('e', '')} mm`,
+    `<b>2.</b> X = ${D} + L + e, avec L = ${ca('L', '')} mm → X = ${ca('res', '', 60)} mm`,
+    `<b>3.</b> Taille de la vue de gauche : largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')} mm`,
+  ] : [
+    `<b>Où placer la vue de dessus ?</b> Elle est sous la vue de face. Son bord haut Y = (bas de la vue de face) − e′`,
+    m(`• Bas de la vue de face = <b>${D} mm</b> (donné : c'est le trait du bas de la vue de face sur la feuille)`),
+    m(`• H = hauteur de la pièce, P = profondeur, L = longueur : à lire sur la perspective (bouton <b>Pièce</b>)`),
+    m(`• B = <b>${B} mm</b> = hauteur du cadre au-dessus du cartouche (donnée)`),
+    `<b>1.</b> Écart entre les vues : e′ = (B − H − P) ÷ 3 = (${B} − H − P) ÷ 3, arrondi au mm inférieur → e′ = ${ca('e', '')} mm`,
+    `<b>2.</b> Y = ${D} − e′ = ${ca('res', '', 60)} mm`,
+    `<b>3.</b> Taille de la vue de dessus : largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')} mm`,
+  ];
   const aide = a.vue === 'gauche'
     ? `X = bord gauche de la vue de gauche ; ${nombreFr(a.depart)} = X du bord gauche de la vue de face. L, P, H : sur la perspective (bouton Pièce). e = (A − L − P) / 3, arrondi au mm inférieur, avec A = ${nombreFr(Math.round(zu.w * 10) / 10)} mm (largeur du cadre) : c'est aussi la marge de gauche. La vue de gauche a le même bas que la vue de face.`
     : `Y (haut) = bord haut de la vue de dessus ; ${nombreFr(a.depart)} = Y du bas de la vue de face. L, H, P : sur la perspective (bouton Pièce). e′ = (B − H − P) / 3, arrondi au mm inférieur, avec B = ${nombreFr(Math.round(zu.h * 10) / 10)} mm (hauteur du cadre au-dessus du cartouche). La vue de dessus a le même bord gauche que la vue de face.`;
   return `<form class="dao-place-form" autocomplete="off">
-    <span class="dao-pl-f">${formule}</span><span class="dao-pl-l">${calcE}</span><span class="dao-pl-f">${dims}</span>
+    ${lignes.map((l) => `<span class="dao-pl-l">${l}</span>`).join('')}
     <button class="btn primary" type="submit">Valider</button>
     <details class="dao-pl-aide"><summary title="Aide">?</summary><span class="small">${aide}</span></details>
     ${pl.msg ? `<span class="dao-mep-msg dao-l-man">${esc(pl.msg)}</span>` : ''}
