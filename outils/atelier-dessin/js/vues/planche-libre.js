@@ -163,16 +163,20 @@ const lireNb = (x) => parseFloat(String(x ?? '').replace(',', '.'));
 function formPlace(p, pc) {
   const pl = p.exo.place, a = placeAttendu(p, pc), s = pl.saisie || {}, faux = new Set(pl.faux || []);
   const ca = (k, lbl, larg = 52) => `<label class="dao-pl-c${faux.has(k) ? ' faux' : ''}">${lbl} <input class="field" name="${k}" inputmode="decimal" style="width:${larg}px" value="${esc(s[k] ?? '')}" aria-label="${lbl || 'résultat'}"></label>`;
+  const zu = zoneUtile(p, 'sans'), A = nombreFr(Math.round(zu.w * 10) / 10), B = nombreFr(Math.round(zu.h * 10) / 10);
+  const m = (t) => `<span class="small muted">${t}</span>`;   // ce que représente chaque terme (mêmes cases qu'avant)
   const formule = a.vue === 'gauche'
-    ? `<b>Vue de gauche :</b> X = ${nombreFr(a.depart)} + ${ca('L', 'L')} + ${ca('e', 'e')} = ${ca('res', '', 60)} mm`
-    : `<b>Vue de dessus :</b> Y (haut) = ${nombreFr(a.depart)} − ${ca('e', 'e′')} = ${ca('res', '', 60)} mm`;
-  const dims = a.vue === 'gauche' ? `largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')}` : `largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')}`;
-  const zu = zoneUtile(p, 'sans');
+    ? `<b>Bord gauche de la vue de gauche :</b> X = ${nombreFr(a.depart)} ${m('(bord gauche de la vue de face)')} + ${ca('L', 'L')} + ${ca('e', 'e')} ${m('(écart entre les vues)')} = ${ca('res', '', 60)} mm`
+    : `<b>Bord haut de la vue de dessus :</b> Y = ${nombreFr(a.depart)} ${m('(bas de la vue de face)')} − ${ca('e', 'e′')} ${m('(écart entre les vues)')} = ${ca('res', '', 60)} mm`;
+  const calcE = a.vue === 'gauche'
+    ? m(`e = (A − L − P) ÷ 3, arrondi au mm inférieur, avec A = ${A} mm (largeur du cadre)`)
+    : m(`e′ = (B − H − P) ÷ 3, arrondi au mm inférieur, avec B = ${B} mm (hauteur du cadre au-dessus du cartouche)`);
+  const dims = a.vue === 'gauche' ? `<b>Taille de la vue :</b> largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')} mm` : `<b>Taille de la vue :</b> largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')} mm`;
   const aide = a.vue === 'gauche'
     ? `X = bord gauche de la vue de gauche ; ${nombreFr(a.depart)} = X du bord gauche de la vue de face. L, P, H : sur la perspective (bouton Pièce). e = (A − L − P) / 3, arrondi au mm inférieur, avec A = ${nombreFr(Math.round(zu.w * 10) / 10)} mm (largeur du cadre) : c'est aussi la marge de gauche. La vue de gauche a le même bas que la vue de face.`
     : `Y (haut) = bord haut de la vue de dessus ; ${nombreFr(a.depart)} = Y du bas de la vue de face. L, H, P : sur la perspective (bouton Pièce). e′ = (B − H − P) / 3, arrondi au mm inférieur, avec B = ${nombreFr(Math.round(zu.h * 10) / 10)} mm (hauteur du cadre au-dessus du cartouche). La vue de dessus a le même bord gauche que la vue de face.`;
   return `<form class="dao-place-form" autocomplete="off">
-    <span class="dao-pl-f">${formule}</span><span class="dao-pl-f">${dims}</span>
+    <span class="dao-pl-f">${formule}</span><span class="dao-pl-l">${calcE}</span><span class="dao-pl-f">${dims}</span>
     <button class="btn primary" type="submit">Valider</button>
     <details class="dao-pl-aide"><summary title="Aide">?</summary><span class="small">${aide}</span></details>
     ${pl.msg ? `<span class="dao-mep-msg dao-l-man">${esc(pl.msg)}</span>` : ''}
