@@ -168,25 +168,25 @@ function formPlace(p, pc) {
   const D = nombreFr(a.depart), g = a.vue === 'gauche';
   // le calcul pas à pas, avec l'origine de chaque donnée (mêmes cases qu'avant : e, res, puis la taille de la vue)
   const lignes = g ? [
-    `<b>Où placer la vue de gauche ?</b> Son bord gauche X = (bord gauche de la vue de face) + L + e`,
+    `<b>Où placer la vue de gauche ?</b> Son bord gauche = (bord gauche de la vue de face) + L + x`,
     m(`• Bord gauche de la vue de face = <b>${D} mm</b> (donné : c'est là que commence la vue de face sur la feuille)`),
-    m(`• L = longueur de la pièce, P = profondeur, H = hauteur : à lire sur la perspective (bouton <b>Pièce</b>)`),
+    m(`• L = longueur, H = hauteur, P = profondeur de la pièce : à lire sur la perspective (bouton <b>Pièce</b>)`),
     m(`• A = <b>${A} mm</b> = largeur du cadre (donnée)`),
-    `<b>1.</b> Écart entre les vues : e = (A − L − P) ÷ 3 = (${A} − L − P) ÷ 3, arrondi au mm inférieur → e = ${ca('e', '')} mm`,
-    `<b>2.</b> X = ${D} + L + e, avec L = ${ca('L', '')} mm → X = ${ca('res', '', 60)} mm`,
-    `<b>3.</b> Taille de la vue de gauche : largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')} mm`,
+    `<b>1.</b> Écart entre les vues en largeur : x = (A − L − P) ÷ 3 = (${A} − L − P) ÷ 3 → x = ${ca('e', '')} mm ${m('(arrondi au mm inférieur)')}`,
+    `<b>2.</b> Bord gauche = ${D} + L + x, avec L = ${ca('L', '')} mm → bord gauche = ${ca('res', '', 60)} mm`,
+    `<b>3.</b> Taille de la vue de gauche : profondeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')} mm`,
   ] : [
-    `<b>Où placer la vue de dessus ?</b> Elle est sous la vue de face. Son bord haut Y = (bas de la vue de face) − e′`,
+    `<b>Où placer la vue de dessus ?</b> Elle est sous la vue de face. Son bord haut = (bas de la vue de face) − y`,
     m(`• Bas de la vue de face = <b>${D} mm</b> (donné : c'est le trait du bas de la vue de face sur la feuille)`),
-    m(`• H = hauteur de la pièce, P = profondeur, L = longueur : à lire sur la perspective (bouton <b>Pièce</b>)`),
+    m(`• L = longueur, H = hauteur, P = profondeur de la pièce : à lire sur la perspective (bouton <b>Pièce</b>)`),
     m(`• B = <b>${B} mm</b> = hauteur du cadre au-dessus du cartouche (donnée)`),
-    `<b>1.</b> Écart entre les vues : e′ = (B − H − P) ÷ 3 = (${B} − H − P) ÷ 3, arrondi au mm inférieur → e′ = ${ca('e', '')} mm`,
-    `<b>2.</b> Y = ${D} − e′ = ${ca('res', '', 60)} mm`,
-    `<b>3.</b> Taille de la vue de dessus : largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')} mm`,
+    `<b>1.</b> Écart entre les vues en hauteur : y = (B − H − P) ÷ 3 = (${B} − H − P) ÷ 3 → y = ${ca('e', '')} mm ${m('(arrondi au mm inférieur)')}`,
+    `<b>2.</b> Bord haut = ${D} − y = ${ca('res', '', 60)} mm`,
+    `<b>3.</b> Taille de la vue de dessus : longueur ${ca('L', 'L')} × profondeur ${ca('P', 'P')} mm`,
   ];
-  const aide = a.vue === 'gauche'
-    ? `X = bord gauche de la vue de gauche ; ${nombreFr(a.depart)} = X du bord gauche de la vue de face. L, P, H : sur la perspective (bouton Pièce). e = (A − L − P) / 3, arrondi au mm inférieur, avec A = ${nombreFr(Math.round(zu.w * 10) / 10)} mm (largeur du cadre) : c'est aussi la marge de gauche. La vue de gauche a le même bas que la vue de face.`
-    : `Y (haut) = bord haut de la vue de dessus ; ${nombreFr(a.depart)} = Y du bas de la vue de face. L, H, P : sur la perspective (bouton Pièce). e′ = (B − H − P) / 3, arrondi au mm inférieur, avec B = ${nombreFr(Math.round(zu.h * 10) / 10)} mm (hauteur du cadre au-dessus du cartouche). La vue de dessus a le même bord gauche que la vue de face.`;
+  const aide = g
+    ? `De gauche à droite, la largeur A du cadre se partage en : marge, vue de face (longueur L), écart x, vue de gauche (profondeur P), marge. Les trois espaces sont égaux : x = (A − L − P) ÷ 3. La vue de gauche commence après la vue de face et l'écart x. Elle a le même bas que la vue de face.`
+    : `De haut en bas, la hauteur B du cadre se partage en : marge, vue de face (hauteur H), écart y, vue de dessus (profondeur P), marge. Les trois espaces sont égaux : y = (B − H − P) ÷ 3. La vue de dessus commence sous la vue de face, à l'écart y. Elle a le même bord gauche que la vue de face.`;
   return `<form class="dao-place-form" autocomplete="off">
     ${lignes.map((l) => `<span class="dao-pl-l">${l}</span>`).join('')}
     <button class="btn primary" type="submit">Valider</button>
@@ -1048,7 +1048,7 @@ function monterPage(el, remonter) {
       const a = placeAttendu(p, pc2), f = new FormData(ev.target), saisie = {}, faux = [];
       const att = { ...a.cotes, ...a.dims, res: a.res };
       for (const k of Object.keys(att)) { saisie[k] = String(f.get(k) ?? ''); if (!(Math.abs(lireNb(saisie[k]) - att[k]) <= 0.05)) faux.push(k); }
-      const essais = (p.exo.place.essais || 0) + 1, nom = { L: 'L', H: 'H', P: 'P', e: a.vue === 'gauche' ? 'e' : 'e′', res: 'le résultat' };
+      const essais = (p.exo.place.essais || 0) + 1, nom = { L: 'L', H: 'H', P: 'P', e: a.vue === 'gauche' ? 'x' : 'y', res: 'le résultat' };
       if (faux.length) {
         let msg = `À revoir : ${faux.map((k) => nom[k]).join(', ')}.`;
         if (faux.length === 1 && faux[0] === 'res') msg += ' Les cotes sont justes : refais le calcul.';
