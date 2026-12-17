@@ -250,11 +250,25 @@ function surTraits(g, lignes) {
 }
 /** Solution des vues + repère orange : exigé là où l'arête est VUE ; là où elle est cachée, le trait interrompu
  *  attendu accepte aussi l'orange (les deux sont justes). */
+/** Morceaux du segment l qui restent hors du segment r (posé sur l) : 0, 1 ou 2 traits du même type. */
+function horsDe(l, r) {
+  const vx = l.x2 - l.x1, vy = l.y2 - l.y1, L2 = vx * vx + vy * vy || 1e-9;
+  const k = (x, y) => ((x - l.x1) * vx + (y - l.y1) * vy) / L2;
+  const [a, b] = [k(r.x1, r.y1), k(r.x2, r.y2)].sort((u, v) => u - v), L = Math.sqrt(L2), pt = (t) => [l.x1 + vx * t, l.y1 + vy * t];
+  const out = [];
+  if (a * L > 0.5) { const q = pt(a); out.push({ ...l, x2: q[0], y2: q[1] }); }
+  if ((1 - b) * L > 0.5) { const q = pt(b); out.push({ ...l, x1: q[0], y1: q[1] }); }
+  return out;
+}
 function solutionCompleter(pc, exo) {
   const v = vues(pc, exo.o, exo.ecart);
   const sol = [...v.face, ...v.dessus, ...v.gauche].map((e) => ({ ...e }));
   for (const r of repereSol(pc, exo)) {
-    if (surTraits(r, sol.filter((e) => e.s === 'v'))) { sol.push(r); continue; }
+    if (surTraits(r, sol.filter((e) => e.s === 'v'))) {
+      // le repère REMPLACE le trait fort à cet endroit (on change la couleur du trait, on ne le double pas)
+      for (let i = sol.length - 1; i >= 0; i--) { const e = sol[i]; if (e.t === 'l' && e.s === 'v' && surTraits(r, [e])) sol.splice(i, 1, ...horsDe(e, r)); }
+      sol.push(r); continue;
+    }
     for (const e of sol) if (e.t === 'l' && e.s === 'c' && surTraits(e, [r])) e.alt = 'b';
   }
   return sol;
@@ -262,9 +276,12 @@ function solutionCompleter(pc, exo) {
 function corrigerCompleter(pc, exo, es) {
   const sol = solutionCompleter(pc, exo);
   const don = es.filter((e) => e.don && !e.coin);   // les coins ne dessinent pas la vue : tout reste à faire
+  const estRep = (e) => e.t === 'l' && e.s === 'b';   // un trait donné que l'élève a passé en Repère compte comme son travail
   const couvert = (e) => e.s !== 'b' && don.length && corriger([{ ...e, tol: undefined }], don.map((g) => ({ ...g, s: e.s }))).ok.length === 1;
   const reste = sol.filter((s) => !couvert(s));
-  const eleve = es.filter((e) => !e.don && !((e.t === 'l' || e.t === 'c' || e.t === 'a') && couvert(e)));
+  const repElv = es.filter(estRep);
+  const eleve = es.filter((e) => estRep(e) || (!e.don && !((e.t === 'l' || e.t === 'c' || e.t === 'a') && couvert(e))
+    && !(e.t === 'l' && e.s === 'v' && repElv.length && surTraits(e, repElv))));   // ancienne façon (repère posé par-dessus le trait fort) : le fort dessous n'est pas « en trop »
   return corriger(reste, eleve);
 }
 /** Coins des 3 vues (petites équerres de 4 mm en trait fin, marquées mep). */
@@ -322,7 +339,7 @@ function consigne(p) {
         `<b>Données :</b> ${ex.donnees.map(esc).join(' ')}`,
         'Projection européenne : vue de dessus sous la face, vue de gauche à droite de la face.',
         'Arêtes vues en trait <b>fort</b>, cachées en trait <b>interrompu</b>, axes en trait <b>mixte</b>.',
-        ...(ex.piece.arete ? ['L\'arête repérée en <b>orange</b> sur la perspective (bouton Pièce) : repasse-la sur chaque vue avec le trait <b>Repère</b> (touche B), par-dessus le trait fort ou interrompu. Elle est corrigée.'] : [])], '', [...ex.exercice.map(esc), 'Clique sur Corriger.']);
+        ...(ex.piece.arete ? ['L\'arête repérée en <b>orange</b> sur la perspective (bouton Pièce) : sur chaque vue, sélectionne son trait (fort ou interrompu) et change son type en <b>Repère</b> (touche B) : le trait devient orange, sans en tracer un deuxième. Elle est corrigée.'] : [])], '', [...ex.exercice.map(esc), 'Clique sur Corriger.']);
     }
     case 'cotes': return enonce('<b>coter les 3 vues</b> avec l\'outil Cote.', [
       'Chaque arête et chaque axe de trou situé une seule fois (pas de chaîne fermée).',
