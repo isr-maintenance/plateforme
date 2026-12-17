@@ -1185,7 +1185,7 @@ label.cgu-ok input{margin-top:3px}
 .dao-mep-form{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin:4px 0}
 .dao-mep-msg{flex-basis:100%}
 .dao-place-form{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin:4px 0}
-.dao-pl-f{flex-basis:100%}.dao-pl-f .muted{white-space:nowrap}
+.dao-pl-f{white-space:nowrap}
 .dao-pl-c input{padding:2px 4px}
 .dao-pl-c.faux input{border-color:var(--bad,#c0262d);background:#fdecec}
 .dao-pl-aide{display:inline-block}.dao-pl-aide>summary{cursor:pointer;list-style:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);font-weight:700}

@@ -156,28 +156,23 @@ function placeAFaire(p) {
 function placeAttendu(p, pc) {
   const v = vues(pc, p.exo.o, p.exo.ecart), c = v.cadres, b = boitePiece(pc), L = b.x1 - b.x0, H = b.z1 - b.z0, P = pc.prof;
   const [ex, ey] = Array.isArray(p.exo.ecart) ? p.exo.ecart : [p.exo.ecart, p.exo.ecart];
-  if (p.exo.place.vue === 'gauche') return { vue: 'gauche', depart: c.face.x, cotes: { L, H, P, e: ex }, res: c.face.x + L + ex, cadre: c.gauche };
-  return { vue: 'dessus', depart: c.face.y, cotes: { L, H, P, e: ey }, res: c.face.y - ey, cadre: c.dessus };
+  if (p.exo.place.vue === 'gauche') return { vue: 'gauche', depart: c.face.x, cotes: { L, e: ex }, res: c.face.x + L + ex, dims: { P, H }, cadre: c.gauche };
+  return { vue: 'dessus', depart: c.face.y, cotes: { e: ey }, res: c.face.y - ey, dims: { L, P }, cadre: c.dessus };
 }
 const lireNb = (x) => parseFloat(String(x ?? '').replace(',', '.'));
 function formPlace(p, pc) {
   const pl = p.exo.place, a = placeAttendu(p, pc), s = pl.saisie || {}, faux = new Set(pl.faux || []);
   const ca = (k, lbl, larg = 52) => `<label class="dao-pl-c${faux.has(k) ? ' faux' : ''}">${lbl} <input class="field" name="${k}" inputmode="decimal" style="width:${larg}px" value="${esc(s[k] ?? '')}" aria-label="${lbl || 'résultat'}"></label>`;
-  const zu = zoneUtile(p, 'sans'), A = nombreFr(Math.round(zu.w * 10) / 10), B = nombreFr(Math.round(zu.h * 10) / 10);
-  const g = a.vue === 'gauche';
-  // trois étapes, une par ligne : les cotes, l'écart, puis la position (chaque terme dit ce qu'il est)
-  const l1 = `<b>1. Sur la perspective</b> (bouton Pièce) : ${ca('L', 'L')} ${ca('H', 'H')} ${ca('P', 'P')} mm`;
-  const l2 = g
-    ? `<b>2. L'écart entre les vues</b> : e = (A − L − P) ÷ 3 = (${A} − L − P) ÷ 3 = ${ca('e', '', 52)} mm <span class="small muted">(arrondi au mm inférieur)</span>`
-    : `<b>2. L'écart entre les vues</b> : e′ = (B − H − P) ÷ 3 = (${B} − H − P) ÷ 3 = ${ca('e', '', 52)} mm <span class="small muted">(arrondi au mm inférieur)</span>`;
-  const l3 = g
-    ? `<b>3. Le bord gauche de la vue de gauche</b> : X = ${nombreFr(a.depart)} <span class="small muted">(bord gauche de la vue de face)</span> + L + e = ${ca('res', '', 60)} mm`
-    : `<b>3. Le bord haut de la vue de dessus</b> : Y = ${nombreFr(a.depart)} <span class="small muted">(bas de la vue de face)</span> − e′ = ${ca('res', '', 60)} mm`;
-  const aide = g
-    ? `A = ${A} mm : la largeur du cadre. Les vues et les deux marges se partagent la place : marge, vue de face (L), écart e, vue de gauche (P), marge. Les trois espaces sont égaux, d'où e = (A − L − P) ÷ 3. La vue de gauche commence après la vue de face et l'écart : X = bord gauche de la face + L + e. Elle a le même bas que la vue de face.`
-    : `B = ${B} mm : la hauteur du cadre au-dessus du cartouche. De haut en bas : marge, vue de face (H), écart e′, vue de dessus (P), marge. Les trois espaces sont égaux, d'où e′ = (B − H − P) ÷ 3. La vue de dessus est sous la vue de face (méthode européenne) : son bord haut est l'écart e′ plus bas que le bas de la vue de face, donc Y = bas de la face − e′. La vue de dessus a le même bord gauche que la vue de face.`;
+  const formule = a.vue === 'gauche'
+    ? `<b>Vue de gauche :</b> X = ${nombreFr(a.depart)} + ${ca('L', 'L')} + ${ca('e', 'e')} = ${ca('res', '', 60)} mm`
+    : `<b>Vue de dessus :</b> Y (haut) = ${nombreFr(a.depart)} − ${ca('e', 'e′')} = ${ca('res', '', 60)} mm`;
+  const dims = a.vue === 'gauche' ? `largeur ${ca('P', 'P')} × hauteur ${ca('H', 'H')}` : `largeur ${ca('L', 'L')} × profondeur ${ca('P', 'P')}`;
+  const zu = zoneUtile(p, 'sans');
+  const aide = a.vue === 'gauche'
+    ? `X = bord gauche de la vue de gauche ; ${nombreFr(a.depart)} = X du bord gauche de la vue de face. L, P, H : sur la perspective (bouton Pièce). e = (A − L − P) / 3, arrondi au mm inférieur, avec A = ${nombreFr(Math.round(zu.w * 10) / 10)} mm (largeur du cadre) : c'est aussi la marge de gauche. La vue de gauche a le même bas que la vue de face.`
+    : `Y (haut) = bord haut de la vue de dessus ; ${nombreFr(a.depart)} = Y du bas de la vue de face. L, H, P : sur la perspective (bouton Pièce). e′ = (B − H − P) / 3, arrondi au mm inférieur, avec B = ${nombreFr(Math.round(zu.h * 10) / 10)} mm (hauteur du cadre au-dessus du cartouche). La vue de dessus a le même bord gauche que la vue de face.`;
   return `<form class="dao-place-form" autocomplete="off">
-    <span class="dao-pl-f">${l1}</span><span class="dao-pl-f">${l2}</span><span class="dao-pl-f">${l3}</span>
+    <span class="dao-pl-f">${formule}</span><span class="dao-pl-f">${dims}</span>
     <button class="btn primary" type="submit">Valider</button>
     <details class="dao-pl-aide"><summary title="Aide">?</summary><span class="small">${aide}</span></details>
     ${pl.msg ? `<span class="dao-mep-msg dao-l-man">${esc(pl.msg)}</span>` : ''}
@@ -1035,7 +1030,7 @@ function monterPage(el, remonter) {
       ev.preventDefault();
       const pc2 = pieceDe(p.exo); if (!pc2) return;
       const a = placeAttendu(p, pc2), f = new FormData(ev.target), saisie = {}, faux = [];
-      const att = { ...a.cotes, res: a.res };
+      const att = { ...a.cotes, ...a.dims, res: a.res };
       for (const k of Object.keys(att)) { saisie[k] = String(f.get(k) ?? ''); if (!(Math.abs(lireNb(saisie[k]) - att[k]) <= 0.05)) faux.push(k); }
       const essais = (p.exo.place.essais || 0) + 1, nom = { L: 'L', H: 'H', P: 'P', e: a.vue === 'gauche' ? 'e' : 'e′', res: 'le résultat' };
       if (faux.length) {
