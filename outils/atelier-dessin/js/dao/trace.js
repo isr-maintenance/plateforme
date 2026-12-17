@@ -70,12 +70,17 @@ export const OPERATIONS = {
 const f2 = (v) => Math.round(v * 100) / 100;
 
 /** SVG (en mm papier) d'une entité. */
+/** Changer le type d'un trait. Passé en Repère, il garde son motif d'origine (sb : continu, interrompu, mixte) : seule la couleur change. */
+function passerEn(e, s) {
+  if (s === 'b') { if (e.s === 'b') return e; return { ...e, s: 'b', sb: e.s || 'v' }; }
+  const { sb, ...r } = e; return { ...r, s };
+}
 export function svgEntite(p, e, cls = '') {
   if (e.t === 'q') return svgCote(p, e, cls);
   if (e.t === 'h') return svgHachure(p, e, cls);
   if (e.t === 'x') return svgTexte(p, e, cls);
   const k = facteur(p.echelle);
-  const c = `dao-t dao-t-${e.s || 'v'}${cls ? ` ${cls}` : ''}`;
+  const c = `dao-t dao-t-${e.s || 'v'}${e.s === 'b' && e.sb ? ` dao-rb-${e.sb}` : ''}${cls ? ` ${cls}` : ''}`;
   if (e.t === 'p') {   // point de repère : petite croix (1,5 mm sur le papier)
     const [x, y] = versPapier(p, e.cx, e.cy), s = 1.5;
     return `<path class="${c} dao-repere-pt" d="M${f2(x - s)} ${f2(y)}H${f2(x + s)}M${f2(x)} ${f2(y - s)}V${f2(y + s)}"/>`;
@@ -874,7 +879,7 @@ export function creerTraceur(o) {
   }
   function choisirStyle(s) {
     // sélection : seuls les traits (lignes, cercles, arcs) changent de type ; cotes, textes et hachures gardent le leur
-    if (st.outil === 'selection' && st.sel.size) { changer(entites().map((e, i) => (st.sel.has(i) && TRAITS.has(e.t) ? { ...e, s } : e))); return; }
+    if (st.outil === 'selection' && st.sel.size) { changer(entites().map((e, i) => (st.sel.has(i) && TRAITS.has(e.t) ? passerEn(e, s) : e))); return; }
     st.style = s; o.surStyle?.(s); apercu();
   }
 

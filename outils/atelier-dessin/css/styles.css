@@ -1038,6 +1038,8 @@ label.cgu-ok input{margin-top:3px}
 .dao-svg .dao-t-c{stroke-width:.3;stroke-dasharray:3 1.2;stroke-linecap:butt}
 .dao-svg .dao-t-a{stroke-width:.25;stroke-dasharray:8 1.2 1 1.2;stroke-linecap:butt}
 .dao-svg .dao-t-b{stroke:#ef7d00;stroke-width:.7}
+/* trait passé en Repère : orange, avec le motif et l'épaisseur du trait d'origine */
+.dao-svg .dao-t-b.dao-rb-v{stroke-width:.5}.dao-svg .dao-t-b.dao-rb-n{stroke-width:.25}.dao-svg .dao-t-b.dao-rb-c{stroke-width:.3;stroke-dasharray:3 1.2;stroke-linecap:butt}.dao-svg .dao-t-b.dao-rb-a{stroke-width:.25;stroke-dasharray:8 1.2 1 1.2;stroke-linecap:butt}
 .dao-svg .dao-ap{stroke:var(--accent)}
 .dao-svg .dao-ap-aide{stroke-dasharray:1.5 1.5;stroke-width:.2}
 .dao-svg .dao-acc{fill:none;stroke:#e07b00;stroke-width:1.6;vector-effect:non-scaling-stroke}
