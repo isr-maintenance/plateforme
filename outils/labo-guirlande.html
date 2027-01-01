@@ -52,7 +52,7 @@ textarea[readonly],input[readonly]{background:var(--plate);color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:var(--plate);font-weight:600}
-td input[type=number]{width:92px;padding:5px 6px}
+td input[type=text]{width:92px;padding:5px 6px}
 .btn{font:600 15px var(--font);padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
@@ -158,7 +158,7 @@ td input[type=number]{width:92px;padding:5px 6px}
 
 <!-- ===================== MON RAPPORT ===================== -->
 <section id="rapport" hidden>
-  <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Pour le remettre, utilise « Imprimer / enregistrer en PDF » en bas de page.</div>
+  <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Pour le remettre, envoie-le à ton prof par mail ou télécharge-le (en bas de page).</div>
 
   <div class="card">
     <h2>1. Identification</h2>
@@ -278,6 +278,17 @@ td input[type=number]{width:92px;padding:5px 6px}
   </div>
   </div>
 
+  <div class="card noprint" id="envoi">
+    <h2>Remettre mon rapport</h2>
+    <label class="f" for="r-prof">Adresse mail de ton prof <span class="small muted">(celle de l'école, donnée en classe)</span></label>
+    <input type="text" id="r-prof" data-k="mailProf" inputmode="email" autocomplete="off" placeholder="prenom.nom@…">
+    <div class="row">
+      <button class="btn primary" type="button" id="envoyer">✉ Envoyer à mon prof par mail</button>
+      <button class="btn" type="button" id="telecharger">⬇ Télécharger mon rapport (Word)</button>
+    </div>
+    <p class="small muted" id="envoi-aide">« Envoyer » ouvre un mail déjà rempli dans ta messagerie de l'école : vérifie-le, puis clique sur Envoyer. « Télécharger » te donne un fichier à déposer dans le devoir Classroom si ton prof le demande.</p>
+  </div>
+
   <div class="row noprint">
     <button class="btn primary" type="button" id="imprimer">Imprimer / enregistrer en PDF</button>
     <button class="btn" type="button" id="effacer">Tout effacer</button>
@@ -384,7 +395,7 @@ td input[type=number]{width:92px;padding:5px 6px}
 
   /* tableau des mesures */
   const tb = document.querySelector('#mesures tbody');
-  tb.innerHTML = MESURES.map(([k, l, u]) => `<tr><td>${l}</td>${COLS.map(c => `<td><input type="number" step="any" inputmode="decimal" data-k="m_${k}_${c}" aria-label="${l.replace(/<[^>]+>/g, '')} ${c === 'ref' ? 'référence' : 'essai ' + c}"></td>`).join('')}<td>${u}</td></tr>`).join('');
+  tb.innerHTML = MESURES.map(([k, l, u]) => `<tr><td>${l}</td>${COLS.map(c => `<td><input type="text" inputmode="decimal" data-k="m_${k}_${c}" aria-label="${l.replace(/<[^>]+>/g, '')} ${c === 'ref' ? 'référence' : 'essai ' + c}"></td>`).join('')}<td>${u}</td></tr>`).join('');
 
   /* champs : remplir et enregistrer */
   const champs = document.querySelectorAll('[data-k]');
@@ -423,6 +434,55 @@ td input[type=number]{width:92px;padding:5px 6px}
     d.hypOk = Date.now(); sauver(); appliquerVerrou();
   });
   appliquerVerrou();
+
+  /* le rapport en texte, partie par partie (pour le mail et le fichier) */
+  const val = k => String(d[k] || '').trim() || '—';
+  const mesureTxt = () => MESURES.map(([k, l, u]) => '  ' + l.replace(/<[^>]+>/g, '') + ' : ' + COLS.map((c, i) => ['réf.', 'A', 'B'][i] + ' ' + (d['m_' + k + '_' + c] || '…') + ' ' + u).join(' | ')).join('\n');
+  function rapportTexte() {
+    return [
+      'RAPPORT DE LABORATOIRE — La guirlande en panne',
+      'Élève : ' + val('nom') + ' · Classe : ' + val('classe') + ' · Date : ' + val('date'),
+      '', '2. OBJECTIF', val('objectif'),
+      '', '3. HYPOTHÈSE' + (d.hypOk ? ' (validée le ' + new Date(d.hypOk).toLocaleString('fr-BE', {dateStyle: 'short', timeStyle: 'short'}) + ')' : ' (pas encore validée)'),
+      'a) Le courant : ' + val('h1'), 'b) Les éléments intacts : ' + val('h2'), 'c) L’élément coupé : ' + val('h3'),
+      '', '4. MATÉRIEL ET MONTAGE', val('materiel'),
+      '', '5. PROTOCOLE', val('protocole'),
+      '', '6. RÉSULTATS (essai A : ' + val('coupeA') + ' coupé · essai B : ' + val('coupeB') + ' coupé)', mesureTxt(),
+      '', '7. CALCUL (4 étapes)', 'Données : ' + val('c1'), 'Formule : ' + val('c2'), 'Remplacement : ' + val('c3'), 'Résultat : ' + val('c4'), 'Conversion : ' + val('c5'),
+      '', '8. ANALYSE', val('an1'), 'Règle retenue : ' + val('an2'),
+      '', '9. CONCLUSION', 'a) ' + val('v1') + ' — ' + val('v1t'), 'b) ' + val('v2') + ' — ' + val('v2t'), 'c) ' + val('v3') + ' — ' + val('v3t'), 'Réponse à la question de recherche : ' + val('reponse'),
+      '', '10. DIAGNOSTIC DE L’ENQUÊTE', 'Symptôme : ' + val('d1'), 'Mesures : ' + val('d2'), 'Élément en cause : ' + val('d3'), 'Réparation : ' + val('d4'), 'Contrôle : ' + val('d5'),
+      '', '11. REGARD CRITIQUE', val('critique'),
+      '', 'BONUS', 'B1 : ' + val('b1'), 'B2 : ' + val('b2'), 'B3 : ' + val('b3')
+    ].join('\n');
+  }
+  const aideEnvoi = t => { document.getElementById('envoi-aide').textContent = t; };
+  document.getElementById('envoyer').addEventListener('click', async () => {
+    const to = String(d.mailProf || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(to)) { aideEnvoi('Écris d’abord l’adresse mail de ton prof.'); document.getElementById('r-prof').focus(); return; }
+    if (!d.hypOk) { aideEnvoi('Valide d’abord ton hypothèse (partie 3) : un rapport sans hypothèse n’est pas complet.'); return; }
+    const sujet = 'Rapport de labo « La guirlande en panne » — ' + val('nom') + ' (' + val('classe') + ')';
+    let corps = rapportTexte();
+    // un mail trop long ne passe pas dans le lien : on le copie, l'élève le colle
+    if (corps.length > 5500) {
+      let copie = false; try { await navigator.clipboard.writeText(corps); copie = true; } catch (e) {}
+      corps = copie ? 'Mon rapport est trop long pour être rempli tout seul : je le colle ici (Ctrl + V).\n\n' : 'Mon rapport est trop long pour le mail : je le joins en fichier Word (bouton « Télécharger »).\n\n';
+      aideEnvoi(copie ? 'Ton rapport est long : il est copié. Dans le mail qui s’ouvre, clique dans le texte et colle-le avec Ctrl + V, puis envoie.' : 'Ton rapport est trop long pour le mail : télécharge-le et joins le fichier au mail.');
+    } else aideEnvoi('Le mail s’ouvre dans un nouvel onglet : vérifie-le, puis clique sur Envoyer.');
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+    const w = window.open(url, '_blank');
+    if (!w) location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  });
+  document.getElementById('telecharger').addEventListener('click', () => {
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const html = '<html><head><meta charset="utf-8"><title>Rapport de labo</title></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'
+      + rapportTexte().split('\n').map(l => /^([0-9]+\.|RAPPORT|BONUS)/.test(l) ? '<h3>' + esc(l) + '</h3>' : '<p style="margin:2pt 0">' + esc(l) + '</p>').join('') + '</body></html>';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + html], {type: 'application/msword'}));
+    a.download = 'Rapport labo guirlande - ' + (String(d.nom || 'eleve').replace(/[^\wÀ-ÿ -]/g, '').trim() || 'eleve') + '.doc';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    aideEnvoi('Fichier téléchargé : dépose-le dans le devoir Classroom, ou joins-le au mail.');
+  });
 
   document.getElementById('imprimer').addEventListener('click', () => {
     document.querySelectorAll('section').forEach(s => s.classList.toggle('imprime', s.id === 'rapport'));
