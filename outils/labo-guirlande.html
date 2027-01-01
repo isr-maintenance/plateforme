@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo « La guirlande en panne » – Plateforme technique</title>
+<style>
+/* Labo de sciences industrielles 3TT : fiche, rapport à compléter, exemple de rapport, grille. Le simulateur viendra s'y brancher. */
+:root{
+  --bg:#eef2f6; --panel:#fbfcfd; --plate:#e2e8ee; --ink:#15202b; --muted:#566573; --line:#a9b7c3;
+  --accent:#c2410c; --accent-soft:#fde8dc; --blue:#1456d8; --blue-soft:#dbe6fb; --good:#17703f; --good-soft:#dcf0e4; --bad:#b3261e; --bad-soft:#f8dedc;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --panel:#16202a; --plate:#223240; --ink:#e7eef4; --muted:#9db0bf; --line:#4a6073;
+  --accent:#fb923c; --accent-soft:#3a2416; --blue:#6aa6ff; --blue-soft:#1d3355; --good:#5fd18d; --good-soft:#15352a; --bad:#ff8a80; --bad-soft:#3d1f1d; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --panel:#16202a; --plate:#223240; --ink:#e7eef4; --muted:#9db0bf; --line:#4a6073;
+  --accent:#fb923c; --accent-soft:#3a2416; --blue:#6aa6ff; --blue-soft:#1d3355; --good:#5fd18d; --good-soft:#15352a; --bad:#ff8a80; --bad-soft:#3d1f1d; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:25px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:18px 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{font:500 15px var(--font);padding:10px 12px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:19px;margin:0 0 8px}
+.card h3{font-size:16px;margin:14px 0 6px}
+.muted{color:var(--muted)} .small{font-size:14px}
+.question{border-left:5px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:6px;font-weight:600}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);padding:10px 12px;border-radius:6px;margin:10px 0}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)} .note.good{border-color:var(--good);background:var(--good-soft)}
+ol.etapes{padding-left:0;list-style:none;counter-reset:e;margin:0}
+ol.etapes>li{counter-increment:e;position:relative;padding:10px 0 10px 46px;border-top:1px solid var(--plate)}
+ol.etapes>li:first-child{border-top:0}
+ol.etapes>li::before{content:counter(e);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.duree{font:600 13px var(--mono);color:var(--accent);margin-left:6px}
+.schema{font:14px/1.35 var(--mono);background:var(--plate);padding:10px 12px;border-radius:6px;overflow-x:auto;white-space:pre}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+label.f .small{font-weight:400}
+textarea,input[type=text],input[type=number],input[type=date],select{font:15px var(--font);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:68px;resize:vertical}
+textarea[readonly],input[readonly]{background:var(--plate);color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--plate);font-weight:600}
+td input[type=number]{width:92px;padding:5px 6px}
+.btn{font:600 15px var(--font);padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.verrou{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.bloque{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.etape4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:700px){.etape4{grid-template-columns:1fr 1fr}}
+.etape4 label{font-size:13px;font-weight:600;color:var(--muted)}
+.somme{font:600 14px var(--mono);margin-top:6px}
+/* exemple de rapport : le texte de l'élève à gauche, le commentaire du prof à droite */
+.ex{display:grid;grid-template-columns:1fr 230px;gap:14px;border-top:1px solid var(--plate);padding:10px 0}
+.ex:first-of-type{border-top:0}
+.ex .txt h3{margin-top:0}
+.ex .com{font-size:14px;background:var(--good-soft);border-left:4px solid var(--good);padding:8px 10px;border-radius:6px;align-self:start}
+@media (max-width:700px){.ex{grid-template-columns:1fr}}
+.manu{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--blue)}
+@media print{
+  body{background:#fff;color:#000} .tabs,.noprint,header p{display:none!important}
+  section{display:none!important} section.imprime{display:block!important}
+  .card{border:0;padding:0} .bloque{opacity:1;filter:none}
+  textarea,input{border:0;border-bottom:1px dotted #777;border-radius:0;background:none!important;color:#000!important}
+  textarea{min-height:0;height:auto;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Labo — La guirlande en panne</h1>
+  <p>3TT · Sciences industrielles · Monde 2 : la tension · environ 100 minutes · rapport individuel</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="labo">Le labo</button>
+  <button role="tab" aria-selected="false" data-tab="rapport">Mon rapport</button>
+  <button role="tab" aria-selected="false" data-tab="exemple">Exemple de rapport</button>
+  <button role="tab" aria-selected="false" data-tab="grille">Comment je suis évalué</button>
+</nav>
+
+<!-- ===================== LE LABO ===================== -->
+<section id="labo">
+  <div class="card">
+    <h2>La situation</h2>
+    <p>Dans l'atelier, une guirlande lumineuse de signalisation ne s'allume plus. Elle est faite de <b>trois LED et d'une résistance, branchées en série sur une pile de 9 V</b>. Le technicien de maintenance n'a pas le droit de tout démonter : il doit <b>trouver l'élément en panne uniquement avec des mesures</b>.</p>
+    <p>Aujourd'hui, c'est toi le technicien.</p>
+    <div class="schema">  +--[ 470 Ω ]--(LED 1)--(LED 2)--(LED 3)--+
+  |                                        |
+(9 V)--------------------------------------+</div>
+  </div>
+
+  <div class="card">
+    <h2>L'objectif</h2>
+    <p><b>Utiliser les lois du circuit série pour localiser une panne à partir de mesures.</b></p>
+    <p>À la fin du labo, tu es capable de :</p>
+    <ul>
+      <li>mesurer les tensions (voltmètre <b>en parallèle</b>) et le courant (ampèremètre <b>en série</b>) dans un circuit série ;</li>
+      <li>vérifier la loi des tensions : <b>U<sub>pile</sub> = U<sub>1</sub> + U<sub>2</sub> + …</b> ;</li>
+      <li>prévoir, puis expliquer, ce que deviennent le courant et les tensions quand un élément est coupé ;</li>
+      <li>rédiger un rapport de laboratoire complet.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>La question de recherche</h2>
+    <p class="question">Quand un élément d'un circuit série est coupé, que deviennent le courant et les tensions, et comment repérer cet élément avec un voltmètre ?</p>
+  </div>
+
+  <div class="card">
+    <h2>Le déroulement</h2>
+    <ol class="etapes">
+      <li><b>Mon hypothèse</b><span class="duree">10 min</span><br>
+        Sans le simulateur. Dans ton rapport, tu prévois ce qui va se passer quand un élément est coupé, <b>et tu dis pourquoi</b> (pense à l'image de la rivière et à la loi des tensions en série). Une fois validée, ton hypothèse ne se modifie plus : c'est normal qu'elle soit fausse, le labo est là pour le vérifier.</li>
+      <li><b>Le circuit de référence</b><span class="duree">20 min</span><br>
+        Monte la guirlande dans le simulateur (9 V, 470 Ω, 3 LED). Mesure U<sub>pile</sub>, U<sub>R</sub>, U<sub>LED1</sub>, U<sub>LED2</sub>, U<sub>LED3</sub>, et le courant I à deux endroits. Vérifie que la somme des tensions est égale à la tension de la pile.</li>
+      <li><b>Je teste mon hypothèse</b><span class="duree">25 min</span><br>
+        Coupe une LED dans le simulateur et refais <b>toutes</b> les mesures, aux mêmes endroits. Recommence en coupant un autre élément (par exemple la résistance). Compare avec ton circuit de référence et avec ton hypothèse.</li>
+      <li><b>L'enquête</b><span class="duree">20 min</span><br>
+        Ton prof te donne une guirlande « en panne inconnue ». Mesure, compare avec ta référence et désigne l'élément fautif en t'appuyant sur tes mesures. Répare-le dans le simulateur et fais une mesure de contrôle.</li>
+      <li><b>Je rédige mon rapport</b><span class="duree">25 min</span><br>
+        Complète l'onglet <b>Mon rapport</b>. Regarde l'<b>Exemple de rapport</b> pour voir ce qu'on attend : il porte sur une autre expérience, il ne te donne pas les réponses.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Bonus <span class="muted small">(1 point chacun, validé par ton prof)</span></h2>
+    <p><b>B1</b> · Deux éléments coupés en même temps : le voltmètre suffit-il encore à les trouver tous les deux ? Pourquoi ?</p>
+    <p><b>B2</b> · Une LED montée à l'envers : donne-t-elle les mêmes mesures qu'une LED coupée ?</p>
+    <p><b>B3</b> · Le simulateur donne des valeurs « parfaites ». Cite deux différences que tu aurais avec du vrai matériel.</p>
+  </div>
+
+  <div class="card">
+    <h2>Rappels</h2>
+    <ul>
+      <li>Ampèremètre <b>en série</b> : on coupe le fil et on le place dans le circuit.</li>
+      <li>Voltmètre <b>en parallèle</b> : on touche les deux bornes de l'élément.</li>
+      <li>Conversions : 1 A = 1000 mA · 1 V = 1000 mV.</li>
+      <li>Méthode de calcul en 4 étapes : données (converties) → formule → remplacement → résultat avec l'unité.</li>
+    </ul>
+    <div class="note">Le simulateur sera ajouté ici prochainement. Ton prof te dira comment faire tes mesures en attendant.</div>
+  </div>
+</section>
+
+<!-- ===================== MON RAPPORT ===================== -->
+<section id="rapport" hidden>
+  <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Pour le remettre, utilise « Imprimer / enregistrer en PDF » en bas de page.</div>
+
+  <div class="card">
+    <h2>1. Identification</h2>
+    <div class="grid3">
+      <div><label class="f" for="r-nom">Nom et prénom</label><input type="text" id="r-nom" data-k="nom"></div>
+      <div><label class="f" for="r-classe">Classe</label><input type="text" id="r-classe" data-k="classe"></div>
+      <div><label class="f" for="r-date">Date</label><input type="date" id="r-date" data-k="date"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Objectif</h2>
+    <label class="f" for="r-obj">Avec tes mots : à quoi sert ce labo ?</label>
+    <textarea id="r-obj" data-k="objectif"></textarea>
+  </div>
+
+  <div class="card" id="bloc-hyp">
+    <h2>3. Mon hypothèse <span id="hyp-etat"></span></h2>
+    <p class="small muted">Quand <b>un</b> élément de la guirlande est coupé, je pense que…</p>
+    <label class="f" for="h1">a) Le courant dans le circuit…</label>
+    <textarea id="h1" data-k="h1" data-hyp placeholder="Je pense que le courant… parce que…"></textarea>
+    <label class="f" for="h2">b) La tension aux bornes des éléments qui ne sont pas en panne…</label>
+    <textarea id="h2" data-k="h2" data-hyp placeholder="Je pense que… parce que…"></textarea>
+    <label class="f" for="h3">c) La tension aux bornes de l'élément coupé…</label>
+    <textarea id="h3" data-k="h3" data-hyp placeholder="Je pense que… parce que…"></textarea>
+    <div class="row noprint">
+      <button class="btn primary" type="button" id="hyp-valider">Je valide mon hypothèse</button>
+      <span class="small muted" id="hyp-aide">Écris les trois parties avec un « parce que ». Ensuite, elles ne se modifient plus.</span>
+    </div>
+  </div>
+
+  <div id="suite">
+  <div class="card">
+    <h2>4. Matériel et montage</h2>
+    <label class="f" for="r-mat">Composants et valeurs <span class="small muted">(et capture du schéma du simulateur quand il sera disponible)</span></label>
+    <textarea id="r-mat" data-k="materiel"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>5. Protocole</h2>
+    <label class="f" for="r-proto">Où places-tu le voltmètre et l'ampèremètre ? Dans quel ordre fais-tu tes mesures ?</label>
+    <textarea id="r-proto" data-k="protocole"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>6. Résultats</h2>
+    <div class="grid3" style="margin-bottom:10px">
+      <div><label class="f" for="coupeA">Élément coupé — essai A</label><select id="coupeA" data-k="coupeA"><option value="">— choisir —</option><option>LED 1</option><option>LED 2</option><option>LED 3</option><option>la résistance</option></select></div>
+      <div><label class="f" for="coupeB">Élément coupé — essai B</label><select id="coupeB" data-k="coupeB"><option value="">— choisir —</option><option>LED 1</option><option>LED 2</option><option>LED 3</option><option>la résistance</option></select></div>
+    </div>
+    <div class="tw"><table id="mesures">
+      <thead><tr><th>Mesure</th><th>Référence</th><th>Essai A</th><th>Essai B</th><th>Unité</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="somme" id="somme"></div>
+  </div>
+
+  <div class="card">
+    <h2>7. Calcul : la loi des tensions sur le circuit de référence</h2>
+    <p class="small muted">Vérifie U<sub>pile</sub> = U<sub>R</sub> + U<sub>LED1</sub> + U<sub>LED2</sub> + U<sub>LED3</sub> avec la méthode en 4 étapes.</p>
+    <div class="etape4">
+      <div><label for="c1">1. Données (en V)</label><textarea id="c1" data-k="c1"></textarea></div>
+      <div><label for="c2">2. Formule</label><textarea id="c2" data-k="c2"></textarea></div>
+      <div><label for="c3">3. Remplacement</label><textarea id="c3" data-k="c3"></textarea></div>
+      <div><label for="c4">4. Résultat et unité</label><textarea id="c4" data-k="c4"></textarea></div>
+    </div>
+    <label class="f" for="c5">Conversion : le courant de référence en ampères</label>
+    <input type="text" id="c5" data-k="c5" placeholder="… mA = … A">
+  </div>
+
+  <div class="card">
+    <h2>8. Analyse</h2>
+    <label class="f" for="r-an1">Que change la coupure sur le courant ? Sur les tensions ?</label>
+    <textarea id="r-an1" data-k="an1"></textarea>
+    <label class="f" for="r-an2">La règle que je retiens pour repérer un élément coupé avec un voltmètre :</label>
+    <textarea id="r-an2" data-k="an2"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>9. Conclusion : mon hypothèse était-elle juste ?</h2>
+    <div class="tw"><table>
+      <thead><tr><th style="width:32%">Partie de l'hypothèse</th><th style="width:22%">Verdict</th><th>Ce que montrent mes mesures</th></tr></thead>
+      <tbody>
+        <tr><td>a) le courant</td><td><select data-k="v1"><option value="">—</option><option>confirmée</option><option>infirmée</option></select></td><td><textarea data-k="v1t"></textarea></td></tr>
+        <tr><td>b) les éléments intacts</td><td><select data-k="v2"><option value="">—</option><option>confirmée</option><option>infirmée</option></select></td><td><textarea data-k="v2t"></textarea></td></tr>
+        <tr><td>c) l'élément coupé</td><td><select data-k="v3"><option value="">—</option><option>confirmée</option><option>infirmée</option></select></td><td><textarea data-k="v3t"></textarea></td></tr>
+      </tbody>
+    </table></div>
+    <label class="f" for="r-rep">Ma réponse à la question de recherche</label>
+    <textarea id="r-rep" data-k="reponse"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>10. Diagnostic de l'enquête (bon d'intervention)</h2>
+    <div class="grid3">
+      <div><label class="f" for="d1">Symptôme</label><textarea id="d1" data-k="d1"></textarea></div>
+      <div><label class="f" for="d2">Mesures relevées</label><textarea id="d2" data-k="d2"></textarea></div>
+      <div><label class="f" for="d3">Élément en cause, et pourquoi</label><textarea id="d3" data-k="d3"></textarea></div>
+    </div>
+    <div class="grid3">
+      <div><label class="f" for="d4">Réparation</label><textarea id="d4" data-k="d4"></textarea></div>
+      <div><label class="f" for="d5">Mesure de contrôle</label><textarea id="d5" data-k="d5"></textarea></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>11. Regard critique</h2>
+    <label class="f" for="r-crit">Ce qui pourrait être différent avec du vrai matériel, ce que je ferais autrement</label>
+    <textarea id="r-crit" data-k="critique"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Bonus <span class="muted small">(facultatif)</span></h2>
+    <label class="f" for="b1">B1 · Deux éléments coupés</label><textarea id="b1" data-k="b1"></textarea>
+    <label class="f" for="b2">B2 · Une LED montée à l'envers</label><textarea id="b2" data-k="b2"></textarea>
+    <label class="f" for="b3">B3 · Simulateur et vrai matériel</label><textarea id="b3" data-k="b3"></textarea>
+  </div>
+  </div>
+
+  <div class="row noprint">
+    <button class="btn primary" type="button" id="imprimer">Imprimer / enregistrer en PDF</button>
+    <button class="btn" type="button" id="effacer">Tout effacer</button>
+    <span class="small muted" id="etat"></span>
+  </div>
+</section>
+
+<!-- ===================== EXEMPLE DE RAPPORT ===================== -->
+<section id="exemple" hidden>
+  <div class="note">Cet exemple porte sur <b>une autre expérience</b> (deux LED en série, sans panne). Il montre <b>comment</b> rédiger chaque partie. À droite, en vert : pourquoi c'est bien fait.</div>
+  <div class="card">
+    <h2>Rapport de laboratoire — Deux LED en série : comment la tension se partage-t-elle ?</h2>
+    <p class="small muted">Élève : Jules Exemple · 3TT · 11 décembre 2026</p>
+
+    <div class="ex"><div class="txt"><h3>Objectif</h3>
+      <p class="manu">Vérifier, en mesurant, comment la tension de la pile se répartit entre les composants d'un circuit série, et si le courant est le même partout.</p></div>
+      <div class="com">L'objectif est court, écrit avec ses mots, et dit ce qu'on va <b>vérifier</b>.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Hypothèse</h3>
+      <p class="manu">Je pense que chaque LED reçoit la moitié de la tension de la pile, donc 4,5 V chacune, parce qu'elles sont pareilles. Je pense aussi que le courant est plus faible après la première LED, parce qu'elle en « consomme » une partie.</p></div>
+      <div class="com">Une vraie prévision, <b>avec un « parce que »</b>. Elle se révélera fausse : ce n'est pas grave, c'est tout l'intérêt de l'expérience.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Matériel et montage</h3>
+      <p class="manu">Pile 9 V, résistance 470 Ω, 2 LED rouges, multimètre. Montage : pile → résistance → LED 1 → LED 2 → retour à la pile.</p>
+      <div class="schema">  +--[ 470 Ω ]--(LED 1)--(LED 2)--+
+  |                               |
+(9 V)-----------------------------+</div></div>
+      <div class="com">Les valeurs des composants sont notées, et le schéma permet de refaire le montage.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Protocole</h3>
+      <p class="manu">1. Pile débranchée, je câble le circuit et je le fais vérifier. 2. Voltmètre en parallèle, fil rouge dans la prise V : je mesure la pile, la résistance, la LED 1 puis la LED 2. 3. Pile débranchée, je place l'ampèremètre en série entre la pile et la résistance, je mesure. 4. Je le déplace entre la LED 1 et la LED 2 et je mesure encore.</p></div>
+      <div class="com">Des étapes numérotées, dans l'ordre, avec la position des appareils et la sécurité.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Résultats</h3>
+      <div class="tw"><table><thead><tr><th>Mesure</th><th>Valeur</th></tr></thead><tbody>
+        <tr><td>U<sub>pile</sub></td><td class="manu">9,00 V</td></tr>
+        <tr><td>U<sub>R</sub></td><td class="manu">5,17 V</td></tr>
+        <tr><td>U<sub>LED1</sub></td><td class="manu">1,92 V</td></tr>
+        <tr><td>U<sub>LED2</sub></td><td class="manu">1,90 V</td></tr>
+        <tr><td>I entre la pile et la résistance</td><td class="manu">11,0 mA</td></tr>
+        <tr><td>I entre la LED 1 et la LED 2</td><td class="manu">11,0 mA</td></tr>
+      </tbody></table></div></div>
+      <div class="com">Un tableau propre, <b>chaque valeur avec son unité</b>, l'endroit de chaque mesure précisé.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Calcul</h3>
+      <p class="manu">1. Données : U<sub>R</sub> = 5,17 V ; U<sub>LED1</sub> = 1,92 V ; U<sub>LED2</sub> = 1,90 V ; U<sub>pile</sub> = 9,00 V.<br>
+      2. Formule : U<sub>pile</sub> = U<sub>R</sub> + U<sub>LED1</sub> + U<sub>LED2</sub><br>
+      3. Remplacement : U = 5,17 + 1,92 + 1,90<br>
+      4. Résultat : U = 8,99 V, presque égal aux 9,00 V de la pile.<br>
+      Conversion : 11,0 mA = 0,011 A.</p></div>
+      <div class="com">Les 4 étapes sont toutes écrites, et le résultat est <b>comparé</b> à la mesure de la pile.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Analyse</h3>
+      <p class="manu">Les LED ne reçoivent pas 4,5 V chacune : elles reçoivent environ 1,9 V, et c'est la résistance qui prend le plus de tension. Mais si on additionne toutes les tensions, on retrouve celle de la pile. Le courant est le même aux deux endroits : dans un tuyau sans embranchement, le débit ne change pas.</p></div>
+      <div class="com">L'élève explique ce qu'il voit <b>à partir de ses chiffres</b>, et réutilise l'image de la rivière.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Conclusion</h3>
+      <p class="manu">Mon hypothèse était <b>fausse sur les deux points</b>. La tension de la pile ne se partage pas en parts égales : elle se répartit entre les composants, et la somme de leurs tensions est égale à la tension de la pile. Le courant, lui, est le même partout dans un circuit série.</p></div>
+      <div class="com">Un verdict clair (confirmée ou infirmée) <b>pour chaque point</b>, et la règle trouvée, écrite en une phrase.</div></div>
+
+    <div class="ex"><div class="txt"><h3>Regard critique</h3>
+      <p class="manu">Il manque 0,01 V : c'est sûrement dû à l'arrondi de l'affichage du multimètre et aux fils. Si je refaisais le labo, je mesurerais aussi avec 3 LED pour voir si la règle marche encore.</p></div>
+      <div class="com">L'élève explique un petit écart sans le cacher, et propose une suite.</div></div>
+  </div>
+</section>
+
+<!-- ===================== GRILLE ===================== -->
+<section id="grille" hidden>
+  <div class="card">
+    <h2>Comment ton rapport est évalué <span class="muted small">(sur 20)</span></h2>
+    <div class="tw"><table>
+      <thead><tr><th>Critère</th><th>Ce qu'on regarde</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td>Hypothèse</td><td>Écrite <b>avant</b> les mesures, avec une justification. Une hypothèse fausse n'est pas pénalisée.</td><td>3</td></tr>
+        <tr><td>Mesures</td><td>Toutes les mesures, appareil bien placé, chaque valeur avec son unité.</td><td>4</td></tr>
+        <tr><td>Calculs</td><td>Méthode en 4 étapes complète, conversion juste.</td><td>3</td></tr>
+        <tr><td>Analyse et conclusion</td><td>Tu compares ton hypothèse à tes résultats, point par point, et tu réponds à la question de recherche.</td><td>5</td></tr>
+        <tr><td>Diagnostic de l'enquête</td><td>Bon élément désigné, justifié par les mesures, mesure de contrôle faite.</td><td>3</td></tr>
+        <tr><td>Présentation et regard critique</td><td>Rapport complet et lisible, vocabulaire juste, limites du simulateur.</td><td>2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Les bonus ne comptent pas dans les 20 points : chacun validé te rapporte 1 point sur ta fiche de points.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  const CLE = 'labo-guirlande.v1';
+  const MESURES = [['Upile','U<sub>pile</sub>','V'],['UR','U<sub>R</sub> (résistance)','V'],['U1','U<sub>LED1</sub>','V'],['U2','U<sub>LED2</sub>','V'],['U3','U<sub>LED3</sub>','V'],['Ia','I entre la pile et la résistance','mA'],['Ib','I entre la LED 2 et la LED 3','mA']];
+  const COLS = ['ref','A','B'];
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(CLE) || '{}') || {}; } catch(e) { d = {}; }
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(d)); etat('Enregistré sur cet appareil.'); } catch(e) { etat('Impossible d’enregistrer sur cet appareil : imprime ton rapport avant de fermer.'); } };
+  const etat = t => { const e = document.getElementById('etat'); if (e) e.textContent = t; };
+
+  /* onglets */
+  const tabs = document.querySelectorAll('[data-tab]');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    document.querySelectorAll('section').forEach(s => s.hidden = s.id !== b.dataset.tab);
+    window.scrollTo(0, 0);
+  }));
+
+  /* tableau des mesures */
+  const tb = document.querySelector('#mesures tbody');
+  tb.innerHTML = MESURES.map(([k, l, u]) => `<tr><td>${l}</td>${COLS.map(c => `<td><input type="number" step="any" inputmode="decimal" data-k="m_${k}_${c}" aria-label="${l.replace(/<[^>]+>/g, '')} ${c === 'ref' ? 'référence' : 'essai ' + c}"></td>`).join('')}<td>${u}</td></tr>`).join('');
+
+  /* champs : remplir et enregistrer */
+  const champs = document.querySelectorAll('[data-k]');
+  champs.forEach(el => {
+    const k = el.dataset.k;
+    if (d[k] != null) el.value = d[k];
+    el.addEventListener('input', () => { if (el.readOnly) return; d[k] = el.value; sauver(); if (k.startsWith('m_')) somme(); });
+    el.addEventListener('change', () => { if (el.readOnly) return; d[k] = el.value; sauver(); });
+  });
+
+  /* somme des tensions du circuit de référence, pour aider à vérifier la loi */
+  function somme() {
+    const n = k => parseFloat(String(d['m_' + k + '_ref'] || '').replace(',', '.'));
+    const parts = ['UR', 'U1', 'U2', 'U3'].map(n), p = n('Upile');
+    const s = document.getElementById('somme');
+    if (parts.some(isNaN)) { s.textContent = ''; return; }
+    const t = parts.reduce((a, b) => a + b, 0);
+    s.textContent = 'Référence : U\u1D63 + U\u2081 + U\u2082 + U\u2083 = ' + t.toFixed(2).replace('.', ',') + ' V' + (isNaN(p) ? '' : ' · U pile = ' + p.toFixed(2).replace('.', ',') + ' V');
+  }
+  somme();
+
+  /* l'hypothèse se valide une fois, avant la suite du rapport */
+  const hyp = [...document.querySelectorAll('[data-hyp]')];
+  const suite = document.getElementById('suite');
+  function appliquerVerrou() {
+    const v = !!d.hypOk;
+    hyp.forEach(h => h.readOnly = v);
+    suite.classList.toggle('bloque', !v);
+    document.getElementById('hyp-valider').hidden = v;
+    document.getElementById('hyp-aide').textContent = v ? '' : 'Écris les trois parties avec un « parce que ». Ensuite, elles ne se modifient plus.';
+    document.getElementById('hyp-etat').innerHTML = v ? `<span class="verrou">validée le ${new Date(d.hypOk).toLocaleString('fr-BE', {dateStyle: 'short', timeStyle: 'short'})}</span>` : '';
+  }
+  document.getElementById('hyp-valider').addEventListener('click', () => {
+    const vides = hyp.filter(h => h.value.trim().length < 10);
+    if (vides.length) { document.getElementById('hyp-aide').textContent = 'Complète les trois parties de ton hypothèse (avec une raison) avant de valider.'; vides[0].focus(); return; }
+    d.hypOk = Date.now(); sauver(); appliquerVerrou();
+  });
+  appliquerVerrou();
+
+  document.getElementById('imprimer').addEventListener('click', () => {
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('imprime', s.id === 'rapport'));
+    window.print();
+  });
+  document.getElementById('effacer').addEventListener('click', () => {
+    const b = document.getElementById('effacer');
+    if (b.dataset.sur !== '1') { b.dataset.sur = '1'; b.textContent = 'Clique encore pour tout effacer'; setTimeout(() => { b.dataset.sur = ''; b.textContent = 'Tout effacer'; }, 4000); return; }
+    d = {}; sauver(); champs.forEach(el => el.value = ''); appliquerVerrou(); somme(); b.dataset.sur = ''; b.textContent = 'Tout effacer';
+  });
+})();
+</script>
+</body>
+</html>

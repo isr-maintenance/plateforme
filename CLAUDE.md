@@ -230,6 +230,12 @@ Trois cours ont des chapitres dans la plateforme : **Électricité 4e** (`4-elec
 - **Ouverture dans la plateforme** : `APPS` (`js/pages.js`). Avec `panel:true`, l'app s'ouvre dans un panneau plein écran (`openPanel`), sinon dans un nouvel onglet. Les trois apps ont `panel:true` : chacune sait qu'elle est dans la plateforme (`#plateforme&embed` : pas de bouton « ← Plateforme »). Le Banc et le Labo Arduino ouvrent un défi précis (`#defi=…`) et signalent leurs défis réussis (`postMessage` `{src, type:'reussi', k, complet, titre}` vers `https://isr-maintenance.github.io`) ; le Dossier TP n'a pas de défis. Les outils de la plateforme (`outils/…` : Lois de base, Simulateur PLC) s'ouvrent aussi dans le panneau.
 
 
+## Le labo « La guirlande en panne » (3TT, sciences industrielles)
+
+- Fichier unique `outils/labo-guirlande.html`, carte `guirlande` de `MODULES` (`js/pages.js`), visible seulement des classes 3TT (`pour:c=>/^3tt/.test(c)`) et des profs. Électricité 3TT (cours Classroom de Baptiste Renard), Monde 2 : la tension en série.
+- Onglets : le labo (objectif, question de recherche, déroulement en 5 étapes, bonus), mon rapport (hypothèse validée une seule fois avant la suite, tableau des mesures, calcul en 4 étapes, conclusion point par point, bon d'intervention, regard critique ; enregistré sur l'appareil, `localStorage` `labo-guirlande.v1`, remis en PDF par l'impression), exemple de rapport (autre expérience : deux LED en série sans panne, commenté), grille sur 20.
+- Le simulateur (fait par Logan avec Claude) sera branché plus tard dans l'onglet « Le labo ». L'exemple de rapport ne doit jamais porter sur la guirlande en panne : il ne donne pas les réponses du labo.
+
 ## Le Simulateur PLC (Philippe Dachelet)
 
 - **Fichier unique** : `outils/simulateur-plc.html` (HTML, CSS et script dans le même fichier). Il s'ouvre dans le panneau de la plateforme depuis Outils (carte `plc` de `MODULES`, `js/pages.js`). Auteur : Philippe Dachelet.
