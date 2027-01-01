@@ -78,6 +78,9 @@ td input[type=text]{width:92px;padding:5px 6px}
   textarea{min-height:0;height:auto;overflow:visible}
 }
 </style>
+<script src="../js/config.js?v=2"></script>
+<script src="../js/api-core.js?v=18"></script>
+<script src="../js/api.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -91,6 +94,7 @@ td input[type=text]{width:92px;padding:5px 6px}
   <button role="tab" aria-selected="false" data-tab="rapport">Mon rapport</button>
   <button role="tab" aria-selected="false" data-tab="exemple">Exemple de rapport</button>
   <button role="tab" aria-selected="false" data-tab="grille">Comment je suis évalué</button>
+  <button role="tab" aria-selected="false" data-tab="recus" hidden id="tab-recus">Rapports reçus</button>
 </nav>
 
 <!-- ===================== LE LABO ===================== -->
@@ -158,7 +162,8 @@ td input[type=text]{width:92px;padding:5px 6px}
 
 <!-- ===================== MON RAPPORT ===================== -->
 <section id="rapport" hidden>
-  <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Pour le remettre, envoie-le à ton prof par mail ou télécharge-le (en bas de page).</div>
+  <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Quand il est fini, remets-le à ton prof sur la plateforme (en bas de page).</div>
+  <div class="note good noprint" id="retour-prof" hidden></div>
 
   <div class="card">
     <h2>1. Identification</h2>
@@ -280,13 +285,11 @@ td input[type=text]{width:92px;padding:5px 6px}
 
   <div class="card noprint" id="envoi">
     <h2>Remettre mon rapport</h2>
-    <label class="f" for="r-prof">Adresse mail de ton prof <span class="small muted">(celle de l'école, donnée en classe)</span></label>
-    <input type="text" id="r-prof" data-k="mailProf" inputmode="email" autocomplete="off" placeholder="prenom.nom@…">
+    <p id="remise-etat" class="small muted">Connexion à la plateforme…</p>
     <div class="row">
-      <button class="btn primary" type="button" id="envoyer">✉ Envoyer à mon prof par mail</button>
-      <button class="btn" type="button" id="telecharger">⬇ Télécharger mon rapport (Word)</button>
+      <button class="btn primary" type="button" id="remettre" hidden>📤 Remettre mon rapport à mon prof</button>
+      <button class="btn" type="button" id="connexion" hidden>Se connecter</button>
     </div>
-    <p class="small muted" id="envoi-aide">« Envoyer » ouvre un mail déjà rempli dans ta messagerie de l'école : vérifie-le, puis clique sur Envoyer. « Télécharger » te donne un fichier à déposer dans le devoir Classroom si ton prof le demande.</p>
   </div>
 
   <div class="row noprint">
@@ -373,6 +376,15 @@ td input[type=text]{width:92px;padding:5px 6px}
     <p class="small muted">Les bonus ne comptent pas dans les 20 points : chacun validé te rapporte 1 point sur ta fiche de points.</p>
   </div>
 </section>
+<!-- ===================== VUE PROF ===================== -->
+<section id="recus" hidden>
+  <div class="card">
+    <h2>Rapports reçus <span class="muted small">(classes de 3TT)</span></h2>
+    <p class="small muted">Clique un rapport remis pour le lire et le noter. « Publier » montre la note et tes remarques à l'élève ; « Rendre » lui permet de le corriger et de le remettre à nouveau.</p>
+    <div class="tw"><table id="liste-recus"><thead><tr><th>Élève</th><th>Classe</th><th>État</th><th></th></tr></thead><tbody><tr><td colspan="4" class="muted">Chargement…</td></tr></tbody></table></div>
+  </div>
+  <div class="card" id="lecture" hidden></div>
+</section>
 </div>
 
 <script>
@@ -456,33 +468,102 @@ td input[type=text]{width:92px;padding:5px 6px}
       '', 'BONUS', 'B1 : ' + val('b1'), 'B2 : ' + val('b2'), 'B3 : ' + val('b3')
     ].join('\n');
   }
-  const aideEnvoi = t => { document.getElementById('envoi-aide').textContent = t; };
-  document.getElementById('envoyer').addEventListener('click', async () => {
-    const to = String(d.mailProf || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(to)) { aideEnvoi('Écris d’abord l’adresse mail de ton prof.'); document.getElementById('r-prof').focus(); return; }
-    if (!d.hypOk) { aideEnvoi('Valide d’abord ton hypothèse (partie 3) : un rapport sans hypothèse n’est pas complet.'); return; }
-    const sujet = 'Rapport de labo « La guirlande en panne » — ' + val('nom') + ' (' + val('classe') + ')';
-    let corps = rapportTexte();
-    // un mail trop long ne passe pas dans le lien : on le copie, l'élève le colle
-    if (corps.length > 5500) {
-      let copie = false; try { await navigator.clipboard.writeText(corps); copie = true; } catch (e) {}
-      corps = copie ? 'Mon rapport est trop long pour être rempli tout seul : je le colle ici (Ctrl + V).\n\n' : 'Mon rapport est trop long pour le mail : je le joins en fichier Word (bouton « Télécharger »).\n\n';
-      aideEnvoi(copie ? 'Ton rapport est long : il est copié. Dans le mail qui s’ouvre, clique dans le texte et colle-le avec Ctrl + V, puis envoie.' : 'Ton rapport est trop long pour le mail : télécharge-le et joins le fichier au mail.');
-    } else aideEnvoi('Le mail s’ouvre dans un nouvel onglet : vérifie-le, puis clique sur Envoyer.');
-    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
-    const w = window.open(url, '_blank');
-    if (!w) location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  /* ---------- remise sur la plateforme (serveur : rapportSave, type « travail », cours « labo-guirlande ») ---------- */
+  const RID = 'labo-guirlande', API_ = () => (typeof API !== 'undefined' ? API : null);
+  const coupe = t => t.length > 2990 ? t.slice(0, 2990) + '…' : t;
+  function versServeur() {       // les parties du rapport rangées dans les champs que le serveur garde (3000 caractères chacun)
+    const L = rapportTexte().split('\n'), bloc = (de, a) => { const i = L.findIndex(l => l.startsWith(de)), j = a ? L.findIndex(l => l.startsWith(a)) : L.length; return L.slice(i, j < 0 ? L.length : j).join('\n').trim(); };
+    return { type: 'travail', course: RID, sujet: 'Labo — La guirlande en panne', num: String(d.classe || '').slice(0, 40),
+      objectifs: coupe(bloc('RAPPORT DE LABORATOIRE', '4. MATÉRIEL')), materiel: coupe(bloc('4. MATÉRIEL', '6. RÉSULTATS')),
+      annexe: coupe(bloc('6. RÉSULTATS', '8. ANALYSE')), problemes: coupe(bloc('8. ANALYSE', '10. DIAGNOSTIC')),
+      panne: coupe(bloc('10. DIAGNOSTIC', '11. REGARD')), solution: coupe(bloc('11. REGARD', 'BONUS')), description: coupe(bloc('BONUS')) };
+  }
+  const remEtat = t => { document.getElementById('remise-etat').innerHTML = t; };
+  let moi = null, serveur = null;
+  function verrouRemis(oui) {
+    champs.forEach(el => { if (el.id !== 'r-prof') el.readOnly = oui || (el.dataset.hyp != null && !!d.hypOk); if (el.tagName === 'SELECT') el.disabled = oui; });
+  }
+  function afficherRemise() {
+    const b = document.getElementById('remettre'), r = serveur, rp = document.getElementById('retour-prof');
+    b.hidden = !moi || moi.role === 'prof'; document.getElementById('connexion').hidden = !!moi;
+    document.getElementById('effacer').hidden = !!(r && r.remis);
+    rp.hidden = true;
+    if (!moi) { remEtat('Pour remettre ton rapport, connecte-toi avec ton compte de l’école.'); return; }
+    if (moi.role === 'prof') { remEtat('Tu es connecté comme prof : les rapports des élèves sont dans l’onglet « Rapports reçus ».'); return; }
+    if (r && r.prof && (r.pub || !r.remis)) {
+      rp.hidden = false;
+      rp.innerHTML = '<b>Retour de ton prof' + (r.pub && r.prof.total !== '' && r.prof.total != null ? ' · ' + String(Math.round(r.prof.total / 5 * 10) / 10).replace('.', ',') + ' / 20' : '') + '</b><br>' + (r.prof.remarques ? r.prof.remarques.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>') : '—');
+    }
+    if (r && r.remis) { b.hidden = true; verrouRemis(true); remEtat('✓ Remis le ' + new Date(r.remis).toLocaleString('fr-BE', {dateStyle: 'short', timeStyle: 'short'}) + (r.pub ? ' · corrigé' : ' · en attente de correction') + '. Il ne se modifie plus, sauf si ton prof te le rend.'); }
+    else { verrouRemis(false); appliquerVerrou(); remEtat(r && r.prof ? 'Ton prof t’a rendu ton rapport : corrige-le, puis remets-le à nouveau.' : 'Quand ton rapport est complet, remets-le : ton prof le reçoit sur la plateforme.'); }
+  }
+  document.getElementById('connexion').addEventListener('click', () => API_() && API_().loginGoogle());
+  document.getElementById('remettre').addEventListener('click', async () => {
+    if (!d.hypOk) { remEtat('Valide d’abord ton hypothèse (partie 3) : un rapport sans hypothèse n’est pas complet.'); return; }
+    const b = document.getElementById('remettre');
+    if (b.dataset.sur !== '1') { b.dataset.sur = '1'; b.textContent = 'Confirmer : je remets mon rapport (il ne se modifiera plus)'; setTimeout(() => { b.dataset.sur = ''; b.textContent = '📤 Remettre mon rapport à mon prof'; }, 5000); return; }
+    b.disabled = true; remEtat('Envoi…');
+    try {
+      const r = await API_().call('rapportSave', {id: RID, r: versServeur(), remettre: true});
+      if (!r.ok) throw new Error(r.msg || 'refusé');
+      const g = await API_().call('rapportGet', {id: RID}); serveur = g.ok ? g.r : {remis: r.remis};
+    } catch (e) { remEtat('Envoi impossible : ' + (e.message || e) + '. Ton rapport reste sur cet appareil, réessaie dans un instant.'); }
+    b.disabled = false; b.dataset.sur = ''; b.textContent = '📤 Remettre mon rapport à mon prof'; afficherRemise();
   });
-  document.getElementById('telecharger').addEventListener('click', () => {
-    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const html = '<html><head><meta charset="utf-8"><title>Rapport de labo</title></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">'
-      + rapportTexte().split('\n').map(l => /^([0-9]+\.|RAPPORT|BONUS)/.test(l) ? '<h3>' + esc(l) + '</h3>' : '<p style="margin:2pt 0">' + esc(l) + '</p>').join('') + '</body></html>';
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + html], {type: 'application/msword'}));
-    a.download = 'Rapport labo guirlande - ' + (String(d.nom || 'eleve').replace(/[^\wÀ-ÿ -]/g, '').trim() || 'eleve') + '.doc';
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    aideEnvoi('Fichier téléchargé : dépose-le dans le devoir Classroom, ou joins-le au mail.');
-  });
+
+  /* ---------- vue prof : les rapports des classes de 3TT ---------- */
+  const escH = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const nomDe = m => m.split('@')[0].replace(/\.student\d*$/, '').split('.').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  let boot = null;
+  async function vueProf() {
+    document.getElementById('tab-recus').hidden = false;
+    const tb = document.querySelector('#liste-recus tbody');
+    try { const b = await API_().call('boot'); boot = b && b.ok ? Object.assign({ok: true}, b.data) : b; } catch (e) { boot = null; }
+    if (!boot || !boot.ok) { tb.innerHTML = '<tr><td colspan="4" class="muted">Impossible de lire la liste des élèves.</td></tr>'; return; }
+    const E = boot.eleves || {}, R = boot.rapports || {};
+    const el = Object.keys(E).filter(m => /^3tt/.test((E[m] && E[m].classe) || '')).sort((a, b) => ((E[a].classe || '') + nomDe(a)).localeCompare((E[b].classe || '') + nomDe(b), 'fr'));
+    if (!el.length) { tb.innerHTML = '<tr><td colspan="4" class="muted">Aucun élève de 3TT.</td></tr>'; return; }
+    tb.innerHTML = el.map(m => { const x = (R[m] || {})[RID];
+      const et = !x ? '<span class="muted">pas remis</span>' : x.pub ? 'corrigé' + (x.note != null ? ' · ' + String(Math.round(x.note / 5 * 10) / 10).replace('.', ',') + ' / 20' : '') : x.remis ? '<b>à corriger</b>' : 'rendu à l’élève';
+      return `<tr><td>${escH(nomDe(m))}</td><td>${escH(E[m].classe)}</td><td>${et}</td><td>${x ? `<button class="btn" type="button" data-lire="${escH(m)}">Lire</button>` : ''}</td></tr>`; }).join('');
+    tb.querySelectorAll('[data-lire]').forEach(b => b.onclick = () => lire(b.dataset.lire));
+  }
+  async function lire(mail) {
+    const z = document.getElementById('lecture'); z.hidden = false; z.innerHTML = '<p class="muted">Chargement…</p>';
+    let r; try { const g = await API_().call('rapportProf', {mail, id: RID}); r = g.ok ? g.r : null; } catch (e) { r = null; }
+    if (!r) { z.innerHTML = '<p class="muted">Rapport introuvable.</p>'; return; }
+    const txt = ['objectifs', 'materiel', 'annexe', 'problemes', 'panne', 'solution', 'description'].map(k => r[k] || '').join('\n\n');
+    const p = r.prof || {};
+    z.innerHTML = `<h2>${escH(nomDe(mail))} <span class="muted small">${r.remis ? 'remis le ' + new Date(r.remis).toLocaleString('fr-BE', {dateStyle: 'short', timeStyle: 'short'}) : 'rendu à l’élève'}</span></h2>
+      <pre style="white-space:pre-wrap;font:15px/1.5 var(--font);background:var(--plate);padding:12px;border-radius:8px;margin:0">${escH(txt)}</pre>
+      <h3>Ma correction</h3>
+      <div class="grid3"><div><label class="f" for="p-note">Note / 20</label><input type="text" inputmode="decimal" id="p-note" value="${p.total !== '' && p.total != null ? String(p.total / 5).replace('.', ',') : ''}"></div></div>
+      <label class="f" for="p-rem">Remarques pour l'élève</label><textarea id="p-rem" style="min-height:110px">${escH(p.remarques || '')}</textarea>
+      <div class="row"><button class="btn primary" type="button" id="p-pub">Enregistrer et publier</button><button class="btn" type="button" id="p-save">Enregistrer sans publier</button><button class="btn" type="button" id="p-rendre">Rendre à l'élève pour correction</button><span class="small muted" id="p-etat"></span></div>
+      <p class="small muted">Un rapport rendu redevient modifiable pour l'élève, mais il ne voit tes remarques qu'une fois le rapport publié : dis-lui en classe ce qu'il doit compléter.</p>`;
+    const noter = async (extra) => {
+      const n = parseFloat(String(z.querySelector('#p-note').value).replace(',', '.'));
+      const prof = {remarques: z.querySelector('#p-rem').value, total: isNaN(n) ? '' : Math.max(0, Math.min(20, n)) * 5, criteres: [], comp: {}};
+      z.querySelector('#p-etat').textContent = 'Enregistrement…';
+      try { const a = await API_().call('rapportNoter', Object.assign({mail, id: RID, prof}, extra)); z.querySelector('#p-etat').textContent = a.ok ? 'Enregistré.' : (a.msg || 'Refusé.'); } catch (e) { z.querySelector('#p-etat').textContent = 'Erreur : ' + (e.message || e); }
+      vueProf();
+    };
+    z.querySelector('#p-pub').onclick = () => noter({pub: true});
+    z.querySelector('#p-save').onclick = () => noter({});
+    z.querySelector('#p-rendre').onclick = async () => { await noter({}); try { await API_().call('rapportNoter', {mail, id: RID, rendre: true}); z.querySelector('#p-etat').textContent = 'Rendu à l’élève.'; } catch (e) {} vueProf(); };
+    z.scrollIntoView({behavior: 'smooth'});
+  }
+
+  /* ---------- au démarrage : qui est connecté ? ---------- */
+  (async () => {
+    const A = API_(); if (!A) { remEtat('La plateforme est injoignable : ton rapport reste sur cet appareil.'); return; }
+    try { A.readHash && A.readHash(); } catch (e) {}
+    if (!A.hasToken()) { afficherRemise(); return; }
+    try { const r = await A.call('dessinListe'); moi = r.ok ? r.me : null; } catch (e) { moi = null; }
+    if (moi && moi.role !== 'prof') { try { const g = await A.call('rapportGet', {id: RID}); serveur = g.ok ? g.r : null; } catch (e) { serveur = null; } }
+    afficherRemise();
+    if (moi && moi.role === 'prof') vueProf();
+  })();
 
   document.getElementById('imprimer').addEventListener('click', () => {
     document.querySelectorAll('section').forEach(s => s.classList.toggle('imprime', s.id === 'rapport'));
