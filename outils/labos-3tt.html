@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire 3TT – Plateforme technique</title>
+<style>
+/* Labo de sciences industrielles 3TT : fiche, rapport à compléter, exemple de rapport, grille. Le simulateur viendra s'y brancher. */
+:root{
+  --bg:#eef2f6; --panel:#fbfcfd; --plate:#e2e8ee; --ink:#15202b; --muted:#566573; --line:#a9b7c3;
+  --accent:#c2410c; --accent-soft:#fde8dc; --blue:#1456d8; --blue-soft:#dbe6fb; --good:#17703f; --good-soft:#dcf0e4; --bad:#b3261e; --bad-soft:#f8dedc;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --panel:#16202a; --plate:#223240; --ink:#e7eef4; --muted:#9db0bf; --line:#4a6073;
+  --accent:#fb923c; --accent-soft:#3a2416; --blue:#6aa6ff; --blue-soft:#1d3355; --good:#5fd18d; --good-soft:#15352a; --bad:#ff8a80; --bad-soft:#3d1f1d; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --panel:#16202a; --plate:#223240; --ink:#e7eef4; --muted:#9db0bf; --line:#4a6073;
+  --accent:#fb923c; --accent-soft:#3a2416; --blue:#6aa6ff; --blue-soft:#1d3355; --good:#5fd18d; --good-soft:#15352a; --bad:#ff8a80; --bad-soft:#3d1f1d; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:25px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:18px 0 16px;border-bottom:2px solid var(--line)}
+.tabs button{font:500 15px var(--font);padding:10px 12px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:19px;margin:0 0 8px}
+.card h3{font-size:16px;margin:14px 0 6px}
+.muted{color:var(--muted)} .small{font-size:14px}
+.question{border-left:5px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:6px;font-weight:600}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);padding:10px 12px;border-radius:6px;margin:10px 0}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)} .note.good{border-color:var(--good);background:var(--good-soft)}
+ol.etapes{padding-left:0;list-style:none;counter-reset:e;margin:0}
+ol.etapes>li{counter-increment:e;position:relative;padding:10px 0 10px 46px;border-top:1px solid var(--plate)}
+ol.etapes>li:first-child{border-top:0}
+ol.etapes>li::before{content:counter(e);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.duree{font:600 13px var(--mono);color:var(--accent);margin-left:6px}
+.schema{font:14px/1.35 var(--mono);background:var(--plate);padding:10px 12px;border-radius:6px;overflow-x:auto;white-space:pre}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+label.f .small{font-weight:400}
+textarea,input[type=text],input[type=number],input[type=date],select{font:15px var(--font);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:68px;resize:vertical}
+textarea[readonly],input[readonly]{background:var(--plate);color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--plate);font-weight:600}
+td input[type=text]{width:92px;padding:5px 6px}
+.btn{font:600 15px var(--font);padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.verrou{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.bloque{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.etape4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:700px){.etape4{grid-template-columns:1fr 1fr}}
+.etape4 label{font-size:13px;font-weight:600;color:var(--muted)}
+.somme{font:600 14px var(--mono);margin-top:6px}
+/* exemple de rapport : le texte de l'élève à gauche, le commentaire du prof à droite */
+.ex{display:grid;grid-template-columns:1fr 230px;gap:14px;border-top:1px solid var(--plate);padding:10px 0}
+.ex:first-of-type{border-top:0}
+.ex .txt h3{margin-top:0}
+.ex .com{font-size:14px;background:var(--good-soft);border-left:4px solid var(--good);padding:8px 10px;border-radius:6px;align-self:start}
+@media (max-width:700px){.ex{grid-template-columns:1fr}}
+.manu{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--blue)}
+@media print{
+  body{background:#fff;color:#000} .tabs,.noprint,header p{display:none!important}
+  section{display:none!important} section.imprime{display:block!important}
+  .card{border:0;padding:0} .bloque{opacity:1;filter:none}
+  textarea,input{border:0;border-bottom:1px dotted #777;border-radius:0;background:none!important;color:#000!important}
+  textarea{min-height:0;height:auto;overflow:visible}
+}
+
+.labo{display:flex;gap:14px;align-items:flex-start}
+.labo .n{flex:none;width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font:700 20px var(--font);display:flex;align-items:center;justify-content:center}
+.labo h2{margin:0 0 4px;font-size:19px}
+.labo p{margin:0 0 10px}
+a.btn{display:inline-block;text-decoration:none}
+.avenir{border-style:dashed;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Laboratoire</h1>
+  <p>3TT · Sciences industrielles · démarche scientifique : hypothèse, expérience, mesures, rapport</p>
+</header>
+
+<div class="card labo">
+  <div class="n">1</div>
+  <div>
+    <h2>La guirlande en panne</h2>
+    <p class="small muted">Électricité · Monde 2 : la tension · environ 100 minutes · rapport individuel</p>
+    <p>Une guirlande de LED en série ne s’allume plus. Tu poses une hypothèse, tu mesures, tu trouves l’élément coupé et tu rédiges ton rapport, remis à ton prof sur la plateforme.</p>
+    <a class="btn primary" href="labo-guirlande.html">Ouvrir le labo</a>
+  </div>
+</div>
+
+<div class="card avenir small">Les prochains labos s’ajouteront ici, à la suite.</div>
+</div>
+</body>
+</html>

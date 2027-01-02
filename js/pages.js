@@ -302,7 +302,7 @@ const MODULES = {
   plc:{t:'Simulateur PLC',k:'Labo en ligne · ouvert à tous · par Philippe Dachelet',d:'Automate programmé en ladder : contacts, fronts, bobines, tempos, compteurs, comparateurs, PID. En RUN, le courant s’affiche en vert et une maquette animée réagit (convoyeur, cuve, carrefour, perçage, vérins pneumatiques…). Exemples expliqués, avec leur GRAFCET.',c:'var(--meca)',url:'outils/simulateur-plc.html'},
   mesure:{t:'Labo de mesure',k:'Labo en ligne · ouvert à tous',d:'Pied à coulisse (1/10, 1/20 et 1/50), micromètres d’extérieur et d’intérieur, tolérances, cales étalons et multimètres (brancher, régler le calibre, lire l’aiguille et l’afficheur) : explore l’instrument, puis entraîne-toi avec des mesures tirées au hasard et une correction tout de suite.',c:'var(--meca)',url:'outils/labo-mesure.html'},
   dessin:{t:'Atelier de dessin technique',k:'Labo en ligne · ouvert à tous',d:'Une vraie planche en mm (A4 ou A3, cadre et cartouche, échelle au choix) : vues d’une pièce en projection européenne, coupes, demi-coupes, sections, perspectives isométrique et cavalière, cotation. 85 exercices du plus simple au plus difficile, pièces au hasard et mode examen, avec correction automatique, solution et impression à l’échelle.',c:'var(--meca)',url:'outils/atelier-dessin/index.html'},
-  guirlande:{t:'Labo : la guirlande en panne',k:'Labo de sciences industrielles · 3TT',d:'Électricité, Monde 2 (la tension) : une guirlande de LED en série ne s’allume plus. Hypothèse, mesures, diagnostic de la panne et rapport de laboratoire à compléter, avec un exemple de rapport commenté et la grille d’évaluation. Le simulateur arrive bientôt.',c:'var(--elec)',url:'outils/labo-guirlande.html',pour:c=>/^3tt/.test(c)},
+  labo3tt:{t:'Laboratoire',k:'Cours · 3TT',d:'Les labos de sciences industrielles de 3TT.',c:'var(--elec)',url:'outils/labos-3tt.html',horsOutils:true},
   capteurs:{t:'Les capteurs',k:'Cours en ligne · ouvert à tous · par Philippe Dachelet',d:'Cours interactif sur les capteurs, du contact au codeur : détecteurs inductifs, capacitifs, magnétiques, photoélectriques, à ultrasons, effet Hall, codeurs, pressostats, température, niveau, débit, position, sécurité. Chaque chapitre a son banc d’essai animé et son quiz, puis le raccordement des capteurs (couleurs des fils, PNP/NPN) et un guide de choix.',c:'var(--meca)',url:'outils/capteurs/index.html'},
   banc:{t:'Banc de câblage',k:'App · connexion automatique',d:'Simulateur de câblage : l’élève câble un schéma et le teste. Tu entres avec ton compte de la plateforme.',c:'var(--amber)',app:'banc'},
   dossier:{t:'Dossier TP',k:'App · 3QEM et 3Pélec · connexion automatique',d:'Schéma de principe, unifilaire et de câblage, bon de commande avec catalogue, liste d’outillage, photo du schéma fait à la main.',c:'var(--tp)',app:'dossier',pour:cl=>/^(3qem|3pelec)/.test(cl)},
@@ -318,6 +318,7 @@ const APPS = {
   banc:{url:'apps/banc/', sso:true, panel:true},
   dossier:{url:'apps/dossier-tp/', sso:true, panel:true},
   arduino:{url:'apps/arduino/', sso:true, ssoOpt:true, panel:true},
+  labo3tt:{url:'outils/labos-3tt.html', panel:true},   // cours « Laboratoire » de 3TT : la liste des labos
 };
 const appOrigin = k => { try{ return new URL(APPS[k].url, location.href).origin; }catch(e){ return ''; } };
 /* L'app garde sa propre clé (plusieurs mois). Comme elle est à la même adresse que la plateforme, on la lit ici :
@@ -401,7 +402,7 @@ function accesOutil(m){
   const L=((S.modes||{}).accesOutils||{})[m.restreint]||[];
   return !!(S.me && L.includes(String(S.me.mail||'').toLowerCase()));
 }
-function modulesVisibles(){ return Object.entries(MODULES).filter(([k,m])=>accesOutil(m) && (!m.pour || isProf() || m.pour(S.eleveClass||''))); }
+function modulesVisibles(){ return Object.entries(MODULES).filter(([k,m])=>!m.horsOutils && accesOutil(m) && (!m.pour || isProf() || m.pour(S.eleveClass||''))); }
 function accesOutilModal(key){
   const m=MODULES[key], L=new Set(((S.modes.accesOutils||{})[key])||[]);
   const els=Object.keys(S.eleves||{}).sort((a,b)=>nomEl(a).localeCompare(nomEl(b),'fr'));
