@@ -65,34 +65,6 @@ const lire = () => ({ courant: stockage.lire('simu.courant', null), liste: stock
 const ecrire = (d) => { stockage.ecrire('simu', d.liste); stockage.ecrire('simu.courant', d.courant); };
 const nouvelId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
-/* ---------- exemples ---------- */
-const EXEMPLES = {
-  serie: { nom: 'Série : pile, 2 résistances, ampèremètre', comps: [
-    { id: 'e1', t: 'V', x: 2, y: 8, rot: 3, val: 12, nom: 'E' }, { id: 'r1', t: 'R', x: 4, y: 4, rot: 0, val: 100, nom: 'R1' },
-    { id: 'a1', t: 'A', x: 8, y: 4, rot: 0, nom: 'A' }, { id: 'r2', t: 'R', x: 12, y: 4, rot: 1, val: 200, nom: 'R2' },
-    { id: 'k1', t: 'S', x: 12, y: 8, rot: 1, ferme: true, nom: 'K' }],
-    fils: [[2, 6, 2, 4], [2, 4, 4, 4], [6, 4, 8, 4], [10, 4, 12, 4], [12, 6, 12, 8], [12, 10, 2, 10], [2, 10, 2, 8]] },
-  parallele: { nom: 'Parallèle : 2 lampes et leurs interrupteurs', comps: [
-    { id: 'e1', t: 'V', x: 2, y: 8, rot: 3, val: 12, nom: 'E' }, { id: 'k1', t: 'S', x: 6, y: 4, rot: 0, ferme: true, nom: 'K1' },
-    { id: 'l1', t: 'L', x: 10, y: 6, rot: 1, un: 12, pn: 6, nom: 'L1' }, { id: 'k2', t: 'S', x: 12, y: 4, rot: 0, ferme: false, nom: 'K2' },
-    { id: 'l2', t: 'L', x: 16, y: 6, rot: 1, un: 12, pn: 12, nom: 'L2' }],
-    fils: [[2, 6, 2, 4], [2, 4, 6, 4], [8, 4, 10, 4], [10, 4, 10, 6], [10, 4, 12, 4], [14, 4, 16, 4], [16, 4, 16, 6], [10, 8, 10, 10], [16, 8, 16, 10], [16, 10, 2, 10], [2, 10, 2, 8]] },
-  diviseur: { nom: 'Pont diviseur de tension et voltmètre', comps: [
-    { id: 'e1', t: 'V', x: 2, y: 8, rot: 3, val: 10, nom: 'E' }, { id: 'r1', t: 'R', x: 8, y: 4, rot: 1, val: 4700, nom: 'R1' },
-    { id: 'r2', t: 'R', x: 8, y: 8, rot: 1, val: 2200, nom: 'R2' }, { id: 'v1', t: 'U', x: 12, y: 8, rot: 1, nom: 'V' }, { id: 'g1', t: 'G', x: 8, y: 12, rot: 0, nom: 'M' }],
-    fils: [[2, 6, 2, 4], [2, 4, 8, 4], [8, 6, 8, 8], [8, 6, 12, 6], [12, 6, 12, 8], [8, 10, 8, 12], [12, 10, 12, 12], [12, 12, 2, 12], [2, 12, 2, 8]] },
-  mixte: { nom: 'Montage mixte', comps: [
-    { id: 'e1', t: 'V', x: 2, y: 8, rot: 3, val: 24, nom: 'E' }, { id: 'r1', t: 'R', x: 4, y: 4, rot: 0, val: 100, nom: 'R1' },
-    { id: 'r2', t: 'R', x: 10, y: 6, rot: 1, val: 300, nom: 'R2' }, { id: 'r3', t: 'R', x: 14, y: 6, rot: 1, val: 150, nom: 'R3' },
-    { id: 'a1', t: 'A', x: 6, y: 4, rot: 0, nom: 'A' }],
-    fils: [[2, 6, 2, 4], [8, 4, 14, 4], [10, 4, 10, 6], [14, 4, 14, 6], [10, 8, 10, 10], [14, 8, 14, 10], [14, 10, 2, 10], [2, 10, 2, 8]] },
-  diodes: { nom: 'Diodes : une LED allumée, une diode bloquée', comps: [
-    { id: 'e1', t: 'V', x: 2, y: 8, rot: 3, val: 9, nom: 'E' }, { id: 'r1', t: 'R', x: 4, y: 4, rot: 0, val: 470, nom: 'R1' },
-    { id: 'h1', t: 'H', x: 8, y: 6, rot: 1, coul: 'rouge', nom: 'D1' }, { id: 'd2', t: 'D', x: 16, y: 6, rot: 3, vs: 0.7, nom: 'D2' },
-    { id: 'h3', t: 'H', x: 16, y: 6, rot: 1, coul: 'vert', nom: 'D3' }],
-    fils: [[2, 6, 2, 4], [2, 4, 4, 4], [6, 4, 8, 4], [8, 4, 16, 4], [8, 4, 8, 6], [8, 8, 8, 10], [16, 8, 16, 10], [16, 10, 2, 10], [2, 10, 2, 8]] },
-};
-
 /* ---------- dessin SVG ---------- */
 const STYLE = `
 .sg{stroke:#d9dee6;stroke-width:1}
@@ -285,7 +257,6 @@ export async function vueSimulateur(el) {
       <button class="btn" data-a="nouveau" type="button">+ Nouveau</button>
       <button class="btn" data-a="renommer" type="button">Renommer</button>
       <button class="btn" data-a="supprimer-c" type="button">${icone('croix')} Supprimer</button>
-      <select class="sim-ex" aria-label="Exemples"><option value="">Exemples…</option>${Object.entries(EXEMPLES).map(([k, x]) => `<option value="${k}">${esc(x.nom)}</option>`).join('')}</select>
       <span class="sim-sep"></span>
       <button class="btn icon" data-a="annuler" type="button" title="Annuler (Ctrl+Z)">↶</button>
       <button class="btn icon" data-a="retablir" type="button" title="Rétablir (Ctrl+Y)">↷</button>
@@ -675,10 +646,6 @@ export async function vueSimulateur(el) {
     palette(); setMode('sel');
   });
   el.querySelector('.sim-liste').addEventListener('change', (ev) => { const c = lire().liste[ev.target.value]; if (c) ouvrir(c); });
-  el.querySelector('.sim-ex').addEventListener('change', (ev) => {
-    const x = EXEMPLES[ev.target.value]; ev.target.value = ''; if (!x) return;
-    ouvrir({ id: nouvelId(), nom: x.nom, comps: structuredClone(x.comps), fils: structuredClone(x.fils) });
-  });
   el.querySelectorAll('[data-aff]').forEach((cb) => cb.addEventListener('change', () => { aff[cb.dataset.aff] = cb.checked; stockage.ecrire('simu.aff', aff); dessiner(); }));
 
   // premier affichage

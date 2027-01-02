@@ -17,13 +17,20 @@
    Diodes : modèle à seuil du cours (bloquée = circuit ouvert ; passante =
    source de tension vs + très petite résistance). On devine l'état de
    chaque diode, on résout, on corrige les diodes mal devinées, on recommence.
+   Plateforme ISR (janvier 2027) : réglages pour les circuits coupés. Avant, l'écart entre un fil
+   (1e-4 Ω) et une diode bloquée (1e-12 S) dépassait la précision des nombres : une LED coupée
+   donnait 7,2 V au lieu de 9 V. Maintenant fil 1e-3 Ω, diode bloquée en inverse 1 GΩ (GOFF),
+   diode sous son seuil dans le sens direct 100 kΩ (GOFF_D) : la diode bloquée en inverse prend
+   toute la tension, comme dans le cours ; une diode « passante » presque sans courant (< 0,1 µA)
+   redevient bloquée. Vérifié : guirlande normale, LED coupée, résistance coupée, LED à l'envers,
+   deux LED coupées, avec de vrais voltmètres posés.
    ===================================================================== */
 
-export const RFIL = 1e-4;            // Ω : fil, ampèremètre, interrupteur fermé
-const GMIN = 1e-12;                  // S : fuite vers la masse (nœuds en l'air)
+export const RFIL = 1e-3;            // Ω : fil, ampèremètre, interrupteur fermé
+const GMIN = 1e-11;                  // S : fuite vers la masse (nœuds en l'air)
 export const LONG = 2;               // longueur d'un composant (carreaux)
 const DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-const RD = 0.05, GOFF = 1e-12;       // diode passante (Ω) ; diode bloquée (S)
+const RD = 0.05, GOFF = 1e-9, GOFF_D = 1e-5;       // diode passante (Ω) ; diode bloquée (S)
 export const LED = { rouge: [1.8, '#e53935'], orange: [1.9, '#fb8c00'], jaune: [2.0, '#fdd835'], vert: [2.2, '#43a047'], bleu: [3.0, '#1e88e5'], blanc: [3.2, '#cfd8dc'] };
 export const seuil = (c) => (c.vs ?? (c.t === 'H' ? (LED[c.coul] || LED.rouge)[0] : 0.7));   // LED : seuil de sa couleur, sauf valeur donnée
 
@@ -90,7 +97,7 @@ export function resoudre(circuit) {
       if (e.k === 'R') ajG(e.a, e.b, 1 / e.val);
       else if (e.k === 'I') ajI(e.a, e.b, e.val);
       else if (e.k === 'D') {
-        if (e.etat === 'off') ajG(e.a, e.b, GOFF);
+        if (e.etat === 'off') ajG(e.a, e.b, e.inv ? GOFF : GOFF_D);
         else { const g = 1 / RD; ajG(e.a, e.b, g); ajI(e.a, e.b, -g * (e.etat === 'fwd' ? e.vs : -e.vz)); }
       }
     }
@@ -104,7 +111,7 @@ export function resoudre(circuit) {
   };
   const courantD = (e, x) => {
     const u = (e.a < 0 ? 0 : x[e.a]) - (e.b < 0 ? 0 : x[e.b]);
-    if (e.etat === 'off') return u * GOFF;
+    if (e.etat === 'off') return u * (e.inv ? GOFF : GOFF_D);
     return (u - (e.etat === 'fwd' ? e.vs : -e.vz)) / RD;
   };
   let x = null;
@@ -112,14 +119,15 @@ export function resoudre(circuit) {
     x = construire();
     if (!x) break;
     // on corrige UNE diode à la fois (la plus « fausse ») : évite les oscillations
+    let bouge = false; for (const e of diodes) if (e.etat === 'off') { const u = (e.a < 0 ? 0 : x[e.a]) - (e.b < 0 ? 0 : x[e.b]); const inv = u < -1e-9; if (inv !== !!e.inv) { e.inv = inv; bouge = true; } } if (bouge) continue;
     let pire = null, ecart = 1e-9;
     for (const e of diodes) {
       const u = (e.a < 0 ? 0 : x[e.a]) - (e.b < 0 ? 0 : x[e.b]); const i = courantD(e, x);
       let nv = null, d = 0;
       if (e.etat === 'off' && u > e.vs + 1e-9) { nv = 'fwd'; d = u - e.vs; }
       else if (e.etat === 'off' && e.vz != null && -u > e.vz + 1e-9) { nv = 'rev'; d = -u - e.vz; }
-      else if (e.etat === 'fwd' && i < -1e-9) { nv = 'off'; d = -i * RD; }
-      else if (e.etat === 'rev' && i > 1e-9) { nv = 'off'; d = i * RD; }
+      else if (e.etat === 'fwd' && i < 1e-7) { nv = 'off'; d = Math.max(1e-6, -i * RD); }
+      else if (e.etat === 'rev' && i > 1e-12) { nv = 'off'; d = i * RD; }
       if (nv && d > ecart) { ecart = d; pire = [e, nv]; }
     }
     if (!pire) break;
@@ -150,7 +158,7 @@ function gauss(M, N) {
   for (let c = 0; c < N; c++) {
     let p = c, mx = Math.abs(M[c][c]);
     for (let r = c + 1; r < N; r++) if (Math.abs(M[r][c]) > mx) { mx = Math.abs(M[r][c]); p = r; }
-    if (mx < 1e-15) return null;
+    if (mx < 1e-30) return null;
     if (p !== c) [M[p], M[c]] = [M[c], M[p]];
     const pc = M[c][c];
     for (let r = c + 1; r < N; r++) {
