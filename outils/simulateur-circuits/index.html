@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur de circuits – Plateforme technique</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main id="vue"></main>
+<div id="toasts" aria-live="polite"></div>
+<script>if (window.self !== window.top) document.documentElement.classList.add('integre');   // ouvert dans le panneau de la plateforme : son titre suffit</script>
+<script type="module">
+  import { vueSimulateur } from './js/vues/simulateur.js';
+  const nettoyer = vueSimulateur(document.getElementById('vue'));   // renvoie une fonction de nettoyage
+  // nettoyer();  → à appeler si on retire le simulateur de la page (single-page app)
+</script>
+</body>
+</html>
