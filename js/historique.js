@@ -77,8 +77,8 @@ function histFichier(f){
   if(f.startsWith('apps-script/')) return 'Serveur (Apps Script) — à redéployer';
   if(f==='js/horaires.js') return 'Horaires en PDF (classes et profs)';
   if(f.startsWith('outils/simulateur-circuits/')) return 'Simulateur de circuits (Logan Degossely)';
-  if(f==='outils/labos-3tt.html') return 'Cours Laboratoire 3TT : la liste des labos';
-  if(f==='outils/labo-guirlande.html') return 'Labo 3TT : la guirlande en panne (rapport de laboratoire)';
+  if(f==='outils/labo3tt-rapport1.html') return 'Laboratoire 3TT, labo 1 : le rapport (guirlande en panne)';
+  if(f.startsWith('js/labo3tt')) return 'Cours Laboratoire 3TT';
   if((m=/^apps\/(banc|arduino|dossier-tp|commun)\//.exec(f))) return ({banc:'Banc de câblage',arduino:'Labo Arduino','dossier-tp':'Dossier TP',commun:'Lien entre les apps et la plateforme'})[m[1]];
   if(f==='js/api-core.js') return 'Serveur, copie pour le mode test';
   if((m=/^js\/chap2(\d+)\.js$/.exec(f))) return 'Électricité 4e · chapitre 2.'+m[1];

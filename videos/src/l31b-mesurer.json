@@ -1,0 +1,215 @@
+{
+ "id": "l31b-mesurer",
+ "titre": "Mesurer le courant et la tension",
+ "chapitre": "LABO 1 · LA GUIRLANDE EN PANNE",
+ "cours": "Laboratoire 3TT",
+ "specs": {
+  "v_l31b_mesurer_1": {
+   "k": "intro",
+   "title": "Mesurer",
+   "sub": "le courant et la tension",
+   "chips": [
+    "A",
+    "V"
+   ],
+   "fit": 600
+  },
+  "v_l31b_mesurer_2": {
+   "k": "cards",
+   "items": [
+    [
+     "Le courant",
+     "I|en ampères (A)",
+     "#f5b82e"
+    ],
+    [
+     "La tension",
+     "U|en volts (V)",
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_l31b_mesurer_3": {
+   "k": "banner",
+   "lines": [
+    [
+     "L’ampèremètre",
+     58,
+     "#f5b82e"
+    ],
+    [
+     "en série : dans le circuit",
+     44,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31b_mesurer_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Le voltmètre",
+     58,
+     "#5b9bf5"
+    ],
+    [
+     "en parallèle : aux bornes",
+     44,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31b_mesurer_5": {
+   "k": "table",
+   "head": [
+    "Pour mesurer…",
+    "J’utilise…",
+    "Je branche…"
+   ],
+   "rows": [
+    [
+     "le courant I",
+     "l’ampèremètre",
+     "en série"
+    ],
+    [
+     "la tension U",
+     "le voltmètre",
+     "en parallèle"
+    ]
+   ],
+   "dt": 1.5,
+   "w": [
+    300,
+    300,
+    280
+   ]
+  },
+  "v_l31b_mesurer_6": {
+   "k": "banner",
+   "lines": [
+    [
+     "1 A = 1000 mA",
+     66,
+     "#f5b82e"
+    ],
+    [
+     "1 V = 1000 mV",
+     66,
+     "#5b9bf5"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31b_mesurer_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "En série",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "le même courant partout",
+     52,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31b_mesurer_8": {
+   "k": "banner",
+   "lines": [
+    [
+     "U pile = U1 + U2 + U3",
+     62,
+     "#5b9bf5"
+    ],
+    [
+     "la loi des tensions",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31b_mesurer_9": {
+   "k": "recap",
+   "cards": [
+    [
+     "A|en série",
+     "#f5b82e"
+    ],
+    [
+     "V|en parallèle",
+     "#5b9bf5"
+    ],
+    [
+     "U pile|se partage",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : série ou parallèle ?",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_l31b_mesurer_1",
+   "texte": "Dans cette capsule, tu vas revoir comment on mesure le courant et la tension.",
+   "voix": "Dans cette capsule, tu vas revoir comment on mesure le courant et la tension."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_l31b_mesurer_2",
+   "texte": "Le courant se note I et se mesure en ampères. La tension se note U et se mesure en volts.",
+   "voix": "Le courant se note i et se mesure en ampères. La tension se note u et se mesure en volts."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_l31b_mesurer_3",
+   "texte": "L’ampèremètre se branche en série : on ouvre le circuit et on le place dedans, pour que le courant le traverse.",
+   "voix": "L’ampèremètre se branche en série : on ouvre le circuit et on le place dedans, pour que le courant le traverse."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_l31b_mesurer_4",
+   "texte": "Le voltmètre se branche en parallèle : ses deux fils touchent les deux bornes de l’élément, sans ouvrir le circuit.",
+   "voix": "Le voltmètre se branche en parallèle : ses deux fils touchent les deux bornes de l’élément, sans ouvrir le circuit."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_l31b_mesurer_5",
+   "texte": "Retiens ce tableau : l’ampèremètre en série, le voltmètre en parallèle.",
+   "voix": "Retiens ce tableau : l’ampèremètre en série, le voltmètre en parallèle."
+  },
+  {
+   "cle": "s06",
+   "scene": "v_l31b_mesurer_6",
+   "texte": "Pour convertir : un ampère vaut mille milliampères, et un volt vaut mille millivolts.",
+   "voix": "Pour convertir : un ampère vaut mille milliampères, et un volt vaut mille millivolts."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_l31b_mesurer_7",
+   "texte": "Dans un circuit série, il n’y a qu’un seul chemin : le même courant traverse tous les éléments.",
+   "voix": "Dans un circuit série, il n’y a qu’un seul chemin : le même courant traverse tous les éléments."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_l31b_mesurer_8",
+   "texte": "La tension de la pile se partage entre les éléments : c’est la loi des tensions.",
+   "voix": "La tension de la pile se partage entre les éléments : u pile égale u un plus u deux plus u trois. C’est la loi des tensions."
+  },
+  {
+   "cle": "s09",
+   "scene": "v_l31b_mesurer_9",
+   "texte": "À retenir : l’ampèremètre en série, le voltmètre en parallèle, et la tension de la pile se partage. À toi de classer et de calculer.",
+   "voix": "À retenir : l’ampèremètre en série, le voltmètre en parallèle, et la tension de la pile se partage. À toi de classer et de calculer."
+  }
+ ]
+}

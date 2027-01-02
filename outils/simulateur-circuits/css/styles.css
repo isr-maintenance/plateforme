@@ -133,3 +133,7 @@ body.sim-large .sim-barre select{max-width:210px}
 .mc.sim-plein .sim-tete{display:none}
 .integre .sim-tete h1{display:none}
 .integre .sim-tete{justify-content:flex-end}
+/* mode labo (capsule du cours Laboratoire) : un seul circuit, mesures aux appareils */
+.sim-labo .sim-liste,.sim-labo [data-a="nouveau"],.sim-labo [data-a="renommer"],.sim-labo [data-a="supprimer-c"],.sim-labo .sim-niv,.sim-labo [data-aff="ui"],.sim-labo .sim-ch:has([data-aff="ui"]){display:none}
+.sim-couper{width:100%;margin:8px 0}
+.sim-msg{pointer-events:none}   /* le bandeau de conseil ne doit pas empêcher de cliquer sur le dessin */

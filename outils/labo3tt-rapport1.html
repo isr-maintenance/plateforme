@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labo « La guirlande en panne » – Plateforme technique</title>
+<title>Rapport du labo 1 « La guirlande en panne » – Plateforme technique</title>
 <style>
-/* Labo de sciences industrielles 3TT : fiche, rapport à compléter, exemple de rapport, grille. Le simulateur viendra s'y brancher. */
+/* Cours Laboratoire 3TT, labo 1 : le rapport (dernière capsule du chapitre, js/labo3tt-1.js), l'exemple commenté, la grille,
+   et les rapports reçus pour les profs. La capsule remplit l'hypothèse et les mesures déjà faites (message « remplir »). */
 :root{
   --bg:#eef2f6; --panel:#fbfcfd; --plate:#e2e8ee; --ink:#15202b; --muted:#566573; --line:#a9b7c3;
   --accent:#c2410c; --accent-soft:#fde8dc; --blue:#1456d8; --blue-soft:#dbe6fb; --good:#17703f; --good-soft:#dcf0e4; --bad:#b3261e; --bad-soft:#f8dedc;
@@ -23,6 +24,8 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}
 header h1{font-size:25px;line-height:1.2;margin:0}
 header p{margin:4px 0 0;color:var(--muted)}
+.integre header{display:none}
+.integre .wrap{padding-top:4px}
 .retour{display:inline-block;margin:0 0 6px;font:600 14px var(--font);color:var(--blue);text-decoration:none}
 .tabs{display:flex;gap:2px;flex-wrap:wrap;margin:18px 0 16px;border-bottom:2px solid var(--line)}
 .tabs button{font:500 15px var(--font);padding:10px 12px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
@@ -84,86 +87,21 @@ td input[type=text]{width:92px;padding:5px 6px}
 <script src="../js/api.js?v=2"></script>
 </head>
 <body>
+<script>if (window.self !== window.top) document.documentElement.classList.add('integre');</script>
 <div class="wrap">
 <header>
-  <a class="retour noprint" href="labos-3tt.html">← Les labos</a>
-  <h1>Labo 1 — La guirlande en panne</h1>
+  <h1>Rapport — Labo 1, la guirlande en panne</h1>
   <p>3TT · Sciences industrielles · Monde 2 : la tension · environ 100 minutes · rapport individuel</p>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" aria-selected="true" data-tab="labo">Le labo</button>
-  <button role="tab" aria-selected="false" data-tab="rapport">Mon rapport</button>
+  <button role="tab" aria-selected="true" data-tab="rapport">Mon rapport</button>
   <button role="tab" aria-selected="false" data-tab="exemple">Exemple de rapport</button>
   <button role="tab" aria-selected="false" data-tab="grille">Comment je suis évalué</button>
   <button role="tab" aria-selected="false" data-tab="recus" hidden id="tab-recus">Rapports reçus</button>
 </nav>
 
-<!-- ===================== LE LABO ===================== -->
-<section id="labo">
-  <div class="card">
-    <h2>La situation</h2>
-    <p>Dans l'atelier, une guirlande lumineuse de signalisation ne s'allume plus. Elle est faite de <b>trois LED et d'une résistance, branchées en série sur une pile de 9 V</b>. Le technicien de maintenance n'a pas le droit de tout démonter : il doit <b>trouver l'élément en panne uniquement avec des mesures</b>.</p>
-    <p>Aujourd'hui, c'est toi le technicien.</p>
-    <div class="schema">  +--[ 470 Ω ]--(LED 1)--(LED 2)--(LED 3)--+
-  |                                        |
-(9 V)--------------------------------------+</div>
-  </div>
-
-  <div class="card">
-    <h2>L'objectif</h2>
-    <p><b>Utiliser les lois du circuit série pour localiser une panne à partir de mesures.</b></p>
-    <p>À la fin du labo, tu es capable de :</p>
-    <ul>
-      <li>mesurer les tensions (voltmètre <b>en parallèle</b>) et le courant (ampèremètre <b>en série</b>) dans un circuit série ;</li>
-      <li>vérifier la loi des tensions : <b>U<sub>pile</sub> = U<sub>1</sub> + U<sub>2</sub> + …</b> ;</li>
-      <li>prévoir, puis expliquer, ce que deviennent le courant et les tensions quand un élément est coupé ;</li>
-      <li>rédiger un rapport de laboratoire complet.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>La question de recherche</h2>
-    <p class="question">Quand un élément d'un circuit série est coupé, que deviennent le courant et les tensions, et comment repérer cet élément avec un voltmètre ?</p>
-  </div>
-
-  <div class="card">
-    <h2>Le déroulement</h2>
-    <ol class="etapes">
-      <li><b>Mon hypothèse</b><span class="duree">10 min</span><br>
-        Sans le simulateur. Dans ton rapport, tu prévois ce qui va se passer quand un élément est coupé, <b>et tu dis pourquoi</b> (pense à l'image de la rivière et à la loi des tensions en série). Une fois validée, ton hypothèse ne se modifie plus : c'est normal qu'elle soit fausse, le labo est là pour le vérifier.</li>
-      <li><b>Le circuit de référence</b><span class="duree">20 min</span><br>
-        Monte la guirlande dans le simulateur (9 V, 470 Ω, 3 LED). Mesure U<sub>pile</sub>, U<sub>R</sub>, U<sub>LED1</sub>, U<sub>LED2</sub>, U<sub>LED3</sub>, et le courant I à deux endroits. Vérifie que la somme des tensions est égale à la tension de la pile.</li>
-      <li><b>Je teste mon hypothèse</b><span class="duree">25 min</span><br>
-        Coupe une LED dans le simulateur et refais <b>toutes</b> les mesures, aux mêmes endroits. Recommence en coupant un autre élément (par exemple la résistance). Compare avec ton circuit de référence et avec ton hypothèse.</li>
-      <li><b>L'enquête</b><span class="duree">20 min</span><br>
-        Ton prof te donne une guirlande « en panne inconnue ». Mesure, compare avec ta référence et désigne l'élément fautif en t'appuyant sur tes mesures. Répare-le dans le simulateur et fais une mesure de contrôle.</li>
-      <li><b>Je rédige mon rapport</b><span class="duree">25 min</span><br>
-        Complète l'onglet <b>Mon rapport</b>. Regarde l'<b>Exemple de rapport</b> pour voir ce qu'on attend : il porte sur une autre expérience, il ne te donne pas les réponses.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>Bonus <span class="muted small">(1 point chacun, validé par ton prof)</span></h2>
-    <p><b>B1</b> · Deux éléments coupés en même temps : le voltmètre suffit-il encore à les trouver tous les deux ? Pourquoi ?</p>
-    <p><b>B2</b> · Une LED montée à l'envers : donne-t-elle les mêmes mesures qu'une LED coupée ?</p>
-    <p><b>B3</b> · Le simulateur donne des valeurs « parfaites ». Cite deux différences que tu aurais avec du vrai matériel.</p>
-  </div>
-
-  <div class="card">
-    <h2>Rappels</h2>
-    <ul>
-      <li>Ampèremètre <b>en série</b> : on coupe le fil et on le place dans le circuit.</li>
-      <li>Voltmètre <b>en parallèle</b> : on touche les deux bornes de l'élément.</li>
-      <li>Conversions : 1 A = 1000 mA · 1 V = 1000 mV.</li>
-      <li>Méthode de calcul en 4 étapes : données (converties) → formule → remplacement → résultat avec l'unité.</li>
-    </ul>
-    <div class="note">Le simulateur sera ajouté ici prochainement. Ton prof te dira comment faire tes mesures en attendant.</div>
-  </div>
-</section>
-
-<!-- ===================== MON RAPPORT ===================== -->
-<section id="rapport" hidden>
+<section id="rapport">
   <div class="note noprint">Ton rapport est enregistré <b>sur cet appareil</b>, au fur et à mesure. Quand il est fini, remets-le à ton prof sur la plateforme (en bas de page).</div>
   <div class="note good noprint" id="retour-prof" hidden></div>
 
@@ -496,6 +434,7 @@ td input[type=text]{width:92px;padding:5px 6px}
       rp.hidden = false;
       rp.innerHTML = '<b>Retour de ton prof' + (r.pub && r.prof.total !== '' && r.prof.total != null ? ' · ' + String(Math.round(r.prof.total / 5 * 10) / 10).replace('.', ',') + ' / 20' : '') + '</b><br>' + (r.prof.remarques ? r.prof.remarques.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>') : '—');
     }
+    if (r && r.remis && window.parent !== window) { try { window.parent.postMessage({ src: 'labo-rapport', type: 'remis' }, location.origin); } catch (e) {} }
     if (r && r.remis) { b.hidden = true; verrouRemis(true); remEtat('✓ Remis le ' + new Date(r.remis).toLocaleString('fr-BE', {dateStyle: 'short', timeStyle: 'short'}) + (r.pub ? ' · corrigé' : ' · en attente de correction') + '. Il ne se modifie plus, sauf si ton prof te le rend.'); }
     else { verrouRemis(false); appliquerVerrou(); remEtat(r && r.prof ? 'Ton prof t’a rendu ton rapport : corrige-le, puis remets-le à nouveau.' : 'Quand ton rapport est complet, remets-le : ton prof le reçoit sur la plateforme.'); }
   }
@@ -554,6 +493,28 @@ td input[type=text]{width:92px;padding:5px 6px}
     z.querySelector('#p-save').onclick = () => noter({});
     z.querySelector('#p-rendre').onclick = async () => { await noter({}); try { await API_().call('rapportNoter', {mail, id: RID, rendre: true}); z.querySelector('#p-etat').textContent = 'Rendu à l’élève.'; } catch (e) {} vueProf(); };
     z.scrollIntoView({behavior: 'smooth'});
+  }
+
+  /* ---------- dans la capsule du cours : les valeurs déjà faites, et la hauteur de la page ---------- */
+  window.addEventListener('message', (ev) => {
+    if (ev.origin !== location.origin || ev.source !== window.parent) return;
+    const m = ev.data || {};
+    if (m.src !== 'labo' || m.type !== 'remplir' || !m.valeurs) return;
+    if (serveur && serveur.remis) return;                           // rapport remis : on n'y touche plus
+    let change = false;
+    Object.entries(m.valeurs).forEach(([k, v]) => {
+      if (v == null || v === '') return;
+      if (k === 'hypOk') { if (!d.hypOk) { d.hypOk = v; change = true; } return; }
+      if (d[k] != null && String(d[k]).trim() !== '') return;          // ce que l'élève a déjà écrit reste
+      d[k] = String(v); change = true;
+      const el = document.querySelector(`[data-k="${k}"]`); if (el) el.value = d[k];
+    });
+    if (change) { sauver(); appliquerVerrou(); somme(); }
+  });
+  if (window.parent !== window) {
+    const hauteur = () => { try { window.parent.postMessage({ src: 'labo-rapport', type: 'hauteur', h: document.documentElement.scrollHeight }, location.origin); } catch (e) {} };
+    new ResizeObserver(hauteur).observe(document.body); hauteur();
+    try { window.parent.postMessage({ src: 'labo-rapport', type: 'pret' }, location.origin); } catch (e) {}
   }
 
   /* ---------- au démarrage : qui est connecté ? ---------- */

@@ -10,7 +10,7 @@
    le plus haut ; la flèche de courant suit le sens conventionnel.
    ===================================================================== */
 
-import { esc, stockage, toast } from '../utils.js';
+import { esc, stockage, toast, prefixe } from '../utils.js';
 import { icone } from '../icones.js';
 import { matieres } from '../store.js';
 import { styleMatiere } from '../matieres.js';
@@ -162,7 +162,8 @@ function corpsCircuit(C, res, aff, sel0 = null) {
   // composants
   for (const c of C.comps) {
     const sel = sel0?.type === 'c' && sel0.id === c.id;
-    s += `<g class="${sel ? 'sel' : ''}" transform="translate(${c.x * K} ${c.y * K})${c.t === 'G' ? '' : ` rotate(${(c.rot || 0) * 90})`}">${symbole(c, res)}</g>`;
+    const coupe = c.coupe && !c.cache ? `<path d="M${K - 9} -11L${K + 9} 11M${K - 9} 11L${K + 9} -11" stroke="#d32f2f" stroke-width="3.2" stroke-linecap="round"/>` : '';   // panne visible : croix rouge
+    s += `<g class="${sel ? 'sel' : ''}" transform="translate(${c.x * K} ${c.y * K})${c.t === 'G' ? '' : ` rotate(${(c.rot || 0) * 90})`}">${symbole(c, res)}${coupe}</g>`;
   }
   // courant animé
   if (aff.anim && res.ok && !res.court) {
@@ -193,6 +194,7 @@ function etiquettes(c, res, aff) {
   // côté « étiquette » : au-dessus (horizontal) ou à droite (vertical)
   const lig = [];
   if (aff.val) { lig.push([c.nom || '', 'st']); const v = valeurTexte(c); if (v) lig.push([v, 'st-v']); }
+  if (c.coupe && !c.cache) lig.push(['coupé', 'st-i']);
   if (c.t === 'A' || c.t === 'U') {           // appareil de mesure : sa lecture, toujours visible
     const val = r ? (c.t === 'A' ? fmt(Math.abs(r.i) < 1e-9 ? 0 : r.i, 'A') : fmt(Math.abs(r.u) < 1e-9 ? 0 : r.u, 'V')) : '—';
     const w = val.length * 7.4 + 12;
@@ -240,11 +242,17 @@ export function svgCircuit(C, res, aff = { val: true, ui: true, anim: true, coul
 
 /* ============================== la vue ============================== */
 export async function vueSimulateur(el) {
+  /* Plateforme ISR : ouvert dans une capsule du cours Laboratoire avec #labo=<id>. Ses circuits sont gardés à part,
+     les tensions et courants ne se lisent que sur les appareils posés, et la capsule peut charger un circuit
+     (éléments verrouillés, panne cachée) et recevoir les valeurs calculées (messages postMessage, même adresse). */
+  const H = new URLSearchParams(location.hash.slice(1)); const LABO = H.get('labo');
+  if (LABO) prefixe(`simu-labo.${LABO.replace(/[^\w-]/g, '')}.`);
   const m = matieres().find((x) => x.schemas) || null;
   let D = lire();
   let C = D.courant && D.liste[D.courant] ? structuredClone(D.liste[D.courant]) : null;
   if (!C) { C = { id: nouvelId(), nom: 'Mon circuit', comps: [], fils: [] }; }
   const aff = { val: true, ui: true, anim: true, coul: false, ...(stockage.lire('simu.aff', {}) || {}) };
+  if (LABO) aff.ui = false;                                 // au labo : on mesure avec les appareils
   const st = { mode: 'sel', place: null, rot: 0, sel: null, filPts: [], cur: null, drag: null, pan: null, hist: [], refaire: [], res: null };
   let vb = { x: -2 * K, y: -2 * K, w: 30 * K, h: 18 * K };
 
@@ -278,7 +286,8 @@ export async function vueSimulateur(el) {
       <aside class="sim-prop panel" aria-label="Propriétés"></aside>
     </div>
   </div>`;
-  let niveau = stockage.lire('simu.niveau', 'simple') === 'complet' ? 'complet' : 'simple';
+  let niveau = LABO ? 'simple' : stockage.lire('simu.niveau', 'simple') === 'complet' ? 'complet' : 'simple';
+  if (LABO) el.querySelector('.mc').classList.add('sim-labo');
   const visible = (t) => niveau === 'complet' || SIMPLE.has(t);
   function palette() {
     el.querySelector('.sim-pal').innerHTML = `<button class="sim-outil" data-mode="sel" type="button"><b>Sélection</b><span>Échap</span></button>
@@ -319,6 +328,15 @@ export async function vueSimulateur(el) {
     const t = conseils();
     msg.hidden = !t.length; msg.innerHTML = t.map((x) => `<div>${esc(x)}</div>`).join('');
     msg.classList.toggle('sim-msg-info', !!t.length && st.res.ok && !st.res.court && !st.alerte);
+    signaler();
+  }
+  /** Au labo : la capsule reçoit le montage et ce que lisent les appareils (jamais la panne cachée). */
+  function signaler() {
+    if (!LABO || window.parent === window) return;
+    const r = st.res;
+    const comps = C.comps.map((c) => { const x = r.ok ? r.comps.get(c.id) : null;
+      return { id: c.id, t: c.t, nom: c.nom, val: c.val, coul: c.coul, rot: c.rot, coupe: c.cache ? false : !!c.coupe, verrou: !!c.verrou, u: x ? x.u : null, i: x ? x.i : null, bornes: bornes(c) }; });
+    try { window.parent.postMessage({ src: 'simu-circuits', type: 'etat', labo: LABO, id: C.id, ok: r.ok, court: !!r.court, comps, fils: C.fils }, location.origin); } catch { /* rien */ }
   }
   /** Ce que l'élève doit savoir sur son montage, en phrases simples. */
   function conseils() {
@@ -409,6 +427,7 @@ export async function vueSimulateur(el) {
   /* ----- panneau de droite ----- */
   function panneau() {
     const c = compSel(); const res = st.res;
+    if (st.sel?.type === 'f' && st.sel.i < (C.fv || 0)) { prop.innerHTML = '<h3>Fil de la guirlande</h3><p class="muted">Il fait partie du montage : il ne s\'enlève pas.</p>'; return; }
     if (st.sel?.type === 'f') {
       prop.innerHTML = `<h3>Fil</h3><p class="muted">Touche Suppr pour l'effacer.</p><button class="btn" data-a="supprimer" type="button">${icone('croix')} Supprimer le fil</button>`;
       return;
@@ -425,6 +444,10 @@ export async function vueSimulateur(el) {
       return;
     }
     const T = TYPES[c.t]; const r = res?.ok ? res.comps.get(c.id) : null;
+    if (c.verrou) {
+      prop.innerHTML = `<h3>${esc(c.nom || T.nom)}</h3><p class="muted small">${esc(T.nom)} de la guirlande : tu ne peux pas le déplacer ni le modifier. Pose tes appareils de mesure autour.</p>${c.t === 'A' || c.t === 'U' ? `<div class="sim-resu">${''}</div>` : ''}`;
+      return;
+    }
     const champ = (k, lab, val, u) => `<label class="sim-f"><span>${lab}</span><input data-k="${k}" value="${esc(val)}" inputmode="decimal" autocomplete="off"><em>${u}</em></label>`;
     let f = `<label class="sim-f"><span>Nom</span><input data-k="nom" value="${esc(c.nom || '')}" maxlength="12"></label>`;
     if (c.t === 'R') f += champ('val', 'Résistance', fmt(c.val, 'Ω').replace(/\s?[kM]?Ω$/, (x) => x.trim().replace('Ω', '')), 'Ω');
@@ -443,12 +466,13 @@ export async function vueSimulateur(el) {
     if (c.t === 'H') f += champ('vs', 'Seuil', String(seuil(c)).replace('.', ','), 'V');
     if (c.t === 'H') f += `<label class="sim-f"><span>Couleur</span><select data-coul>${Object.entries(LED).map(([k, [v]]) => `<option value="${k}"${(c.coul || 'rouge') === k ? ' selected' : ''}>${k} · ${String(v).replace('.', ',')} V</option>`).join('')}</select></label>`;
     if (c.t === 'S') f += `<button class="btn ${c.ferme ? 'primary' : ''}" data-a="basculer" type="button">${c.ferme ? 'Fermé : cliquer pour ouvrir' : 'Ouvert : cliquer pour fermer'}</button>`;
-    const resuDe = () => { const r = st.res?.ok ? st.res.comps.get(c.id) : null; return !r ? '' : c.t === 'A' ? `<div class="sim-lec">${esc(fmt(Math.abs(r.i) < 1e-9 ? 0 : r.i, 'A'))}</div>`
+    const resuDe = () => { const r = st.res?.ok ? st.res.comps.get(c.id) : null; return !r || (LABO && c.t !== 'A' && c.t !== 'U') ? '' : c.t === 'A' ? `<div class="sim-lec">${esc(fmt(Math.abs(r.i) < 1e-9 ? 0 : r.i, 'A'))}</div>`
       : c.t === 'U' ? `<div class="sim-lec">${esc(fmt(Math.abs(r.u) < 1e-9 ? 0 : r.u, 'V'))}</div>`
       : c.t === 'G' ? '' : `<dl class="sim-res"><dt>Tension</dt><dd>${esc(fmt(Math.abs(r.u), 'V'))}</dd><dt>Courant</dt><dd>${esc(fmt(Math.abs(r.i) < 1e-12 ? 0 : Math.abs(r.i), 'A'))}</dd>${c.t !== 'S' ? `<dt>Puissance</dt><dd>${esc(fmt(r.p, 'W'))}</dd>` : ''}${c.t === 'L' ? `<dt>Éclat</dt><dd>${Math.round(Math.min(1, r.p / (c.pn || 6)) * 100)} %</dd>` : ''}${r.etat ? `<dt>État</dt><dd>${ETAT[r.etat]}</dd>` : ''}</dl>${c.t === 'H' && r.i > 0.03 ? '<p class="sim-alerte">⚠ Plus de 30 mA : une vraie LED grillerait. Ajoute ou augmente la résistance en série.</p>' : ''}`; };
     const resu = resuDe();
     prop.innerHTML = `<h3>${esc(T.nom)}</h3>${T.aide ? `<p class="muted small">${esc(T.aide)}</p>` : ''}
       <div class="sim-champs">${f}</div><div class="sim-resu">${resu}</div>
+      ${'RLHDZ'.includes(c.t) ? `<button class="btn sim-couper${c.coupe ? ' primary' : ''}" data-a="couper" type="button">${c.coupe ? '✓ Réparer' : '✂ Couper (panne)'}</button>` : ''}
       <div class="sim-btns"><button class="btn" data-a="tourner" type="button" title="Tourner (R)">↻ Tourner</button><button class="btn" data-a="supprimer" type="button">${icone('croix')} Supprimer</button></div>`;
     const cur = prop.querySelector('.sim-curseur');
     if (cur) {
@@ -504,13 +528,14 @@ export async function vueSimulateur(el) {
   }
   function supprimerSel() {
     if (!st.sel) return;
+    if ((st.sel.type === 'c' && compSel()?.verrou) || (st.sel.type === 'f' && st.sel.i < (C.fv || 0))) { toast('Cet élément fait partie de la guirlande : il ne s’enlève pas.'); return; }
     if (st.sel.type === 'c') { const id = st.sel.id; changer(() => { C.comps = C.comps.filter((c) => c.id !== id); }); }
     else { const i = st.sel.i; changer(() => { C.fils.splice(i, 1); }); }
     st.sel = null; panneau(); dessiner();
   }
   function tourner() {
     if (st.mode === 'place') { st.rot = (st.rot + 1) % 4; dessiner(); return; }
-    const c = compSel(); if (!c || c.t === 'G') return;
+    const c = compSel(); if (!c || c.t === 'G' || c.verrou) return;
     changer(() => { c.rot = ((c.rot || 0) + 1) % 4; });
   }
   function toutVoir() {
@@ -550,6 +575,7 @@ export async function vueSimulateur(el) {
       st.filPts.push(p); dessiner(); return;
     }
     const t = toucher(g);
+    if (t?.type === 'c' && C.comps.find((x) => x.id === t.id)?.verrou) { st.sel = t; panneau(); dessiner(); return; }
     if (t?.type === 'c') {
       const c = C.comps.find((x) => x.id === t.id);
       st.drag = { id: c.id, debut: p, orig: [c.x, c.y], bouge: false, avant: JSON.stringify(C), pins: bornes(c).map((b) => b.slice()) };
@@ -630,6 +656,7 @@ export async function vueSimulateur(el) {
     else if (a === 'zm') zoom(1.25); else if (a === 'zp') zoom(0.8); else if (a === 'voir') toutVoir(); else if (a === 'plein') pleinEcran();
     else if (a === 'image') exporterImage();
     else if (a === 'finfil') { st.filPts = []; dessiner(); }
+    else if (a === 'couper') { const c = compSel(); if (c && !c.verrou) changer(() => { c.coupe = !c.coupe; }); }
     else if (a === 'tourner') tourner(); else if (a === 'supprimer') supprimerSel();
     else if (a === 'basculer') { const c = compSel(); if (c) changer(() => { c.ferme = !c.ferme; }); }
     else if (a === 'nouveau') { ouvrir({ id: nouvelId(), nom: `Circuit ${Object.keys(lire().liste).length + 1}`, comps: [], fils: [] }); }
@@ -648,6 +675,16 @@ export async function vueSimulateur(el) {
   el.querySelector('.sim-liste').addEventListener('change', (ev) => { const c = lire().liste[ev.target.value]; if (c) ouvrir(c); });
   el.querySelectorAll('[data-aff]').forEach((cb) => cb.addEventListener('change', () => { aff[cb.dataset.aff] = cb.checked; stockage.ecrire('simu.aff', aff); dessiner(); }));
 
+  /* ordres de la capsule : charger un circuit, réparer la panne cachée */
+  const surMessage = (ev) => {
+    if (!LABO || ev.origin !== location.origin || ev.source !== window.parent) return;
+    const d = ev.data || {};
+    if (d.src !== 'labo') return;
+    if (d.type === 'charger' && d.circuit) { ouvrir({ ...structuredClone(d.circuit), maj: Date.now() }); }
+    else if (d.type === 'reparer') { changer(() => { C.comps.forEach((c) => { if (c.cache) { c.coupe = false; c.cache = false; } }); }); }
+    else if (d.type === 'demander') signaler();
+  };
+  window.addEventListener('message', surMessage);
   // premier affichage
   sauver(); listeCircuits(); calculer(); setMode('sel'); panneau();
   requestAnimationFrame(() => { if (C.comps.length || C.fils.length) toutVoir(); else dessiner(); });
@@ -679,7 +716,7 @@ export async function vueSimulateur(el) {
   window.addEventListener('resize', surTaille);
   ajuster(); toutVoir();
   return () => {
-    document.removeEventListener('keydown', clavier); window.removeEventListener('resize', surTaille);
+    document.removeEventListener('keydown', clavier); window.removeEventListener('resize', surTaille); window.removeEventListener('message', surMessage);
     document.removeEventListener('fullscreenchange', surPlein); document.body.classList.remove('sim-large');
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };

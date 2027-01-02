@@ -1,0 +1,202 @@
+{
+ "id": "l31a-guirlande",
+ "titre": "La guirlande en panne",
+ "chapitre": "LABO 1 · LA GUIRLANDE EN PANNE",
+ "cours": "Laboratoire 3TT",
+ "specs": {
+  "v_l31a_guirlande_1": {
+   "k": "intro",
+   "title": "La guirlande en panne",
+   "sub": "trouver la panne en mesurant",
+   "chips": [
+    "Hypothèse",
+    "Mesures",
+    "Rapport"
+   ],
+   "fit": 600
+  },
+  "v_l31a_guirlande_2": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une guirlande de signalisation",
+     52,
+     "#e9edf3"
+    ],
+    [
+     "ne s’allume plus",
+     58,
+     "#ff6b5f"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31a_guirlande_3": {
+   "k": "cards",
+   "items": [
+    [
+     "Pile",
+     "9 V",
+     "#f5b82e"
+    ],
+    [
+     "Résistance",
+     "470 Ω",
+     "#5b9bf5"
+    ],
+    [
+     "3 LED",
+     "en série",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.6
+  },
+  "v_l31a_guirlande_4": {
+   "k": "banner",
+   "lines": [
+    [
+     "Interdit de tout démonter",
+     54,
+     "#ff6b5f"
+    ],
+    [
+     "on trouve la panne en mesurant",
+     42,
+     "#e9edf3"
+    ]
+   ],
+   "dt": 1.3,
+   "box": "#ff6b5f",
+   "fill": "#1a1114"
+  },
+  "v_l31a_guirlande_5": {
+   "k": "banner",
+   "lines": [
+    [
+     "La question de recherche",
+     46,
+     "#e9edf3"
+    ],
+    [
+     "Un élément est coupé :",
+     44,
+     "#f5b82e"
+    ],
+    [
+     "que deviennent le courant et les tensions ?",
+     38,
+     "#f5b82e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31a_guirlande_6": {
+   "k": "seq",
+   "items": [
+    [
+     1,
+     "Je prévois",
+     "#5b9bf5"
+    ],
+    [
+     2,
+     "J’expérimente",
+     "#f5b82e"
+    ],
+    [
+     3,
+     "J’explique",
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.5,
+   "foot": "hypothèse · simulateur · rapport"
+  },
+  "v_l31a_guirlande_7": {
+   "k": "banner",
+   "lines": [
+    [
+     "Une hypothèse fausse ?",
+     54,
+     "#e9edf3"
+    ],
+    [
+     "c’est normal : le labo la vérifie",
+     44,
+     "#45c47e"
+    ]
+   ],
+   "dt": 1.3
+  },
+  "v_l31a_guirlande_8": {
+   "k": "recap",
+   "cards": [
+    [
+     "Prévoir|hypothèse",
+     "#5b9bf5"
+    ],
+    [
+     "Mesurer|simulateur",
+     "#f5b82e"
+    ],
+    [
+     "Expliquer|rapport",
+     "#45c47e"
+    ]
+   ],
+   "btn": "À toi : les rappels",
+   "fit": 600
+  }
+ },
+ "segments": [
+  {
+   "cle": "s01",
+   "scene": "v_l31a_guirlande_1",
+   "texte": "Dans cette capsule, tu vas découvrir la situation du labo et la question à laquelle tu vas répondre.",
+   "voix": "Dans cette capsule, tu vas découvrir la situation du labo et la question à laquelle tu vas répondre."
+  },
+  {
+   "cle": "s02",
+   "scene": "v_l31a_guirlande_2",
+   "texte": "Dans l’atelier, une guirlande de signalisation ne s’allume plus.",
+   "voix": "Dans l’atelier, une guirlande de signalisation ne s’allume plus."
+  },
+  {
+   "cle": "s03",
+   "scene": "v_l31a_guirlande_3",
+   "texte": "Elle est faite d’une pile de 9 V, d’une résistance de 470 Ω et de trois LED, toutes en série.",
+   "voix": "Elle est faite d’une pile de neuf volts, d’une résistance de quatre cent septante aums et de trois lèdes, toutes en série."
+  },
+  {
+   "cle": "s04",
+   "scene": "v_l31a_guirlande_4",
+   "texte": "Le technicien n’a pas le droit de tout démonter : il doit trouver l’élément en panne uniquement avec des mesures.",
+   "voix": "Le technicien n’a pas le droit de tout démonter : il doit trouver l’élément en panne uniquement avec des mesures."
+  },
+  {
+   "cle": "s05",
+   "scene": "v_l31a_guirlande_5",
+   "texte": "Ta question : quand un élément d’un circuit série est coupé, que deviennent le courant et les tensions ?",
+   "voix": "Ta question : quand un élément d’un circuit série est coupé, que deviennent le courant et les tensions ?"
+  },
+  {
+   "cle": "s06",
+   "scene": "v_l31a_guirlande_6",
+   "texte": "Tu vas d’abord prévoir, puis expérimenter sur le simulateur, et enfin expliquer dans ton rapport.",
+   "voix": "Tu vas d’abord prévoir, puis expérimenter sur le simulateur, et enfin expliquer dans ton rapport."
+  },
+  {
+   "cle": "s07",
+   "scene": "v_l31a_guirlande_7",
+   "texte": "Une hypothèse fausse n’est pas une faute : l’expérience est justement là pour la vérifier.",
+   "voix": "Une hypothèse fausse n’est pas une faute : l’expérience est justement là pour la vérifier."
+  },
+  {
+   "cle": "s08",
+   "scene": "v_l31a_guirlande_8",
+   "texte": "À retenir : prévoir, mesurer, expliquer. À toi de revoir les appareils de mesure avant de commencer.",
+   "voix": "À retenir : prévoir, mesurer, expliquer. À toi de revoir les appareils de mesure avant de commencer."
+  }
+ ]
+}
