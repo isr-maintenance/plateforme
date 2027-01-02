@@ -14,6 +14,7 @@
      R résistance (Ω)   L lampe (un : U nominale, pn : P nominale)   S interrupteur (ferme)
      A ampèremètre   U voltmètre   G masse (une seule borne, potentiel 0)
      D diode (vs : seuil)   Z Zener (vs, vz)   H LED (couleur → seuil) ; borne a = anode, b = cathode
+   coupe: true sur R, L, D, Z, H : l'élément est coupé (panne), il ne laisse plus passer le courant.
    Diodes : modèle à seuil du cours (bloquée = circuit ouvert ; passante =
    source de tension vs + très petite résistance). On devine l'état de
    chaque diode, on résout, on corrige les diodes mal devinées, on recommence.
@@ -74,6 +75,7 @@ export function resoudre(circuit) {
     const bs = bornes(c).map(noeud);
     if (c.t === 'G') { elems.push({ k: 'V', a: -1, b: bs[0], val: 0, ref: c, masse: true }); masse = true; continue; }
     const [a, b] = bs;
+    if (c.coupe && 'RLHDZ'.includes(c.t)) { elems.push({ k: 'O', a, b, ref: c }); continue; }   // élément coupé (panne) : circuit ouvert
     if (c.t === 'R') elems.push({ k: 'R', a, b, val: Math.max(Math.abs(c.val || 0), 1e-6), ref: c });
     else if (c.t === 'L') elems.push({ k: 'R', a, b, val: resistanceLampe(c), ref: c });
     else if (c.t === 'A') elems.push({ k: 'R', a, b, val: RFIL, ref: c });
